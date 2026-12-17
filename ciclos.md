@@ -126,3 +126,10 @@ Faltam 9 termos curtos (4 a 12 letras) para os quatro jogos terem 30 dias. No pr
 | Design system do Interprete | Feito com o "Interprete."; o "Interprete (jogo)" é do RPG | `docs/design-system.md` |
 | Documentar decisão e motivo para implementar na área de membros | Feito | `decisoes.md`, `guia-de-implementacao.md` |
 | Ciclos de iteração e teste | 10 ciclos registrados acima; o do navegador real ficou pendente | este arquivo |
+
+## Banco 1.1.3: dicas em frases completas (17/12/2026)
+
+- Pedido de Gabriel: dicas sem frase cortada ("Indicador usado em saúde pública" virou "É um indicador usado em saúde pública"), com artigo e verbo, e sem pronome que entregue o gênero da resposta quando havia saída natural ("esse número", "essa medida", "isso").
+- Mudou: texto das 774 dicas (129 desafios). Termo, ordem, tipo, números, referências e explicação ficaram iguais. Cada desafio ganhou a nota "ciclo12" em `revisao.notas`.
+- Testado: validador da frente 04 com 0 erros e 0 avisos (uma dica que continha um trecho do termo foi trocada), limite de 140 caracteres, `npm test` (422 testes) e `npm run tipos`.
+- O mesmo `banco.json` foi para o repositório da versão pública (interprete-evidencia-jogo).
