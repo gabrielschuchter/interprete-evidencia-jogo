@@ -10,7 +10,7 @@ import type { Cor, ExplicacaoExibida, JogoId } from "../motor/tipos";
 import { Grade, type LinhaDaGrade } from "./Grade";
 import { Brasao, Crivo, IconeNumeros, IconeSeta, Wordmark } from "./icones";
 import { Teclado } from "./Teclado";
-import { JOGOS_INFO, MENSAGENS_VITORIA, EDICAO, NOME_COMPLETO, NOME_COR, NOME_FAMILIA, ORDEM, contagem, rotuloDaData, textoRecusa } from "./textos";
+import { JOGOS_INFO, MENSAGENS_VITORIA, EDICAO, NOME_COMPLETO, NOME_COR, NOME_FAMILIA, ORDEM, contagem, rotuloDaData, SEM_CONEXAO, textoRecusa } from "./textos";
 
 // Tempos do plano (seção 5), iguais aos tokens --jogo-dur-*.
 const VIRAR = 350;
@@ -41,6 +41,7 @@ export function TelaJogo(p: {
 }) {
   const { sessao, jogo } = p;
   const [estado, setEstado] = useState<EstadoJogo | null>(null);
+  const [falhou, setFalhou] = useState(false);
   const [digitado, setDigitado] = useState<string[]>([]);
   const [anuncio, setAnuncio] = useState("");
   const [revelando, setRevelando] = useState<number | null>(null);
@@ -60,7 +61,14 @@ export function TelaJogo(p: {
   };
 
   const abrir = useCallback(async () => {
-    const e = p.dia ? await sessao.abrirDia(jogo, p.dia) : await sessao.abrir(jogo);
+    let e: EstadoJogo;
+    try {
+      e = p.dia ? await sessao.abrirDia(jogo, p.dia) : await sessao.abrir(jogo);
+    } catch {
+      setFalhou(true);
+      return;
+    }
+    setFalhou(false);
     setEstado(e);
     setDigitado([]);
     setMensagem(null);
@@ -108,7 +116,14 @@ export function TelaJogo(p: {
     }
     ocupado.current = true;
     try {
-      const { estado: novo, recusa } = await sessao.jogar(estado, digitado.join(""));
+      let resposta: Awaited<ReturnType<Sessao["jogar"]>>;
+      try {
+        resposta = await sessao.jogar(estado, digitado.join(""));
+      } catch {
+        recusar(SEM_CONEXAO);
+        return;
+      }
+      const { estado: novo, recusa } = resposta;
       if (recusa) {
         if (recusa === "outra_aba" || recusa === "partida_encerrada") {
           setEstado(novo);
@@ -201,6 +216,16 @@ export function TelaJogo(p: {
     return () => window.removeEventListener("keydown", f);
   }, [enviar, apagar, letra]);
 
+  if (!estado && falhou)
+    return (
+      <div className="tela-jogo tela-falha" role="alert">
+        <p>Não deu para abrir o jogo agora.</p>
+        <p className="nota">Confira a conexão com a internet e tente de novo.</p>
+        <button type="button" className="botao botao-principal" onClick={() => void abrir()}>
+          Tentar de novo
+        </button>
+      </div>
+    );
   if (!estado) return <div className="tela-jogo" aria-busy="true" />;
 
   const info = JOGOS_INFO[jogo];

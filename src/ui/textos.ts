@@ -83,3 +83,6 @@ export function rotuloDaData(data: string): string {
   const mes = dt.toLocaleDateString("pt-BR", { month: "long", timeZone: "UTC" });
   return `${dia.charAt(0).toLocaleUpperCase("pt-BR")}${dia.slice(1)}, ${d} de ${mes}`;
 }
+
+/** Palpite que não chegou ao servidor (sem internet ou servidor fora do ar). Nada é gravado. */
+export const SEM_CONEXAO = "Sem conexão. Tente de novo.";
