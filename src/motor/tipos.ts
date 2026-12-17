@@ -134,7 +134,7 @@ export type Status = "jogando" | "ganhou" | "perdeu";
 
 export interface RespostaPalpite {
   valido: boolean;
-  motivo?: "tamanho_errado" | "caractere_invalido" | "palavra_desconhecida" | "partida_encerrada" | "desafio_inexistente" | "palpite_repetido" | "dia_encerrado" | "sem_dica";
+  motivo?: "tamanho_errado" | "caractere_invalido" | "palavra_desconhecida" | "partida_encerrada" | "desafio_inexistente" | "palpite_repetido" | "dia_encerrado" | "sem_dica" | "nao_parece_palavra";
   avaliacoes: Cor[][];
   /** Para cada palpite, a letra com acento da resposta nas casas verdes (null nas outras). */
   verdesExibicao: (string | null)[][];

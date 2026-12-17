@@ -1,5 +1,6 @@
 // O "servidor" local: segurança da resposta, escada de dicas, fim de partida, meia-noite,
 // e uma partida completa com cada desafio do banco montado da frente 04.
+import { palpiteFalso } from "./palpite-falso";
 import { describe, expect, it } from "vitest";
 import { ServidorLocal, dataDoNumero, desafioDoDia, montarExplicacao } from "../src/motor/servidor";
 import { letrasJogaveis, segmentarResposta } from "../src/motor/termo";
@@ -12,7 +13,7 @@ const JOGOS: JogoId[] = ["pbe", "nutricao", "medicina", "psicologia"];
 const em = (iso: string) => () => new Date(iso);
 const tamanho = (srv: ServidorLocal, jogo: JogoId) =>
   srv.hojeSync(jogo).segmentos.reduce((s, x) => s + (x.tipo === "letras" ? x.tamanho : 0), 0);
-const errado = (n: number, k: number) => String.fromCharCode(65 + k).repeat(n);
+const errado = (n: number, k: number) => palpiteFalso(n, k + 1);
 const resposta = (data: string, jogo: JogoId = "pbe") => letrasJogaveis(segmentarResposta(desafioDoDia(banco, jogo, LANC, data).termo.exibicao));
 
 describe("servidor: a resposta não vaza antes do fim (P8)", () => {

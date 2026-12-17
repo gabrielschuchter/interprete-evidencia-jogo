@@ -1,4 +1,5 @@
 // Trocar uma tentativa por uma dica: conta como erro, linha vermelha, próxima dica, não na última.
+import { palpiteFalso } from "./palpite-falso";
 import { describe, expect, it } from "vitest";
 import bancoJson from "../src/conteudo/banco.json";
 import { coresDoTeclado } from "../src/motor/avaliar";
@@ -13,7 +14,7 @@ const P = TENTATIVA_PULADA;
 describe("pedir dica", () => {
   const h = srv.hojeSync("pbe");
   const n = totalLetras(h.segmentos);
-  const errado = (k: number) => String.fromCharCode(66 + k).repeat(n);
+  const errado = (k: number) => palpiteFalso(n, k + 1);
 
   it("a tentativa pulada vale, fica toda vermelha e libera a próxima dica", () => {
     const r = srv.palpiteSync("pbe", h.agendaId, [P]);

@@ -1,5 +1,6 @@
 // Casos e teste de propriedade trazidos da frente 01 (01-puzzles-diarios/referencia/teste.mjs
 // e licoes-de-bugs.md). O motor do protótipo precisa concordar com a referência deles.
+import { palpiteFalso } from "./palpite-falso";
 import { describe, expect, it } from "vitest";
 import { avaliar, coresDoTeclado } from "../src/motor/avaliar";
 import { REGRAS_FRENTE_01, REGRAS_PADRAO } from "../src/motor/config";
@@ -114,7 +115,7 @@ describe("palpite repetido e compartilhar (padrão da frente 01)", () => {
   it("palpite igual a um anterior é recusado sem gastar tentativa", () => {
     const h = srv.hojeSync("psicologia");
     const n = h.segmentos.reduce((s, x) => s + (x.tipo === "letras" ? x.tamanho : 0), 0);
-    const p = "A".repeat(n);
+    const p = palpiteFalso(n);
     const r = srv.palpiteSync("psicologia", h.agendaId, [p, p]);
     expect(r.valido).toBe(false);
     expect(r.motivo).toBe("palpite_repetido");

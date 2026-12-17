@@ -1,5 +1,6 @@
 // O jogo pelo serviço HTTP: o dia segue o relógio do servidor (São Paulo), seja qual for a hora do
 // aparelho; a página não recebe a resposta antes do fim; o arquivo da função está em dia.
+import { palpiteFalso } from "./palpite-falso";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -18,7 +19,7 @@ const ligar = (servidorIso: string, aparelhoMs: number) => {
   const buscar: Buscar = (url, init) => tratar(new Request(`http://local${url}`, { method: init.method }));
   return new ApiHttp("/api/jogo", buscar, () => aparelhoMs);
 };
-const errado = (n: number, k: number) => String.fromCharCode(66 + k).repeat(n);
+const errado = (n: number, k: number) => palpiteFalso(n, k + 1);
 
 describe("api http: relógio do servidor", () => {
   it("aparelho três dias adiantado continua no dia do servidor", async () => {
