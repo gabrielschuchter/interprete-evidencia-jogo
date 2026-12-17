@@ -10,6 +10,7 @@ import type { Cor, ExplicacaoExibida, JogoId } from "../motor/tipos";
 import { Grade, type LinhaDaGrade } from "./Grade";
 import { Brasao, Crivo, IconeNumeros, IconeSeta, Wordmark } from "./icones";
 import { Teclado } from "./Teclado";
+import { type Rascunho, apagar as apagarLetra, completa, escrever, faltam, irPara, rascunhoVazio, temLetra } from "./edicao";
 import { JOGOS_INFO, MENSAGENS_VITORIA, EDICAO, NOME_COMPLETO, NOME_COR, NOME_FAMILIA, ORDEM, contagem, rotuloDaData, SEM_CONEXAO, textoRecusa } from "./textos";
 
 // Tempos do plano (seção 5), iguais aos tokens --jogo-dur-*.
@@ -42,7 +43,7 @@ export function TelaJogo(p: {
   const { sessao, jogo } = p;
   const [estado, setEstado] = useState<EstadoJogo | null>(null);
   const [falhou, setFalhou] = useState(false);
-  const [digitado, setDigitado] = useState<string[]>([]);
+  const [digitado, setDigitado] = useState<Rascunho>(rascunhoVazio);
   const [anuncio, setAnuncio] = useState("");
   const [revelando, setRevelando] = useState<number | null>(null);
   const [teclado, setTeclado] = useState<Map<string, Cor>>(new Map());
@@ -70,7 +71,7 @@ export function TelaJogo(p: {
     }
     setFalhou(false);
     setEstado(e);
-    setDigitado([]);
+    setDigitado(rascunhoVazio());
     setMensagem(null);
     setTeclado(e.teclado);
     setFase(e.status === "jogando" ? "jogando" : "fim");
@@ -110,15 +111,15 @@ export function TelaJogo(p: {
 
   const enviar = useCallback(async () => {
     if (!estado || estado.status !== "jogando" || ocupado.current || revelando !== null) return;
-    if (digitado.length < total) {
-      recusar(textoRecusa("tamanho_errado", total - digitado.length));
+    if (!completa(digitado, total)) {
+      recusar(textoRecusa("tamanho_errado", faltam(digitado, total)));
       return;
     }
     ocupado.current = true;
     try {
       let resposta: Awaited<ReturnType<Sessao["jogar"]>>;
       try {
-        resposta = await sessao.jogar(estado, digitado.join(""));
+        resposta = await sessao.jogar(estado, digitado.letras.join(""));
       } catch {
         recusar(SEM_CONEXAO);
         return;
@@ -130,7 +131,7 @@ export function TelaJogo(p: {
           setTeclado(novo.teclado);
           setDicasVistas(novo.dicas.length);
           if (novo.status !== "jogando") {
-            setDigitado([]);
+            setDigitado(rascunhoVazio());
             setFase("fim");
           }
         }
@@ -138,7 +139,7 @@ export function TelaJogo(p: {
         return;
       }
       setEstado(novo);
-      setDigitado([]);
+      setDigitado(rascunhoVazio());
       setMensagem(null);
       const linha = novo.palpites.length - 1;
       const duracao = escadaDe(total) * (total - 1) + VIRAR;
@@ -170,18 +171,25 @@ export function TelaJogo(p: {
   const letra = useCallback(
     (l: string) => {
       if (!estado || estado.status !== "jogando" || revelando !== null) return;
-      if (digitado.length < total) som.tecla(digitado.length);
+      som.tecla(digitado.cursor);
       setMensagem((m) => (m?.tipo === "erro" ? null : m));
-      setDigitado((d) => (d.length < total ? [...d, l] : d));
+      setDigitado((d) => escrever(d, total, l));
     },
-    [estado, total, revelando, digitado.length],
+    [estado, total, revelando, digitado.cursor],
+  );
+  const selecionar = useCallback(
+    (posicao: number) => {
+      if (!estado || estado.status !== "jogando" || revelando !== null) return;
+      setDigitado((d) => irPara(d, total, posicao));
+    },
+    [estado, total, revelando],
   );
   const apagar = useCallback(() => {
     if (revelando !== null) return;
-    if (digitado.length > 0) som.apagar();
+    if (temLetra(digitado)) som.apagar();
     setMensagem((m) => (m?.tipo === "erro" ? null : m));
-    setDigitado((d) => d.slice(0, -1));
-  }, [revelando, digitado.length]);
+    setDigitado((d) => apagarLetra(d, total));
+  }, [revelando, digitado, total]);
 
   function soltarFoco(alvo: HTMLElement | null) {
     if (alvo && alvo !== document.body && (alvo.tagName === "BUTTON" || alvo.tagName === "A")) alvo.blur();
@@ -198,10 +206,14 @@ export function TelaJogo(p: {
         if (alvo?.tagName === "BUTTON" || alvo?.tagName === "A") return; // Enter num botão aperta o botão
         ev.preventDefault();
         void enviar();
-      } else if (ev.key === "Backspace") {
+      } else if (ev.key === "Backspace" || ev.key === "Delete") {
         ev.preventDefault();
         soltarFoco(alvo);
         apagar();
+      } else if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+        if (alvo?.tagName === "BUTTON" && !alvo.classList.contains("casa")) return;
+        ev.preventDefault();
+        selecionar(digitado.cursor + (ev.key === "ArrowLeft" ? -1 : 1));
       } else if (ev.key.length === 1) {
         const n = normalizar(ev.key);
         if (/^[A-Z]$/.test(n)) {
@@ -214,7 +226,7 @@ export function TelaJogo(p: {
     }
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
-  }, [enviar, apagar, letra]);
+  }, [enviar, apagar, letra, selecionar, digitado.cursor]);
 
   if (!estado && falhou)
     return (
@@ -245,7 +257,7 @@ export function TelaJogo(p: {
         pula: pula && r === estado.palpites.length - 1,
       });
     } else if (r === estado.palpites.length && !terminou) {
-      linhas.push({ letras: digitado, cores: null, ativa: true, revelando: false, treme });
+      linhas.push({ letras: digitado.letras, cores: null, ativa: true, revelando: false, treme, cursor: digitado.cursor });
     } else {
       linhas.push({ letras: [], cores: null, ativa: false, revelando: false });
     }
@@ -306,7 +318,7 @@ export function TelaJogo(p: {
               {mensagem.texto}
             </p>
           )}
-          <Grade segmentos={estado.segmentos} linhas={linhas} medir={!noFim} />
+          <Grade segmentos={estado.segmentos} linhas={linhas} medir={!noFim} aoEscolherCasa={selecionar} />
         </div>
       </div>
 
@@ -318,7 +330,7 @@ export function TelaJogo(p: {
             aoApagar={apagar}
             aoEnviar={() => void enviar()}
             ocupado={revelando !== null || terminou}
-            pronto={digitado.length === total && total > 0}
+            pronto={completa(digitado, total)}
             saindo={fase === "saindo"}
           />
         )}
