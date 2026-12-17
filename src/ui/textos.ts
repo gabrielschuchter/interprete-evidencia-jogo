@@ -59,6 +59,8 @@ export const NOME_COR: Record<Cor, string> = {
 
 export function textoRecusa(r: Recusa, faltam: number): string {
   switch (r) {
+    case "sem_dica":
+      return "Na última tentativa não dá para trocar por dica.";
     case "palpite_repetido":
       return "Você já tentou essa palavra.";
     case "tamanho_errado":

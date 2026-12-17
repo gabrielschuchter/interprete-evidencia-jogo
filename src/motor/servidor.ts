@@ -15,6 +15,7 @@ import {
   segmentarResposta,
   segmentosPublicos,
 } from "./termo";
+import { TENTATIVA_PULADA } from "./tipos";
 import type {
   OpcoesPalpite,
   ApiJogos,
@@ -252,7 +253,15 @@ export class ServidorLocal implements ApiJogos {
     for (let i = 0; i < palpites.length; i++) {
       const p = palpites[i];
       let erro: RespostaPalpite["motivo"];
-      if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
+      if (p === TENTATIVA_PULADA) {
+        // Trocar a tentativa por uma dica só vale enquanto há dica por vir e não é a última
+        // tentativa (pular a última seria desistir).
+        if (validos.length >= this.regras.maxTentativas - 1) erro = "sem_dica";
+        if (!erro) {
+          validos.push(p);
+          continue;
+        }
+      } else if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
       else if (p.length !== resposta.length) erro = "tamanho_errado";
       else if (!this.palavrasExistem(p, segs)) erro = "palavra_desconhecida";
       else if (this.regras.recusarPalpiteRepetido && validos.includes(p)) erro = "palpite_repetido";
@@ -268,7 +277,9 @@ export class ServidorLocal implements ApiJogos {
     const MAX = this.regras.maxTentativas;
     if (validos.length > MAX) return { ...vazio, motivo: "partida_encerrada" };
 
-    const avaliacoes = validos.map((p) => avaliar(resposta, p));
+    const avaliacoes = validos.map((p) =>
+      p === TENTATIVA_PULADA ? Array.from({ length: resposta.length }, () => "vermelho" as Cor) : avaliar(resposta, p),
+    );
     const verdesExibicao = avaliacoes.map((av) => av.map((c, j) => (c === "verde" ? exib[j] : null)));
     const status = venceuEm >= 0 ? "ganhou" : validos.length >= MAX ? "perdeu" : "jogando";
     const fim = status !== "jogando";

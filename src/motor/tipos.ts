@@ -6,6 +6,12 @@ export type Cor = "verde" | "amarelo" | "vermelho";
 
 export type JogoId = "pbe" | "nutricao" | "medicina" | "psicologia";
 
+/**
+ * Tentativa trocada por uma dica (botão "Pedir dica"). Vai na lista de palpites no lugar das
+ * letras: conta como uma tentativa errada, a linha fica toda vermelha e a próxima dica sai.
+ */
+export const TENTATIVA_PULADA = "-";
+
 export const JOGOS: readonly JogoId[] = ["pbe", "nutricao", "medicina", "psicologia"];
 
 /** Um pedaço da grade: letras a digitar, ou texto fixo já escrito (hífen, palavra de ligação). */
@@ -128,7 +134,7 @@ export type Status = "jogando" | "ganhou" | "perdeu";
 
 export interface RespostaPalpite {
   valido: boolean;
-  motivo?: "tamanho_errado" | "caractere_invalido" | "palavra_desconhecida" | "partida_encerrada" | "desafio_inexistente" | "palpite_repetido" | "dia_encerrado";
+  motivo?: "tamanho_errado" | "caractere_invalido" | "palavra_desconhecida" | "partida_encerrada" | "desafio_inexistente" | "palpite_repetido" | "dia_encerrado" | "sem_dica";
   avaliacoes: Cor[][];
   /** Para cada palpite, a letra com acento da resposta nas casas verdes (null nas outras). */
   verdesExibicao: (string | null)[][];

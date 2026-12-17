@@ -8,6 +8,7 @@ import { normalizar } from "../motor/normalizar";
 import { TOLERANCIA_MEIA_NOITE_MIN } from "../motor/servidor";
 import { letrasJogaveis, segmentarResposta } from "../motor/termo";
 import type { ApiJogos, Cor, DesafioPublico, ExplicacaoExibida, JogoId, RespostaPalpite, Segmento, Status } from "../motor/tipos";
+import { TENTATIVA_PULADA } from "../motor/tipos";
 import type { Armazenamento } from "../persistencia/armazenamento";
 import type { CacheServidor, PartidaSalva, Preferencias } from "../persistencia/formato";
 import {
@@ -232,8 +233,9 @@ export class Sessao {
    * navegador). A gravação é "comparar e acrescentar"; se outra aba gravou entre a avaliação
    * e a gravação, a sessão reavalia com o gravado e tenta de novo uma vez (arquitetura 5.2, 0.3).
    */
-  async jogar(atual: EstadoJogo, letras: string): Promise<{ estado: EstadoJogo; recusa?: Recusa }> {
-    const novo = normalizar(letras);
+  async jogar(atual: EstadoJogo, letras: string, opcoes: { pular?: boolean } = {}): Promise<{ estado: EstadoJogo; recusa?: Recusa }> {
+    // Pular: a tentativa vira dica (TENTATIVA_PULADA), conta como erro e libera a próxima dica.
+    const novo = opcoes.pular ? TENTATIVA_PULADA : normalizar(letras);
     for (let tentativa = 0; tentativa < 2; tentativa++) {
       const gravada = this.repo.partida(atual.agendaId)?.palpites.map((p) => p.letras) ?? [];
       const sincronizado = await this.sincronizar(atual, gravada);

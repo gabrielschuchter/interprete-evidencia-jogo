@@ -55,7 +55,8 @@ export function estadoVazio(): EstadoLocal {
   };
 }
 
-const LETRAS = /^[A-Z]{1,40}$/;
+// Letras do palpite, ou "-" para a tentativa trocada por dica (TENTATIVA_PULADA).
+const LETRAS = /^(?:[A-Z]{1,40}|-)$/;
 const AGENDA = /^(pbe|nutricao|medicina|psicologia):\d{4}-\d{2}-\d{2}$/;
 
 /**
