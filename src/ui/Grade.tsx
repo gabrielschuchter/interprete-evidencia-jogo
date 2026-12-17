@@ -72,6 +72,8 @@ export interface LinhaDaGrade {
   revelando: boolean;
   treme?: boolean;
   pula?: boolean;
+  /** Casa onde a próxima letra entra (só na linha da vez). */
+  cursor?: number;
 }
 
 /** Caixa estimada pela tela, para o primeiro desenho e para quando não há medição. */
@@ -85,7 +87,18 @@ function caixaEstimada(segs: Segmento[]) {
  * medir: a grade ocupa a sobra da tela e mede o contêiner (durante a partida).
  * Sem medir (fim da partida), a grade usa a última casa medida, ou a estimada pela tela.
  */
-export function Grade({ segmentos, linhas, medir }: { segmentos: Segmento[]; linhas: LinhaDaGrade[]; medir: boolean }) {
+export function Grade({
+  segmentos,
+  linhas,
+  medir,
+  aoEscolherCasa,
+}: {
+  segmentos: Segmento[];
+  linhas: LinhaDaGrade[];
+  medir: boolean;
+  /** Tocar ou clicar numa casa da linha da vez leva o cursor para ela. */
+  aoEscolherCasa?: (posicao: number) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [caixa, setCaixa] = useState(() => caixaEstimada(segmentos));
   const ultima = useRef<number | null>(null);
@@ -145,7 +158,8 @@ export function Grade({ segmentos, linhas, medir }: { segmentos: Segmento[]; lin
                           letra={l.letras[item.indice] ?? ""}
                           cor={l.cores?.[item.indice] ?? null}
                           revelando={l.revelando}
-                          cursor={l.ativa && item.indice === l.letras.length}
+                          cursor={l.ativa && item.indice === (l.cursor ?? l.letras.length)}
+                          escolher={l.ativa && aoEscolherCasa ? () => aoEscolherCasa(item.indice) : undefined}
                         />
                       ),
                     )}
@@ -160,7 +174,15 @@ export function Grade({ segmentos, linhas, medir }: { segmentos: Segmento[]; lin
   );
 }
 
-export function Casa(p: { posicao: number; letra: string; cor: Cor | null; revelando?: boolean; rotulo?: string; cursor?: boolean }) {
+export function Casa(p: {
+  posicao: number;
+  letra: string;
+  cor: Cor | null;
+  revelando?: boolean;
+  rotulo?: string;
+  cursor?: boolean;
+  escolher?: () => void;
+}) {
   const classes = ["casa"];
   if (p.cursor) classes.push("cursor");
   if (p.cor) classes.push(p.cor);
@@ -173,8 +195,26 @@ export function Casa(p: { posicao: number; letra: string; cor: Cor | null; revel
       : p.letra
         ? `${p.letra}, posição ${p.posicao + 1}`
         : `posição ${p.posicao + 1}, vazia`);
+  const estilo = { "--i": p.posicao } as CSSProperties;
+  if (p.escolher) {
+    classes.push("escolhivel");
+    return (
+      <button
+        type="button"
+        className={classes.join(" ")}
+        style={estilo}
+        aria-label={`${rotulo}${p.cursor ? ", selecionada" : ", tocar para editar"}`}
+        aria-pressed={p.cursor ? true : false}
+        tabIndex={-1}
+        onPointerDown={(e) => e.preventDefault()}
+        onClick={p.escolher}
+      >
+        <span aria-hidden="true">{p.letra}</span>
+      </button>
+    );
+  }
   return (
-    <div className={classes.join(" ")} style={{ "--i": p.posicao } as CSSProperties} aria-label={rotulo} role="img">
+    <div className={classes.join(" ")} style={estilo} aria-label={rotulo} role="img">
       <span aria-hidden="true">{p.letra}</span>
     </div>
   );
