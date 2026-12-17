@@ -133,3 +133,14 @@ Faltam 9 termos curtos (4 a 12 letras) para os quatro jogos terem 30 dias. No pr
 - Mudou: texto das 774 dicas (129 desafios). Termo, ordem, tipo, números, referências e explicação ficaram iguais. Cada desafio ganhou a nota "ciclo12" em `revisao.notas`.
 - Testado: validador da frente 04 com 0 erros e 0 avisos (uma dica que continha um trecho do termo foi trocada), limite de 140 caracteres, `npm test` (422 testes) e `npm run tipos`.
 - O mesmo `banco.json` foi para o repositório da versão pública (interprete-evidencia-jogo).
+
+## Banco 1.2.0: regra do tamanho e 24 desafios novos (17/12/2026)
+
+- Pedido de Gabriel: o tamanho da grade só ajuda a pensar quando existem outros chutes plausíveis com o mesmo número de letras. Cada desafio agora guarda, em `ambiguidade.concorrentes`, de 8 a 16 chutes que as dicas 1 e 2 sugerem, listados sem olhar o tamanho, e em `ambiguidade.mesmo_tamanho` quantos têm o tamanho da resposta.
+- Agenda (`motor/agenda.ts`): com 2 ou mais, dia normal; com 1, dia difícil (nunca nos dias 1 a 3 e no máximo um a cada 10 dias); com 0, fora da agenda. Substitui a E4 (termos de 13 a 15 letras).
+- Trava do pacote: `revisao.selo` liga termo, dicas e lista de chutes. Mudar um sem rever os outros quebra `testes/tamanho.test.ts`; depois de rever o pacote, `npm run selar -- <id>`.
+- Gabriel liberou mexer também nos dias que já tinham ido ao ar (só ele jogou). A agenda recomeçou do zero e a chave do aparelho virou `agenda-3`, para o salvamento antigo não conflitar.
+- Conserto: pbe-019 (dica 2) e pbe-035 (dica 1) reescritas para abrir chutes do mesmo tamanho; listas completadas com chutes plausíveis que faltavam. Resultado: 129 + 24 = 153 desafios; 23 dias difíceis; 1 desafio fora (pbe-026).
+- Novos (6 por jogo), com referência conferida no PubMed e texto limitado ao que o resumo diz: PBE 036 a 041, Nutrição 033 a 038, Medicina 031 a 036, Psicologia 033 a 038. Entram nas posições 4, 9, 14, 19, 24 e 29 de cada jogo.
+- Dias por jogo antes de repetir: PBE 37, Nutrição 35, Medicina 36, Psicologia 33. Os dias difíceis que não cabem na janela de 10 dias esperam em `foraDaAgenda`.
+- Testado: validador da frente 04 (modo rascunho) com 0 erros e 0 avisos; o modo completo só acusa o schema antigo, que não conhece `ambiguidade`, `selo`, `fontes` e `provisorio`. `npm test` com 623 testes, `npm run tipos` e `npm run build`.

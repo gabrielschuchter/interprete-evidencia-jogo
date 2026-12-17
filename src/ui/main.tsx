@@ -26,9 +26,9 @@ export const ESTREIA = "2026-12-15";
 
 const banco = bancoJson as unknown as Banco;
 const api = new ServidorLocal({ banco, lancamento: LANCAMENTO, estreia: ESTREIA });
-// Com a agenda deslocada, o termo de 16/12 mudou: as partidas guardadas com a agenda antiga
-// seriam reavaliadas contra outro termo. A chave nova começa o aparelho do zero.
-const GUARDA = `${CHAVE}.agenda-2`;
+// Quando a agenda muda, as partidas guardadas seriam reavaliadas contra outro termo. A chave nova
+// começa o aparelho do zero (agenda-3: banco 1.2.0, regra do tamanho, 17/12/2026).
+const GUARDA = `${CHAVE}.agenda-3`;
 const sessao = new Sessao(api, new ArmazenamentoNavegador(GUARDA), new ArmazenamentoNavegador(`${GUARDA}.conta-simulada`));
 
 prepararSom();

@@ -62,7 +62,13 @@ export interface Desafio {
   explicacao: { resumo: string; texto: string[]; na_pratica: string };
   referencias: string[];
   motivo_inclusao: string;
-  revisao: { criado_em: string; revisado_em: string; ciclos?: number[]; notas?: string[] };
+  revisao: { criado_em: string; revisado_em: string; ciclos?: number[]; notas?: string[]; selo?: string };
+  /**
+   * Regra do tamanho (agenda.ts). concorrentes: chutes que as dicas 1 e 2 sugerem, listados sem
+   * olhar o tamanho da resposta. mesmo_tamanho: quantos têm o mesmo número de letras dela. A
+   * página leva só mesmo_tamanho.
+   */
+  ambiguidade?: { concorrentes?: string[]; mesmo_tamanho: number };
 }
 
 export interface Banco {

@@ -7,7 +7,8 @@
     "tipos": "tsc --noEmit -p .",
     "build": "vite build",
     "banco": "python3 -I scripts/montar-banco.py",
-    "dev": "vite"
+    "dev": "vite",
+    "selar": "node scripts/selar.mjs"
   },
   "devDependencies": {
     "@types/react": "^18.3.33",
