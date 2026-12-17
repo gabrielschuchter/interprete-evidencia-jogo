@@ -280,6 +280,11 @@ hr {
   }
 }
 
+/* Deitado, o topo fica só na coluna da esquerda: sem o nome escrito, o brasão não encosta no título */
+[data-modo="deitado"] .marca .wordmark {
+  display: none;
+}
+
 /* Nome da família no centro do topo, com a edição embaixo */
 .cabecalho > .botao-area {
   flex-direction: column;
@@ -2066,6 +2071,13 @@ hr {
   flex: 1 1 auto;
 }
 
+/* No fim deitado, o envoltório da grade ocupa a coluna inteira; sem isso a grade ficava com altura
+   zero e subia por cima do título (QA 17/12/2026). */
+[data-modo="deitado"] .fase-fim .grade-envoltorio {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 [data-modo="deitado"] .fase-fim .grade-area {
   flex: 1 1 0;
   margin: var(--space-2) 0;
@@ -2080,6 +2092,19 @@ hr {
 
 [data-modo="deitado"] .pilha-dicas {
   margin-top: 0;
+}
+
+/* Deitado: a pilha de dicas encolhe e rola por dentro; a grade guarda altura para 6 linhas de
+   pelo menos 22 px e nunca vira um borrão de pontos (QA 17/12/2026, celular deitado). */
+[data-modo="deitado"] .tela-jogo:not(.fase-fim) {
+  grid-template-rows: var(--jogo-cabecalho) minmax(0, max-content) minmax(calc(6 * 22px + 5 * 4px + 16px), 1fr);
+}
+
+[data-modo="deitado"] .tela-jogo:not(.fase-fim) > .coluna-dicas {
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Tela estreita: nome da família menor para não encostar na marca */
@@ -2183,8 +2208,16 @@ hr {
 }
 
 .explicacao sup button {
+  position: relative;
   min-width: 0;
   padding: 0 1px 0 2px;
+}
+
+/* O número da referência é pequeno; a área de toque cresce sem mexer no texto */
+.explicacao sup button::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
 }
 
 
