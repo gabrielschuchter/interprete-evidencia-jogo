@@ -1,0 +1,785 @@
+{
+ "referencias": {
+  "pmid-21487488": {
+   "tipo": "artigo",
+   "citacao": "Haidich AB. Meta-analysis in medical research. Hippokratia. 2010;14(Suppl 1):29-37.",
+   "titulo": "Meta-analysis in medical research.",
+   "veiculo": "Hippokratia",
+   "ano": 2010,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21487488/",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e texto completo no PMC",
+    "nota": "texto completo no PMC (PMC3049418): definição, Q de Cochran com alfa 0,10, I2, I2 acima de 75% substancial"
+   },
+   "pmid": "21487488"
+  },
+  "asa-valor-p-2016": {
+   "tipo": "artigo",
+   "citacao": "Wasserstein RL, Lazar NA. The ASA's statement on p-values: context, process, and purpose. Am Stat. 2016;70(2):129-33.",
+   "titulo": "The ASA's statement on p-values: context, process, and purpose.",
+   "veiculo": "The American Statistician",
+   "ano": 2016,
+   "url": "https://doi.org/10.1080/00031305.2016.1154108",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "Crossref e PDF da ASA",
+    "nota": "Crossref para metadados; seis princípios lidos no PDF publicado pela ASA; fora do PubMed"
+   },
+   "doi": "10.1080/00031305.2016.1154108"
+  },
+  "pmid-20091554": {
+   "tipo": "artigo",
+   "citacao": "Hróbjartsson A, Gøtzsche PC. Placebo interventions for all clinical conditions. Cochrane Database Syst Rev. 2010;(1):CD003974.",
+   "titulo": "Placebo interventions for all clinical conditions.",
+   "veiculo": "Cochrane Database Syst Rev",
+   "ano": 2010,
+   "url": "https://doi.org/10.1002/14651858.CD003974.pub3",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e resumo",
+    "nota": "234 ensaios, RR 0,93 em desfechos binários, DPM -0,23 em contínuos, dor -0,28, náusea -0,25; conclusão dos autores lida"
+   },
+   "pmid": "20091554",
+   "doi": "10.1002/14651858.CD003974.pub3"
+  },
+  "pmid-26903338": {
+   "tipo": "artigo",
+   "citacao": "Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-10.",
+   "titulo": "The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3).",
+   "veiculo": "JAMA",
+   "ano": 2016,
+   "url": "https://doi.org/10.1001/jama.2016.0287",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e resumo",
+    "nota": "definição, SOFA de 2 pontos ou mais com mortalidade hospitalar acima de 10%, qSOFA com 2 de 3 critérios"
+   },
+   "pmid": "26903338",
+   "doi": "10.1001/jama.2016.0287"
+  },
+  "pmid-22683128": {
+   "tipo": "artigo",
+   "citacao": "Tabák AG, Herder C, Rathmann W, et al. Prediabetes: a high-risk state for diabetes development. Lancet. 2012;379(9833):2279-90.",
+   "titulo": "Prediabetes: a high-risk state for diabetes development.",
+   "veiculo": "Lancet",
+   "ano": 2012,
+   "url": "https://doi.org/10.1016/S0140-6736(12)60283-9",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e resumo",
+    "nota": "5% a 10% por ano progridem, mesma proporção volta ao normal (resumo); até 70% ao longo da vida segundo painel da ADA citado no texto"
+   },
+   "pmid": "22683128",
+   "doi": "10.1016/S0140-6736(12)60283-9"
+  },
+  "pmid-33204386": {
+   "tipo": "artigo",
+   "citacao": "Cardona V, Ansotegui IJ, Ebisawa M, et al. World allergy organization anaphylaxis guidance 2020. World Allergy Organ J. 2020;13(10):100472.",
+   "titulo": "World allergy organization anaphylaxis guidance 2020.",
+   "veiculo": "World Allergy Organ J",
+   "ano": 2020,
+   "url": "https://doi.org/10.1016/j.waojou.2020.100472",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e resumo",
+    "nota": "adrenalina IM como primeira linha, coxa anterolateral, 0,01 mg/kg até 0,5 mg, repetir a cada 5 a 15 min"
+   },
+   "pmid": "33204386",
+   "doi": "10.1016/j.waojou.2020.100472"
+  },
+  "pmid-26158958": {
+   "tipo": "artigo",
+   "citacao": "Nolen-Hoeksema S, Wisco BE, Lyubomirsky S. Rethinking rumination. Perspect Psychol Sci. 2008;3(5):400-24.",
+   "titulo": "Rethinking rumination.",
+   "veiculo": "Perspect Psychol Sci",
+   "ano": 2008,
+   "url": "https://doi.org/10.1111/j.1745-6924.2008.00088.x",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e resumo",
+    "nota": "efeitos listados no resumo; prediz mais o início que a duração da depressão; duração só em interação com estilo cognitivo negativo"
+   },
+   "pmid": "26158958",
+   "doi": "10.1111/j.1745-6924.2008.00088.x"
+  },
+  "pmid-27265691": {
+   "tipo": "artigo",
+   "citacao": "Maslach C, Leiter MP. Understanding the burnout experience: recent research and its implications for psychiatry. World Psychiatry. 2016;15(2):103-11.",
+   "titulo": "Understanding the burnout experience: recent research and its implications for psychiatry.",
+   "veiculo": "World Psychiatry",
+   "ano": 2016,
+   "url": "https://doi.org/10.1002/wps.20311",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e texto completo no PMC",
+    "nota": "três dimensões citadas do texto completo (PMC4911781)"
+   },
+   "pmid": "27265691",
+   "doi": "10.1002/wps.20311"
+  },
+  "pmid-30638909": {
+   "tipo": "artigo",
+   "citacao": "Reynolds A, Mann J, Cummings J, et al. Carbohydrate quality and human health: a series of systematic reviews and meta-analyses. Lancet. 2019;393(10170):434-45.",
+   "titulo": "Carbohydrate quality and human health: a series of systematic reviews and meta-analyses.",
+   "veiculo": "Lancet",
+   "ano": 2019,
+   "url": "https://doi.org/10.1016/S0140-6736(18)31809-9",
+   "verificacao": {
+    "status": "verificada",
+    "em": "2026-12-16",
+    "via": "PubMed get_article_metadata e resumo",
+    "nota": "185 estudos prospectivos e 58 ensaios; redução de 15% a 30% com maior consumo (dados observacionais); maior redução com 25 a 29 g/dia; há errata no mesmo volume"
+   },
+   "pmid": "30638909",
+   "doi": "10.1016/S0140-6736(18)31809-9"
+  }
+ },
+ "desafios": [
+  {
+   "id": "pbe-901",
+   "jogo": "pbe",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 1,
+   "termo": {
+    "exibicao": "Heterogeneidade",
+    "normalizado": "HETEROGENEIDADE",
+    "tamanho": 15,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 2,
+   "subtema": "revisões sistemáticas",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Conceito de revisões sistemáticas, usado quando vários estudos são combinados num número só."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Descreve o quanto os resultados dos estudos incluídos variam além do que o acaso explicaria."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Numa metanálise, um ensaio mostra benefício grande, outro nenhum e outro dano: o gráfico de floresta fica espalhado."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é viés de publicação, que trata dos estudos que nem chegaram a ser publicados."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Costuma ser medida pelo I²; acima de 75% ela é considerada substancial."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "O oposto de homogeneidade: resultados que não falam a mesma língua."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Variação entre os resultados dos estudos de uma revisão maior do que o acaso explicaria. Quando é grande, um efeito médio único pode esconder respostas diferentes.",
+    "texto": [
+     "Uma metanálise é um procedimento estatístico que integra os resultados de vários estudos independentes. Antes de confiar no número combinado, é preciso perguntar se esses estudos medem, de fato, a mesma coisa [ref:pmid-21487488].",
+     "Duas ferramentas aparecem em quase toda revisão. O teste Q de Cochran tem pouco poder com poucos estudos, por isso costuma ser lido com alfa de 0,10, não 0,05. O I² quantifica a proporção da variação que não se deve ao acaso; valores negativos viram zero, e acima de 75% a variação é considerada substancial [ref:pmid-21487488]."
+    ],
+    "na_pratica": "Antes do diamante do gráfico de floresta, olhe o I² e a dispersão dos estudos. Com variação substancial, procure a explicação (população, dose, desenho) antes de aplicar o efeito médio ao seu paciente."
+   },
+   "referencias": [
+    "pmid-21487488"
+   ],
+   "motivo_inclusao": "Aparece em toda metanálise e decide se o número combinado faz sentido.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "pbe-902",
+   "jogo": "pbe",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 2,
+   "termo": {
+    "exibicao": "Significância",
+    "normalizado": "SIGNIFICANCIA",
+    "tamanho": 13,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 1,
+   "subtema": "bioestatística",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Conceito de bioestatística que aparece em quase toda seção de resultados de um artigo."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Indica se um resultado passou de um limiar combinado antes, em geral 5% para o valor de p."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Um ensaio com 40 mil pessoas encontra diferença mínima na pressão arterial e a declara assim, com p menor que 0,001."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não informa o tamanho do efeito nem se ele importa para o paciente."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Em 2016, a American Statistical Association publicou seis princípios para não abusar dela."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "O resultado que a alcança é chamado de estatisticamente ____, palavra da mesma família."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Rótulo dado a um resultado cujo valor de p fica abaixo de um limiar escolhido, quase sempre 0,05. Diz pouco sobre o tamanho e a importância do efeito.",
+    "texto": [
+     "Em 2016, a American Statistical Association publicou seis princípios sobre o valor de p. Entre eles: o valor de p indica o quanto os dados são incompatíveis com um modelo estatístico, mas não mede a probabilidade de a hipótese estudada ser verdadeira nem a de os dados serem obra só do acaso [ref:asa-valor-p-2016].",
+     "O documento afirma também que conclusões científicas e decisões não devem se basear apenas em o valor de p passar de um limiar, e que o valor de p não mede o tamanho de um efeito nem a importância de um resultado. Por si só, não é uma boa medida de evidência sobre uma hipótese [ref:asa-valor-p-2016]."
+    ],
+    "na_pratica": "Ao ler \"diferença significativa\", procure o tamanho do efeito e o intervalo de confiança. Um efeito mínimo pode ser significativo num estudo enorme, e um efeito relevante pode não ser num estudo pequeno."
+   },
+   "referencias": [
+    "asa-valor-p-2016"
+   ],
+   "motivo_inclusao": "É o rótulo mais lido e mais mal interpretado de um artigo.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "pbe-903",
+   "jogo": "pbe",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 3,
+   "termo": {
+    "exibicao": "Placebo",
+    "normalizado": "PLACEBO",
+    "tamanho": 7,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 1,
+   "subtema": "ensaios clínicos",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Termo de ensaios clínicos que descreve o que o grupo de comparação pode receber."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Intervenção sem princípio ativo, feita para parecer igual ao tratamento testado."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Comprimido de amido com a mesma cor, o mesmo tamanho e o mesmo gosto do remédio do estudo."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é o mesmo que nenhuma intervenção: no grupo sem tratamento, a pessoa sabe que nada recebeu."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Uma revisão Cochrane de 2010 reuniu 234 ensaios que o comparavam com nenhum tratamento."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Do latim, \"agradarei\". A palavra é a mesma em inglês."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Intervenção sem efeito específico, idêntica na aparência ao tratamento testado. Permite separar o efeito do tratamento do efeito de ser tratado e acompanhado.",
+    "texto": [
+     "Uma revisão Cochrane comparou grupos que receberam essa intervenção com grupos sem tratamento em 234 ensaios de 60 condições. Nos desfechos binários, o risco relativo foi 0,93 (IC 95% 0,88 a 0,99), sem efeito significativo em dor ou náusea. Nos desfechos contínuos, a diferença padronizada foi de -0,23, com -0,28 para dor e -0,25 para náusea [ref:pmid-20091554].",
+     "Os autores concluíram que não encontraram efeitos clínicos importantes em geral, mas que em certos contextos há influência em desfechos relatados pelo paciente, sobretudo dor e náusea. Ressalvaram que é difícil separar esse efeito do relato enviesado [ref:pmid-20091554]."
+    ],
+    "na_pratica": "Em ensaio com desfecho subjetivo, o grupo controle ativo e o cegamento importam: parte da melhora some quando a comparação é bem feita. Desconfie de efeito grande medido só por autorrelato sem controle adequado."
+   },
+   "referencias": [
+    "pmid-20091554"
+   ],
+   "motivo_inclusao": "Está em todo ensaio controlado e é alvo de mitos sobre seu efeito.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "medicina-901",
+   "jogo": "medicina",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 1,
+   "termo": {
+    "exibicao": "Sepse",
+    "normalizado": "SEPSE",
+    "tamanho": 5,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 1,
+   "subtema": "emergência",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Diagnóstico de emergência e terapia intensiva, ligado a infecção."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Disfunção orgânica que ameaça a vida, causada por resposta desregulada do organismo a uma infecção."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Paciente com pneumonia fica confuso, com frequência respiratória de 24 e pressão sistólica de 95 mmHg."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é bacteremia: pode haver germe no sangue sem disfunção de órgão, e vice-versa."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "O consenso de 2016 usa aumento de 2 pontos ou mais no escore SOFA para defini-la."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Em inglês, sepsis. A definição atual é a do terceiro consenso internacional."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Disfunção orgânica ameaçadora à vida causada por resposta desregulada do hospedeiro à infecção, segundo o consenso internacional de 2016.",
+    "texto": [
+     "O terceiro consenso internacional, de 2016, trocou a ideia de inflamação sistêmica pela de disfunção orgânica. Operacionalmente, ela é identificada por aumento de 2 pontos ou mais no escore SOFA, que se associou a mortalidade hospitalar acima de 10% [ref:pmid-26903338].",
+     "Fora da UTI, o mesmo documento propôs o qSOFA: ao menos 2 de 3 critérios entre frequência respiratória de 22/min ou mais, alteração do estado mental e pressão sistólica de 100 mmHg ou menos. Ele sinaliza o paciente com infecção e maior risco de evolução ruim [ref:pmid-26903338]."
+    ],
+    "na_pratica": "Em paciente com infecção, contar frequência respiratória, nível de consciência e pressão sistólica leva segundos e aponta quem precisa de avaliação de órgãos já. Estudos com definições antigas não são diretamente comparáveis aos atuais."
+   },
+   "referencias": [
+    "pmid-26903338"
+   ],
+   "motivo_inclusao": "Definição mudou em 2016 e ainda convive com critérios antigos na literatura.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "medicina-902",
+   "jogo": "medicina",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 2,
+   "termo": {
+    "exibicao": "Pré-diabetes",
+    "normalizado": "PRE-DIABETES",
+    "tamanho": 11,
+    "separadores": [
+     {
+      "posicao": 3,
+      "caractere": "-"
+     }
+    ],
+    "classe": "substantivo"
+   },
+   "nivel": 1,
+   "subtema": "endocrinologia",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Categoria diagnóstica do metabolismo da glicose, comum em atenção primária."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Descreve glicemia acima do normal, mas abaixo do limiar que define a doença instalada."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Exame de rotina mostra glicemia de jejum alterada e hemoglobina glicada um pouco elevada, sem sintomas."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é a doença instalada: parte das pessoas volta à glicemia normal sem nunca progredir."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Uma revisão no Lancet estima que 5% a 10% das pessoas nessa faixa progridem a cada ano."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Também chamada de hiperglicemia intermediária; o nome junta um prefixo de antes à doença."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Faixa de glicemia acima do normal e abaixo do limiar diagnóstico de diabetes. É um estado de risco, não uma sentença.",
+    "texto": [
+     "Segundo revisão publicada no Lancet, de 5% a 10% das pessoas nessa faixa progridem para diabetes a cada ano, e a mesma proporção volta à glicemia normal. O artigo cita ainda um painel da Associação Americana de Diabetes segundo o qual até 70% delas desenvolveriam a doença ao longo da vida [ref:pmid-22683128].",
+     "O número de 70% é uma estimativa de painel citada no artigo, não um resultado próprio dele, e a progressão varia com o critério usado para definir a faixa (glicemia de jejum, teste oral ou hemoglobina glicada) [ref:pmid-22683128]."
+    ],
+    "na_pratica": "Diante do laudo, explique o risco sem alarmismo: reverter é tão frequente quanto progredir a cada ano. Ao ler estudos, confira qual critério definiu a faixa, porque ele muda o risco do grupo."
+   },
+   "referencias": [
+    "pmid-22683128"
+   ],
+   "motivo_inclusao": "Diagnóstico frequente em consulta e mal explicado ao paciente.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "medicina-903",
+   "jogo": "medicina",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 3,
+   "termo": {
+    "exibicao": "Anafilaxia",
+    "normalizado": "ANAFILAXIA",
+    "tamanho": 10,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 2,
+   "subtema": "emergência",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Emergência alérgica atendida em pronto-socorro, consultório e até na escola."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Reação alérgica sistêmica grave, de início rápido, que pode matar por via aérea ou choque."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Minutos depois de comer amendoim, a criança tem urticária, chiado no peito e pressão baixa."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não se trata primeiro com anti-histamínico nem corticoide: eles não substituem a droga de primeira linha."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "A diretriz da World Allergy Organization de 2020 recomenda adrenalina intramuscular na coxa."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Em inglês, anaphylaxis. O nome sugere o contrário de proteção."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Reação alérgica sistêmica grave e de início rápido. O tratamento de primeira linha é adrenalina por via intramuscular, sem demora.",
+    "texto": [
+     "A orientação de 2020 da World Allergy Organization mantém a adrenalina intramuscular como primeira linha. A aplicação é no vasto lateral, na face anterolateral da coxa, na dose de 0,01 mg/kg da solução de 1 mg/mL, até o máximo de 0,5 mg [ref:pmid-33204386].",
+     "Se o quadro não responde, a dose pode ser repetida a cada 5 a 15 minutos. A diretriz traz máximos por idade: 0,5 mg para adolescentes e adultos, 0,3 mg de 6 a 12 anos e 0,15 mg de 1 a 5 anos [ref:pmid-33204386]."
+    ],
+    "na_pratica": "Diante da suspeita, aplique adrenalina intramuscular na coxa primeiro e pense em anti-histamínico depois. Atraso na adrenalina é o erro mais caro desse atendimento."
+   },
+   "referencias": [
+    "pmid-33204386"
+   ],
+   "motivo_inclusao": "Erro de primeira conduta é comum e custa caro.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "psicologia-901",
+   "jogo": "psicologia",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 1,
+   "termo": {
+    "exibicao": "Ruminação",
+    "normalizado": "RUMINACAO",
+    "tamanho": 9,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 2,
+   "subtema": "processos cognitivos",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Processo cognitivo estudado em depressão e ansiedade."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Voltar sempre ao mesmo pensamento sobre o próprio mal-estar, sem chegar a uma ação."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Depois de uma briga, a pessoa passa a noite repassando o que disse e por que se sente tão mal."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é resolver problemas: costuma atrapalhar a busca de saídas e a ação."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Revisão de 2008 mostra que ela prediz mais o início da depressão do que a duração."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Vem do comportamento de bois e vacas que voltam a mastigar o que já engoliram."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Modo de responder ao humor deprimido voltando repetidamente ao próprio sofrimento. Revisão de 2008 reúne evidência de que agrava a depressão.",
+    "texto": [
+     "Uma revisão de 2008 reuniu evidências de que esse estilo de pensamento agrava a depressão, aumenta o pensamento negativo, prejudica a resolução de problemas, atrapalha o comportamento instrumental e desgasta o apoio social [ref:pmid-26158958].",
+     "Os autores observaram que ele prediz de forma mais consistente o início da depressão do que a duração dela. Para a duração, a predição aparece em interação com estilos cognitivos negativos. A revisão também associa o processo a outros quadros além da depressão, como ansiedade, compulsão alimentar e consumo excessivo de álcool [ref:pmid-26158958].",
+     "Distrações positivas não se correlacionaram de forma consistente com menos sintomas nos estudos correlacionais, embora dezenas de experimentos mostrem que aliviam o humor deprimido no momento. A diferença entre os dois tipos de estudo é um lembrete de que associação e efeito de intervenção respondem a perguntas distintas [ref:pmid-26158958]."
+    ],
+    "na_pratica": "Ao avaliar alguém com humor deprimido, pergunte como a pessoa lida com o que sente, não só o que sente. Ensaios sobre o tema muitas vezes medem só esse processo, um desfecho intermediário."
+   },
+   "referencias": [
+    "pmid-26158958"
+   ],
+   "motivo_inclusao": "Conceito central em terapias cognitivas e comum na clínica.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "psicologia-902",
+   "jogo": "psicologia",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 2,
+   "termo": {
+    "exibicao": "Esgotamento",
+    "normalizado": "ESGOTAMENTO",
+    "tamanho": 11,
+    "separadores": [],
+    "classe": "substantivo"
+   },
+   "nivel": 1,
+   "subtema": "saúde do trabalhador",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Termo de saúde do trabalhador e psicologia organizacional."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Resposta prolongada a estressores crônicos do trabalho."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Enfermeira de UTI sente-se exausta, distante dos pacientes e convencida de que seu trabalho já não rende."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é diagnóstico de depressão, embora as duas condições possam coexistir."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Maslach e Leiter descrevem três dimensões: exaustão, cinismo e sensação de ineficácia."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Em inglês, burnout. Na língua portuguesa, recebe o adjetivo profissional."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Resposta prolongada a estressores crônicos do trabalho, com exaustão, cinismo e sensação de ineficácia.",
+    "texto": [
+     "Maslach e Leiter, autoras do instrumento de medida mais usado no tema, descrevem três dimensões principais dessa resposta: exaustão avassaladora, sentimentos de cinismo e distanciamento do trabalho, e sensação de ineficácia e falta de realização [ref:pmid-27265691].",
+     "A maior parte da pesquisa vem de ocupações de atendimento a pessoas, sobretudo da saúde. Entre as questões em aberto, as autoras citam a relação com doença mental, as tentativas de redefinir o quadro apenas como exaustão e a escassez de pesquisa avaliativa sobre intervenções para tratar ou prevenir o problema [ref:pmid-27265691].",
+     "Como o objetivo do tratamento costuma ser a volta ao trabalho com bom desempenho, as autoras defendem que a psiquiatria ajude a identificar as estratégias mais eficazes para isso [ref:pmid-27265691]."
+    ],
+    "na_pratica": "Ao rastrear o quadro, avalie as três dimensões, não só o cansaço. Estudos que medem apenas exaustão capturam uma parte do construto."
+   },
+   "referencias": [
+    "pmid-27265691"
+   ],
+   "motivo_inclusao": "Tema frequente em saúde, com confusão entre cansaço e síndrome.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  },
+  {
+   "id": "nutricao-901",
+   "jogo": "nutricao",
+   "versao": 1,
+   "status": "rascunho",
+   "ordem_sugerida": 99,
+   "termo": {
+    "exibicao": "Fibra alimentar",
+    "normalizado": "FIBRA ALIMENTAR",
+    "tamanho": 14,
+    "separadores": [
+     {
+      "posicao": 5,
+      "caractere": " "
+     }
+    ],
+    "classe": "substantivo"
+   },
+   "nivel": 1,
+   "subtema": "carboidratos",
+   "tags": [],
+   "dicas": [
+    {
+     "ordem": 1,
+     "tipo": "categoria",
+     "texto": "Componente da dieta estudado em prevenção de doenças crônicas."
+    },
+    {
+     "ordem": 2,
+     "tipo": "funcao",
+     "texto": "Parte dos carboidratos vegetais que o intestino delgado não digere."
+    },
+    {
+     "ordem": 3,
+     "tipo": "exemplo",
+     "texto": "Trocar pão branco por integral e incluir feijão e frutas com casca aumenta o consumo diário dela."
+    },
+    {
+     "ordem": 4,
+     "tipo": "contraste",
+     "texto": "Não é o mesmo que índice glicêmico: são medidas diferentes da qualidade do carboidrato."
+    },
+    {
+     "ordem": 5,
+     "tipo": "detalhe",
+     "texto": "Meta-análises no Lancet viram maior redução de risco com 25 a 29 g por dia."
+    },
+    {
+     "ordem": 6,
+     "tipo": "quase_entrega",
+     "texto": "Em inglês, dietary fiber. Está no rótulo, logo abaixo dos carboidratos."
+    }
+   ],
+   "explicacao": {
+    "resumo": "Carboidratos vegetais que o intestino delgado não digere. Maior consumo se associa a menos mortalidade e doenças crônicas em estudos observacionais.",
+    "texto": [
+     "Uma série de revisões sistemáticas no Lancet reuniu 185 estudos prospectivos e 58 ensaios. Comparando quem mais consumia com quem menos consumia, os estudos observacionais mostraram reduções de 15% a 30% em mortalidade geral e cardiovascular, doença coronariana, AVC, diabetes tipo 2 e câncer colorretal [ref:pmid-30638909].",
+     "A maior redução de risco apareceu com 25 a 29 g por dia, e as curvas de dose e resposta sugerem benefício ainda maior acima disso. A certeza da evidência foi classificada como moderada [ref:pmid-30638909]."
+    ],
+    "na_pratica": "A associação vem sobretudo de coortes: quem come mais desse componente difere em outros hábitos. Ainda assim, chegar perto de 25 g por dia é uma meta concreta para orientar."
+   },
+   "referencias": [
+    "pmid-30638909"
+   ],
+   "motivo_inclusao": "Exemplo de termo composto para testar a grade com duas palavras.",
+   "revisao": {
+    "criado_em": "2026-12-16",
+    "revisado_em": "2026-12-16",
+    "ciclos": [],
+    "notas": [
+     "Desafio provisório do protótipo (frente 05). Substituir pelo banco da frente 04 assim que a área tiver desafios revisados."
+    ]
+   }
+  }
+ ],
+ "pendencias": [
+  "Amostra provisória da frente 05: só cobre lacunas enquanto a frente 04 entrega os lotes. Não publicar."
+ ],
+ "candidatos": []
+}

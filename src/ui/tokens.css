@@ -1,0 +1,207 @@
+/* Jogos do dia · tokens propostos pela frente 09 (16/12/2026).
+
+   Camada 1: cópia exata dos tokens do DS "Interprete." (artefato 655bfcce, tokens.css gerado de
+   tokens.json). Dentro da área de membros esta camada vem da própria plataforma e não se repete.
+   Não editar valores aqui: qualquer mudança nasce no DS da escola.
+
+   Camada 2: só o que é do jogo, com prefixo --jogo-. Nada da camada 2 redefine um token da camada 1.
+
+   Fontes: carregadas pelo <link> do Google Fonts em index.html (Inter 400;500, Source Serif 4 600,
+   IBM Plex Mono 400;500). Sem @font-face aqui. */
+
+/* ---------- Camada 1: DS "Interprete." (idêntica) ---------- */
+:root {
+  --dark-amaranth: #8C1535;
+  --crimson-violet: #410230;
+  --classic-crimson: #D62839;
+  --debian-red: #D60858;
+  --pink-essence: #F1EBE8;
+  --violet-80: #643151;
+  --violet-60: #7d5a6c;
+  --violet-40: #a68f99;
+  --violet-15: #dcd0cf;
+  --violet-08: #e7dedc;
+  --paper-light: #F7F3F1;
+  --amaranth-dark: #6E0F29;
+  --crimson-dark: #B31F2F;
+  --amaranth-tint: #EBD3D7;
+  --ink-black: #120910;
+  --white: #FFFFFF;
+
+  --bg-page: var(--pink-essence);
+  --bg-surface: var(--paper-light);
+  --bg-sunken: var(--violet-08);
+  --bg-brand: var(--dark-amaranth);
+  --bg-inverse: var(--crimson-violet);
+  --text-primary: var(--crimson-violet);
+  --text-secondary: var(--violet-60);
+  --text-disabled: var(--violet-40);
+  --text-brand: var(--dark-amaranth);
+  --text-on-dark: var(--pink-essence);
+  --text-accent: var(--classic-crimson);
+  --border-subtle: var(--violet-15);
+  --border-strong: var(--crimson-violet);
+  --focus-ring: var(--classic-crimson);
+  --action-primary: var(--dark-amaranth);
+  --action-primary-hover: var(--amaranth-dark);
+  --action-accent: var(--classic-crimson);
+  --action-accent-hover: var(--crimson-dark);
+
+  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  --size-title: 32px;
+  --size-subtitle-lg: 24px;
+  --size-subtitle: 18px;
+  --size-body-lg: 17px;
+  --size-body: 15px;
+  --size-caption: 13px;
+  --size-label: 11px;
+  --size-data: 14px;
+  --lh-title: 1.15;
+  --lh-subtitle: 1.2;
+  --lh-body: 1.3;
+  --lh-reading: 1.55;
+  --lh-caption: 1.2;
+  --tracking-label: 0.2em;
+  --tracking-tight: -0.01em;
+  --measure-reading: 62ch;
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+
+  --logo-min-digital: 90px;
+
+  --border-hairline: 1px solid var(--border-subtle);
+  --border-rule: 1px solid var(--border-strong);
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .01 0 0 0 0 .19 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Camada 2: o que é do jogo ---------- */
+:root {
+  /* Cores das casas (E9, valores do protótipo; decisão de Gabriel de manter verde, amarelo, vermelho) */
+  --jogo-certa: #2e7d4f;
+  --jogo-certa-letra: #ffffff;
+  --jogo-deslocada: #d4a72c;
+  --jogo-deslocada-borda: #8a6a12;
+  --jogo-deslocada-letra: var(--crimson-violet);
+  --jogo-ausente: var(--amaranth-dark);
+  --jogo-ausente-letra: var(--pink-essence);
+  --jogo-vazia-fundo: var(--bg-surface);
+  --jogo-vazia-borda: var(--violet-60);      /* casa vazia: fio de 1px; 5,4:1 sobre o papel (violet-40 dá 2,7:1, abaixo de 3:1) */
+  --jogo-digitada-borda: var(--crimson-violet); /* casa com letra antes de enviar: fio de 2px */
+
+  /* Teclas: superfície e fio da escola; depois da revelação recebem a cor da casa */
+  --jogo-tecla-fundo: var(--violet-15);      /* bg-sunken some no fundo (1,12:1) */
+  --jogo-tecla-texto: var(--text-primary);
+  --jogo-tecla-press: var(--violet-40);
+
+  /* Base das teclas (fio de baixo que dá corpo à tecla, sem sombra) */
+  --jogo-tecla-base: var(--violet-40);
+  --jogo-tecla-hover: var(--violet-08);
+  --jogo-certa-base: #1d5636;
+  --jogo-deslocada-base: var(--jogo-deslocada-borda);
+  --jogo-ausente-base: #470a1b;
+  --jogo-enviar-base: var(--crimson-violet);
+
+  /* O Crivo em miniatura (cores do modelo do jogo, src/entities/crivo.ts) */
+  --jogo-crivo-pelo: var(--dark-amaranth);
+  --jogo-crivo-sombra: var(--amaranth-dark);
+  --jogo-crivo-topo: #8c7b79;
+  --jogo-crivo-olho: #ece4de;
+  --jogo-crivo-pupila: var(--classic-crimson);
+
+  /* Pilha das dicas */
+  --jogo-carta-fundo: var(--paper-light);
+  --jogo-carta-fio: var(--violet-15);
+  --jogo-carta-marca: var(--classic-crimson);
+  --jogo-dur-pilha: 620ms;
+
+  /* Tipografia própria */
+  --jogo-fonte-casa: 'Cinzel', var(--font-serif); /* D-09-05: só a letra da casa; peso 700 */
+  --jogo-peso-casa: 700;
+  --jogo-letra-na-casa: 0.56;
+  --jogo-fonte-titulo: 'Cinzel', var(--font-serif); /* nome da família no topo; peso 700 */                 /* tamanho da letra = casa x 0,56 */
+  --jogo-fonte-tecla: 600 16px/1 var(--font-sans);
+  --jogo-fonte-tecla-acao: 600 13px/1 var(--font-sans); /* Apagar e Enviar */
+  --jogo-dica-tamanho: 16px;                  /* 15 abaixo de 340 px de coluna, 17 a partir de 470 (JS) */
+  --jogo-dica-entrelinha: 1.35;
+  --jogo-dica-linhas: 3;
+
+  /* Medidas (a casa é calculada em JS; ver plano.md, seção 3) */
+  --jogo-casa-max: 64px;
+  --jogo-vao-casa: 5px;                       /* 4px no modo compacto */
+  --jogo-vao-palavra: 0.45;                   /* vão entre palavras de termo composto, em casas */
+  --jogo-coluna-max: 520px;
+  --jogo-margem: 16px;                        /* 12px abaixo de 360 px de largura */
+  --jogo-cabecalho: 48px;                     /* 40px no modo compacto */
+  --jogo-fileira-pontos: 32px;                /* 28px no modo compacto */
+  --jogo-ponto: 10px;                         /* ponto do marcador; o da dica à mostra tem 12px */
+  --jogo-toque-min: 44px;
+  --jogo-tecla-alt: clamp(44px, 7vh, 58px);   /* JS troca por 7% da altura útil; 42px no compacto */
+  --jogo-tecla-vao: 4px;
+  --jogo-fileira-teclado-vao: 6px;            /* 5px no compacto */
+  --jogo-glifo-crivo: 20px;
+  --jogo-brasao: 56px;                        /* 64px a partir de 768px de largura */
+
+  /* Movimento (curva da escola em tudo, exceto a abertura) */
+  --jogo-dur-virar: 350ms;                    /* cada casa na revelação */
+  --jogo-escada-max: 250ms;                   /* atraso entre casas = min(250, 1000/(N-1)) */
+  --jogo-dur-tremor: 400ms;
+  --jogo-tremor-amplitude: 5px;
+  --jogo-dur-dica: 200ms;                     /* dica nova: opacidade + 8px */
+  --jogo-dur-pulo: 500ms;                     /* vitória */
+  --jogo-escada-pulo: 90ms;
+  --jogo-dur-fim: 300ms;                      /* teclado desce, explicação sobe */
+  --jogo-dur-mensagem: 1200ms;                /* recusa no lugar dos pontos */
+  --jogo-dur-digitar: var(--dur-fast);        /* casa cresce 4% ao receber letra */
+
+  /* Abertura do dia (empréstimo do DS jogo, D-09-21) */
+  --jogo-abertura-fundo: var(--bg-inverse);
+  --jogo-abertura-traco: var(--pink-essence);
+  --jogo-abertura-brasa: var(--classic-crimson);
+  --jogo-abertura-linha-fundo: var(--violet-80);
+  --jogo-abertura-linha: var(--pink-essence);
+  --jogo-abertura-min: 400ms;
+  --jogo-abertura-max: 1200ms;
+  --jogo-abertura-chegada: 400ms;             /* steps(4, end) */
+  --jogo-abertura-brasa-ciclo: 1200ms;        /* steps(2, end) */
+}
+
+/* Alto contraste (E9): laranja e azul no lugar de verde e amarelo */
+.alto-contraste {
+  --jogo-certa: #b34700;
+  --jogo-certa-base: #7a3000;
+  --jogo-deslocada-base: #2f6db5;
+  --jogo-certa-letra: #ffffff;
+  --jogo-deslocada: #7fb2e5;
+  --jogo-deslocada-borda: #2f6db5;
+  --jogo-deslocada-letra: var(--crimson-violet);
+}
+
+/* Modo compacto: o JS marca <html data-modo="compacto"> quando a altura útil fica abaixo de 620px */
+[data-modo="compacto"] {
+  --jogo-vao-casa: 4px;
+  --jogo-cabecalho: 40px;
+  --jogo-fileira-pontos: 28px;
+  --jogo-fileira-teclado-vao: 5px;
+}
+
+/* Proibido neste arquivo e no CSS do jogo: consulta de movimento reduzido, box-shadow,
+   backdrop-filter, gradiente, border-radius acima de 8px (exceto --radius-pill nos pontos). */

@@ -1,0 +1,25 @@
+{
+  "name": "interprete-evidencia-jogo",
+  "version": "1.0.0",
+  "description": "Evidência, o jogo do dia do Interprete, aberto sem cadastro",
+  "scripts": {
+    "test": "vitest run",
+    "tipos": "tsc --noEmit -p .",
+    "build": "vite build",
+    "banco": "python3 -I scripts/montar-banco.py",
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "happy-dom": "^20.14.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^3.2.7"
+  },
+  "private": true
+}
