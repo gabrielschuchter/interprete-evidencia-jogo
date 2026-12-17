@@ -4,6 +4,7 @@
 // o que significa que a resposta está no código da página: aceitável aqui porque o protótipo não
 // tem ranking de verdade. A interface (ui/) nunca lê o banco direto; só fala com ApiJogos.
 
+import { parecePalavra } from "./filtro";
 import { DIAS_PUBLICADOS, montarAgenda } from "./agenda";
 import { avaliar } from "./avaliar";
 import { REGRAS_PADRAO, type Regras } from "./config";
@@ -263,6 +264,7 @@ export class ServidorLocal implements ApiJogos {
         }
       } else if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
       else if (p.length !== resposta.length) erro = "tamanho_errado";
+      else if (!parecePalavra(p, tamanhosDasPalavras(segs))) erro = "nao_parece_palavra";
       else if (!this.palavrasExistem(p, segs)) erro = "palavra_desconhecida";
       else if (this.regras.recusarPalpiteRepetido && validos.includes(p)) erro = "palpite_repetido";
       if (erro) {
@@ -327,4 +329,8 @@ export class ServidorLocal implements ApiJogos {
 /** Datas para teste: n dias depois do lançamento. */
 export function dataDoNumero(lancamento: string, numero: number): string {
   return somarDias(lancamento, numero - 1);
+}
+
+function tamanhosDasPalavras(segs: SegmentoResposta[]): number[] {
+  return segs.flatMap((s) => (s.tipo === "letras" ? [s.normalizado.length] : []));
 }

@@ -3,6 +3,7 @@
 // da tela, ver as cores e a dica seguinte pelos pontos, jogar até o fim nos quatro jogos e
 // conferir o fim na mesma tela. Roda num DOM simulado (happy-dom) com o tempo real das
 // animações, porque o movimento é o mesmo para todos.
+import { palpiteFalso } from "./palpite-falso";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -139,8 +140,8 @@ describe("tela de jogo", () => {
       expect(document.querySelector(".mensagem")?.getAttribute("role")).toBe("alert");
       await act(async () => espera(1300));
       expect(document.querySelector(".mensagem")).toBeNull();
-      // Palpite errado: Z em todas as casas.
-      await digitar("Z".repeat(n));
+      // Palpite errado que parece palavra, começando por Z.
+      await digitar(palpiteFalso(n));
       expect(document.querySelectorAll(".linha-grade")[0].querySelectorAll(".casa.cheia")).toHaveLength(n);
       await enviar(revelar(n) + 400);
       const casas = [...document.querySelectorAll(".linha-grade")[0].querySelectorAll(".casa:not(.fixa)")];
@@ -153,7 +154,7 @@ describe("tela de jogo", () => {
       expect(cartas()).toEqual([`Dica 2: ${dd[1].texto}`, `Dica 1: ${dd[0].texto}`]);
       expect(document.querySelector(".carta-dica.atual .dica-texto")?.textContent).toBe(`Dica 2: ${dd[1].texto}`);
       // Repetir o mesmo palpite não gasta tentativa.
-      await digitar("Z".repeat(n));
+      await digitar(palpiteFalso(n));
       await enviar(30);
       expect(document.querySelector(".mensagem")?.textContent).toBe("Você já tentou essa palavra.");
       await act(async () => espera(1300));
@@ -194,7 +195,7 @@ describe("tela de jogo", () => {
     await fecharFolha();
     const n = resposta("medicina").length;
     for (let k = 0; k < 6; k++) {
-      await digitar(String.fromCharCode(81 + k).repeat(n)); // Q R S T U V
+      await digitar(palpiteFalso(n, k + 1));
       await enviar(revelar(n) + (k === 5 ? 1200 : 400));
     }
     expect(texto()).toContain("O termo de hoje era");
@@ -206,7 +207,7 @@ describe("tela de jogo", () => {
     await montar("psicologia");
     await fecharFolha();
     const n = resposta("psicologia").length;
-    await digitar("Z".repeat(n));
+    await digitar(palpiteFalso(n));
     await enviar(revelar(n) + 400);
     await act(async () => raiz.unmount());
     caixa.remove();
@@ -284,8 +285,8 @@ describe("tela de jogo", () => {
       expect(botao(`Jogos do dia, ${titulo[j]}`)).toBeTruthy();
     };
     const avaliadas = () => [...document.querySelectorAll(".linha-grade")].filter((l) => l.querySelector(".casa.verde, .casa.amarelo, .casa.vermelho")).length;
-    const errar = async (j: JogoId, letra: string) => {
-      await digitar(letra.repeat(resposta(j).length));
+    const errar = async (j: JogoId, k: number) => {
+      await digitar(palpiteFalso(resposta(j).length, k));
       await enviar(revelar(resposta(j).length) + 400);
     };
 
@@ -298,10 +299,10 @@ describe("tela de jogo", () => {
 
     await trocar("medicina");
     expect(avaliadas()).toBe(0);
-    await errar("medicina", "Z");
+    await errar("medicina", 0);
     await trocar("nutricao");
-    await errar("nutricao", "Z");
-    await errar("nutricao", "Y");
+    await errar("nutricao", 0);
+    await errar("nutricao", 1);
     await trocar("medicina");
     expect(avaliadas()).toBe(1);
     expect(pontos()).toBe("Dicas do Crivo, 2 de 6");

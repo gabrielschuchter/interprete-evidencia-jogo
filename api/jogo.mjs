@@ -1,5 +1,5 @@
 // GERADO por scripts/montar-api.mjs (npm run api). Não editar à mão.
-// fontes: 465a76ea7ec9bd2e
+// fontes: e36a13e9c088e0e7
 // src/conteudo/banco.json
 var banco_default = {
   versao: "1.2.1",
@@ -18429,6 +18429,39 @@ function bancoParaPagina(bancoOriginal) {
   return b;
 }
 
+// src/motor/filtro.ts
+var VOGAIS = /[AEIOUY]/;
+var SEQUENCIAS = [
+  { linha: "ABCDEFGHIJKLMNOPQRSTUVWXYZ", trecho: 4 },
+  { linha: "QWERTYUIOP", trecho: 5 },
+  { linha: "ASDFGHJKL", trecho: 5 },
+  { linha: "ZXCVBNM", trecho: 5 }
+].flatMap(({ linha, trecho }) => {
+  const saida = [];
+  for (const l of [linha, [...linha].reverse().join("")]) {
+    for (let i = 0; i + trecho <= l.length; i++) saida.push(l.slice(i, i + trecho));
+  }
+  return saida;
+});
+function motivoNaoPalavra(palavra) {
+  const n = palavra.length;
+  if (n >= 3 && !VOGAIS.test(palavra)) return "sem_vogal";
+  if (/(.)\1\1/.test(palavra)) return "letra_tripla";
+  if (/[^AEIOUY]{5}/.test(palavra)) return "consoantes_demais";
+  if (/[AEIOUY]{6}/.test(palavra)) return "vogais_demais";
+  if (n >= 6 && new Set(palavra).size <= 2) return "pouca_variedade";
+  if (SEQUENCIAS.some((s) => palavra.includes(s))) return "sequencia";
+  return null;
+}
+function parecePalavra(palpite, tamanhos) {
+  let i = 0;
+  for (const t of tamanhos) {
+    if (motivoNaoPalavra(palpite.slice(i, i + t)) !== null) return false;
+    i += t;
+  }
+  return i >= palpite.length || motivoNaoPalavra(palpite.slice(i)) === null;
+}
+
 // src/motor/agenda.ts
 var MINIMO_MESMO_TAMANHO = 2;
 var JANELA_DIFICIL_DIAS = 10;
@@ -18786,6 +18819,7 @@ var ServidorLocal = class {
         }
       } else if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
       else if (p.length !== resposta.length) erro = "tamanho_errado";
+      else if (!parecePalavra(p, tamanhosDasPalavras(segs))) erro = "nao_parece_palavra";
       else if (!this.palavrasExistem(p, segs)) erro = "palavra_desconhecida";
       else if (this.regras.recusarPalpiteRepetido && validos.includes(p)) erro = "palpite_repetido";
       if (erro) {
@@ -18835,6 +18869,9 @@ var ServidorLocal = class {
     return true;
   }
 };
+function tamanhosDasPalavras(segs) {
+  return segs.flatMap((s) => s.tipo === "letras" ? [s.normalizado.length] : []);
+}
 
 // src/servidor/http.ts
 var LIMITE_ENDERECO = 2048;

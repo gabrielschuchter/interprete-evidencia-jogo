@@ -73,6 +73,8 @@ export function textoRecusa(r: Recusa, faltam: number): string {
       return "A partida de ontem fechou à meia-noite e meia. Já tem termo novo.";
     case "outra_aba":
       return "Você jogou esta partida em outra aba. A tela foi atualizada; mande o palpite de novo.";
+    case "nao_parece_palavra":
+      return "Isso não parece uma palavra. Tente um termo de verdade.";
     case "palavra_desconhecida":
       return "Essa palavra não está na lista.";
     default:

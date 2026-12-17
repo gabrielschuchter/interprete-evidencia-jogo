@@ -4,6 +4,7 @@ import * as som from "./som";
 import { Fragment, type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { EstadoJogo, Sessao } from "../app/sessao";
 import { textoCompartilhar, textoCompartilharAcessivel } from "../motor/estatisticas";
+import { parecePalavra } from "../motor/filtro";
 import { normalizar } from "../motor/normalizar";
 import { totalLetras } from "../motor/termo";
 import { TENTATIVA_PULADA, type Cor, type ExplicacaoExibida, type JogoId } from "../motor/tipos";
@@ -117,6 +118,11 @@ export function TelaJogo(p: {
     if (!estado || estado.status !== "jogando" || ocupado.current || revelando !== null) return;
     if (!pular && !completa(digitado, total)) {
       recusar(textoRecusa("tamanho_errado", faltam(digitado, total)));
+      return;
+    }
+    // Aviso imediato; quem decide é o servidor, que aplica o mesmo filtro.
+    if (!pular && !parecePalavra(normalizar(digitado.letras.join("")), tamanhosDasPalavras(estado.segmentos))) {
+      recusar(textoRecusa("nao_parece_palavra", 0));
       return;
     }
     ocupado.current = true;
@@ -715,4 +721,8 @@ function comChamadas(texto: string, ir: (n: number) => void) {
   });
   saida.push(<Fragment key="fim">{resto}</Fragment>);
   return saida;
+}
+
+function tamanhosDasPalavras(segmentos: EstadoJogo["segmentos"]): number[] {
+  return segmentos.flatMap((s) => (s.tipo === "letras" ? [s.tamanho] : []));
 }

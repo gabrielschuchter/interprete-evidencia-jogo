@@ -1,6 +1,7 @@
 // Acervo de dias anteriores (pedido do Gabriel, 16/12/2026): a agenda pode estrear depois do
 // lançamento, os dias entre os dois pegam termos do fim da agenda, e qualquer dia passado pode
 // ser jogado fora de hora, sem contar na estatística nem na sequência.
+import { palpiteFalso } from "./palpite-falso";
 import { describe, expect, it } from "vitest";
 import { Sessao } from "../src/app/sessao";
 import bancoJson from "../src/conteudo/banco.json";
@@ -87,7 +88,7 @@ describe("dias anteriores", () => {
     const { sessao } = montar("2026-12-16T15:00:00Z");
     const e = await sessao.abrirDia("pbe", "2026-12-15");
     const n = jogavel("pbe", "2026-12-15").length;
-    const r = await sessao.jogar(e, "Z".repeat(n));
+    const r = await sessao.jogar(e, palpiteFalso(n));
     expect(r.recusa).toBeUndefined();
     expect(r.estado.palpites).toHaveLength(1);
   });

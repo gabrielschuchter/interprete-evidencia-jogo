@@ -14,6 +14,7 @@ const MOTIVO: Record<string, RespostaPalpite["motivo"]> = {
   tamanho_errado: "tamanho_errado",
   caractere_invalido: "caractere_invalido",
   palavra_desconhecida: "palavra_desconhecida",
+  nao_parece_palavra: "nao_parece_palavra",
   partida_encerrada: "partida_encerrada",
   dia_encerrado: "dia_encerrado",
   desafio_inexistente: "desafio_inexistente",

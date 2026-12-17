@@ -1,4 +1,5 @@
 // Armazenamento local, migração de versão, sessão, conta simulada e importação (arquitetura 8).
+import { palpiteFalso } from "./palpite-falso";
 import { describe, expect, it } from "vitest";
 import { Sessao } from "../src/app/sessao";
 import { ServidorLocal, desafioDoDia } from "../src/motor/servidor";
@@ -26,7 +27,7 @@ function montar(iso: string) {
   return { s, r, aparelho, nuvem, guarda };
 }
 const resposta = (jogo: JogoId, data: string) => letrasJogaveis(segmentarResposta(desafioDoDia(banco, jogo, LANC, data).termo.exibicao));
-const lixo = (n: number, k: number) => String.fromCharCode(66 + k).repeat(n);
+const lixo = (n: number, k: number) => palpiteFalso(n, k + 1);
 
 describe("formato local", () => {
   it("dado corrompido vira estado vazio", () => {
