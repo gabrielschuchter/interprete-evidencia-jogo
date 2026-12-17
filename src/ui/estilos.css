@@ -2431,3 +2431,16 @@ hr {
 [data-modo="compacto"] .tela-jogo:not(.fase-fim) .grade-area {
   align-items: flex-end;
 }
+
+/* Sem conexão ao abrir: aviso no meio da tela, com o botão de tentar de novo. */
+.tela-jogo.tela-falha,
+[data-modo] .tela-jogo.tela-falha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding-inline: var(--lateral, 20px);
+}
+.tela-falha p { margin: 0; }

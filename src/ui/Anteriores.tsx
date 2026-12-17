@@ -32,12 +32,19 @@ export function DiasAnteriores(p: {
 }) {
   const [jogo, setJogo] = useState<JogoId>(p.atual);
   const [dias, setDias] = useState<DiaAnterior[] | null>(null);
+  const [falhou, setFalhou] = useState(false);
 
   useEffect(() => {
     let vivo = true;
-    void p.sessao.diasAnteriores(jogo).then((d) => {
-      if (vivo) setDias(d);
-    });
+    setFalhou(false);
+    p.sessao.diasAnteriores(jogo).then(
+      (d) => {
+        if (vivo) setDias(d);
+      },
+      () => {
+        if (vivo) setFalhou(true);
+      },
+    );
     return () => {
       vivo = false;
     };
@@ -62,6 +69,7 @@ export function DiasAnteriores(p: {
             </button>
           ))}
         </div>
+        {falhou && !dias && <p className="resumo-acervo">Não deu para carregar os dias anteriores. Confira a conexão e abra de novo.</p>}
         {dias && (
           <p className="resumo-acervo">
             {dias.length === 0

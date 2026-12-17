@@ -1,28 +1,31 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import react from "@vitejs/plugin-react";
-import { type Plugin, defineConfig } from "vite";
+import { type Connect, type Plugin, defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
-import { bancoParaPagina } from "./src/conteudo/paraPagina";
+import { tratadorDoJogo } from "./src/servidor/jogo";
 
-// A página leva só o que o jogo mostra (src/conteudo/paraPagina.ts); os testes leem o banco inteiro.
-function bancoDaPagina(): Plugin {
-  const ID = "virtual:banco-pagina";
+// A página não leva o banco: em produção quem responde é api/jogo.mjs (função da Vercel). Aqui o
+// mesmo tratador atende /api/jogo no `npm run dev` e no `npm run preview`, para jogar e testar local.
+function servicoDoJogo(): Plugin {
+  const tratar = tratadorDoJogo();
+  const meio: Connect.NextHandleFunction = (req: IncomingMessage, res: ServerResponse, next) => {
+    const caminho = (req.url ?? "").split("?")[0];
+    if (caminho !== "/api/jogo" && caminho !== "/jogos/partida/api") return next();
+    void tratar(new Request(`http://local${req.url}`, { method: req.method })).then(async (r) => {
+      res.statusCode = r.status;
+      r.headers.forEach((v, k) => res.setHeader(k, v));
+      res.end(await r.text());
+    });
+  };
   return {
-    name: "banco-da-pagina",
-    resolveId: (id) => (id === ID ? `\0${ID}` : null),
-    load(id) {
-      if (id !== `\0${ID}`) return null;
-      const caminho = fileURLToPath(new URL("./src/conteudo/banco.json", import.meta.url));
-      this.addWatchFile(caminho);
-      const b = bancoParaPagina(JSON.parse(readFileSync(caminho, "utf8")));
-      return `export default JSON.parse(${JSON.stringify(JSON.stringify(b))});`;
-    },
+    name: "servico-do-jogo",
+    configureServer: (s) => void s.middlewares.use(meio),
+    configurePreviewServer: (s) => void s.middlewares.use(meio),
   };
 }
 
-// Um único index.html com tudo embutido: é o formato da página publicada no Claude.
+// Um único index.html com tudo embutido.
 export default defineConfig({
-  plugins: [bancoDaPagina(), react(), viteSingleFile()],
+  plugins: [servicoDoJogo(), react(), viteSingleFile()],
   build: { outDir: "dist", assetsInlineLimit: 100_000_000, cssCodeSplit: false },
 });
