@@ -29,6 +29,12 @@ export const IconeMenu = () => (
     <path d="M4 6h16" />
   </svg>
 );
+/** Lucide chevron-right. */
+export const IconeAvancar = () => (
+  <svg {...lucide(20)}>
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+);
 /** Lucide x. */
 export const IconeFechar = () => (
   <svg {...lucide(24)}>
