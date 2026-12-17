@@ -4,6 +4,7 @@
 // Termos de várias palavras: a avaliação corre sobre todas as letras jogáveis juntas (D6).
 
 import type { Cor } from "./tipos";
+import { TENTATIVA_PULADA } from "./tipos";
 
 export function avaliar(resposta: string, palpite: string): Cor[] {
   if (resposta.length !== palpite.length) {
@@ -33,7 +34,7 @@ export function coresDoTeclado(palpites: string[], avaliacoes: Cor[][]): Map<str
   const mapa = new Map<string, Cor>();
   palpites.forEach((p, i) => {
     const av = avaliacoes[i];
-    if (!av) return;
+    if (!av || p === TENTATIVA_PULADA) return;
     for (let j = 0; j < p.length; j++) {
       const atual = mapa.get(p[j]);
       if (!atual || PESO[av[j]] > PESO[atual]) mapa.set(p[j], av[j]);

@@ -2851,3 +2851,57 @@ button.casa.escolhivel {
 .marca-inicio:hover .brasao {
   color: var(--action-accent);
 }
+
+/* Pedir dica: botão pequeno no topo da pilha, ao lado de "Dica n de 6". Troca a tentativa da vez
+   pela próxima dica, depois de uma caixa que explica o custo. */
+.pedir-dica {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--violet-40);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--crimson-violet);
+  background-color: transparent;
+}
+.pedir-dica-mais {
+  font-size: 16px;
+  line-height: 1;
+  margin-top: -1px;
+}
+.pedir-dica:disabled {
+  opacity: 0.45;
+}
+@media (hover: hover) {
+  .pedir-dica:not(:disabled):hover {
+    border-color: var(--crimson-violet);
+    background-color: var(--violet-08);
+  }
+}
+.pedir-dica:focus-visible {
+  outline: 2px solid var(--crimson-violet);
+  outline-offset: 2px;
+}
+/* Tela estreita: os tracinhos de contagem saem para o botão caber; "Dica n de 6" continua. */
+@media (max-width: 374px) {
+  .pilha-topo:has(.pedir-dica) .pilha-contagem {
+    display: none;
+  }
+  .pilha-topo:has(.pedir-dica) .pilha-numero {
+    margin-left: auto;
+  }
+}
+.folha-pedir-dica .pedir-dica-linha {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+.folha-pedir-dica .pedir-dica-linha .casa {
+  --casa: 30px;
+}

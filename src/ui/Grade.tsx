@@ -72,6 +72,8 @@ export interface LinhaDaGrade {
   revelando: boolean;
   treme?: boolean;
   pula?: boolean;
+  /** Tentativa trocada por dica: linha toda vermelha, sem letras. */
+  pulada?: boolean;
   /** Casa onde a próxima letra entra (só na linha da vez). */
   cursor?: number;
 }
@@ -138,9 +140,9 @@ export function Grade({
         {linhas.map((l, r) => (
           <div
             key={r}
-            className={`linha-grade${l.treme ? " treme" : ""}${l.pula ? " pula" : ""}${l.ativa ? " ativa" : ""}${l.cores ? " avaliada" : ""}`}
+            className={`linha-grade${l.treme ? " treme" : ""}${l.pula ? " pula" : ""}${l.ativa ? " ativa" : ""}${l.cores ? " avaliada" : ""}${l.pulada ? " pulada" : ""}`}
             role="group"
-            aria-label={`Tentativa ${r + 1}${l.cores ? "" : l.ativa ? ", atual" : ", vazia"}`}
+            aria-label={`Tentativa ${r + 1}${l.pulada ? ", trocada por dica" : l.cores ? "" : l.ativa ? ", atual" : ", vazia"}`}
           >
             {partes.map((linha, li) => (
               <div className="trecho" key={li}>

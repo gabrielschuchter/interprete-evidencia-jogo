@@ -6,10 +6,11 @@ import type { EstadoJogo, Sessao } from "../app/sessao";
 import { textoCompartilhar, textoCompartilharAcessivel } from "../motor/estatisticas";
 import { normalizar } from "../motor/normalizar";
 import { totalLetras } from "../motor/termo";
-import type { Cor, ExplicacaoExibida, JogoId } from "../motor/tipos";
+import { TENTATIVA_PULADA, type Cor, type ExplicacaoExibida, type JogoId } from "../motor/tipos";
 import { Grade, type LinhaDaGrade } from "./Grade";
 import { Brasao, Crivo, IconeNumeros, IconeSeta, Wordmark } from "./icones";
 import { Teclado } from "./Teclado";
+import { BotaoPedirDica, ConfirmarDica, podePedirDica } from "./PedirDica";
 import { type Rascunho, apagar as apagarLetra, completa, escrever, faltam, irPara, rascunhoVazio, temLetra } from "./edicao";
 import { JOGOS_INFO, MENSAGENS_VITORIA, EDICAO, NOME_COMPLETO, NOME_COR, NOME_FAMILIA, ORDEM, contagem, rotuloDaData, SEM_CONEXAO, textoRecusa } from "./textos";
 
@@ -45,6 +46,7 @@ export function TelaJogo(p: {
   const { sessao, jogo } = p;
   const [estado, setEstado] = useState<EstadoJogo | null>(null);
   const [falhou, setFalhou] = useState(false);
+  const [pedindoDica, setPedindoDica] = useState(false);
   const [digitado, setDigitado] = useState<Rascunho>(rascunhoVazio);
   const [anuncio, setAnuncio] = useState("");
   const [revelando, setRevelando] = useState<number | null>(null);
@@ -111,9 +113,9 @@ export function TelaJogo(p: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const enviar = useCallback(async () => {
+  const enviar = useCallback(async (pular = false) => {
     if (!estado || estado.status !== "jogando" || ocupado.current || revelando !== null) return;
-    if (!completa(digitado, total)) {
+    if (!pular && !completa(digitado, total)) {
       recusar(textoRecusa("tamanho_errado", faltam(digitado, total)));
       return;
     }
@@ -121,7 +123,7 @@ export function TelaJogo(p: {
     try {
       let resposta: Awaited<ReturnType<Sessao["jogar"]>>;
       try {
-        resposta = await sessao.jogar(estado, digitado.letras.join(""));
+        resposta = await sessao.jogar(estado, digitado.letras.join(""), { pular });
       } catch {
         recusar(SEM_CONEXAO);
         return;
@@ -251,8 +253,10 @@ export function TelaJogo(p: {
     if (r < estado.palpites.length) {
       const pal = estado.palpites[r];
       const verdes = estado.verdesExibicao[r] ?? [];
+      const pulada = pal === TENTATIVA_PULADA;
       linhas.push({
-        letras: [...pal].map((c, i) => verdes[i] ?? c),
+        letras: pulada ? [] : [...pal].map((c, i) => verdes[i] ?? c),
+        pulada,
         cores: estado.avaliacoes[r],
         ativa: false,
         revelando: revelando === r,
@@ -299,7 +303,25 @@ export function TelaJogo(p: {
 
       {!noFim && (
         <div className="coluna-dicas">
-          <PilhaDicas dicas={estado.dicas.slice(0, dicasVistas)} />
+          <PilhaDicas
+            dicas={estado.dicas.slice(0, dicasVistas)}
+            pedir={
+              !terminou && fase === "jogando" && podePedirDica(estado.palpites.length, estado.maxTentativas)
+                ? () => setPedindoDica(true)
+                : undefined
+            }
+            ocupado={revelando !== null}
+          />
+          {pedindoDica && (
+            <ConfirmarDica
+              tentativa={estado.palpites.length + 1}
+              max={estado.maxTentativas}
+              casas={total}
+              temLetras={temLetra(digitado)}
+              confirmar={() => void enviar(true)}
+              fechar={() => setPedindoDica(false)}
+            />
+          )}
         </div>
       )}
 
@@ -368,7 +390,7 @@ export function TelaJogo(p: {
  * a de cima desce e encaixa na pilha, e a nova sobe de baixo dela até o topo (FLIP com a
  * Web Animations API; sem a API, a pilha só aparece no lugar novo).
  */
-export function PilhaDicas({ dicas }: { dicas: string[] }) {
+export function PilhaDicas({ dicas, pedir, ocupado }: { dicas: string[]; pedir?: () => void; ocupado?: boolean }) {
   const lista = useRef<HTMLOListElement>(null);
   const antes = useRef<Map<number, number>>(new Map());
   const qtd = useRef(dicas.length);
@@ -469,6 +491,7 @@ export function PilhaDicas({ dicas }: { dicas: string[] }) {
             Dica <b>{dicas.length}</b> de 6
           </span>
         )}
+        {pedir && <BotaoPedirDica pedir={pedir} desligado={ocupado} />}
       </div>
       <ol className="pilha" ref={lista} onClick={() => dicas.length > 1 && alternar()}>
         {ordem.map(({ t, i }) => (
@@ -490,6 +513,7 @@ export function PilhaDicas({ dicas }: { dicas: string[] }) {
 function descreverTentativa(e: EstadoJogo, r: number): string {
   const pal = e.palpites[r];
   const cores = e.avaliacoes[r];
+  if (pal === TENTATIVA_PULADA) return `Tentativa ${r + 1} de ${e.maxTentativas} trocada por dica. Dica ${e.dicas.length}: ${e.dicas[e.dicas.length - 1]}`;
   const partes = [...pal].map((c, i) => `${c} ${NOME_COR[cores[i]]}`).join(", ");
   let t = `Tentativa ${r + 1} de ${e.maxTentativas}: ${partes}.`;
   if (e.status === "ganhou") t += ` Você acertou. O termo é ${e.resposta}.`;
