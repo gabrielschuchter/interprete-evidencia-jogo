@@ -38,6 +38,8 @@ export function TelaJogo(p: {
   irPara: (jogo: JogoId) => void;
   aoEntrar: () => void;
   aoTerminar: () => void;
+  /** Volta para a tela inicial dos jogos (toque no brasão). */
+  aoInicio?: () => void;
   agora?: () => Date;
 }) {
   const { sessao, jogo } = p;
@@ -267,8 +269,17 @@ export function TelaJogo(p: {
     <div className={`tela-jogo fase-${fase}`} ref={telaRef}>
       <header className="cabecalho">
         <span className="marca">
-          <Brasao tamanho={26} />
-          <Wordmark />
+          {p.aoInicio ? (
+            <button type="button" className="marca-inicio" aria-label="Voltar para os jogos" onClick={p.aoInicio}>
+              <Brasao tamanho={26} />
+              <Wordmark />
+            </button>
+          ) : (
+            <>
+              <Brasao tamanho={26} />
+              <Wordmark />
+            </>
+          )}
         </span>
         <button type="button" className="botao-area" aria-label={`Jogos do dia, ${info.nome}`} onClick={() => p.abrirFolha("jogos")}>
           <span className="titulo-jogo" aria-hidden="true">

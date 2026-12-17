@@ -93,8 +93,25 @@ const pontos = () => document.querySelector(".pilha-dicas")?.getAttribute("aria-
 const cartas = () => [...document.querySelectorAll(".pilha .carta-dica .dica-texto")].map((c) => c.textContent ?? "");
 
 describe("tela de jogo", () => {
-  it("abre direto no primeiro jogo, com Como jogar na primeira visita", async () => {
+  it("endereço vazio abre a tela inicial; o Evidência entra no jogo com Como jogar na primeira visita", async () => {
     await montar();
+    expect(document.querySelector(".inicio")).not.toBeNull();
+    expect(texto()).toContain("Jogos do Interprete.");
+    expect(document.querySelector(".folha")).toBeNull(); // Como jogar espera a escolha do jogo
+    expect(document.querySelector(".tela-jogo")?.hasAttribute("inert")).toBe(true);
+    // Tecla na tela inicial não digita no jogo de baixo.
+    await act(async () => {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "B" }));
+      await espera(2);
+    });
+    expect(document.querySelectorAll(".casa.cheia")).toHaveLength(0);
+    // Tocar no Crivo não sai da tela inicial.
+    await clicar(botao("Crivo"), 20);
+    expect(document.querySelector(".inicio")).not.toBeNull();
+    await clicar(botao("Jogar Evidência"), 1300);
+    expect(document.querySelector(".inicio")).toBeNull();
+    expect(location.hash).toBe("#pbe");
+    expect(document.querySelector(".tela-jogo")?.hasAttribute("inert")).toBe(false);
     expect(document.querySelector(".folha")).not.toBeNull();
     expect(texto()).toContain("Descubra o termo do dia em até 6 tentativas.");
     expect(document.activeElement?.textContent).toBe("Como jogar");
@@ -359,7 +376,7 @@ describe("tela de jogo", () => {
     expect(document.querySelector(".folha")).toBeNull(); // Como jogar espera a abertura sair
     await act(async () => espera(1300));
     expect(document.querySelector(".abertura")).toBeNull();
-    expect(document.querySelector(".folha")).not.toBeNull();
+    expect(document.querySelector(".inicio")).not.toBeNull();
     await act(async () => raiz.unmount());
     caixa.remove();
     caixa = document.createElement("div");
@@ -391,7 +408,29 @@ describe("tela de jogo", () => {
     expect(botao("Jogos do dia, Evidência")).toBeTruthy();
   });
 
-  it("endereço vazio abre o primeiro jogo não terminado (Nutrição depois de Evidência)", async () => {
+  it("o brasão do jogo volta para a tela inicial, e o voltar do navegador também", async () => {
+    await montar();
+    await clicar(botao("Jogar Evidência"), 1300);
+    await fecharFolha();
+    await clicar(botao("Voltar para os jogos"), 50);
+    await act(async () => {
+      // happy-dom não dispara o hashchange do history.back(): simula o que o navegador faz.
+      history.replaceState(null, "", location.pathname);
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      await espera(20);
+    });
+    expect(document.querySelector(".inicio")).not.toBeNull();
+    await clicar(botao("Jogar Evidência"), 1300);
+    expect(document.querySelector(".inicio")).toBeNull();
+    expect(botao("Jogos do dia, Evidência")).toBeTruthy();
+  });
+
+  it("link direto de um jogo (#pbe) não passa pela tela inicial", async () => {
+    await montar("pbe");
+    expect(document.querySelector(".inicio")).toBeNull();
+  });
+
+  it("endereço vazio, depois da tela inicial, abre o primeiro jogo não terminado (Nutrição depois de Evidência)", async () => {
     await montar("pbe");
     await fecharFolha();
     const alvo = resposta("pbe");
@@ -400,6 +439,7 @@ describe("tela de jogo", () => {
     await act(async () => raiz.unmount());
     caixa.remove();
     await montar();
+    await clicar(botao("Jogar Evidência"), 1300);
     expect(botao("Jogos do dia, Nutrição")).toBeTruthy();
   });
 });

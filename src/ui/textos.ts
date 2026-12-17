@@ -29,6 +29,22 @@ export const JOGOS_INFO: Record<JogoId, { nome: string; sobre: string }> = {
   psicologia: { nome: "Psicologia", sobre: "Clínica, comportamento, cognição e psicoterapias." },
 };
 
+/**
+ * Jogos da tela inicial, na ordem em que aparecem. Hoje só o Evidência; um jogo novo entra aqui
+ * e ganha a sua linha na lista sem mexer no desenho da tela.
+ */
+export const JOGOS_DA_PAGINA: { id: string; nome: string; descricao: string }[] = [
+  {
+    id: "evidencia",
+    nome: NOME_FAMILIA,
+    descricao: "Descubra o termo do dia em até seis tentativas. O Crivo dá uma dica no começo e outra a cada palpite errado.",
+  },
+];
+
+/** Título e frase da tela inicial. */
+export const TITULO_INICIO = "Jogos do Interprete";
+export const FRASE_INICIO = "O Crivo traz um desafio novo todo dia.";
+
 /** Ordem da página: o carro-chefe primeiro (E3). */
 export const ORDEM: JogoId[] = ["pbe", "nutricao", "medicina", "psicologia"];
 

@@ -515,6 +515,8 @@ hr {
 }
 
 .crivo-pupila {
+  transform-box: fill-box;
+  transform-origin: center;
   transition: transform 300ms var(--ease-standard);
 }
 
@@ -2457,4 +2459,395 @@ button.casa.escolhivel {
 .linha-grade.ativa .casa.cursor {
   border-width: 2px;
   background-color: var(--violet-15);
+}
+
+/* ---------- Tela inicial dos jogos (Inicio.tsx; direção "Crivo", 17/12/2026) ----------
+   Fica por cima da tela do jogo, que já está montada embaixo. Em pé: Crivo e título no meio, lista
+   embaixo. Com a tela larga ou deitada: Crivo e título à esquerda, lista à direita. Altura curta
+   encolhe o Crivo pela altura visível (dvh), e a tela rola por dentro se ainda faltar espaço. */
+.inicio {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--bg-page);
+  background-image: var(--texture-grain);
+  color: var(--text-primary);
+}
+
+.inicio-topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--lateral), env(safe-area-inset-right)) 0 max(var(--lateral), env(safe-area-inset-left));
+}
+
+@media (min-width: 768px) {
+  .inicio-topo {
+    min-height: 72px;
+    padding-top: var(--space-5);
+  }
+}
+
+/* Na tela inicial sobra espaço no topo: o nome da escola aparece mesmo no celular */
+.inicio-topo .marca .wordmark,
+[data-modo="deitado"] .inicio-topo .marca .wordmark {
+  display: inline;
+}
+
+.inicio-corpo {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-3) max(var(--lateral), env(safe-area-inset-right)) max(var(--space-6), env(safe-area-inset-bottom)) max(var(--lateral), env(safe-area-inset-left));
+}
+
+.inicio-palco {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.inicio-crivo {
+  line-height: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.inicio-crivo > span {
+  display: inline-block;
+  perspective: 600px;
+  animation: inicio-respira 3.4s ease-in-out infinite;
+}
+
+.inicio-crivo svg {
+  display: block;
+  width: auto;
+  height: clamp(96px, 24dvh, 210px);
+  margin: 0;
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+
+@keyframes inicio-respira {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.inicio-titulo {
+  margin: var(--space-4) 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(27px, 1.6vw + 20px, 54px);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.inicio-ponto {
+  color: var(--text-accent);
+}
+
+.inicio-frase {
+  margin: 0;
+  font-size: var(--size-body-lg);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+.inicio-lista {
+  flex: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  animation: inicio-lista-sobe 520ms var(--ease-standard) 120ms backwards;
+}
+
+.inicio-jogo {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  text-align: left;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    transform var(--dur-base) var(--ease-standard);
+}
+
+.inicio-jogo:hover {
+  background-color: var(--white);
+}
+
+.inicio-jogo:active {
+  transform: scale(0.985);
+}
+
+.inicio-jogo > svg {
+  flex: none;
+  color: var(--text-primary);
+}
+
+.inicio-jogo:focus-visible,
+.inicio-crivo:focus-visible,
+.marca-inicio:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.inicio-trilha {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.inicio-trilha > span {
+  display: flex;
+  gap: 3px;
+}
+
+.inicio-trilha i {
+  width: var(--trilha-casa, 9px);
+  height: var(--trilha-casa, 9px);
+  border-radius: 2px;
+  background-color: var(--jogo-ausente);
+}
+
+.inicio-trilha i.verde {
+  background-color: var(--jogo-certa);
+}
+
+.inicio-trilha i.amarelo {
+  background-color: var(--jogo-deslocada);
+}
+
+.inicio-jogo-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.inicio-jogo-nome {
+  font-family: var(--jogo-fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(18px, 0.5vw + 14px, 26px);
+  line-height: 1.1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crimson-violet);
+}
+
+.inicio-jogo-descricao {
+  font-size: clamp(14px, 0.3vw + 11px, 17px);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Celular em pé: trilha menor para sobrar largura ao texto */
+@media (max-width: 480px) {
+  .inicio-jogo {
+    --trilha-casa: 7px;
+    gap: var(--space-3);
+  }
+  .inicio-trilha,
+  .inicio-trilha > span {
+    gap: 2px;
+  }
+}
+
+/* Tela muito estreita (celular dobrável fechado): trilha e nome na mesma linha, descrição embaixo */
+@media (max-width: 340px) {
+  .inicio-jogo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+    row-gap: var(--space-2);
+  }
+  .inicio-jogo-texto {
+    display: contents;
+  }
+  .inicio-jogo-descricao {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .inicio-jogo-nome {
+    font-size: 17px;
+  }
+}
+
+/* Telas grandes: lista e trilha crescem junto com o Crivo */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .inicio-jogo {
+    --trilha-casa: 11px;
+    min-height: 104px;
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+  .inicio-lista {
+    max-width: 560px !important;
+  }
+}
+
+/* Tela larga, ou celular deitado: duas colunas */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1), (orientation: landscape) and (min-width: 540px) {
+  .inicio-corpo {
+    max-width: 1120px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(32px, 6vw, 104px);
+  }
+
+  .inicio-palco {
+    flex: 1 1 0;
+  }
+
+  .inicio-lista {
+    flex: 1 1 0;
+    max-width: 500px;
+  }
+
+  .inicio-crivo svg {
+    height: clamp(80px, 34dvh, 340px);
+  }
+}
+
+/* Altura curta em pé (celular pequeno, teclado do sistema aberto): Crivo e espaços menores */
+@media (orientation: portrait) and (max-height: 640px) {
+  .inicio-corpo {
+    gap: var(--space-5);
+    padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  }
+
+  .inicio-crivo svg {
+    height: clamp(72px, 19dvh, 130px);
+  }
+
+  .inicio-titulo {
+    margin-top: var(--space-3);
+  }
+}
+
+/* Celular deitado: tudo mais baixo para caber sem rolar */
+@media (orientation: landscape) and (max-height: 500px) {
+  .inicio-topo {
+    min-height: 44px;
+    padding-top: max(var(--space-2), env(safe-area-inset-top));
+  }
+
+  .inicio-corpo {
+    padding-top: 0;
+    padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  .inicio-crivo svg {
+    height: clamp(64px, 30dvh, 150px);
+  }
+
+  .inicio-titulo {
+    margin: var(--space-2) 0 var(--space-1);
+    font-size: clamp(22px, 2vw + 12px, 30px);
+  }
+
+  .inicio-frase {
+    font-size: var(--size-body);
+  }
+
+  .inicio-jogo {
+    min-height: 64px;
+    padding: var(--space-3);
+  }
+}
+
+/* Saída: título, frase e marca somem, a lista desce, e o Crivo voa (cópia no <body>) */
+.inicio.saindo {
+  pointer-events: none;
+  animation: inicio-sai 420ms var(--ease-standard) 520ms forwards;
+}
+
+.inicio.saindo .inicio-topo,
+.inicio.saindo .inicio-titulo,
+.inicio.saindo .inicio-frase {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-standard);
+}
+
+.inicio.saindo .inicio-lista {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 350ms var(--ease-standard),
+    transform 450ms var(--ease-standard);
+}
+
+.inicio.entrando {
+  animation: inicio-entra 320ms var(--ease-standard);
+}
+
+.crivo-voo {
+  position: fixed;
+  z-index: 9;
+  margin: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+@keyframes inicio-sai {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes inicio-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes inicio-lista-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* O brasão do jogo vira botão de voltar para a tela inicial */
+.marca-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-sm);
+}
+
+.marca-inicio:hover .brasao {
+  color: var(--action-accent);
 }

@@ -1,6 +1,7 @@
-// Raiz da tela (plano visual, seção 2). Sem página de início: o endereço vazio abre o primeiro
-// jogo ainda não terminado hoje, na ordem Evidência, Nutrição, Medicina, Psicologia.
-// "#pbe", "#nutricao"... abrem um jogo direto. As folhas entram no histórico, então o voltar
+// Raiz da tela (plano visual, seção 2). O endereço vazio abre a tela inicial dos jogos (Inicio.tsx);
+// dela, o Evidência entra no primeiro jogo ainda não terminado hoje, na ordem Evidência, Nutrição,
+// Medicina, Psicologia. "#pbe", "#nutricao"... abrem um jogo direto, sem a tela inicial.
+// O brasão no topo do jogo volta para a tela inicial. As folhas entram no histórico, então o voltar
 // do Android fecha a folha em vez de sair da página.
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Sessao } from "../app/sessao";
@@ -9,6 +10,7 @@ import { JOGOS, type JogoId } from "../motor/tipos";
 import { Abertura, chaveAbertura } from "./Abertura";
 import { ComoJogar, Estatisticas, Importar, type QualFolha } from "./Folhas";
 import { DiasAnteriores } from "./Anteriores";
+import { Inicio } from "./Inicio";
 import { JogosDoDia } from "./JogosDoDia";
 import { useModoDaTela } from "./layout";
 import { TelaJogo } from "./TelaJogo";
@@ -68,6 +70,9 @@ export function App({
   const [, setTique] = useState(0);
   const [mostrarAbertura, setMostrarAbertura] = useState(() => abertura && !jaViuAberturaHoje(agora()));
   const [historico] = useState(podeUsarHistorico);
+  // Tela inicial: "visivel" na chegada sem jogo no endereço, "voltando" quando o brasão a traz de
+  // volta, null com o jogo à vista. A tela do jogo fica montada por baixo o tempo todo.
+  const [inicio, setInicio] = useState<"visivel" | "voltando" | null>(() => (rotaDoEndereco() ? null : "visivel"));
   // Jogo escolhido na folha enquanto o voltar ainda fecha a folha: aplicado no popstate.
   const pendente = useRef<{ jogo: JogoId; dia: string | null } | null>(null);
 
@@ -75,6 +80,12 @@ export function App({
   useEffect(() => {
     const f = () => {
       const r = rotaDoEndereco();
+      if (!r) {
+        // Voltar do navegador depois de entrar pela tela inicial: o endereço fica vazio de novo.
+        setFolha(null);
+        setInicio((i) => i ?? "voltando");
+        return;
+      }
       // Só troca quando o endereço aponta outro jogo: a troca feita aqui dentro também mexe no
       // endereço, e alguns navegadores avisam disso como hashchange.
       if (r && r !== rotaRef.current) {
@@ -137,16 +148,58 @@ export function App({
     }
   }
 
-  // Primeira visita: Como jogar abre sozinho uma vez (E26), depois da abertura.
+  // Primeira visita: Como jogar abre sozinho uma vez (E26), depois da abertura e da tela inicial.
   useEffect(() => {
-    if (mostrarAbertura) return;
+    if (mostrarAbertura || inicio) return;
     const pref = sessao.preferencias();
     if (!pref.viuComoJogar) {
       sessao.gravarPreferencias({ viuComoJogar: true });
       if (sessao.resumoDeHoje(rota).status === "novo") abrirFolha("ajuda");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mostrarAbertura]);
+  }, [mostrarAbertura, inicio]);
+
+  // Com a tela inicial à vista, o jogo por baixo não recebe foco nem toque.
+  useEffect(() => {
+    const tela = document.querySelector(".tela-jogo");
+    if (!tela) return;
+    if (inicio) tela.setAttribute("inert", "");
+    else tela.removeAttribute("inert");
+  });
+
+  // Entrar pela tela inicial: o jogo ganha uma entrada no histórico, e o voltar traz a tela inicial.
+  const aoEscolherNoInicio = () => {
+    const j = primeiroAberto(sessao);
+    if (j !== rotaRef.current) {
+      setRota(j);
+      setDia(null);
+    }
+    rotaRef.current = j;
+    if (!historico) return;
+    try {
+      history.pushState({ jogo: j }, "", `#${j}`);
+    } catch {
+      /* sem histórico: entra do mesmo jeito */
+    }
+  };
+
+  const voltarAoInicio = useCallback(() => {
+    setFolha(null);
+    if (historico) {
+      const st = history.state as { jogo?: string } | null;
+      try {
+        if (st?.jogo) {
+          history.back(); // o hashchange do endereço vazio mostra a tela inicial
+          return;
+        }
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch {
+        /* ambiente sem endereço */
+      }
+    }
+    setInicio("voltando");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [historico]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("alto-contraste", altoContraste);
@@ -200,7 +253,16 @@ export function App({
         aoEntrar={entrar}
         agora={agora}
         aoTerminar={() => setTique((t) => t + 1)}
+        aoInicio={voltarAoInicio}
       />
+      {inicio && (
+        <Inicio
+          key={inicio}
+          entrando={inicio === "voltando"}
+          aoEscolher={aoEscolherNoInicio}
+          aoEntrar={() => setInicio(null)}
+        />
+      )}
       {folha === "ajuda" && <ComoJogar fechar={fechar} altoContraste={altoContraste} />}
       {folha === "numeros" && <Estatisticas fechar={fechar} sessao={sessao} jogo={rota} agora={agora} />}
       {folha === "jogos" && (
