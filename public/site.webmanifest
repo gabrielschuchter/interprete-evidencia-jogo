@@ -1,6 +1,6 @@
 {
-  "name": "interprete.jogos",
-  "short_name": "interprete.jogos",
+  "name": "Interprete. Jogos",
+  "short_name": "Interprete. Jogos",
   "description": "Um termo por dia, seis tentativas e uma dica nova a cada palpite errado.",
   "lang": "pt-BR",
   "start_url": "/",
