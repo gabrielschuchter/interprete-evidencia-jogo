@@ -1,5 +1,5 @@
 // GERADO por scripts/montar-api.mjs (npm run api). Não editar à mão.
-// fontes: e36a13e9c088e0e7
+// fontes: 4b748f73063969cc
 // src/conteudo/banco.json
 var banco_default = {
   versao: "1.2.1",
@@ -18532,8 +18532,8 @@ var REGRAS_PADRAO = {
   // E20, D8b: fixos; vermelho como Gabriel pediu
   separadorPalavras: "  ",
   // E20
-  linkCompartilhar: "",
-  // D8: sem link enquanto o site não for divulgado
+  linkCompartilhar: "https://jogos.escolainterprete.com.br",
+  // D8: link no fim do resultado copiado (site aberto desde 17/12/2026)
   revelarLetraAntesDaUltima: false
   // D6c
 };
