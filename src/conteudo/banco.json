@@ -1,6 +1,6 @@
 {
- "versao": "1.2.1",
- "gerado_em": "2026-12-17",
+ "versao": "1.2.2",
+ "gerado_em": "2026-12-18",
  "observacao": "Gerado por scripts/consolidar.py a partir dos rascunhos. Ver README.md e revisoes.md.",
  "regras_de_jogo": {
   "tentativas_max": 6,
@@ -3259,10 +3259,10 @@
    "explicacao": {
     "resumo": "Fazer exames em pessoas que se sentem bem, sem sintomas, para achar mais cedo quem tem uma doença ou risco aumentado dela.",
     "texto": [
-     "Achar a doença cedo parece sempre bom, mas nem sempre é. Pense na mamografia feita por uma mulher sem queixa nenhuma: ela pode salvar uma vida, mas também pode gerar um susto, uma biópsia desnecessária e custo. Além disso, dois vieses enganam quem olha os números de fora. No viés de antecipação, o diagnóstico só chega mais cedo e a pessoa parece viver mais com a doença, sem viver mais de fato. No viés de duração, o exame pega mais os casos lentos, que já teriam evolução boa. Só ensaios randomizados escapam desses dois vieses [ref:pmid-11897304].",
-     "O custo mais traiçoeiro é o sobrediagnóstico: achar um câncer que nunca daria sintoma nem mataria. Pelos ensaios randomizados, isso foi estimado em cerca de 25% dos cânceres de mama achados por mamografia, 50% dos de pulmão achados por radiografia ou escarro e 60% dos de próstata achados pelo PSA [ref:pmid-20413742]."
+     "Achar a doença cedo parece sempre bom, mas nem sempre é. Pense na mamografia feita por uma mulher sem queixa nenhuma: ela pode salvar uma vida, mas também pode gerar um susto, uma biópsia desnecessária e custo. Além disso, dois vieses enganam quem olha os números de fora. No viés de antecipação, o diagnóstico só chega mais cedo e a pessoa parece viver mais com a doença, sem viver mais de fato. No viés de duração, o exame pega mais os casos lentos, que já teriam evolução boa. Só ensaios clínicos randomizados escapam desses dois vieses [ref:pmid-11897304].",
+     "O custo mais traiçoeiro é o sobrediagnóstico: achar um câncer que nunca daria sintoma nem mataria. Pelos ensaios clínicos randomizados, isso foi estimado em cerca de 25% dos cânceres de mama achados por mamografia, 50% dos de pulmão achados por radiografia ou escarro e 60% dos de próstata achados pelo PSA [ref:pmid-20413742]."
     ],
-    "na_pratica": "Antes de pedir um exame de rastreamento, pergunte: há ensaio randomizado mostrando que ele reduz mortes? E quantos dos casos achados seriam sobrediagnóstico?"
+    "na_pratica": "Antes de pedir um exame de rastreamento, pergunte: há ensaio clínico randomizado mostrando que ele reduz mortes? E quantos dos casos achados seriam sobrediagnóstico?"
    },
    "referencias": [
     "pmid-11897304",
@@ -3464,7 +3464,7 @@
     "resumo": "Valor do meio quando os dados são postos em ordem: metade fica abaixo e metade acima. Não se deixa puxar por valores extremos.",
     "texto": [
      "Pense em cinco pacientes internados por 2, 3, 3, 4 e 60 dias. A média dá 14 dias, número que não descreve ninguém do grupo. A mediana é o valor do meio da fila, 3 dias, e conta melhor a história. Por isso, quando os dados são muito desiguais, com poucos valores enormes puxando a média, a mediana descreve melhor o centro. Ao comparar medianas entre grupos, ainda é preciso ajustar para outras diferenças entre eles, e há métodos estatísticos próprios para isso [ref:pmid-19028825].",
-     "Um exemplo real de relato: numa revisão de ensaios clínicos publicados em grandes revistas, a mediana da proporção de participantes perdidos no seguimento foi 6%, com intervalo interquartil de 2% a 14% [ref:pmid-22611167]. Ou seja, metade dos ensaios perdeu menos de 6% dos participantes, e um quarto perdeu mais de 14%."
+     "Um exemplo real de relato: numa revisão de ensaios clínicos publicados em grandes revistas, a mediana da proporção de participantes perdidos no seguimento foi 6%, com intervalo interquartil de 2% a 14% [ref:pmid-22611167]. Ou seja, metade dos ensaios clínicos perdeu menos de 6% dos participantes, e um quarto perdeu mais de 14%."
     ],
     "na_pratica": "Tempo de internação, custo e carga viral costumam ter poucos valores muito altos. Se o artigo mostra só média e desvio-padrão para esse tipo de dado, procure a mediana antes de confiar no resumo."
    },
@@ -3659,7 +3659,7 @@
    "explicacao": {
     "resumo": "Documento com recomendações para a prática, feito a partir de revisão da evidência. Cada recomendação deveria dizer sua força e o grau de certeza que a sustenta.",
     "texto": [
-     "Uma boa diretriz diz o que fazer e o quanto confiar em cada recomendação. Pelo sistema GRADE, a certeza da evidência é alta, moderada, baixa ou muito baixa, e vale para o conjunto dos estudos sobre a pergunta, não para cada estudo. Ensaios randomizados começam como certeza alta e estudos observacionais como baixa. A certeza cai com risco de viés, imprecisão, resultados que discordam, evidência indireta e viés de publicação. A força da recomendação é uma decisão à parte, que depende de mais coisas além da evidência [ref:pmid-21208779].",
+     "Uma boa diretriz diz o que fazer e o quanto confiar em cada recomendação. Pelo sistema GRADE, a certeza da evidência é alta, moderada, baixa ou muito baixa, e vale para o conjunto dos estudos sobre a pergunta, não para cada estudo. Ensaios clínicos randomizados começam como certeza alta e estudos observacionais como baixa. A certeza cai com risco de viés, imprecisão, resultados que discordam, evidência indireta e viés de publicação. A força da recomendação é uma decisão à parte, que depende de mais coisas além da evidência [ref:pmid-21208779].",
      "Isso importa porque muita recomendação se apoia em pouca evidência. Nas diretrizes de cardiologia americanas vigentes em 2008, a mediana de recomendações com nível de evidência A, o mais alto, foi de 11%, e a de nível C, baseado sobretudo em opinião de especialistas, foi de 48% [ref:pmid-19244190]."
     ],
     "na_pratica": "Ao seguir uma diretriz, olhe a força e a certeza de cada recomendação, não só o nome da sociedade. Recomendação forte com certeza baixa pede ler a justificativa antes de aplicar."
@@ -3734,7 +3734,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece sobretudo em ensaios de intervenções educativas e de serviços de saúde."
+     "texto": "Aparece sobretudo em ensaios clínicos de intervenções educativas e de serviços de saúde."
     },
     {
      "ordem": 3,
@@ -3760,10 +3760,10 @@
    "explicacao": {
     "resumo": "Quando quem está no grupo controle recebe, no todo ou em parte, a intervenção do outro grupo. Os grupos ficam parecidos e a diferença entre eles encolhe.",
     "texto": [
-     "Imagine um ensaio que ensina alimentação saudável a metade dos alunos de uma escola. No recreio, quem teve a aula conta tudo para os colegas do grupo controle. No fim, os dois grupos comem parecido, e a aula parece não funcionar, mesmo que funcione. Isso é contaminação, e ela preocupa sobretudo em ensaios de intervenções educativas [ref:pmid-17935683].",
+     "Imagine um ensaio clínico que ensina alimentação saudável a metade dos alunos de uma escola. No recreio, quem teve a aula conta tudo para os colegas do grupo controle. No fim, os dois grupos comem parecido, e a aula parece não funcionar, mesmo que funcione. Isso é contaminação, e ela preocupa sobretudo em ensaios clínicos de intervenções educativas [ref:pmid-17935683].",
      "A saída clássica é sortear grupos inteiros, como escolas ou clínicas, em vez de pessoas. Uma revisão com simulações mostrou que essa troca nem sempre resolve: dependendo do quanto e de quando a contaminação acontece, o sorteio por grupos pode ter viés igual ou maior, e o sorteio por pessoa costuma ter mais poder estatístico. Quando dá para medir quem de fato recebeu a intervenção, uma análise chamada CACE gerou estimativas menos enviesadas [ref:pmid-17935683]."
     ],
-    "na_pratica": "Em ensaio de intervenção educativa ou de serviço, pergunte se os grupos conviviam e se o artigo mediu a contaminação. Efeito nulo com muita contaminação não prova que a intervenção falha."
+    "na_pratica": "Em ensaio clínico de intervenção educativa ou de serviço, pergunte se os grupos conviviam e se o artigo mediu a contaminação. Efeito nulo com muita contaminação não prova que a intervenção falha."
    },
    "referencias": [
     "pmid-17935683"
@@ -3787,7 +3787,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote; dicas 1 reescritas para abrir mais chutes do mesmo tamanho"
     ],
-    "selo": "dc5fa5138efd"
+    "selo": "a429ba1577a2"
    },
    "ordem_sugerida": 6,
    "ambiguidade": {
@@ -3863,9 +3863,9 @@
     "resumo": "Previsão do curso provável de uma doença em quem já a tem: o que tende a acontecer e com que risco.",
     "texto": [
      "Quando alguém recebe um diagnóstico, as primeiras perguntas costumam ser de prognóstico: vou melhorar? Em quanto tempo? Qual a chance de piorar? Responder bem a isso é prioridade da pesquisa clínica. O grupo PROGRESS organizou essa pesquisa em quatro temas ligados, e o primeiro é descrever o que acontece com os pacientes ao longo do tempo com os diagnósticos e tratamentos de hoje [ref:pmid-23386360].",
-     "Outro tema é achar fatores prognósticos, ou seja, características ligadas a uma evolução melhor ou pior, como o tamanho de um tumor. Eles ajudam a orientar o paciente, a desenhar ensaios e a criar novos tratamentos, e os autores defendem que essa pesquisa precisa de mais qualidade [ref:pmid-23393429]."
+     "Outro tema é achar fatores prognósticos, ou seja, características ligadas a uma evolução melhor ou pior, como o tamanho de um tumor. Eles ajudam a orientar o paciente, a desenhar ensaios clínicos e a criar novos tratamentos, e os autores defendem que essa pesquisa precisa de mais qualidade [ref:pmid-23393429]."
     ],
-    "na_pratica": "Saber que um marcador prevê pior evolução não mostra que mudar o marcador melhora o paciente. Para isso é preciso um ensaio de intervenção."
+    "na_pratica": "Saber que um marcador prevê pior evolução não mostra que mudar o marcador melhora o paciente. Para isso é preciso um ensaio clínico de intervenção."
    },
    "referencias": [
     "pmid-23386360",
@@ -4046,7 +4046,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Costuma ser medida em ensaios com pacientes escolhidos a dedo, em condições ideais e com acompanhamento rigoroso."
+     "texto": "Costuma ser medida em ensaios clínicos com pacientes escolhidos a dedo, em condições ideais e com acompanhamento rigoroso."
     },
     {
      "ordem": 4,
@@ -4056,7 +4056,7 @@
     {
      "ordem": 5,
      "tipo": "detalhe",
-     "texto": "É o efeito de uma intervenção observado em condições controladas, típico de ensaios explicativos."
+     "texto": "É o efeito de uma intervenção observado em condições controladas, típico de ensaios clínicos explicativos."
     },
     {
      "ordem": 6,
@@ -4067,10 +4067,10 @@
    "explicacao": {
     "resumo": "Efeito de uma intervenção medido em condições ideais: participantes escolhidos a dedo, aplicação caprichada e acompanhamento de perto.",
     "texto": [
-     "Eficácia responde à pergunta: isso funciona quando tudo dá certo? Pense num ensaio que testa um remédio para pressão só em adultos sem outras doenças, com lembrete diário para tomar e consulta todo mês. Se a pressão cai, o remédio tem eficácia. Esse desenho controla quase tudo para enxergar o efeito com clareza.",
-     "Os ensaios de eficácia e os de efetividade servem a propósitos diferentes e se distinguem no desenho, nos pacientes incluídos, no modo de aplicar a intervenção, na análise e no relato. Essa diferença costuma ser mal compreendida [ref:pmid-24384867]. Na rotina, com pacientes mais variados e menos acompanhamento, o efeito pode ser menor do que o visto no ensaio de eficácia."
+     "Eficácia responde à pergunta: isso funciona quando tudo dá certo? Pense num ensaio clínico que testa um remédio para pressão só em adultos sem outras doenças, com lembrete diário para tomar e consulta todo mês. Se a pressão cai, o remédio tem eficácia. Esse desenho controla quase tudo para enxergar o efeito com clareza.",
+     "Os ensaios clínicos de eficácia e os de efetividade servem a propósitos diferentes e se distinguem no desenho, nos pacientes incluídos, no modo de aplicar a intervenção, na análise e no relato. Essa diferença costuma ser mal compreendida [ref:pmid-24384867]. Na rotina, com pacientes mais variados e menos acompanhamento, o efeito pode ser menor do que o visto no ensaio clínico de eficácia."
     ],
-    "na_pratica": "Antes de levar um resultado ao consultório, compare os participantes do ensaio com o seu paciente e veja se a intervenção foi aplicada como seria na sua rotina."
+    "na_pratica": "Antes de levar um resultado ao consultório, compare os participantes do ensaio clínico com o seu paciente e veja se a intervenção foi aplicada como seria na sua rotina."
    },
    "referencias": [
     "pmid-24384867"
@@ -4085,7 +4085,7 @@
     "notas": [
      "ciclo13: desafio novo, escrito com a regra do tamanho; referência conferida no PubMed"
     ],
-    "selo": "46a71d292558"
+    "selo": "aa616d7d7836"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -4336,7 +4336,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece no prontuário de doença crônica e nos resultados de ensaios, em geral como porcentagem."
+     "texto": "Aparece no prontuário de doença crônica e nos resultados de ensaios clínicos, em geral como porcentagem."
     },
     {
      "ordem": 3,
@@ -4362,10 +4362,10 @@
    "explicacao": {
     "resumo": "Quanto a pessoa segue o tratamento combinado: dose, horário e duração. Na vida real, muita gente toma só parte do que foi prescrito.",
     "texto": [
-     "Quem toma remédio por conta própria costuma tomar só cerca de metade das doses prescritas. Melhorar isso é difícil. Uma revisão Cochrane reuniu 182 ensaios de estratégias para aumentar a adesão. Entre os 17 de menor risco de viés, só 5 melhoraram ao mesmo tempo a adesão e o desfecho clínico, e nem as melhores estratégias trouxeram ganhos grandes [ref:pmid-25412402].",
+     "Quem toma remédio por conta própria costuma tomar só cerca de metade das doses prescritas. Melhorar isso é difícil. Uma revisão Cochrane reuniu 182 ensaios clínicos de estratégias para aumentar a adesão. Entre os 17 de menor risco de viés, só 5 melhoraram ao mesmo tempo a adesão e o desfecho clínico, e nem as melhores estratégias trouxeram ganhos grandes [ref:pmid-25412402].",
      "A adesão também engana quem compara pacientes. Numa metanálise de 21 estudos com 46.847 pessoas, quem tomava o tratamento direitinho morreu menos (razão de chances 0,56). O curioso é que isso valeu até para quem tomava placebo direitinho. A explicação provável é o efeito do aderente saudável: quem segue o tratamento tende a cuidar melhor da saúde em geral [ref:pmid-16790458]."
     ],
-    "na_pratica": "Comparar quem tomou com quem não tomou o tratamento, num ensaio ou numa coorte, mistura o efeito do remédio com o perfil de quem toma. A análise por intenção de tratar evita essa armadilha."
+    "na_pratica": "Comparar quem tomou com quem não tomou o tratamento, num ensaio clínico ou numa coorte, mistura o efeito do remédio com o perfil de quem toma. A análise por intenção de tratar evita essa armadilha."
    },
    "referencias": [
     "pmid-25412402",
@@ -4387,7 +4387,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "01f89cbaaf6a"
+    "selo": "4acc156e67e5"
    },
    "ordem_sugerida": 12,
    "ambiguidade": {
@@ -4542,7 +4542,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Costuma ser medida em ensaios pragmáticos, com critérios de inclusão amplos e cuidado parecido com o do dia a dia."
+     "texto": "Costuma ser medida em ensaios clínicos pragmáticos, com critérios de inclusão amplos e cuidado parecido com o do dia a dia."
     },
     {
      "ordem": 4,
@@ -4563,10 +4563,10 @@
    "explicacao": {
     "resumo": "Efeito de uma intervenção no mundo real, com pacientes, profissionais e adesão como os da rotina.",
     "texto": [
-     "Efetividade responde à pergunta: isso funciona no dia a dia? Um remédio que baixou bem a pressão num ensaio com pacientes selecionados e consulta todo mês pode render menos num posto de saúde lotado, com pacientes que têm várias doenças e esquecem doses. Ensaios de efetividade testam a intervenção nessas condições reais.",
-     "Eles diferem dos ensaios de eficácia no desenho, nos pacientes incluídos, no modo de aplicar a intervenção, na análise e no relato, e essa distinção costuma ser mal compreendida [ref:pmid-24384867]. Quem a ignora espera na rotina o mesmo efeito visto no cenário ideal, e se frustra quando adesão parcial, outras doenças e equipes sobrecarregadas reduzem o benefício."
+     "Efetividade responde à pergunta: isso funciona no dia a dia? Um remédio que baixou bem a pressão num ensaio clínico com pacientes selecionados e consulta todo mês pode render menos num posto de saúde lotado, com pacientes que têm várias doenças e esquecem doses. Ensaios clínicos de efetividade testam a intervenção nessas condições reais.",
+     "Eles diferem dos ensaios clínicos de eficácia no desenho, nos pacientes incluídos, no modo de aplicar a intervenção, na análise e no relato, e essa distinção costuma ser mal compreendida [ref:pmid-24384867]. Quem a ignora espera na rotina o mesmo efeito visto no cenário ideal, e se frustra quando adesão parcial, outras doenças e equipes sobrecarregadas reduzem o benefício."
     ],
-    "na_pratica": "Para decidir se vale implantar uma intervenção no seu serviço, procure ensaios pragmáticos feitos em cenário parecido, não só o ensaio que a aprovou."
+    "na_pratica": "Para decidir se vale implantar uma intervenção no seu serviço, procure ensaios clínicos pragmáticos feitos em cenário parecido, não só o ensaio clínico que a aprovou."
    },
    "referencias": [
     "pmid-24384867"
@@ -4581,7 +4581,7 @@
     "notas": [
      "ciclo13: desafio novo, escrito com a regra do tamanho; referência conferida no PubMed"
     ],
-    "selo": "c02f0423946c"
+    "selo": "29db15c5ec54"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -4652,14 +4652,14 @@
     {
      "ordem": 6,
      "tipo": "quase_entrega",
-     "texto": "Pode recortar o ensaio por sexo, idade ou gravidade, mas só convence com teste de interação."
+     "texto": "Pode recortar o ensaio clínico por sexo, idade ou gravidade, mas só convence com teste de interação."
     }
    ],
    "explicacao": {
     "resumo": "Parte dos participantes de um estudo, definida por uma característica como sexo ou gravidade, analisada à parte para ver se o efeito muda.",
     "texto": [
-     "Um ensaio mostra que um remédio funciona. Aí os autores perguntam: e nas mulheres? E nos mais velhos? E nos diabéticos? Cada pergunta é uma análise de subgrupo. O problema é que, testando muitos subgrupos, algum vai dar positivo só por acaso, como quem joga a moeda muitas vezes até sair cara cinco vezes seguidas. Se a análise for mesmo necessária, o certo é usar um teste de interação, que compara os subgrupos entre si, em vez de olhar cada um separadamente [ref:pmid-15885299].",
-     "Numa revisão de 207 ensaios com análises de subgrupo, 64 alegaram efeito diferente num subgrupo. Só 41% dessas alegações tinham hipótese claramente definida antes, e só 9% tinham teste de interação significativo [ref:pmid-22422832]."
+     "Um ensaio clínico mostra que um remédio funciona. Aí os autores perguntam: e nas mulheres? E nos mais velhos? E nos diabéticos? Cada pergunta é uma análise de subgrupo. O problema é que, testando muitos subgrupos, algum vai dar positivo só por acaso, como quem joga a moeda muitas vezes até sair cara cinco vezes seguidas. Se a análise for mesmo necessária, o certo é usar um teste de interação, que compara os subgrupos entre si, em vez de olhar cada um separadamente [ref:pmid-15885299].",
+     "Numa revisão de 207 ensaios clínicos com análises de subgrupo, 64 alegaram efeito diferente num subgrupo. Só 41% dessas alegações tinham hipótese claramente definida antes, e só 9% tinham teste de interação significativo [ref:pmid-22422832]."
     ],
     "na_pratica": "Trate achado de subgrupo como hipótese. Pergunte se foi planejado antes, se houve teste de interação e se o efeito se repete em outros estudos."
    },
@@ -4686,7 +4686,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote; dicas 2 reescritas para abrir mais chutes do mesmo tamanho"
     ],
-    "selo": "7fc88a4c8407"
+    "selo": "f0bac18cb5f9"
    },
    "ordem_sugerida": 15,
    "ambiguidade": {
@@ -4863,7 +4863,7 @@
     "resumo": "Erro sistemático que empurra o resultado de um estudo sempre para o mesmo lado, longe da verdade. Diferente do acaso, não some quando a amostra cresce.",
     "texto": [
      "Pense numa balança que marca sempre 2 kg a mais. Pesar mil pessoas não corrige o erro: só deixa você mais confiante num número errado. Isso é viés. Em estudos observacionais, três tipos aparecem em algum grau: o de seleção, quando os grupos comparados não são parecidos; o de informação, quando a exposição ou o desfecho são medidos errado; e o confundimento, quando um terceiro fator explica a associação. Os autores sugerem pensar no acaso só por último, porque vieses produzem resultados muito significativos e falsos [ref:pmid-11812579].",
-     "Ensaios clínicos também sofrem. Numa análise de 1.973 ensaios, a falta de duplo-cego se associou a efeitos exagerados em 13%, em média, sobretudo quando o desfecho era subjetivo, como dor. Com morte e outros desfechos objetivos, quase não houve sinal de viés [ref:pmid-22945832]."
+     "Ensaios clínicos também sofrem. Numa análise de 1.973 ensaios clínicos, a falta de duplo-cego se associou a efeitos exagerados em 13%, em média, sobretudo quando o desfecho era subjetivo, como dor. Com morte e outros desfechos objetivos, quase não houve sinal de viés [ref:pmid-22945832]."
     ],
     "na_pratica": "Antes de discutir o valor de p, pergunte se o resultado pode ser explicado por seleção, medida ou confundimento. Um p pequeno não protege contra viés."
    },
@@ -5050,7 +5050,7 @@
     {
      "ordem": 5,
      "tipo": "detalhe",
-     "texto": "Serve de base para planejar, conduzir, relatar e avaliar um ensaio, e as versões costumam ser numeradas e datadas."
+     "texto": "Serve de base para planejar, conduzir, relatar e avaliar um ensaio clínico, e as versões costumam ser numeradas e datadas."
     },
     {
      "ordem": 6,
@@ -5064,7 +5064,7 @@
      "O protocolo funciona como a receita escrita antes de cozinhar: quem vai participar, o que cada grupo recebe, qual o desfecho principal e como os dados serão analisados. Como foi registrado antes, ele permite checar depois se os autores fizeram o que prometeram ou mudaram o plano ao ver os resultados. Por isso o protocolo é a base para planejar, conduzir, relatar e avaliar um ensaio clínico [ref:pmid-23295957].",
      "Como os protocolos variavam muito em qualidade, a declaração SPIRIT 2013 propôs uma lista de 33 itens que todo protocolo de ensaio clínico deveria conter. Ela diz o que descrever, sem ditar como desenhar o estudo, e busca dar mais transparência para pesquisadores, participantes, comitês de ética, revistas e reguladores [ref:pmid-23295957]."
     ],
-    "na_pratica": "Ao ler um ensaio, procure o protocolo ou o registro e compare os desfechos planejados com os relatados. Mudança sem explicação é sinal de alerta."
+    "na_pratica": "Ao ler um ensaio clínico, procure o protocolo ou o registro e compare os desfechos planejados com os relatados. Mudança sem explicação é sinal de alerta."
    },
    "referencias": [
     "pmid-23295957"
@@ -5079,7 +5079,7 @@
     "notas": [
      "ciclo13: desafio novo, escrito com a regra do tamanho; referência conferida no PubMed"
     ],
-    "selo": "af31434b287f"
+    "selo": "a5161ff0999f"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -5128,7 +5128,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Quem avalia a qualidade de um ensaio confere se isso foi feito e com quem."
+     "texto": "Quem avalia a qualidade de um ensaio clínico confere se isso foi feito e com quem."
     },
     {
      "ordem": 3,
@@ -5155,9 +5155,9 @@
     "resumo": "Manter participantes, equipe ou avaliadores sem saber quem recebeu qual tratamento, para que isso não mude o cuidado nem a forma de medir os resultados.",
     "texto": [
      "Se o fisioterapeuta sabe que o paciente recebeu o tratamento novo, pode, sem querer, achar que ele melhorou mais. O cegamento esconde essa informação de quem não deve saber: participantes, profissionais ou quem mede o desfecho. Ele reduz a avaliação diferente entre os grupos e também evita cuidados extras para um lado só. Rótulos como duplo-cego são usados de jeitos diferentes, por isso o artigo deveria dizer quem foi cegado e como. Com desfecho objetivo, como morte, sobra pouco espaço para viés [ref:pmid-11879884].",
-     "O custo de não cegar aparece nos números. Numa revisão de 21 ensaios que mediram o mesmo desfecho com avaliadores cegos e não cegos, os não cegos exageraram o efeito em 36%, em média. Bastou classificar diferente cerca de 3% dos pacientes [ref:pmid-22371859]."
+     "O custo de não cegar aparece nos números. Numa revisão de 21 ensaios clínicos que mediram o mesmo desfecho com avaliadores cegos e não cegos, os não cegos exageraram o efeito em 36%, em média. Bastou classificar diferente cerca de 3% dos pacientes [ref:pmid-22371859]."
     ],
-    "na_pratica": "Ao ler um ensaio, procure quem estava cego; o rótulo duplo-cego sozinho diz pouco. Desfecho subjetivo, como dor ou função, medido por quem sabia o grupo pede desconfiança do tamanho do efeito."
+    "na_pratica": "Ao ler um ensaio clínico, procure quem estava cego; o rótulo duplo-cego sozinho diz pouco. Desfecho subjetivo, como dor ou função, medido por quem sabia o grupo pede desconfiança do tamanho do efeito."
    },
    "referencias": [
     "pmid-11879884",
@@ -5182,7 +5182,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "620b5eb064d3"
+    "selo": "bfb6db99c3b3"
    },
    "ordem_sugerida": 20,
    "ambiguidade": {
@@ -5437,7 +5437,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Ensaios de rastreamento de câncer relatam esse número pela doença rastreada e também no total."
+     "texto": "Ensaios clínicos de rastreamento de câncer relatam esse número pela doença rastreada e também no total."
     },
     {
      "ordem": 4,
@@ -5458,10 +5458,10 @@
    "explicacao": {
     "resumo": "Frequência de mortes numa população num período. Pode contar todas as causas ou uma causa específica, e o denominador é toda a população, doente ou não.",
     "texto": [
-     "Um ensaio de rastreamento de câncer de mama costuma medir quantas mulheres morreram de câncer de mama em cada grupo. Parece a medida certa, mas ela depende de acertar a causa de cada morte, e isso nem sempre é fácil. Já a mortalidade por todas as causas só exige saber quem morreu e quando [ref:pmid-11830606].",
-     "Black e colaboradores compararam as duas medidas em 12 ensaios de rastreamento, com mamografia, sangue oculto nas fezes e radiografia de tórax. Em 5 deles, as duas apontaram para lados opostos: em 4 desses, morreu-se menos da doença rastreada, mas o total de mortes ficou igual ou maior. Ao todo, 7 dos 12 ensaios mostraram essa incoerência. Como a mortalidade geral não depende de classificar a causa, os autores recomendam sempre olhar para ela [ref:pmid-11830606]."
+     "Um ensaio clínico de rastreamento de câncer de mama costuma medir quantas mulheres morreram de câncer de mama em cada grupo. Parece a medida certa, mas ela depende de acertar a causa de cada morte, e isso nem sempre é fácil. Já a mortalidade por todas as causas só exige saber quem morreu e quando [ref:pmid-11830606].",
+     "Black e colaboradores compararam as duas medidas em 12 ensaios clínicos de rastreamento, com mamografia, sangue oculto nas fezes e radiografia de tórax. Em 5 deles, as duas apontaram para lados opostos: em 4 desses, morreu-se menos da doença rastreada, mas o total de mortes ficou igual ou maior. Ao todo, 7 dos 12 ensaios clínicos mostraram essa incoerência. Como a mortalidade geral não depende de classificar a causa, os autores recomendam sempre olhar para ela [ref:pmid-11830606]."
     ],
-    "na_pratica": "Quando um ensaio comemora queda da mortalidade por uma causa, procure a mortalidade geral. Se ela não se mexe, desconfie: a causa da morte pode ter sido classificada de forma enviesada."
+    "na_pratica": "Quando um ensaio clínico comemora queda da mortalidade por uma causa, procure a mortalidade geral. Se ela não se mexe, desconfie: a causa da morte pode ter sido classificada de forma enviesada."
    },
    "referencias": [
     "pmid-11830606"
@@ -5484,7 +5484,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "c0f4a3a1cec1"
+    "selo": "6a80a6c4691e"
    },
    "ordem_sugerida": 23,
    "ambiguidade": {
@@ -5747,10 +5747,10 @@
     }
    ],
    "explicacao": {
-    "resumo": "Tratamento sem ação própria, com aparência de tratamento, usado como comparação em ensaios para separar o efeito do remédio do efeito de ser tratado.",
+    "resumo": "Tratamento sem ação própria, com aparência de tratamento, usado como comparação em ensaios clínicos para separar o efeito do remédio do efeito de ser tratado.",
     "texto": [
-     "Num ensaio de um analgésico, um grupo recebe o comprimido verdadeiro e outro, um comprimido igual, sem princípio ativo. Se os dois grupos melhoram, a diferença entre eles é o efeito do remédio. Mas quanto do que se vê no grupo placebo é efeito placebo de verdade? Para saber, é preciso comparar placebo com nenhum tratamento.",
-     "Uma revisão Cochrane fez isso em 234 ensaios, de 60 condições. Nos desfechos do tipo sim ou não, o placebo reduziu o risco em só 7% (risco relativo 0,93). Os efeitos foram maiores em desfechos relatados pelo próprio paciente, sobretudo dor e náusea, em ensaios pequenos e com placebos físicos, como acupuntura simulada. Os autores não viram efeito clínico importante em geral e lembram que é difícil separar esse efeito do relato enviesado do paciente [ref:pmid-20091554]."
+     "Num ensaio clínico de um analgésico, um grupo recebe o comprimido verdadeiro e outro, um comprimido igual, sem princípio ativo. Se os dois grupos melhoram, a diferença entre eles é o efeito do remédio. Mas quanto do que se vê no grupo placebo é efeito placebo de verdade? Para saber, é preciso comparar placebo com nenhum tratamento.",
+     "Uma revisão Cochrane fez isso em 234 ensaios clínicos, de 60 condições. Nos desfechos do tipo sim ou não, o placebo reduziu o risco em só 7% (risco relativo 0,93). Os efeitos foram maiores em desfechos relatados pelo próprio paciente, sobretudo dor e náusea, em ensaios clínicos pequenos e com placebos físicos, como acupuntura simulada. Os autores não viram efeito clínico importante em geral e lembram que é difícil separar esse efeito do relato enviesado do paciente [ref:pmid-20091554]."
     ],
     "na_pratica": "Parte da melhora no grupo placebo é evolução natural da doença e viés de relato. Só a comparação com um grupo sem tratamento mostra o efeito placebo de fato."
    },
@@ -5953,7 +5953,7 @@
     "resumo": "Chance de um estudo detectar um efeito de certo tamanho, se ele existir. Cresce com o tamanho da amostra.",
     "texto": [
      "Procurar um efeito com um estudo pequeno é como procurar uma chave no escuro com uma lanterna fraca: se você não acha, não quer dizer que a chave não está lá. Estudo com pouco poder perde efeitos verdadeiros. E há um problema menos lembrado: quando ele acha algo significativo, a chance de ser verdade é menor, e o efeito tende a vir exagerado. Na neurociência, o poder médio dos estudos foi descrito como muito baixo, com efeitos superestimados e achados que não se repetem [ref:pmid-23571845].",
-     "O cálculo do tamanho da amostra depende de qual efeito se quer detectar, uma escolha clínica subjetiva que muda muito a conta. Mesmo ensaios pequenos têm valor se forem bem feitos, bem relatados e sempre publicados, porque um resultado imprevisto mas sem viés vale mais que nenhum resultado [ref:pmid-15823387]."
+     "O cálculo do tamanho da amostra depende de qual efeito se quer detectar, uma escolha clínica subjetiva que muda muito a conta. Mesmo ensaios clínicos pequenos têm valor se forem bem feitos, bem relatados e sempre publicados, porque um resultado imprevisto mas sem viés vale mais que nenhum resultado [ref:pmid-15823387]."
     ],
     "na_pratica": "Resultado negativo de estudo pequeno não prova ausência de efeito. Olhe o intervalo de confiança: se ele inclui benefício relevante, o estudo só não teve tamanho para responder."
    },
@@ -6033,7 +6033,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Um exemplo reuniu ensaios de intervenções de gratidão e separou os resultados pelo tipo de grupo de comparação."
+     "texto": "Um exemplo reuniu ensaios clínicos de intervenções de gratidão e separou os resultados pelo tipo de grupo de comparação."
     },
     {
      "ordem": 4,
@@ -6073,7 +6073,7 @@
     "notas": [
      "ciclo13: desafio novo, escrito com a regra do tamanho; referência conferida no PubMed"
     ],
-    "selo": "fab7e5650262"
+    "selo": "9788daadadf7"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -6116,12 +6116,12 @@
     {
      "ordem": 1,
      "tipo": "categoria",
-     "texto": "É um termo usado ao interpretar o que acontece com os participantes de um ensaio."
+     "texto": "É um termo usado ao interpretar o que acontece com os participantes de um ensaio clínico."
     },
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece na discussão de eventos adversos e de abandonos durante o ensaio."
+     "texto": "Aparece na discussão de eventos adversos e de abandonos durante o ensaio clínico."
     },
     {
      "ordem": 3,
@@ -6148,7 +6148,7 @@
     "resumo": "Efeito ruim ou piora que vem da expectativa negativa do paciente, e não da ação do tratamento. É o lado avesso do efeito placebo.",
     "texto": [
      "Uma pessoa lê na bula que o remédio pode dar dor de cabeça e, dias depois, sente dor de cabeça. Às vezes foi o remédio; às vezes foi a expectativa. Esse segundo caso é o nocebo. Ele aparece com clareza nos ensaios clínicos, porque quem recebe placebo, um comprimido sem princípio ativo, também relata efeitos adversos.",
-     "Uma síntese de 20 revisões sistemáticas, com 1.271 ensaios e mais de 250 mil pessoas no grupo placebo, achou que cerca de metade delas (49%) relatou algum evento adverso, e 5% abandonaram o estudo por isso. Nos ensaios que também tinham um grupo sem tratamento nenhum, os eventos foram mais frequentes no placebo (6,5%) do que nesse grupo (4,3%). Para os autores, isso mostra que esses eventos não vêm só da evolução natural da doença [ref:pmid-30526685]."
+     "Uma síntese de 20 revisões sistemáticas, com 1.271 ensaios clínicos e mais de 250 mil pessoas no grupo placebo, achou que cerca de metade delas (49%) relatou algum evento adverso, e 5% abandonaram o estudo por isso. Nos ensaios clínicos que também tinham um grupo sem tratamento nenhum, os eventos foram mais frequentes no placebo (6,5%) do que nesse grupo (4,3%). Para os autores, isso mostra que esses eventos não vêm só da evolução natural da doença [ref:pmid-30526685]."
     ],
     "na_pratica": "Ao comparar efeitos adversos, olhe a taxa no grupo placebo. Se ela é alta, boa parte do que aparece no grupo tratado pode vir de expectativa, e não do remédio."
    },
@@ -6173,7 +6173,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "755902a16245"
+    "selo": "4f4de4ad5b67"
    },
    "ordem_sugerida": 30,
    "ambiguidade": {
@@ -6232,7 +6232,7 @@
     {
      "ordem": 4,
      "tipo": "contraste",
-     "texto": "Num ensaio, o equivalente é a intervenção. Aqui ninguém sorteia, e cada pessoa chega com a sua."
+     "texto": "Num ensaio clínico, o equivalente é a intervenção. Aqui ninguém sorteia, e cada pessoa chega com a sua."
     },
     {
      "ordem": 5,
@@ -6246,7 +6246,7 @@
     }
    ],
    "explicacao": {
-    "resumo": "Aquilo cujo efeito se quer medir num estudo observacional: um hábito, uma característica ou um agente. Faz o papel que a intervenção tem num ensaio, sem sorteio.",
+    "resumo": "Aquilo cujo efeito se quer medir num estudo observacional: um hábito, uma característica ou um agente. Faz o papel que a intervenção tem num ensaio clínico, sem sorteio.",
     "texto": [
      "Num estudo que acompanha fumantes e não fumantes por 20 anos para ver quem tem câncer de pulmão, fumar é a exposição e o câncer é o desfecho. Num estudo assim, chamado coorte, os grupos são seguidos da exposição até o desfecho. Exposição e desfecho precisam de definição clara e medida o mais objetiva possível. O ideal seria que os não expostos fossem iguais aos expostos em tudo, menos na exposição. Como isso quase nunca acontece, outros fatores que confundem precisam ser medidos e controlados [ref:pmid-11830217].",
      "Medir mal a exposição gera viés de informação. Se os grupos são medidos de jeitos diferentes, o resultado distorce. Se o erro é igual nos dois grupos, a tendência é apagar diferenças reais [ref:pmid-11812579]."
@@ -6274,7 +6274,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "f8ec40ca1327"
+    "selo": "a654a0003bc6"
    },
    "ordem_sugerida": 31,
    "ambiguidade": {
@@ -6321,7 +6321,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece no registro do ensaio e na introdução, e precisa estar definido antes da coleta."
+     "texto": "Aparece no registro do ensaio clínico e na introdução, e precisa estar definido antes da coleta."
     },
     {
      "ordem": 3,
@@ -6348,7 +6348,7 @@
     "resumo": "O que um estudo mede para saber se a intervenção funcionou, como morte, internação, dor ou um exame de laboratório.",
     "texto": [
      "Um remédio para diabetes baixa a glicose no exame. Ótimo, mas o paciente quer saber outra coisa: vou ter menos infarto, menos cegueira, vou viver mais? A glicose é um desfecho substituto, uma medida intermediária usada no lugar do que importa de fato. Infarto e morte são desfechos que importam ao paciente. Os substitutos são tentadores porque mudam rápido e exigem estudos menores.",
-     "O problema é que eles tendem a prometer mais. Num estudo com 185 ensaios publicados em seis grandes revistas, os que usaram desfecho substituto mostraram efeitos maiores (razão de chances 0,51) do que os que mediram desfechos importantes para o paciente (0,76). Essa diferença não foi explicada por risco de viés nem por outras características dos ensaios [ref:pmid-23360719]."
+     "O problema é que eles tendem a prometer mais. Num estudo com 185 ensaios clínicos publicados em seis grandes revistas, os que usaram desfecho substituto mostraram efeitos maiores (razão de chances 0,51) do que os que mediram desfechos importantes para o paciente (0,76). Essa diferença não foi explicada por risco de viés nem por outras características dos ensaios clínicos [ref:pmid-23360719]."
     ],
     "na_pratica": "Veja primeiro qual foi o desfecho principal e se ele importa ao paciente. Efeito grande em exame de laboratório pode não se repetir em morte, internação ou qualidade de vida."
    },
@@ -6373,7 +6373,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "fdd5ac9f4b7d"
+    "selo": "bce06dd64ac4"
    },
    "ordem_sugerida": 32,
    "ambiguidade": {
@@ -6420,7 +6420,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece nos métodos de coortes e ensaios, logo depois de como os participantes foram escolhidos."
+     "texto": "Aparece nos métodos de coortes e ensaios clínicos, logo depois de como os participantes foram escolhidos."
     },
     {
      "ordem": 3,
@@ -6446,8 +6446,8 @@
    "explicacao": {
     "resumo": "Período em que os participantes são acompanhados depois de entrar no estudo, até a medida dos desfechos. Perder gente nessa fase ameaça o resultado.",
     "texto": [
-     "Um ensaio sorteia 1.000 pessoas, mas no fim só consegue saber o que aconteceu com 900. E as outras 100? Se quem sumiu foi justamente quem piorou, o resultado engana. Numa revisão de 235 ensaios de cinco grandes revistas, 13% nem informaram se houve perdas. Entre os que informaram, a mediana de perdidos foi de 6% [ref:pmid-22611167].",
-     "Os autores testaram o que aconteceria com diferentes suposições sobre os perdidos. No pior cenário, 58% dos ensaios deixariam de ter resultado significativo; com suposições plausíveis, de 0% a 33% [ref:pmid-22611167]. Em estudos de coorte vale o mesmo: perdas diferentes entre os grupos introduzem viés [ref:pmid-11830217]."
+     "Um ensaio clínico sorteia 1.000 pessoas, mas no fim só consegue saber o que aconteceu com 900. E as outras 100? Se quem sumiu foi justamente quem piorou, o resultado engana. Numa revisão de 235 ensaios clínicos de cinco grandes revistas, 13% nem informaram se houve perdas. Entre os que informaram, a mediana de perdidos foi de 6% [ref:pmid-22611167].",
+     "Os autores testaram o que aconteceria com diferentes suposições sobre os perdidos. No pior cenário, 58% dos ensaios clínicos deixariam de ter resultado significativo; com suposições plausíveis, de 0% a 33% [ref:pmid-22611167]. Em estudos de coorte vale o mesmo: perdas diferentes entre os grupos introduzem viés [ref:pmid-11830217]."
     ],
     "na_pratica": "Compare o número de perdidos com o número de eventos. Se as perdas superam a diferença de eventos entre os grupos, o resultado pode virar com suposições razoáveis."
    },
@@ -6474,7 +6474,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "2b73e3eb1b83"
+    "selo": "730d49269203"
    },
    "ordem_sugerida": 33,
    "ambiguidade": {
@@ -6931,7 +6931,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Um ensaio com 20 desfechos secundários relata só os dois com p abaixo de 0,05."
+     "texto": "Um ensaio clínico com 20 desfechos secundários relata só os dois com p abaixo de 0,05."
     },
     {
      "ordem": 4,
@@ -6952,8 +6952,8 @@
    "explicacao": {
     "resumo": "Aumento da chance de um resultado falso-positivo quando se fazem muitas comparações no mesmo estudo: vários desfechos, grupos, subgrupos ou análises parciais.",
     "texto": [
-     "Com o limite de p em 0,05, cada comparação tem cerca de 1 chance em 20 de dar positivo por puro acaso. Faça 20 comparações e é quase certo que alguma vai dar positiva sem efeito real. Um só ensaio pode gerar milhares de comparações possíveis entre desfechos e grupos. Publicar só as que deram certo é anticientífico se for sem querer e fraude se for de propósito; por isso todas as análises feitas devem ser relatadas. Ajustes estatísticos fazem sentido quando a decisão depende de um desfecho principal ser significativo [ref:pmid-15866314].",
-     "Olhar os dados várias vezes durante o ensaio também multiplica o risco e exige regras de parada definidas antes. Ensaios interrompidos cedo por benefício tendem a exagerar o efeito [ref:pmid-15885299]."
+     "Com o limite de p em 0,05, cada comparação tem cerca de 1 chance em 20 de dar positivo por puro acaso. Faça 20 comparações e é quase certo que alguma vai dar positiva sem efeito real. Um só ensaio clínico pode gerar milhares de comparações possíveis entre desfechos e grupos. Publicar só as que deram certo é anticientífico se for sem querer e fraude se for de propósito; por isso todas as análises feitas devem ser relatadas. Ajustes estatísticos fazem sentido quando a decisão depende de um desfecho principal ser significativo [ref:pmid-15866314].",
+     "Olhar os dados várias vezes durante o ensaio clínico também multiplica o risco e exige regras de parada definidas antes. Ensaios clínicos interrompidos cedo por benefício tendem a exagerar o efeito [ref:pmid-15885299]."
     ],
     "na_pratica": "Compare o registro do protocolo com o artigo. Desfecho principal trocado, muitos desfechos secundários e só os positivos no resumo são sinal de multiplicidade mal tratada."
    },
@@ -6979,7 +6979,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "18d6e1ac82b9"
+    "selo": "1c9acc6a88e7"
    },
    "ordem_sugerida": 38,
    "ambiguidade": {
@@ -7034,7 +7034,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "O resultado de um ensaio feito em centro de referência, sem pacientes com comorbidades, é levado ao ambulatório do SUS."
+     "texto": "O resultado de um ensaio clínico feito em centro de referência, sem pacientes com comorbidades, é levado ao ambulatório do SUS."
     },
     {
      "ordem": 4,
@@ -7055,10 +7055,10 @@
    "explicacao": {
     "resumo": "Julgamento de se o resultado de um estudo vale para os seus pacientes, no seu cenário de atendimento.",
     "texto": [
-     "Um ensaio mostrou que um remédio funciona em adultos de 40 a 65 anos, sem doença renal, atendidos em hospitais universitários. Seu paciente tem 82 anos, insuficiência renal e é atendido numa unidade básica. O resultado vale para ele? Essa é a pergunta da aplicabilidade. Ela depende da validade externa: o quanto os resultados podem ser aplicados a um grupo de pacientes na prática de rotina [ref:pmid-15639683].",
-     "Médicos desconfiam da validade externa de muitos ensaios, sobretudo alguns da indústria farmacêutica, e essa desconfiança já levou a deixar de usar tratamentos eficazes. Mesmo assim, pesquisadores, revistas e reguladores dão pouca atenção ao tema, e os artigos costumam relatar mal as informações necessárias. O autor propõe uma lista de checagem para o clínico [ref:pmid-15639683]."
+     "Um ensaio clínico mostrou que um remédio funciona em adultos de 40 a 65 anos, sem doença renal, atendidos em hospitais universitários. Seu paciente tem 82 anos, insuficiência renal e é atendido numa unidade básica. O resultado vale para ele? Essa é a pergunta da aplicabilidade. Ela depende da validade externa: o quanto os resultados podem ser aplicados a um grupo de pacientes na prática de rotina [ref:pmid-15639683].",
+     "Médicos desconfiam da validade externa de muitos ensaios clínicos, sobretudo alguns da indústria farmacêutica, e essa desconfiança já levou a deixar de usar tratamentos eficazes. Mesmo assim, pesquisadores, revistas e reguladores dão pouca atenção ao tema, e os artigos costumam relatar mal as informações necessárias. O autor propõe uma lista de checagem para o clínico [ref:pmid-15639683]."
     ],
-    "na_pratica": "Compare seu paciente com os critérios de inclusão e o cenário do ensaio. Ele não precisa ser idêntico; pergunte se há razão forte para o efeito ser diferente nele."
+    "na_pratica": "Compare seu paciente com os critérios de inclusão e o cenário do ensaio clínico. Ele não precisa ser idêntico; pergunte se há razão forte para o efeito ser diferente nele."
    },
    "referencias": [
     "pmid-15639683"
@@ -7081,7 +7081,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "ffb32d3cc0e4"
+    "selo": "de407c366308"
    },
    "ordem_sugerida": 39,
    "ambiguidade": {
@@ -7129,12 +7129,12 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece nos métodos de ensaios e de estudos observacionais, no plano de análise."
+     "texto": "Aparece nos métodos de ensaios clínicos e de estudos observacionais, no plano de análise."
     },
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Ajuda mais em ensaios pequenos, com menos de 400 pacientes, e com poucos fatores."
+     "texto": "Ajuda mais em ensaios clínicos pequenos, com menos de 400 pacientes, e com poucos fatores."
     },
     {
      "ordem": 4,
@@ -7155,10 +7155,10 @@
    "explicacao": {
     "resumo": "Dividir os participantes em subgrupos parecidos por fatores que pesam no prognóstico, antes do sorteio ou na análise, para equilibrar esses fatores entre os grupos.",
     "texto": [
-     "Num ensaio pequeno de um remédio para AVC, o sorteio pode, por azar, colocar mais pacientes graves num dos grupos. Para evitar isso, separam-se os pacientes por gravidade e sorteia-se dentro de cada faixa. Isso é randomização estratificada: ela evita desequilíbrio em fatores conhecidos que afetam o prognóstico ou a resposta ao tratamento [ref:pmid-9973070].",
-     "O ganho aparece sobretudo em ensaios pequenos, com menos de 400 pacientes, e só quando o fator tem grande peso no prognóstico. Nesses casos, pode evitar falsos positivos e aumentar o poder. Os especialistas recomendam usar poucos estratos. E, uma vez que se estratifica, os fatores escolhidos precisam entrar também na análise [ref:pmid-9973070]."
+     "Num ensaio clínico pequeno de um remédio para AVC, o sorteio pode, por azar, colocar mais pacientes graves num dos grupos. Para evitar isso, separam-se os pacientes por gravidade e sorteia-se dentro de cada faixa. Isso é randomização estratificada: ela evita desequilíbrio em fatores conhecidos que afetam o prognóstico ou a resposta ao tratamento [ref:pmid-9973070].",
+     "O ganho aparece sobretudo em ensaios clínicos pequenos, com menos de 400 pacientes, e só quando o fator tem grande peso no prognóstico. Nesses casos, pode evitar falsos positivos e aumentar o poder. Os especialistas recomendam usar poucos estratos. E, uma vez que se estratifica, os fatores escolhidos precisam entrar também na análise [ref:pmid-9973070]."
     ],
-    "na_pratica": "Em ensaio pequeno, veja se o sorteio foi estratificado pelos fatores prognósticos fortes e se a análise levou esses fatores em conta. Estratificar no desenho e ignorar na análise desperdiça o ganho."
+    "na_pratica": "Em ensaio clínico pequeno, veja se o sorteio foi estratificado pelos fatores prognósticos fortes e se a análise levou esses fatores em conta. Estratificar no desenho e ignorar na análise desperdiça o ganho."
    },
    "referencias": [
     "pmid-9973070"
@@ -7184,7 +7184,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "489dc44a292b"
+    "selo": "57857f070142"
    },
    "ordem_sugerida": 40,
    "ambiguidade": {
@@ -7359,7 +7359,7 @@
     "resumo": "Açúcar do leite, formado por glicose e galactose. Quando falta a enzima que o quebra no intestino, ele fermenta no cólon e pode causar gases, inchaço e diarreia.",
     "texto": [
      "Para ser absorvida, a lactose precisa ser cortada em duas partes pela lactase, uma enzima do intestino. Muita gente produz menos lactase na vida adulta. A lactose que sobra chega ao cólon, as bactérias a fermentam e aparecem gases, inchaço e diarreia. Mas pouca lactase não quer dizer que a pessoa precise cortar todo laticínio.",
-     "Uma revisão de 36 ensaios randomizados mostrou, com evidência de qualidade moderada, que a maioria dos adultos com intolerância ou má absorção tolera 12 a 15 g de lactose, mais ou menos um copo de leite. Não houve evidência suficiente de que leite quase sem lactose reduza os sintomas em comparação com mais de 12 g, nem de que probióticos ou adaptação gradual ajudem. A maioria dos estudos avaliou pessoas com má absorção, e não com sintomas, o que limita a conclusão [ref:pmid-20404262]."
+     "Uma revisão de 36 ensaios clínicos randomizados mostrou, com evidência de qualidade moderada, que a maioria dos adultos com intolerância ou má absorção tolera 12 a 15 g de lactose, mais ou menos um copo de leite. Não houve evidência suficiente de que leite quase sem lactose reduza os sintomas em comparação com mais de 12 g, nem de que probióticos ou adaptação gradual ajudem. A maioria dos estudos avaliou pessoas com má absorção, e não com sintomas, o que limita a conclusão [ref:pmid-20404262]."
     ],
     "na_pratica": "Antes de cortar todo laticínio, teste porções menores. A maioria tolera um copo de leite por vez, e a evidência a favor de produtos sem lactose e probióticos para os sintomas ainda é fraca."
    },
@@ -7459,7 +7459,7 @@
      "No intestino vivem trilhões de microrganismos. Eles se alimentam do que comemos, sobretudo do que não digerimos, e produzem substâncias que o corpo absorve. A dieta de longo prazo molda essa comunidade, mas um estudo mostrou que ela também muda em poucos dias. Voluntários comeram por um curto período só produtos animais ou só vegetais, e a microbiota mudou de forma clara e parecida em todos [ref:pmid-24336217].",
      "Com a dieta animal, cresceram bactérias que toleram bile, como Bilophila, e caíram as que digerem fibras vegetais. Os autores sugerem uma ligação entre gordura da dieta, ácidos biliares e bactérias capazes de desencadear inflamação intestinal, mas isso é hipótese: o estudo não mediu doença [ref:pmid-24336217]."
     ],
-    "na_pratica": "Mudar a dieta muda a microbiota em dias, e isso é mensurável. Antes de prometer efeito na saúde, peça o ensaio que mediu doença ou sintoma."
+    "na_pratica": "Mudar a dieta muda a microbiota em dias, e isso é mensurável. Antes de prometer efeito na saúde, peça o ensaio clínico que mediu doença ou sintoma."
    },
    "referencias": [
     "pmid-24336217"
@@ -7558,7 +7558,7 @@
     "resumo": "Parte dos alimentos vegetais que não é digerida no intestino delgado. Comer mais fibra se associa a menor risco de várias doenças crônicas.",
     "texto": [
      "Grãos integrais, feijão, frutas e verduras têm partes que o intestino delgado não consegue digerir. Essa fibra segue até o cólon, dá volume às fezes e serve de alimento às bactérias. Uma série de revisões sistemáticas de 2019 juntou 185 estudos prospectivos e 58 ensaios clínicos para medir o quanto ela importa [ref:pmid-30638909].",
-     "Comparando quem comia mais fibra com quem comia menos, os estudos observacionais mostraram 15% a 30% menos mortes, doença coronariana, AVC, diabetes tipo 2 e câncer colorretal. Nos ensaios, mais fibra reduziu peso, pressão e colesterol. O maior benefício apareceu com 25 a 29 g por dia. A certeza foi moderada para a fibra e baixa para o índice glicêmico [ref:pmid-30638909]."
+     "Comparando quem comia mais fibra com quem comia menos, os estudos observacionais mostraram 15% a 30% menos mortes, doença coronariana, AVC, diabetes tipo 2 e câncer colorretal. Nos ensaios clínicos, mais fibra reduziu peso, pressão e colesterol. O maior benefício apareceu com 25 a 29 g por dia. A certeza foi moderada para a fibra e baixa para o índice glicêmico [ref:pmid-30638909]."
     ],
     "na_pratica": "Mire 25 g de fibra por dia ou mais, vindos de alimentos, trocando refinados por integrais. A quantidade de fibra tem evidência mais firme que o índice glicêmico."
    },
@@ -7924,7 +7924,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece em consensos de cuidados paliativos e em ensaios com pacientes com câncer avançado."
+     "texto": "Aparece em consensos de cuidados paliativos e em ensaios clínicos com pacientes com câncer avançado."
     },
     {
      "ordem": 3,
@@ -7978,7 +7978,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "95c64a42d7c9"
+    "selo": "12e41cde9d30"
    },
    "ordem_sugerida": 7,
    "ambiguidade": {
@@ -8245,7 +8245,7 @@
     "resumo": "Vitamina B9, presente em folhas verde-escuras e no feijão; o ácido fólico é sua forma sintética. Tomada antes e no começo da gestação, previne defeitos do tubo neural.",
     "texto": [
      "Nas primeiras semanas de gravidez, muitas vezes antes de a mulher saber que está grávida, forma-se o tubo neural, que dá origem ao cérebro e à medula. Se ele não fecha direito, o bebê pode nascer com defeitos graves, como a espinha bífida. O folato participa dessa formação. Por isso a suplementação precisa começar antes da concepção.",
-     "Uma revisão Cochrane com 5 ensaios e 7.391 mulheres mostrou que o ácido fólico diário reduziu os defeitos do tubo neural em cerca de 69% (risco relativo 0,31), com evidência de alta qualidade, e também a repetição do defeito em quem já tinha tido um bebê afetado. A dose de 400 µg por dia protegeu tanto quanto doses maiores. Não houve efeito claro sobre outras malformações, como fenda palatina ou defeitos cardíacos [ref:pmid-26662928]."
+     "Uma revisão Cochrane com 5 ensaios clínicos e 7.391 mulheres mostrou que o ácido fólico diário reduziu os defeitos do tubo neural em cerca de 69% (risco relativo 0,31), com evidência de alta qualidade, e também a repetição do defeito em quem já tinha tido um bebê afetado. A dose de 400 µg por dia protegeu tanto quanto doses maiores. Não houve efeito claro sobre outras malformações, como fenda palatina ou defeitos cardíacos [ref:pmid-26662928]."
     ],
     "na_pratica": "Para quem planeja engravidar, ácido fólico desde antes da concepção; 400 µg por dia protegeram tanto quanto doses maiores. Não prometa efeito sobre outras malformações."
    },
@@ -8444,7 +8444,7 @@
     "resumo": "Mineral presente sobretudo no sal de cozinha. A OMS recomenda menos de 2.000 mg por dia para adultos, o que equivale a menos de 5 g de sal.",
     "texto": [
      "O sal de cozinha é cloreto de sódio, e cerca de 40% do peso dele é sódio. Por isso 5 g de sal, uma colher de chá, têm cerca de 2.000 mg de sódio, o limite diário que a OMS recomenda para adultos. Em 2021, a média mundial foi de 4.278 mg por dia, mais que o dobro. Boa parte vem de alimentos processados, como pães, embutidos, salgadinhos e molhos [ref:oms-sodio-2026].",
-     "Reduzir funciona. Numa revisão de 34 ensaios randomizados, comer em média 4,4 g de sal a menos por dia, por quatro semanas ou mais, baixou a pressão sistólica em cerca de 4 mmHg. A queda foi maior em hipertensos (5,4 mmHg) do que em quem tinha pressão normal (2,4 mmHg), e quanto mais se reduziu o sal, mais a pressão caiu [ref:pmid-23558162]."
+     "Reduzir funciona. Numa revisão de 34 ensaios clínicos randomizados, comer em média 4,4 g de sal a menos por dia, por quatro semanas ou mais, baixou a pressão sistólica em cerca de 4 mmHg. A queda foi maior em hipertensos (5,4 mmHg) do que em quem tinha pressão normal (2,4 mmHg), e quanto mais se reduziu o sal, mais a pressão caiu [ref:pmid-23558162]."
     ],
     "na_pratica": "Converta sal em sódio ao orientar (5 g de sal equivalem a cerca de 2.000 mg de sódio) e leia o rótulo dos industrializados. Hipertensos ganham mais, mas quem tem pressão normal também responde."
    },
@@ -8713,7 +8713,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Num ensaio de 12 meses, a versão com horário restrito não somou perda relevante à restrição calórica."
+     "texto": "Num ensaio clínico de 12 meses, a versão com horário restrito não somou perda relevante à restrição calórica."
     },
     {
      "ordem": 4,
@@ -8734,10 +8734,10 @@
    "explicacao": {
     "resumo": "Período sem ingerir calorias. No jejum intermitente, alternam-se janelas em que se come e janelas em que não se come.",
     "texto": [
-     "Uma das formas mais estudadas é limitar o horário das refeições, por exemplo comer só entre 8h e 16h. A pergunta é se o horário traz algo além de simplesmente comer menos. Um ensaio randomizado de 2022 testou isso em 139 pessoas com obesidade por 12 meses. Todos seguiram a mesma dieta com menos calorias; metade comia só entre 8h e 16h, e a outra metade, em qualquer horário [ref:pmid-35443107].",
+     "Uma das formas mais estudadas é limitar o horário das refeições, por exemplo comer só entre 8h e 16h. A pergunta é se o horário traz algo além de simplesmente comer menos. Um ensaio clínico randomizado de 2022 testou isso em 139 pessoas com obesidade por 12 meses. Todos seguiram a mesma dieta com menos calorias; metade comia só entre 8h e 16h, e a outra metade, em qualquer horário [ref:pmid-35443107].",
      "Quem tinha a janela de horário perdeu 8,0 kg, e o outro grupo, 6,3 kg. A diferença de 1,8 kg pode ter sido acaso (p = 0,11). Cintura, gordura corporal, pressão e exames metabólicos seguiram o mesmo padrão, e os efeitos adversos foram parecidos. Ou seja, o que fez o peso cair foi comer menos [ref:pmid-35443107]."
     ],
-    "na_pratica": "Limitar o horário pode ajudar quem se adapta bem a isso. Neste ensaio, o que mexeu no peso foi a redução de calorias, presente nos dois grupos; o horário não acrescentou efeito relevante."
+    "na_pratica": "Limitar o horário pode ajudar quem se adapta bem a isso. Neste ensaio clínico, o que mexeu no peso foi a redução de calorias, presente nos dois grupos; o horário não acrescentou efeito relevante."
    },
    "referencias": [
     "pmid-35443107"
@@ -8760,7 +8760,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "dab973a4cb75"
+    "selo": "0f098e37103d"
    },
    "ordem_sugerida": 15,
    "ambiguidade": {
@@ -9140,7 +9140,7 @@
     "resumo": "Quantidade de glicose no sangue, que sobe e desce ao longo do dia, sobretudo depois das refeições.",
     "texto": [
      "Depois de comer, a glicose do sangue sobe e, em seguida, a insulina a traz de volta. Picos altos e frequentes depois das refeições são um fator de risco importante para pré-diabetes e diabetes tipo 2. A surpresa veio quando se mediu isso de perto: um estudo monitorou a glicose de 800 pessoas por uma semana, em 46.898 refeições, e viu que a mesma refeição provocava respostas muito diferentes de uma pessoa para outra. Isso sugere que regras iguais para todos têm utilidade limitada [ref:pmid-26590418].",
-     "Os pesquisadores criaram um algoritmo que juntava exames de sangue, hábitos, medidas do corpo, atividade física e bactérias do intestino para prever a resposta de cada um. Ele funcionou também em outro grupo de 100 pessoas, e, num ensaio randomizado, dietas montadas com ele reduziram os picos depois das refeições [ref:pmid-26590418]."
+     "Os pesquisadores criaram um algoritmo que juntava exames de sangue, hábitos, medidas do corpo, atividade física e bactérias do intestino para prever a resposta de cada um. Ele funcionou também em outro grupo de 100 pessoas, e, num ensaio clínico randomizado, dietas montadas com ele reduziram os picos depois das refeições [ref:pmid-26590418]."
     ],
     "na_pratica": "Duas pessoas podem responder de forma diferente ao mesmo prato. Quando houver monitorização, ajuste a orientação ao que os dados da própria pessoa mostram."
    },
@@ -9231,8 +9231,8 @@
    "explicacao": {
     "resumo": "Pigmento de frutas e hortaliças amarelas, laranjas e vermelhas, como a cenoura; parte deles vira vitamina A no corpo. Em cápsula, tem efeito diferente do alimento.",
     "texto": [
-     "Estudos observacionais mostravam que quem comia mais frutas e hortaliças ricas nesses pigmentos, ou tinha mais betacaroteno no sangue, tinha menos câncer de pulmão. Parecia lógico dar betacaroteno em cápsula. Um ensaio randomizado testou isso em 29.133 fumantes finlandeses de 50 a 69 anos, com 20 mg por dia por cinco a oito anos. O resultado foi o contrário do esperado: quem tomou betacaroteno teve 18% mais câncer de pulmão e 8% mais mortes [ref:pmid-8127329].",
-     "Uma revisão Cochrane de ensaios com baixo risco de viés confirmou o alerta: o betacaroteno em suplemento aumentou a mortalidade em cerca de 5% (risco relativo 1,05) [ref:pmid-22419320]. O alimento inteiro e a substância extraída em cápsula não são a mesma coisa."
+     "Estudos observacionais mostravam que quem comia mais frutas e hortaliças ricas nesses pigmentos, ou tinha mais betacaroteno no sangue, tinha menos câncer de pulmão. Parecia lógico dar betacaroteno em cápsula. Um ensaio clínico randomizado testou isso em 29.133 fumantes finlandeses de 50 a 69 anos, com 20 mg por dia por cinco a oito anos. O resultado foi o contrário do esperado: quem tomou betacaroteno teve 18% mais câncer de pulmão e 8% mais mortes [ref:pmid-8127329].",
+     "Uma revisão Cochrane de ensaios clínicos com baixo risco de viés confirmou o alerta: o betacaroteno em suplemento aumentou a mortalidade em cerca de 5% (risco relativo 1,05) [ref:pmid-22419320]. O alimento inteiro e a substância extraída em cápsula não são a mesma coisa."
     ],
     "na_pratica": "Oriente o consumo de frutas e hortaliças coloridas. Em fumantes, suplemento de betacaroteno não tem respaldo e pode fazer mal."
    },
@@ -9338,7 +9338,7 @@
      "Num tiro de 100 metros ou numa série pesada de musculação, o músculo gasta ATP, sua moeda de energia, mais rápido do que consegue fabricar. A fosfocreatina funciona como uma reserva de recarga imediata. Segundo a posição da International Society of Sports Nutrition, suplementar creatina aumenta essa reserva no músculo, o que ajuda a explicar a melhora em esforços intensos e as maiores adaptações ao treino [ref:pmid-28615996].",
      "A revisão também cita possíveis efeitos na recuperação e na reabilitação, e usos estudados em doenças neurodegenerativas, diabetes e envelhecimento, ainda como possibilidade. Sobre segurança, relata uso curto e longo, de até 30 g por dia por 5 anos, seguro e bem tolerado em pessoas saudáveis e em pacientes de várias idades [ref:pmid-28615996]."
     ],
-    "na_pratica": "Para desempenho em esforço intenso e repetido, a evidência é consistente. Para usos clínicos, trate como hipótese e procure o ensaio da condição específica antes de indicar."
+    "na_pratica": "Para desempenho em esforço intenso e repetido, a evidência é consistente. Para usos clínicos, trate como hipótese e procure o ensaio clínico da condição específica antes de indicar."
    },
    "referencias": [
     "pmid-28615996"
@@ -9439,7 +9439,7 @@
      "Sem carboidrato, o corpo passa a queimar mais gordura, e o fígado transforma parte dela em corpos cetônicos, um combustível alternativo que o cérebro também usa. Esse estado é a cetose. As dietas cetogênicas, com muita gordura e pouquíssimo carboidrato, surgiram como tratamento para epilepsia. Uma revisão Cochrane de 2020 reuniu 13 estudos com 932 pessoas com epilepsia que não respondia a remédios, 711 delas crianças [ref:pmid-32588435].",
      "Nas crianças, a dieta aumentou a chance de ficar sem crises e de reduzir as crises pela metade, comparada ao cuidado usual. Mas todos os estudos tinham alto risco de viés, por falta de cegamento, e a certeza foi baixa a muito baixa. Em adultos, a evidência segue incerta. Vômitos, prisão de ventre e diarreia foram os efeitos adversos mais comuns [ref:pmid-32588435]."
     ],
-    "na_pratica": "A indicação com ensaios é a epilepsia que não responde a remédios, sobretudo em crianças, com equipe acompanhando. Entrar em cetose para emagrecer é outra pergunta, sem o respaldo desses ensaios."
+    "na_pratica": "A indicação com ensaios clínicos é a epilepsia que não responde a remédios, sobretudo em crianças, com equipe acompanhando. Entrar em cetose para emagrecer é outra pergunta, sem o respaldo desses ensaios clínicos."
    },
    "referencias": [
     "pmid-32588435"
@@ -9727,7 +9727,7 @@
     "resumo": "Microrganismos vivos que, dados na quantidade certa, trazem benefício à saúde. O efeito depende da cepa, da dose e da situação.",
     "texto": [
      "Iogurte com lactobacilos, cápsulas com bifidobactérias: tudo isso é vendido como probiótico, mas o nome tem regra. A definição da FAO e da OMS é microrganismos vivos que, administrados em quantidade adequada, conferem benefício à saúde. Em 2014, um painel da ISAPP manteve essa definição e pediu uso mais preciso do termo, para que profissionais e consumidores consigam distinguir os produtos à venda [ref:pmid-24912386].",
-     "Um uso com boa evidência é prevenir a diarreia causada por antibiótico em crianças. Numa revisão Cochrane de 33 ensaios, ela aconteceu em 8% das crianças com probiótico e em 19% sem ele: a cada 9 crianças tratadas, uma diarreia a menos. Doses altas funcionaram melhor. Não houve efeito adverso grave nos ensaios, mas há relatos de casos graves em crianças muito debilitadas ou com imunidade baixa [ref:pmid-31039287]."
+     "Um uso com boa evidência é prevenir a diarreia causada por antibiótico em crianças. Numa revisão Cochrane de 33 ensaios clínicos, ela aconteceu em 8% das crianças com probiótico e em 19% sem ele: a cada 9 crianças tratadas, uma diarreia a menos. Doses altas funcionaram melhor. Não houve efeito adverso grave nos ensaios clínicos, mas há relatos de casos graves em crianças muito debilitadas ou com imunidade baixa [ref:pmid-31039287]."
     ],
     "na_pratica": "Pergunte qual cepa, qual dose e para qual problema. O benefício na diarreia por antibiótico não vale automaticamente para qualquer produto ou queixa."
    },
@@ -10108,7 +10108,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Somada ao treino de força, aumentou um pouco a força e a massa magra em ensaios com adultos saudáveis."
+     "texto": "Somada ao treino de força, aumentou um pouco a força e a massa magra em ensaios clínicos com adultos saudáveis."
     },
     {
      "ordem": 4,
@@ -10129,7 +10129,7 @@
    "explicacao": {
     "resumo": "Nutriente formado por aminoácidos, matéria-prima do músculo. Suplementar aumenta um pouco o ganho do treino de força, até certo consumo diário.",
     "texto": [
-     "O treino de força é o estímulo; a proteína é a matéria-prima para o músculo crescer. Quanto o suplemento acrescenta? Uma revisão com 49 ensaios randomizados e 1.863 pessoas que treinaram força por pelo menos seis semanas respondeu. Com suplemento de proteína, a força máxima subiu 2,5 kg a mais e a massa livre de gordura, 0,3 kg a mais, em média. São ganhos modestos [ref:pmid-28698222].",
+     "O treino de força é o estímulo; a proteína é a matéria-prima para o músculo crescer. Quanto o suplemento acrescenta? Uma revisão com 49 ensaios clínicos randomizados e 1.863 pessoas que treinaram força por pelo menos seis semanas respondeu. Com suplemento de proteína, a força máxima subiu 2,5 kg a mais e a massa livre de gordura, 0,3 kg a mais, em média. São ganhos modestos [ref:pmid-28698222].",
      "O efeito foi menor quanto mais velha a pessoa e maior em quem já treinava. E houve um teto: acima de cerca de 1,6 g de proteína por quilo de peso por dia, somando comida e suplemento, não houve ganho extra de massa [ref:pmid-28698222]."
     ],
     "na_pratica": "Para quem treina força, mire cerca de 1,6 g de proteína por quilo por dia, da comida ou do suplemento. Acima disso, o ganho extra de massa magra não apareceu."
@@ -10147,7 +10147,7 @@
     "notas": [
      "ciclo13: desafio novo, escrito com a regra do tamanho; referência conferida no PubMed"
     ],
-    "selo": "0122b68749d4"
+    "selo": "05684c263882"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -10221,7 +10221,7 @@
    "explicacao": {
     "resumo": "Aminoácido essencial que funciona como sinal para o músculo fabricar proteína. É estudada como suplemento para preservar músculo em idosos.",
     "texto": [
-     "Entre os aminoácidos, a leucina tem um papel especial: ela age como um interruptor que avisa ao músculo para fabricar proteína. Por isso virou candidata a ajudar idosos a não perder músculo. Numa metanálise de 16 estudos com 999 idosos, suplementos ricos em leucina aumentaram a massa magra em cerca de 1 kg em relação aos controles, mais em quem já tinha sarcopenia. A força, porém, não mudou, e os ensaios variaram muito entre si [ref:pmid-25809808].",
+     "Entre os aminoácidos, a leucina tem um papel especial: ela age como um interruptor que avisa ao músculo para fabricar proteína. Por isso virou candidata a ajudar idosos a não perder músculo. Numa metanálise de 16 estudos com 999 idosos, suplementos ricos em leucina aumentaram a massa magra em cerca de 1 kg em relação aos controles, mais em quem já tinha sarcopenia. A força, porém, não mudou, e os ensaios clínicos variaram muito entre si [ref:pmid-25809808].",
      "Uma revisão de revisões, feita para a diretriz belga de sarcopenia, concluiu que a leucina tinha a melhor evidência entre os suplementos para aumentar massa muscular em idosos com sarcopenia. Mas a qualidade das revisões era baixa a moderada [ref:pmid-32483625]."
     ],
     "na_pratica": "Ganhar massa sem ganhar força é desfecho intermediário. Para o idoso, a pergunta útil é se ele levanta da cadeira e anda melhor, e isso a leucina ainda não mostrou."
@@ -10524,7 +10524,7 @@
     "resumo": "Parte do metabolismo que constrói moléculas grandes, como proteínas e glicogênio, gastando energia. Em nutrição esportiva, aparece quando se fala em ganho de músculo.",
     "texto": [
      "O metabolismo tem dois lados. No catabolismo, o corpo quebra moléculas para tirar energia, como quando queima gordura. No anabolismo, faz o contrário: usa energia e matéria-prima para construir, como quando junta aminoácidos para formar proteína muscular. Treino de força mais comida suficiente empurram o músculo para o lado anabólico.",
-     "Quanto a proteína extra ajuda nessa construção? Uma metanálise de 49 ensaios com 1.863 adultos que treinaram força por pelo menos seis semanas mostrou que suplementar proteína aumentou a força máxima em 2,5 kg e a massa livre de gordura em 0,3 kg a mais, em média. O efeito foi menor nos mais velhos e maior em quem já treinava. Acima de cerca de 1,6 g de proteína por quilo por dia, não houve ganho extra [ref:pmid-28698222]."
+     "Quanto a proteína extra ajuda nessa construção? Uma metanálise de 49 ensaios clínicos com 1.863 adultos que treinaram força por pelo menos seis semanas mostrou que suplementar proteína aumentou a força máxima em 2,5 kg e a massa livre de gordura em 0,3 kg a mais, em média. O efeito foi menor nos mais velhos e maior em quem já treinava. Acima de cerca de 1,6 g de proteína por quilo por dia, não houve ganho extra [ref:pmid-28698222]."
     ],
     "na_pratica": "Para ganhar massa com treino de força, cerca de 1,6 g de proteína por quilo por dia cobre o efeito médio. O ganho que o suplemento acrescenta é modesto: 0,3 kg."
    },
@@ -10592,12 +10592,12 @@
     {
      "ordem": 1,
      "tipo": "categoria",
-     "texto": "É um composto de origem vegetal estudado em ensaios de nutrição."
+     "texto": "É um composto de origem vegetal estudado em ensaios clínicos de nutrição."
     },
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Aparece em ensaios com ciclistas e corredores e em tabelas de composição de bebidas."
+     "texto": "Aparece em ensaios clínicos com ciclistas e corredores e em tabelas de composição de bebidas."
     },
     {
      "ordem": 3,
@@ -10649,7 +10649,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "bd2385d1161f"
+    "selo": "78072fc66dab"
    },
    "ordem_sugerida": 34,
    "ambiguidade": {
@@ -10702,7 +10702,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Cápsulas desse tipo aumentaram a mortalidade nos ensaios com baixo risco de viés."
+     "texto": "Cápsulas desse tipo aumentaram a mortalidade nos ensaios clínicos com baixo risco de viés."
     },
     {
      "ordem": 4,
@@ -10721,12 +10721,12 @@
     }
    ],
    "explicacao": {
-    "resumo": "Substância que neutraliza radicais livres ou retarda a oxidação de outras moléculas. Em cápsulas, não reduziu mortes em ensaios randomizados.",
+    "resumo": "Substância que neutraliza radicais livres ou retarda a oxidação de outras moléculas. Em cápsulas, não reduziu mortes em ensaios clínicos randomizados.",
     "texto": [
-     "Radicais livres são moléculas instáveis que podem danificar células, e antioxidantes os neutralizam. A ideia de que tomar antioxidantes em cápsula preveniria doenças parecia lógica. Uma revisão Cochrane de 2012 testou essa ideia em 78 ensaios randomizados com quase 300 mil pessoas, usando betacaroteno, vitaminas A, C e E e selênio, contra placebo ou nada [ref:pmid-22419320].",
-     "No conjunto, os suplementos não reduziram as mortes. Nos 56 ensaios com baixo risco de viés, as mortes até aumentaram um pouco (risco relativo 1,04). Betacaroteno e vitamina E aumentaram a mortalidade; vitamina A, vitamina C e selênio não tiveram efeito claro. Os autores concluem que não há evidência para usar esses suplementos na prevenção [ref:pmid-22419320]."
+     "Radicais livres são moléculas instáveis que podem danificar células, e antioxidantes os neutralizam. A ideia de que tomar antioxidantes em cápsula preveniria doenças parecia lógica. Uma revisão Cochrane de 2012 testou essa ideia em 78 ensaios clínicos randomizados com quase 300 mil pessoas, usando betacaroteno, vitaminas A, C e E e selênio, contra placebo ou nada [ref:pmid-22419320].",
+     "No conjunto, os suplementos não reduziram as mortes. Nos 56 ensaios clínicos com baixo risco de viés, as mortes até aumentaram um pouco (risco relativo 1,04). Betacaroteno e vitamina E aumentaram a mortalidade; vitamina A, vitamina C e selênio não tiveram efeito claro. Os autores concluem que não há evidência para usar esses suplementos na prevenção [ref:pmid-22419320]."
     ],
-    "na_pratica": "Não prescreva suplemento antioxidante para prevenção. Os ensaios não mostram benefício e sugerem dano com betacaroteno e vitamina E."
+    "na_pratica": "Não prescreva suplemento antioxidante para prevenção. Os ensaios clínicos não mostram benefício e sugerem dano com betacaroteno e vitamina E."
    },
    "referencias": [
     "pmid-22419320"
@@ -10749,7 +10749,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "9810d477e759"
+    "selo": "8c6531e06cde"
    },
    "ordem_sugerida": 35,
    "ambiguidade": {
@@ -11128,7 +11128,7 @@
      "A pressão alta costuma não doer nem dar sintoma, e por isso muita gente só descobre depois de um AVC ou infarto. O sangue empurrando com força demais desgasta os vasos ao longo dos anos. A boa notícia é que baixar a pressão funciona, e de forma proporcional: quanto mais cai, maior o benefício. Uma metanálise de 123 estudos com mais de 600 mil pessoas mostrou que cada 10 mmHg a menos na pressão sistólica, a máxima, reduziu eventos cardiovasculares graves em 20%, AVC em 27%, insuficiência cardíaca em 28% e mortes por qualquer causa em 13% [ref:pmid-26724178].",
      "O benefício foi parecido em quem começava com pressão mais alta ou mais baixa. Para insuficiência renal, o efeito não foi claro. Entre os remédios, os betabloqueadores protegeram menos que as outras classes contra eventos graves e AVC [ref:pmid-26724178]."
     ],
-    "na_pratica": "O benefício acompanha quantos mmHg caem. Ao ler um ensaio de remédio para pressão, olhe quanto a pressão caiu em cada grupo antes de atribuir o efeito a algo especial da droga."
+    "na_pratica": "O benefício acompanha quantos mmHg caem. Ao ler um ensaio clínico de remédio para pressão, olhe quanto a pressão caiu em cada grupo antes de atribuir o efeito a algo especial da droga."
    },
    "referencias": [
     "pmid-26724178"
@@ -11323,7 +11323,7 @@
     "resumo": "Formação de um coágulo dentro de um vaso, que bloqueia o fluxo de sangue. Quando acontece numa veia profunda da perna, o coágulo pode se soltar e ir para o pulmão.",
     "texto": [
      "O sangue parado ou um vaso machucado favorecem a formação de um coágulo. Numa veia profunda da perna, ele causa inchaço e dor; se um pedaço se solta e viaja até o pulmão, vira embolia pulmonar, que pode matar. Juntas, essas duas formas são chamadas de tromboembolismo venoso. É relativamente comum, sobretudo em idosos, e volta com frequência. Os principais fatores de risco são internação por cirurgia ou doença aguda, câncer ativo, paralisia de perna, trauma ou fratura, gravidez e pós-parto, anticoncepcional oral e terapia hormonal [ref:pmid-26076949].",
-     "O diagnóstico pode poupar exames. Num ensaio, quem tinha baixa probabilidade clínica e D-dímero negativo no sangue dispensou o ultrassom com segurança, o que poupou o exame em 39% dos pacientes [ref:pmid-14507948]."
+     "O diagnóstico pode poupar exames. Num ensaio clínico, quem tinha baixa probabilidade clínica e D-dímero negativo no sangue dispensou o ultrassom com segurança, o que poupou o exame em 39% dos pacientes [ref:pmid-14507948]."
     ],
     "na_pratica": "D-dímero serve para descartar quando a suspeita clínica é baixa; positivo não confirma. Em paciente internado, avaliar o risco e indicar prevenção faz parte da rotina."
    },
@@ -11515,7 +11515,7 @@
      "O paciente real raramente tem uma doença só. Pode chegar com diabetes, mas também ter pressão alta, artrose e depressão. Cada uma dessas é uma comorbidade, e elas mudam tudo: os remédios interagem e as metas competem. Um estudo com 1,75 milhão de pessoas atendidas na atenção primária da Escócia mostrou que 42% tinham ao menos uma doença crônica e 23% tinham duas ou mais. Embora isso aumente com a idade, o número de pessoas com várias doenças era maior entre os com menos de 65 anos [ref:pmid-22579043].",
      "A desigualdade pesa: nas áreas mais pobres, as doenças se acumulavam 10 a 15 anos mais cedo, e doença física junto com transtorno mental era quase duas vezes mais comum [ref:pmid-22579043]."
     ],
-    "na_pratica": "Diretrizes, ensaios e serviços costumam ser pensados para uma doença só, e o paciente real tem várias. Ao ler um ensaio, compare as doenças dos participantes com as dos seus pacientes."
+    "na_pratica": "Diretrizes, ensaios clínicos e serviços costumam ser pensados para uma doença só, e o paciente real tem várias. Ao ler um ensaio clínico, compare as doenças dos participantes com as dos seus pacientes."
    },
    "referencias": [
     "pmid-22579043"
@@ -11712,7 +11712,7 @@
    "explicacao": {
     "resumo": "Perda de sangue para fora dos vasos, visível ou dentro do corpo. É causa evitável de morte no trauma e um risco esperado dos remédios que afinam o sangue.",
     "texto": [
-     "No trauma, sangrar é uma das principais causas de morte que dá para evitar. O ensaio CRASH-2 sorteou 20.211 adultos com sangramento importante para receber ácido tranexâmico, um remédio que segura o coágulo, ou placebo. As mortes caíram de 16,0% para 14,5% [ref:pmid-20554319]. O tempo fez diferença: numa análise exploratória do mesmo ensaio, o remédio reduziu a morte por sangramento quando dado até 3 horas depois da lesão; depois disso, pareceu aumentar [ref:pmid-21439633].",
+     "No trauma, sangrar é uma das principais causas de morte que dá para evitar. O ensaio clínico CRASH-2 sorteou 20.211 adultos com sangramento importante para receber ácido tranexâmico, um remédio que segura o coágulo, ou placebo. As mortes caíram de 16,0% para 14,5% [ref:pmid-20554319]. O tempo fez diferença: numa análise exploratória do mesmo ensaio clínico, o remédio reduziu a morte por sangramento quando dado até 3 horas depois da lesão; depois disso, pareceu aumentar [ref:pmid-21439633].",
      "Do outro lado está o sangramento causado pelo próprio tratamento. Em quem não tinha doença vascular, o AAS reduziu eventos vasculares graves em 12%, mas aumentou sangramentos graves no estômago e fora do crânio, de 0,07% para 0,10% ao ano. Os fatores de risco para infarto também eram fatores de risco para sangrar [ref:pmid-19482214]."
     ],
     "na_pratica": "Ao indicar antiagregante ou anticoagulante, estime o risco de sangrar com o mesmo cuidado que o de trombose. No trauma, o ácido tranexâmico ajudou quando dado nas primeiras 3 horas."
@@ -11813,7 +11813,7 @@
    "explicacao": {
     "resumo": "Classe de remédios que bloqueia uma enzima do fígado e baixa o colesterol LDL, com benefício comprovado na prevenção de infarto e AVC.",
     "texto": [
-     "O fígado fabrica boa parte do colesterol do corpo, e a estatina freia uma enzima dessa fábrica, a HMG-CoA redutase. Com isso, o LDL, o colesterol que se deposita nas artérias, cai. A metanálise do grupo CTT juntou dados de 26 ensaios e cerca de 170 mil pessoas. A cada 1 mmol/L a menos de LDL (cerca de 39 mg/dL), os eventos vasculares graves, como infarto e AVC isquêmico, caíram pouco mais de um quinto, e as mortes por qualquer causa caíram 10% [ref:pmid-21067804].",
+     "O fígado fabrica boa parte do colesterol do corpo, e a estatina freia uma enzima dessa fábrica, a HMG-CoA redutase. Com isso, o LDL, o colesterol que se deposita nas artérias, cai. A metanálise do grupo CTT juntou dados de 26 ensaios clínicos e cerca de 170 mil pessoas. A cada 1 mmol/L a menos de LDL (cerca de 39 mg/dL), os eventos vasculares graves, como infarto e AVC isquêmico, caíram pouco mais de um quinto, e as mortes por qualquer causa caíram 10% [ref:pmid-21067804].",
      "Doses mais intensas trouxeram 15% de redução a mais do que doses menores. O benefício apareceu mesmo em quem já tinha LDL baixo, sem um limite a partir do qual parasse de ajudar. E não houve aumento de câncer nem de mortes por câncer [ref:pmid-21067804]."
     ],
     "na_pratica": "O efeito depende de quanto o LDL cai. A mesma redução relativa evita mais eventos em quem tem risco cardiovascular alto, e é essa conta que orienta a indicação."
@@ -12688,7 +12688,7 @@
    "explicacao": {
     "resumo": "Hormônio do pâncreas que coloca a glicose do sangue para dentro das células. Como remédio, trata o diabetes tipo 1 e muitos casos de tipo 2.",
     "texto": [
-     "A insulina funciona como uma chave que abre as células para a glicose entrar. No diabetes tipo 1, o pâncreas deixa de produzi-la, e a reposição é obrigatória. No tipo 2, ela é usada quando outros remédios não bastam. O ensaio UKPDS 33 sorteou 3.867 pessoas com diabetes tipo 2 recém-diagnosticado para controle intensivo da glicose, com sulfonilureia ou insulina, ou para tratamento convencional. Em 10 anos, a hemoglobina glicada média ficou em 7,0% no grupo intensivo e 7,9% no convencional [ref:pmid-9742976].",
+     "A insulina funciona como uma chave que abre as células para a glicose entrar. No diabetes tipo 1, o pâncreas deixa de produzi-la, e a reposição é obrigatória. No tipo 2, ela é usada quando outros remédios não bastam. O ensaio clínico UKPDS 33 sorteou 3.867 pessoas com diabetes tipo 2 recém-diagnosticado para controle intensivo da glicose, com sulfonilureia ou insulina, ou para tratamento convencional. Em 10 anos, a hemoglobina glicada média ficou em 7,0% no grupo intensivo e 7,9% no convencional [ref:pmid-9742976].",
      "O controle intensivo reduziu em 25% as complicações dos pequenos vasos, como as de olhos e rins, sem diferença clara em mortes. O preço: mais hipoglicemias graves (1,8% ao ano com insulina) e mais ganho de peso (4,0 kg com insulina) [ref:pmid-9742976]."
     ],
     "na_pratica": "No diabetes tipo 2, intensificar com insulina protege olhos e rins e cobra em hipoglicemia e peso. A meta precisa pesar os dois lados com o paciente."
@@ -12867,7 +12867,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Num grande ensaio com mais de 33 mil hipertensos, um representante dessa classe não perdeu para dois remédios mais novos."
+     "texto": "Num grande ensaio clínico com mais de 33 mil hipertensos, um representante dessa classe não perdeu para dois remédios mais novos."
     },
     {
      "ordem": 4,
@@ -12888,7 +12888,7 @@
    "explicacao": {
     "resumo": "Remédio que faz os rins eliminarem mais sal e água. É usado para tratar pressão alta e insuficiência cardíaca.",
     "texto": [
-     "O diurético faz o rim jogar mais sódio na urina, e a água vai junto. Com menos líquido nos vasos, a pressão cai. É um dos remédios mais antigos e baratos para pressão alta, e o ensaio ALLHAT mostrou que continua dos melhores. Ele sorteou 33.357 hipertensos com 55 anos ou mais para clortalidona (um diurético tiazídico), anlodipino ou lisinopril, por cerca de 5 anos. Infartos e mortes coronarianas foram iguais nos três grupos, assim como as mortes por qualquer causa [ref:pmid-12479763].",
+     "O diurético faz o rim jogar mais sódio na urina, e a água vai junto. Com menos líquido nos vasos, a pressão cai. É um dos remédios mais antigos e baratos para pressão alta, e o ensaio clínico ALLHAT mostrou que continua dos melhores. Ele sorteou 33.357 hipertensos com 55 anos ou mais para clortalidona (um diurético tiazídico), anlodipino ou lisinopril, por cerca de 5 anos. Infartos e mortes coronarianas foram iguais nos três grupos, assim como as mortes por qualquer causa [ref:pmid-12479763].",
      "Nos desfechos secundários, o diurético se saiu melhor: o anlodipino teve mais insuficiência cardíaca em seis anos (10,2% contra 7,7%), e o lisinopril teve mais AVC e insuficiência cardíaca. Os autores concluíram que os tiazídicos previnem melhor algumas formas de doença cardiovascular, custam menos e devem ser preferidos para começar o tratamento [ref:pmid-12479763]."
     ],
     "na_pratica": "Para começar o tratamento da pressão alta, um tiazídico em dose baixa é opção com bom respaldo e custo baixo. Acompanhe sódio e potássio."
@@ -12906,7 +12906,7 @@
     "notas": [
      "ciclo13: desafio novo, escrito com a regra do tamanho; referência conferida no PubMed"
     ],
-    "selo": "ecbb6a8b6979"
+    "selo": "0a7ae001e0d3"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -13376,7 +13376,7 @@
     "resumo": "Infecção do pulmão. A pneumonia adquirida fora do hospital é causa frequente de consultas e internações de adultos.",
     "texto": [
      "Na pneumonia, os alvéolos, os saquinhos onde o ar troca oxigênio com o sangue, se enchem de pus e líquido. Daí vêm febre, tosse e falta de ar. A adquirida na comunidade é a que a pessoa pega fora do hospital. Para tratar bem, é preciso decidir três coisas: que exames pedir, onde tratar (em casa, na enfermaria ou na UTI) e qual antibiótico começar antes de saber o germe.",
-     "A diretriz de 2019 da American Thoracic Society e da Infectious Diseases Society of America respondeu a 16 perguntas sobre essas decisões. Um painel de várias áreas fez revisões sistemáticas e usou o GRADE. Parte das recomendações de 2007 se manteve, mas novos ensaios e estudos mudaram o antibiótico inicial indicado e outras condutas [ref:pmid-31573350]."
+     "A diretriz de 2019 da American Thoracic Society e da Infectious Diseases Society of America respondeu a 16 perguntas sobre essas decisões. Um painel de várias áreas fez revisões sistemáticas e usou o GRADE. Parte das recomendações de 2007 se manteve, mas novos ensaios clínicos e estudos mudaram o antibiótico inicial indicado e outras condutas [ref:pmid-31573350]."
     ],
     "na_pratica": "Decida onde tratar com uma regra de gravidade validada e escolha o antibiótico inicial pelo risco de germe resistente, não pelo hábito."
    },
@@ -13748,7 +13748,7 @@
     {
      "ordem": 3,
      "tipo": "exemplo",
-     "texto": "Corrigir esse achado é indicado, mas passar do ponto na correção aumentou a mortalidade em ensaios com doentes agudos."
+     "texto": "Corrigir esse achado é indicado, mas passar do ponto na correção aumentou a mortalidade em ensaios clínicos com doentes agudos."
     },
     {
      "ordem": 4,
@@ -13797,7 +13797,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "9158c30776c8"
+    "selo": "75f8db4e139c"
    },
    "ordem_sugerida": 28,
    "ambiguidade": {
@@ -14167,7 +14167,7 @@
    "explicacao": {
     "resumo": "Dor ou aperto no peito causado por falta passageira de sangue no coração. Costuma vir com esforço e passar com repouso ou nitrato.",
     "texto": [
-     "As artérias do coração podem estreitar com placas de gordura. Em repouso, o sangue que passa basta; no esforço, o coração pede mais e a falta aparece como aperto no peito. Na forma estável, o stent serve principalmente para aliviar esse sintoma. O ensaio ORBITA testou se esse alívio vem do stent ou da expectativa: 200 pacientes com estreitamento grave em uma artéria, já com remédios ajustados por 6 semanas, foram sorteados para receber o stent ou um procedimento simulado, sem saber qual [ref:pmid-29103656].",
+     "As artérias do coração podem estreitar com placas de gordura. Em repouso, o sangue que passa basta; no esforço, o coração pede mais e a falta aparece como aperto no peito. Na forma estável, o stent serve principalmente para aliviar esse sintoma. O ensaio clínico ORBITA testou se esse alívio vem do stent ou da expectativa: 200 pacientes com estreitamento grave em uma artéria, já com remédios ajustados por 6 semanas, foram sorteados para receber o stent ou um procedimento simulado, sem saber qual [ref:pmid-29103656].",
      "Depois de 6 semanas, o grupo do stent andou na esteira só 16,6 segundos a mais, diferença sem significância estatística. Os autores concluem que procedimentos invasivos também podem ser testados contra placebo, como já se faz com remédios [ref:pmid-29103656]."
     ],
     "na_pratica": "Melhora relatada depois de um procedimento não prova que o procedimento funcionou. Ao ler um estudo de procedimento invasivo, procure um controle com placebo, como no ORBITA."
@@ -14367,8 +14367,8 @@
    "explicacao": {
     "resumo": "Inchaço rápido nas camadas mais fundas da pele e nas mucosas. Quando atinge língua e garganta, pode fechar a passagem do ar.",
     "texto": [
-     "O angioedema incha lábios, pálpebras, língua ou garganta em minutos ou horas. Uma causa conhecida são os remédios para pressão que agem no sistema renina-angiotensina, como o enalapril e a losartana. É raro, mas pode matar. Uma meta-análise de ensaios randomizados encontrou incidência de 0,30% com inibidores da ECA, contra 0,11% com bloqueadores do receptor de angiotensina (BRA), 0,13% com inibidor direto da renina e 0,07% com placebo [ref:pmid-22521308].",
-     "Nos 7 ensaios que compararam os dois grupos diretamente, o risco com inibidores da ECA foi 2,2 vezes o dos BRA. Com BRA, a taxa não diferiu do placebo de forma significativa. O angioedema foi mais frequente em pacientes com insuficiência cardíaca [ref:pmid-22521308]."
+     "O angioedema incha lábios, pálpebras, língua ou garganta em minutos ou horas. Uma causa conhecida são os remédios para pressão que agem no sistema renina-angiotensina, como o enalapril e a losartana. É raro, mas pode matar. Uma meta-análise de ensaios clínicos randomizados encontrou incidência de 0,30% com inibidores da ECA, contra 0,11% com bloqueadores do receptor de angiotensina (BRA), 0,13% com inibidor direto da renina e 0,07% com placebo [ref:pmid-22521308].",
+     "Nos 7 ensaios clínicos que compararam os dois grupos diretamente, o risco com inibidores da ECA foi 2,2 vezes o dos BRA. Com BRA, a taxa não diferiu do placebo de forma significativa. O angioedema foi mais frequente em pacientes com insuficiência cardíaca [ref:pmid-22521308]."
     ],
     "na_pratica": "Inchaço de lábio ou língua em quem usa IECA pede suspender o remédio e não voltar a ele. Como milhões de pessoas usam, uma taxa baixa ainda gera muitos casos."
    },
@@ -14466,7 +14466,7 @@
    "explicacao": {
     "resumo": "Uso de remédios que deixam o sangue coagular mais devagar, para prevenir ou tratar trombose e embolia. O preço é um risco maior de sangramento.",
     "texto": [
-     "Na fibrilação atrial, o coração bate desorganizado e o sangue pode formar coágulos que sobem para o cérebro e causam AVC. Por décadas, o remédio padrão foi a varfarina, que exige exames frequentes. Uma meta-análise dos quatro grandes ensaios dos anticoagulantes orais diretos contra varfarina reuniu 71.683 participantes. Os remédios novos reduziram AVC ou embolia em 19%, efeito puxado sobretudo pela queda de AVC hemorrágico, que caiu pela metade [ref:pmid-24315724].",
+     "Na fibrilação atrial, o coração bate desorganizado e o sangue pode formar coágulos que sobem para o cérebro e causam AVC. Por décadas, o remédio padrão foi a varfarina, que exige exames frequentes. Uma meta-análise dos quatro grandes ensaios clínicos dos anticoagulantes orais diretos contra varfarina reuniu 71.683 participantes. Os remédios novos reduziram AVC ou embolia em 19%, efeito puxado sobretudo pela queda de AVC hemorrágico, que caiu pela metade [ref:pmid-24315724].",
      "Eles também reduziram a mortalidade total em 10% e o sangramento dentro do crânio em 52%, mas aumentaram o sangramento gastrointestinal em 25%. A vantagem em sangramento grave foi maior nos centros onde a varfarina era mal controlada [ref:pmid-24315724]."
     ],
     "na_pratica": "A proteção contra AVC vem junto com algum risco de sangramento. Revise função renal, interações e adesão, e lembre que o resultado da varfarina depende de quão bem ela é controlada."
@@ -14671,7 +14671,7 @@
     "resumo": "A reação à morte de alguém próximo. Na maioria das pessoas a dor diminui com o tempo; em cerca de uma em cada dez, vira transtorno de luto prolongado, diagnóstico da CID-11.",
     "texto": [
      "Sentir saudade, tristeza e até raiva depois de uma morte é esperado, e a maioria das pessoas volta a funcionar aos poucos. Em algumas, a dor fica presa e domina a vida por muito tempo. Uma metanálise de 14 estudos com adultos que perderam alguém por morte não violenta estimou que 9,8% desenvolvem transtorno de luto prolongado, mais em pessoas mais velhas. Os estudos eram bem diferentes entre si, então o número é uma estimativa aproximada [ref:pmid-28167398].",
-     "O que ajuda também foi estudado. Numa metanálise de 14 ensaios randomizados, oferecer acompanhamento a todos os enlutados, para prevenir complicações, não pareceu funcionar. Já tratar quem tinha luto complicado reduziu os sintomas, e o efeito até cresceu com o tempo [ref:pmid-21130937]."
+     "O que ajuda também foi estudado. Numa metanálise de 14 ensaios clínicos randomizados, oferecer acompanhamento a todos os enlutados, para prevenir complicações, não pareceu funcionar. Já tratar quem tinha luto complicado reduziu os sintomas, e o efeito até cresceu com o tempo [ref:pmid-21130937]."
     ],
     "na_pratica": "Oferecer terapia a todo enlutado não mostrou benefício. O esforço rende mais quando identifica quem continua com sofrimento intenso meses depois e trata esse grupo."
    },
@@ -15049,7 +15049,7 @@
     {
      "ordem": 5,
      "tipo": "detalhe",
-     "texto": "É a volta dos sintomas ou do uso após melhora. Em ensaios, manter o antidepressivo baixou a taxa de 41% para 18%."
+     "texto": "É a volta dos sintomas ou do uso após melhora. Em ensaios clínicos, manter o antidepressivo baixou a taxa de 41% para 18%."
     },
     {
      "ordem": 6,
@@ -15060,7 +15060,7 @@
    "explicacao": {
     "resumo": "A volta dos sintomas ou do uso depois de um período de melhora. É esperada em problemas crônicos e define quanto tempo o tratamento e o acompanhamento precisam durar.",
     "texto": [
-     "Melhorar não é o mesmo que estar livre do problema. Na depressão, uma revisão sistemática de 31 ensaios randomizados, com 4.410 pessoas que tinham respondido ao antidepressivo, comparou continuar com parar o remédio. Continuar reduziu as chances de recaída em 70%: 41% dos que receberam placebo tiveram recaída, contra 18% dos que seguiram com o medicamento [ref:pmid-12606176].",
+     "Melhorar não é o mesmo que estar livre do problema. Na depressão, uma revisão sistemática de 31 ensaios clínicos randomizados, com 4.410 pessoas que tinham respondido ao antidepressivo, comparou continuar com parar o remédio. Continuar reduziu as chances de recaída em 70%: 41% dos que receberam placebo tiveram recaída, contra 18% dos que seguiram com o medicamento [ref:pmid-12606176].",
      "Na dependência de álcool e outras drogas, uma revisão comparou o quadro com diabetes tipo 2, hipertensão e asma e encontrou taxas parecidas de adesão ao remédio e de recaída. Mesmo assim, a dependência costuma ser tratada como problema de curto prazo. Os autores mostram que acompanhamento prolongado, com manejo da medicação e monitoramento contínuo, traz benefício duradouro [ref:pmid-11015800]."
     ],
     "na_pratica": "Recaída depois de um tratamento que funcionou é comum, como em outras doenças crônicas. Planeje manutenção e acompanhamento desde o início, sobretudo em quem tem risco alto."
@@ -15087,7 +15087,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "571fc3f21496"
+    "selo": "6bbc6eb3409e"
    },
    "ordem_sugerida": 5,
    "ambiguidade": {
@@ -16526,7 +16526,7 @@
     {
      "ordem": 2,
      "tipo": "funcao",
-     "texto": "Já foi testada em ensaios contra lista de espera, às vezes só com material impresso."
+     "texto": "Já foi testada em ensaios clínicos contra lista de espera, às vezes só com material impresso."
     },
     {
      "ordem": 3,
@@ -16552,7 +16552,7 @@
    "explicacao": {
     "resumo": "Ensinar ao paciente e à família o que é o transtorno, como ele se comporta e como se trata. Costuma abrir a terapia, mas também foi testada sozinha.",
     "texto": [
-     "Muita gente acredita que só informar não muda sintoma. Uma meta-análise de ensaios randomizados testou a forma mais simples, um material para ler sem contato com terapeuta, contra nenhuma intervenção ou lista de espera. Em quatro estudos, os sintomas de depressão e sofrimento psicológico caíram pouco, mas de forma significativa: a cada 9 pessoas que receberam o material, uma melhorou a mais do que melhoraria sem ele [ref:pmid-20015347].",
+     "Muita gente acredita que só informar não muda sintoma. Uma meta-análise de ensaios clínicos randomizados testou a forma mais simples, um material para ler sem contato com terapeuta, contra nenhuma intervenção ou lista de espera. Em quatro estudos, os sintomas de depressão e sofrimento psicológico caíram pouco, mas de forma significativa: a cada 9 pessoas que receberam o material, uma melhorou a mais do que melhoraria sem ele [ref:pmid-20015347].",
      "São poucos estudos e o efeito é pequeno. Os autores veem a psicoeducação como um primeiro passo barato e fácil de aplicar na atenção primária e na comunidade, e apontam que a qualidade do material parece fazer diferença [ref:pmid-20015347]."
     ],
     "na_pratica": "Material claro e bem feito já conta como intervenção. Serve como primeiro degrau e não substitui tratamento para quem precisa de mais."
@@ -16578,7 +16578,7 @@
      "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conteúdo, termo e referências sem mudança",
      "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
     ],
-    "selo": "0c5bff6984a3"
+    "selo": "41f33cfba850"
    },
    "ambiguidade": {
     "concorrentes": [
@@ -16652,7 +16652,7 @@
     "resumo": "O que a pessoa sabe e controla sobre o próprio pensar. Na clínica, inclui crenças sobre para que serve e o quanto é perigoso pensar de certo jeito.",
     "texto": [
      "Uma coisa é o pensamento \"e se eu perder o emprego?\". Outra é o que a pessoa acha desse pensamento: \"preocupar-me me prepara\" ou \"não consigo parar de me preocupar\". Isso é metacognição. A terapia metacognitiva trabalha esse segundo nível e deixa de lado o conteúdo das preocupações. Uma meta-análise reuniu 25 estudos, 15 deles randomizados. Comparada à lista de espera, o efeito foi grande; comparada a terapias cognitivas e comportamentais, foi moderado ao fim do tratamento e menor no seguimento [ref:pmid-30487770].",
-     "A evidência mais forte é em ansiedade e depressão. Os autores sugerem vantagem sobre outras terapias, mas pedem ensaios maiores antes de conclusões firmes [ref:pmid-30487770]. Comparar com lista de espera quase sempre dá efeito maior; para escolher entre terapias, vale a comparação com tratamento ativo."
+     "A evidência mais forte é em ansiedade e depressão. Os autores sugerem vantagem sobre outras terapias, mas pedem ensaios clínicos maiores antes de conclusões firmes [ref:pmid-30487770]. Comparar com lista de espera quase sempre dá efeito maior; para escolher entre terapias, vale a comparação com tratamento ativo."
     ],
     "na_pratica": "Pergunte ao paciente o que ele acha que a preocupação faz por ele. A crença de que ela protege, ou de que é incontrolável, é alvo direto de intervenção."
    },
@@ -16853,7 +16853,7 @@
     "resumo": "Apreensão diante de uma ameaça futura ou incerta. Faz parte da vida; vira transtorno quando é desproporcional, dura muito e atrapalha o dia a dia.",
     "texto": [
      "Ficar nervoso antes de uma prova ajuda a estudar. O problema começa quando o medo é grande demais para a situação, não passa e impede a pessoa de viver. Os transtornos de ansiedade, como pânico, ansiedade generalizada, fobia social e fobias específicas, são os transtornos mentais mais comuns: em grandes inquéritos, até 33,7% das pessoas são afetadas em algum momento da vida. Muitas nunca recebem diagnóstico nem tratamento, e o quadro tende a ser crônico [ref:pmid-26487813].",
-     "A terapia cognitivo-comportamental funciona melhor que placebo. Numa meta-análise de 41 ensaios com 2.843 pacientes, ela quase triplicou a chance de resposta em relação ao placebo. O efeito foi grande em transtorno obsessivo-compulsivo, ansiedade generalizada e estresse agudo, e menor em estresse pós-traumático, fobia social e pânico [ref:pmid-29451967]."
+     "A terapia cognitivo-comportamental funciona melhor que placebo. Numa meta-análise de 41 ensaios clínicos com 2.843 pacientes, ela quase triplicou a chance de resposta em relação ao placebo. O efeito foi grande em transtorno obsessivo-compulsivo, ansiedade generalizada e estresse agudo, e menor em estresse pós-traumático, fobia social e pânico [ref:pmid-29451967]."
     ],
     "na_pratica": "Para separar ansiedade comum de transtorno, pergunte por intensidade, duração e prejuízo. Quando há transtorno, a TCC funciona melhor que placebo, com efeito que muda conforme o diagnóstico."
    },
@@ -17346,10 +17346,10 @@
    "explicacao": {
     "resumo": "Desconforto de sustentar crenças, ou crença e ação, que não combinam. A pessoa alivia mudando uma delas ou arranjando justificativas. Teoria de Festinger, de 1957.",
     "texto": [
-     "Quem fuma e sabe que fumar faz mal sente um incômodo: ou para de fumar, ou se convence de que \"o avô fumou e viveu até os 90\". Esse incômodo é a dissonância. Ela é usada na prevenção de transtornos alimentares: as participantes argumentam contra o ideal de magreza e, para manter a coerência, passam a acreditar menos nele. Num ensaio com 481 adolescentes insatisfeitas com o corpo, o programa reduziu em 60% o risco de começar um transtorno alimentar em 3 anos, comparado a só avaliar [ref:pmid-18377128].",
-     "Uma meta-análise de 56 ensaios com 7.808 participantes encontrou efeito pequeno nos sintomas contra controles mínimos e ainda menor contra outras intervenções sérias. Programas com mais atividades que geram dissonância tiveram efeito maior [ref:pmid-31004832]."
+     "Quem fuma e sabe que fumar faz mal sente um incômodo: ou para de fumar, ou se convence de que \"o avô fumou e viveu até os 90\". Esse incômodo é a dissonância. Ela é usada na prevenção de transtornos alimentares: as participantes argumentam contra o ideal de magreza e, para manter a coerência, passam a acreditar menos nele. Num ensaio clínico com 481 adolescentes insatisfeitas com o corpo, o programa reduziu em 60% o risco de começar um transtorno alimentar em 3 anos, comparado a só avaliar [ref:pmid-18377128].",
+     "Uma meta-análise de 56 ensaios clínicos com 7.808 participantes encontrou efeito pequeno nos sintomas contra controles mínimos e ainda menor contra outras intervenções sérias. Programas com mais atividades que geram dissonância tiveram efeito maior [ref:pmid-31004832]."
     ],
-    "na_pratica": "O efeito desses programas encolhe quando a comparação é com outra intervenção séria. Ao ler um ensaio, veja com o que ele comparou: controle mínimo e tratamento ativo dão números diferentes."
+    "na_pratica": "O efeito desses programas encolhe quando a comparação é com outra intervenção séria. Ao ler um ensaio clínico, veja com o que ele comparou: controle mínimo e tratamento ativo dão números diferentes."
    },
    "referencias": [
     "pmid-18377128",
@@ -17537,7 +17537,7 @@
     "resumo": "Querer e não querer mudar ao mesmo tempo. Na entrevista motivacional, é vista como etapa normal e trabalhada a partir das palavras do próprio paciente.",
     "texto": [
      "\"Sei que preciso parar de beber, mas é o único momento em que relaxo.\" Essa frase mostra a ambivalência: os dois lados existem de verdade. Quando o profissional insiste só no lado da mudança, o paciente tende a defender o outro. A entrevista motivacional, criada por Miller e Rollnick, foi construída em torno desse conflito e é usada em problemas de estilo de vida e doenças [ref:pmid-15826439].",
-     "Numa meta-análise de 72 ensaios randomizados, ela superou o conselho tradicional em peso, colesterol, pressão arterial e consumo de álcool, sem efeito no número de cigarros e na glicemia. Funcionou em cerca de três de cada quatro estudos, e mais de um encontro com o paciente ajudou a garantir o efeito [ref:pmid-15826439]."
+     "Numa meta-análise de 72 ensaios clínicos randomizados, ela superou o conselho tradicional em peso, colesterol, pressão arterial e consumo de álcool, sem efeito no número de cigarros e na glicemia. Funcionou em cerca de três de cada quatro estudos, e mais de um encontro com o paciente ajudou a garantir o efeito [ref:pmid-15826439]."
     ],
     "na_pratica": "Diante de um \"sim, mas\", peça ao paciente os motivos dele para mudar e segure a vontade de argumentar por esse lado. A meta-análise é de 2005 e mistura desfechos muito diferentes."
    },
@@ -17637,9 +17637,9 @@
     "resumo": "Dificuldade persistente para pegar no sono ou mantê-lo, mesmo com tempo e lugar para dormir, que atrapalha o dia seguinte. No quadro crônico, o primeiro tratamento é a terapia cognitivo-comportamental.",
     "texto": [
      "A diretriz do American College of Physicians recomenda a terapia cognitivo-comportamental para insônia como primeiro tratamento para todos os adultos com insônia crônica, com recomendação forte. Remédio entra depois, por decisão conjunta com o paciente, quando a terapia sozinha não resolveu [ref:pmid-27136449].",
-     "A terapia junta várias técnicas: mudar crenças sobre o sono, usar a cama só para dormir, restringir o tempo na cama, cuidar dos hábitos de sono e relaxar. Numa meta-análise de 20 ensaios com 1.162 adultos, a pessoa passou a dormir 19 minutos mais rápido e a ficar 26 minutos a menos acordada no meio da noite. O tempo total de sono quase não mudou; o que melhorou foi a qualidade do tempo na cama [ref:pmid-26054060]."
+     "A terapia junta várias técnicas: mudar crenças sobre o sono, usar a cama só para dormir, restringir o tempo na cama, cuidar dos hábitos de sono e relaxar. Numa meta-análise de 20 ensaios clínicos com 1.162 adultos, a pessoa passou a dormir 19 minutos mais rápido e a ficar 26 minutos a menos acordada no meio da noite. O tempo total de sono quase não mudou; o que melhorou foi a qualidade do tempo na cama [ref:pmid-26054060]."
     ],
-    "na_pratica": "A terapia combina várias técnicas; higiene do sono é só uma delas. Em ensaios de insônia, o tempo total de sono muda pouco; os ganhos aparecem em adormecer e em acordar menos."
+    "na_pratica": "A terapia combina várias técnicas; higiene do sono é só uma delas. Em ensaios clínicos de insônia, o tempo total de sono muda pouco; os ganhos aparecem em adormecer e em acordar menos."
    },
    "referencias": [
     "pmid-27136449",
@@ -17940,9 +17940,9 @@
     "resumo": "Tratar a si mesmo com gentileza diante de falhas e sofrimento, lembrando que errar e sofrer fazem parte da vida de todo mundo.",
     "texto": [
      "É falar consigo mesmo como se falaria com um amigo que errou: reconhecer o erro sem se humilhar. Uma meta-análise de 14 estudos que usaram a escala de Neff encontrou uma associação forte: quem tem mais autocompaixão tende a ter menos sintomas de transtornos mentais [ref:pmid-22796446]. São dados de associação: não mostram se pouca autocompaixão leva ao sofrimento ou se o sofrimento reduz a autocompaixão.",
-     "Nas intervenções, uma meta-análise de 21 ensaios randomizados com 1.285 participantes mostrou que terapias baseadas em compaixão aumentaram a autocompaixão e reduziram depressão e ansiedade, com efeitos moderados que se mantiveram na comparação com outros tratamentos. A base, porém, é feita sobretudo de estudos pequenos [ref:pmid-29029675]."
+     "Nas intervenções, uma meta-análise de 21 ensaios clínicos randomizados com 1.285 participantes mostrou que terapias baseadas em compaixão aumentaram a autocompaixão e reduziram depressão e ansiedade, com efeitos moderados que se mantiveram na comparação com outros tratamentos. A base, porém, é feita sobretudo de estudos pequenos [ref:pmid-29029675]."
     ],
-    "na_pratica": "Ao propor esse trabalho, deixe claro que ser gentil consigo não é baixar a exigência. A evidência das intervenções é promissora, mas vem de ensaios pequenos."
+    "na_pratica": "Ao propor esse trabalho, deixe claro que ser gentil consigo não é baixar a exigência. A evidência das intervenções é promissora, mas vem de ensaios clínicos pequenos."
    },
    "referencias": [
     "pmid-22796446",

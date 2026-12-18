@@ -27,7 +27,7 @@ function montar(iso: string) {
   return { s, r, aparelho, nuvem, guarda };
 }
 const resposta = (jogo: JogoId, data: string) => letrasJogaveis(segmentarResposta(desafioDoDia(banco, jogo, LANC, data).termo.exibicao));
-const lixo = (n: number, k: number) => palpiteFalso(n, k + 1);
+const lixo = (n: number, k: number, r?: string) => palpiteFalso(n, k + 1, r);
 
 describe("formato local", () => {
   it("dado corrompido vira estado vazio", () => {
@@ -85,7 +85,7 @@ describe("sessão sem conta", () => {
     expect(r.recusa).toBe("tamanho_errado");
     expect(aparelho.ler().partidas["pbe:2026-12-16"]).toBeUndefined();
   });
-  it("vitória entra na estatística e na sequência de dias jogados", async () => {
+  it("vitória entra na estatística e na sequência; derrota no dia seguinte zera a sequência", async () => {
     const { s, r } = montar("2026-12-16T14:00:00Z");
     let e = await s.abrir("medicina");
     e = (await s.jogar(e, resposta("medicina", "2026-12-16"))).estado;
@@ -94,12 +94,13 @@ describe("sessão sem conta", () => {
     let e2 = await s.abrir("medicina");
     expect(e2.data).toBe("2026-12-17");
     const n = resposta("medicina", "2026-12-17").length;
-    for (let k = 0; k < 6; k++) e2 = (await s.jogar(e2, lixo(n, k))).estado;
+    for (let k = 0; k < 6; k++) e2 = (await s.jogar(e2, lixo(n, k, resposta("medicina", "2026-12-17")))).estado;
     expect(e2.status).toBe("perdeu");
     const est = s.estatisticas("medicina");
     expect(est.jogadas).toBe(2);
     expect(est.vitorias).toBe(1);
-    expect(est.sequenciaAtual).toBe(2); // dias jogados: errar não zera (D15)
+    expect(est.sequenciaAtual).toBe(0); // 18/12/2026: errar no termo do dia zera
+    expect(est.recordeSequencia).toBe(1);
     expect(est.distribuicao).toEqual([1, 0, 0, 0, 0, 0, 1]);
   });
   it("partida começada às 23:50 continua depois da meia-noite e fecha às 00:30", async () => {
@@ -155,7 +156,8 @@ describe("concorrência: duas abas na mesma partida (arquitetura 5.2 e 12, vers�
     const ea = await a.abrir("pbe");
     const eb = await b.abrir("pbe");
     const n = resposta("pbe", "2026-12-16").length;
-    const [ra, rb] = await Promise.all([a.jogar(ea, lixo(n, 0)), b.jogar(eb, lixo(n, 1))]);
+    const certo = resposta("pbe", "2026-12-16");
+    const [ra, rb] = await Promise.all([a.jogar(ea, lixo(n, 0, certo)), b.jogar(eb, lixo(n, 1, certo))]);
     const gravados = a.repo.partida("pbe:2026-12-16")!.palpites.map((p) => p.letras);
     expect(gravados.length).toBe(1); // nunca dois palpites gravados sobre a mesma tela antiga
     const recusada = [ra, rb].find((x) => x.recusa);
@@ -163,7 +165,7 @@ describe("concorrência: duas abas na mesma partida (arquitetura 5.2 e 12, vers�
     expect(recusada?.estado.palpites).toEqual(gravados); // a aba atrasada passa a mostrar o gravado
     // Mandado de novo sobre a tela atualizada, entra como segundo palpite.
     const outro = recusada === ra ? a : b;
-    const depois = await outro.jogar(recusada!.estado, recusada === ra ? lixo(n, 0) : lixo(n, 1));
+    const depois = await outro.jogar(recusada!.estado, recusada === ra ? lixo(n, 0, certo) : lixo(n, 1, certo));
     expect(depois.recusa).toBeUndefined();
     expect(a.repo.partida("pbe:2026-12-16")!.palpites.length).toBe(2);
   });

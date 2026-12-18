@@ -1,4 +1,5 @@
-// Teclado na tela (E24; plano visual 4.3). Cada tecla mostra a melhor cor que a letra já teve (E8).
+// Teclado na tela (E24; plano visual 4.3). Cada tecla mostra a melhor cor que a letra já teve (E8);
+// a que ficou fora do termo apaga e trava.
 // Altura pela medida da tela (--tecla-alt); largura: dez teclas por fileira, Enviar com 3 teclas.
 import type { Cor } from "../motor/tipos";
 import { IconeApagar } from "./icones";
@@ -22,14 +23,16 @@ export function Teclado(p: {
         <div className="fileira" key={f}>
           {[...f].map((l) => {
             const cor = p.cores.get(l);
+            // Letra fora do termo fica apagada e não entra nas próximas tentativas (18/12/2026).
+            const fora = cor === "vermelho";
             return (
               <button
                 key={l}
                 type="button"
-                className={`tecla${cor ? ` ${cor}` : ""}`}
+                className={`tecla${cor ? ` ${cor}` : ""}${fora ? " fora" : ""}`}
                 aria-label={cor ? `${l}, ${NOME_COR[cor]}` : l}
                 onClick={() => p.aoLetra(l)}
-                disabled={p.ocupado}
+                disabled={p.ocupado || fora}
               >
                 {l}
               </button>

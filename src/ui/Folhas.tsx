@@ -209,7 +209,7 @@ export function Estatisticas(p: { fechar: () => void; sessao: Sessao; jogo: Jogo
           </ol>
         </section>
         <p className="nota">
-          A sequência conta os dias jogados, com ou sem acerto. Em {mes} você jogou {dias(est.diasNoMes)}.
+          {p.sessao.regras.sequencia === "vitorias" ? "A sequência conta os dias seguidos com acerto; errar ou desistir zera." : "A sequência conta os dias jogados, com ou sem acerto."} Em {mes} você jogou {dias(est.diasNoMes)}.
           {!p.sessao.repo.persistente && " Este navegador não guarda os números: eles somem quando você fecha a página."}
         </p>
       </div>

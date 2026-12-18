@@ -23,6 +23,19 @@
   box-sizing: border-box;
 }
 
+/* Barra de rolagem nativa nunca aparece (pedido do Gabriel, 18/12/2026): a rolagem continua com
+   roda, toque, teclado e arrasto; só a barra some. Vale para a página e para tudo que rola por
+   dentro (janelas, pilha de dicas aberta, tela inicial, fim de partida). */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -698,7 +711,6 @@ hr {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 
 .abrir-pilha {
@@ -1172,6 +1184,14 @@ hr {
 .tecla.amarelo,
 .tecla.vermelho {
   animation: tecla-pinta 300ms var(--ease-standard);
+}
+
+/* Letra fora do termo: apagada e travada; não entra nas próximas tentativas */
+.tecla.fora {
+  opacity: 0.38;
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+  cursor: not-allowed;
 }
 
 @keyframes tecla-pinta {
@@ -2386,6 +2406,12 @@ hr {
   font-size: 13px;
   font-weight: 500;
   color: var(--crimson-violet);
+}
+
+.dia-largo .dia-pe {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .cartao-dia.dia-novo .dia-estado {

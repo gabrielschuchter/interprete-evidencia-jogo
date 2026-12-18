@@ -6,7 +6,7 @@
 
 import { parecePalavra } from "./filtro";
 import { DIAS_PUBLICADOS, montarAgenda } from "./agenda";
-import { avaliar } from "./avaliar";
+import { avaliar, letraEliminadaEm, letrasEliminadas } from "./avaliar";
 import { REGRAS_PADRAO, type Regras } from "./config";
 import { dataSP, diasEntre, proximaVirada, somarDias } from "./dia";
 import {
@@ -16,7 +16,7 @@ import {
   segmentarResposta,
   segmentosPublicos,
 } from "./termo";
-import { TENTATIVA_PULADA } from "./tipos";
+import { TENTATIVA_DESISTENCIA, TENTATIVA_PULADA, semLetras } from "./tipos";
 import type {
   OpcoesPalpite,
   ApiJogos,
@@ -262,11 +262,28 @@ export class ServidorLocal implements ApiJogos {
           validos.push(p);
           continue;
         }
+      } else if (p === TENTATIVA_DESISTENCIA) {
+        // Desistir só depois da última dica, na última tentativa, e só como fim da lista.
+        if (validos.length !== this.regras.maxTentativas - 1 || i !== palpites.length - 1) erro = "sem_desistencia";
+        if (!erro) {
+          validos.push(p);
+          continue;
+        }
       } else if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
       else if (p.length !== resposta.length) erro = "tamanho_errado";
       else if (!parecePalavra(p, tamanhosDasPalavras(segs))) erro = "nao_parece_palavra";
       else if (!this.palavrasExistem(p, segs)) erro = "palavra_desconhecida";
       else if (this.regras.recusarPalpiteRepetido && validos.includes(p)) erro = "palpite_repetido";
+      // Letra que já ficou fora do termo não volta. Vale para o palpite novo; os anteriores já
+      // foram aceitos (partidas de antes da regra continuam abrindo).
+      else if (
+        i === palpites.length - 1 &&
+        !opcoes.reavaliar &&
+        validos.length < this.regras.maxTentativas &&
+        !validos.includes(resposta) &&
+        letraEliminadaEm(p, this.eliminadasAte(resposta, validos))
+      )
+        erro = "letra_eliminada";
       if (erro) {
         if (i < palpites.length - 1) return { ...vazio, motivo: erro };
         motivo = erro;
@@ -280,7 +297,7 @@ export class ServidorLocal implements ApiJogos {
     if (validos.length > MAX) return { ...vazio, motivo: "partida_encerrada" };
 
     const avaliacoes = validos.map((p) =>
-      p === TENTATIVA_PULADA ? Array.from({ length: resposta.length }, () => "vermelho" as Cor) : avaliar(resposta, p),
+      semLetras(p) ? Array.from({ length: resposta.length }, () => "vermelho" as Cor) : avaliar(resposta, p),
     );
     const verdesExibicao = avaliacoes.map((av) => av.map((c, j) => (c === "verde" ? exib[j] : null)));
     const status = venceuEm >= 0 ? "ganhou" : validos.length >= MAX ? "perdeu" : "jogando";
@@ -312,6 +329,10 @@ export class ServidorLocal implements ApiJogos {
 
   async palpite(jogo: JogoId, agendaId: string, palpites: string[], opcoes?: OpcoesPalpite): Promise<RespostaPalpite> {
     return this.palpiteSync(jogo, agendaId, palpites, opcoes);
+  }
+
+  private eliminadasAte(resposta: string, anteriores: string[]): Set<string> {
+    return letrasEliminadas(anteriores, anteriores.map((p) => (semLetras(p) ? [] : avaliar(resposta, p))));
   }
 
   private palavrasExistem(palpite: string, segs: SegmentoResposta[]): boolean {
