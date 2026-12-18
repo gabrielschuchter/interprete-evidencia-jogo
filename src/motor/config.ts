@@ -33,7 +33,7 @@ export const REGRAS_PADRAO: Regras = {
   sequencia: "dias_jogados", // D15, E18 (frente 01 propõe "vitorias")
   emojis: { verde: "🟩", amarelo: "🟨", vermelho: "🟥" }, // E20, D8b: fixos; vermelho como Gabriel pediu
   separadorPalavras: "  ", // E20
-  linkCompartilhar: "", // D8: sem link enquanto o site não for divulgado
+  linkCompartilhar: "https://jogos.escolainterprete.com.br", // D8: link no fim do resultado copiado (site aberto desde 17/12/2026)
   revelarLetraAntesDaUltima: false, // D6c
 };
 
