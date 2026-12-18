@@ -130,7 +130,7 @@ describe("palpite repetido e compartilhar (padrão da frente 01)", () => {
       avaliacoes: [["vermelho", "amarelo", "vermelho", "verde"], ["verde", "verde", "verde", "verde"]],
       regras: REGRAS_FRENTE_01,
     });
-    expect(t).toBe("Evidência nº 3, 2/6\n⬛🟨 ⬛🟩\n🟩🟩 🟩🟩");
-    expect(REGRAS_PADRAO.linkCompartilhar).toBe("");
+    expect(t).toBe("Evidência nº 3, 2/6\n⬛🟨 ⬛🟩\n🟩🟩 🟩🟩\nhttps://jogos.escolainterprete.com.br");
+    expect(REGRAS_PADRAO.linkCompartilhar).toBe("https://jogos.escolainterprete.com.br");
   });
 });

@@ -192,8 +192,7 @@ describe("compartilhar (E20)", () => {
         [V, V, V, V, V],
       ],
     });
-    expect(t).toBe("Evidência nº 37, 2/6\n🟥🟨🟥  🟥🟩\n🟩🟩🟩  🟩🟩");
-    expect(t).not.toMatch(/http/);
+    expect(t).toBe("Evidência nº 37, 2/6\n🟥🟨🟥  🟥🟩\n🟩🟩🟩  🟩🟩\nhttps://jogos.escolainterprete.com.br");
   });
   it("perdeu mostra X/6", () => {
     const t = textoCompartilhar({ nomeJogo: "Medicina", numero: 2, status: "perdeu", tamanhos: [5], avaliacoes: [[R, R, R, R, R]] });

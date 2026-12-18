@@ -33,7 +33,7 @@ export const REGRAS_PADRAO: Regras = {
   sequencia: "vitorias", // 18/12/2026: Gabriel decidiu que errar ou desistir no termo do dia zera (antes D15 contava dias jogados)
   emojis: { verde: "🟩", amarelo: "🟨", vermelho: "🟥" }, // E20, D8b: fixos; vermelho como Gabriel pediu
   separadorPalavras: "  ", // E20
-  linkCompartilhar: "", // D8: sem link enquanto o site não for divulgado
+  linkCompartilhar: "https://jogos.escolainterprete.com.br", // D8: link no fim do resultado copiado (site aberto desde 17/12/2026)
   revelarLetraAntesDaUltima: false, // D6c
 };
 

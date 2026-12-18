@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<!-- Fonte da imagem de compartilhamento (public/compartilhar.png, 1200x630).
+     Gerar de novo: node tools/compartilhamento/gerar-imagem.mjs. Sem letras nas casas: a imagem
+     nunca pode sugerir um gabarito. Crivo e brasão copiados de src/ui/icones.tsx. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#F1EBE8;color:#410230;font-family:Inter,sans-serif;position:relative}
+.crivo{position:absolute;left:96px;top:118px}
+.crivo-pelo{fill:#8C1535}.crivo-sombra{fill:#6E0F29}.crivo-topo{fill:#8c7b79}.crivo-branco{fill:#ece4de}.crivo-iris{fill:#D62839}
+.chao{position:absolute;left:118px;top:506px;width:240px;height:14px;border-radius:50%;background:#e2d6d4}
+.texto{position:absolute;left:470px;top:96px;width:660px}
+.marca{display:flex;align-items:center;gap:14px;color:#8C1535;font:600 26px/1 "Source Serif 4",serif;margin-bottom:30px}
+.brasao{color:#8C1535}.brasao .brasa{fill:#D62839}
+h1{font:600 92px/1 "Source Serif 4",serif;letter-spacing:-1.5px;color:#410230}
+h1 b{color:#D62839;font-weight:600}
+p{margin-top:26px;font:400 29px/1.38 Inter,sans-serif;color:#643151;max-width:620px}
+.grade{margin-top:38px;display:flex;flex-direction:column;gap:7px}
+.linha{display:flex;gap:7px}
+.linha i{width:32px;height:32px;display:block}
+.ausente{background:#6E0F29}.deslocada{background:#d4a72c}.certa{background:#2e7d4f}.vazia{border:2px solid #a68f99}
+.endereco{position:absolute;left:470px;bottom:52px;font:500 21px/1 "IBM Plex Mono",monospace;color:#7d5a6c;letter-spacing:.3px}
+</style></head><body>
+<div class="chao"></div>
+<svg width="285" height="380" viewBox="0 0 48 64" class="crivo" aria-hidden="true"><g class="crivo-corpo"><path d="M14.00 45.10 L15.33 46.09 L16.67 45.10 L18.00 46.17 L19.33 45.24 L20.67 46.09 L22.00 44.97 L23.33 46.16 L24.67 45.36 L26.00 46.11 L27.33 44.88 L28.67 46.14 L30.00 45.42 L31.33 46.13 L32.67 44.85 L34.00 46.12 L35.58 45.58 L36.76 46.78 L38.74 46.56 L39.00 48.51 L40.47 49.39 L40.18 51.09 L41.49 52.50 L40.41 55.00 L41.13 56.63 L39.70 57.75 L39.74 59.58 L38.00 60.01 L37.24 61.72 L35.41 61.17 L34.00 62.20 L32.67 61.40 L31.33 62.58 L30.00 61.35 L28.67 62.11 L27.33 61.38 L26.00 62.64 L24.67 61.37 L23.33 62.08 L22.00 61.36 L20.67 62.64 L19.33 61.39 L18.00 62.12 L16.67 61.34 L15.33 62.56 L14.00 61.41 L12.39 62.05 L11.25 60.70 L9.37 60.81 L8.99 59.00 L7.36 58.20 L7.83 56.41 L6.72 55.00 L7.59 52.50 L6.68 50.83 L8.29 49.75 L8.41 48.04 L10.01 47.50 L10.70 45.64 L12.59 46.30Z" class="crivo-pelo"></path><path d="M20.00 22.88 L21.33 24.11 L22.67 23.36 L24.00 24.16 L25.33 22.97 L26.67 24.09 L28.00 23.24 L29.25 24.34 L30.95 23.90 L31.47 25.53 L33.11 26.05 L32.66 27.75 L33.75 29.00 L32.91 30.33 L34.04 31.67 L32.84 33.00 L33.63 34.33 L32.89 35.67 L34.13 37.00 L32.86 38.33 L33.58 39.67 L32.87 41.00 L34.15 42.33 L32.88 43.67 L33.60 45.00 L32.68 46.26 L33.28 48.05 L31.47 48.47 L30.84 49.92 L29.25 49.67 L28.00 50.98 L26.67 49.91 L25.33 50.82 L24.00 49.83 L22.67 50.83 L21.33 49.91 L20.00 50.97 L18.75 49.67 L17.15 49.93 L16.53 48.47 L14.73 48.04 L15.32 46.25 L14.40 45.00 L15.12 43.67 L13.85 42.33 L15.13 41.00 L14.42 39.67 L15.14 38.33 L13.87 37.00 L15.11 35.67 L14.37 34.33 L15.16 33.00 L13.95 31.67 L15.09 30.33 L14.26 29.00 L15.33 27.75 L14.88 26.04 L16.53 25.53 L17.06 23.91 L18.75 24.34Z" class="crivo-pelo"></path><path d="M27 31c2 3 3 10 2.6 17.5h3.2c.3-7.5-.4-14.5-2.6-17.5zM33 51c2.4 2 3.2 5 2.8 9h2.6c1-3.6.2-7-2.4-9z" class="crivo-sombra" opacity="0.7"></path><ellipse cx="24" cy="29.2" rx="9" ry="2.6" class="crivo-sombra"></ellipse><path d="M12.50 4.90 L13.85 6.15 L15.21 5.41 L16.56 6.12 L17.91 4.85 L19.26 6.13 L20.62 5.42 L21.97 6.14 L23.32 4.88 L24.68 6.11 L26.03 5.35 L27.38 6.16 L28.74 4.98 L30.09 6.09 L31.44 5.23 L32.79 6.17 L34.15 5.12 L35.50 6.09 L37.05 5.21 L38.23 6.60 L39.92 6.32 L40.74 7.79 L42.60 7.90 L42.65 9.80 L44.08 10.63 L43.96 12.25 L45.51 13.41 L44.36 15.00 L45.08 16.33 L44.37 17.67 L45.65 19.00 L44.27 20.39 L44.63 21.97 L43.38 23.02 L43.66 24.93 L41.79 25.29 L41.20 26.84 L39.51 26.87 L38.58 28.48 L36.89 27.80 L35.50 28.83 L34.15 27.83 L32.79 28.82 L31.44 27.91 L30.09 28.97 L28.74 27.83 L27.38 28.69 L26.03 27.90 L24.68 29.09 L23.32 27.85 L21.97 28.60 L20.62 27.88 L19.26 29.15 L17.91 27.87 L16.56 28.58 L15.21 27.86 L13.85 29.13 L12.50 27.89 L10.99 28.51 L9.77 27.41 L7.94 27.95 L7.26 26.21 L5.61 25.89 L5.36 24.19 L3.67 23.50 L4.02 21.75 L2.73 20.55 L3.67 19.00 L2.74 17.67 L3.59 16.33 L2.47 15.00 L3.77 13.62 L3.33 12.02 L4.58 10.96 L4.31 9.05 L6.24 8.74 L6.87 7.25 L8.47 7.09 L9.36 5.35 L11.11 6.23Z" class="crivo-pelo"></path><path d="M7 23.5c3.5 2.4 9.5 3.6 17 3.6s13.5-1.2 17-3.6c-1 2.6-2.6 4.1-5 4.3H12c-2.4-.2-4-1.7-5-4.3z" class="crivo-sombra"></path><ellipse cx="24" cy="8.4" rx="11.5" ry="2.7" class="crivo-topo"></ellipse></g><g class="crivo-olho"><rect x="10.5" y="12.4" width="27" height="9.6" rx="4.8" class="crivo-branco"></rect><g class="crivo-pupila"><circle cx="22.4" cy="17.2" r="3.7" class="crivo-iris"></circle><circle cx="23.9" cy="15.7" r="1" class="crivo-branco"></circle></g></g></svg>
+<div class="texto">
+  <div class="marca"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square" shape-rendering="crispEdges" aria-hidden="true" width="44" height="44" class="brasao"><path d="M2 1.5h12V8c0 3.6-2.8 5.6-6 6.8C4.8 13.6 2 11.6 2 8Z"></path><circle cx="8" cy="7.2" r="3.4"></circle><rect x="7.4" y="4.6" width="1.2" height="1.2" fill="currentColor" stroke="none"></rect><rect x="9.13" y="5.6" width="1.2" height="1.2" fill="currentColor" stroke="none"></rect><rect x="9.13" y="7.6" width="1.2" height="1.2" fill="currentColor" stroke="none"></rect><rect x="7.4" y="8.6" width="1.2" height="1.2" fill="currentColor" stroke="none"></rect><rect x="5.67" y="7.6" width="1.2" height="1.2" fill="currentColor" stroke="none"></rect><rect x="5.67" y="5.6" width="1.2" height="1.2" fill="currentColor" stroke="none"></rect><rect class="brasa" x="12" y="1.5" width="2.4" height="2.4" fill="var(--jogo-abertura-brasa)" stroke="none"></rect></svg></div>
+  <h1>Interprete<b>.</b> Jogos</h1>
+  <p>Um termo por dia, seis tentativas e uma dica nova a cada palpite errado.</p>
+  <div class="grade"><div class="linha"><i class="ausente"></i><i class="ausente"></i><i class="deslocada"></i><i class="ausente"></i><i class="ausente"></i><i class="ausente"></i><i class="deslocada"></i></div><div class="linha"><i class="deslocada"></i><i class="certa"></i><i class="ausente"></i><i class="ausente"></i><i class="certa"></i><i class="ausente"></i><i class="certa"></i></div><div class="linha"><i class="certa"></i><i class="certa"></i><i class="certa"></i><i class="certa"></i><i class="certa"></i><i class="certa"></i><i class="certa"></i></div></div>
+</div>
+<div class="endereco">jogos.escolainterprete.com.br</div>
+</body></html>
