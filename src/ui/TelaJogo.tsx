@@ -7,13 +7,13 @@ import { textoCompartilhar, textoCompartilharAcessivel } from "../motor/estatist
 import { parecePalavra } from "../motor/filtro";
 import { normalizar } from "../motor/normalizar";
 import { totalLetras } from "../motor/termo";
-import { TENTATIVA_PULADA, type Cor, type ExplicacaoExibida, type JogoId } from "../motor/tipos";
+import { TENTATIVA_DESISTENCIA, TENTATIVA_PULADA, semLetras, type Cor, type ExplicacaoExibida, type JogoId } from "../motor/tipos";
 import { Grade, type LinhaDaGrade } from "./Grade";
 import { Brasao, Crivo, IconeNumeros, IconeSeta, Wordmark } from "./icones";
 import { Teclado } from "./Teclado";
-import { BotaoPedirDica, ConfirmarDica, podePedirDica } from "./PedirDica";
+import { BotaoDesistir, BotaoPedirDica, ConfirmarDesistir, ConfirmarDica, podeDesistir, podePedirDica } from "./PedirDica";
 import { type Rascunho, apagar as apagarLetra, completa, escrever, faltam, irPara, rascunhoVazio, temLetra } from "./edicao";
-import { JOGOS_INFO, MENSAGENS_VITORIA, EDICAO, NOME_COMPLETO, NOME_COR, NOME_FAMILIA, ORDEM, contagem, rotuloDaData, SEM_CONEXAO, textoRecusa } from "./textos";
+import { JOGOS_INFO, MENSAGENS_VITORIA, EDICAO, NOME_COMPLETO, NOME_COR, NOME_FAMILIA, ORDEM, contagem, rotuloDaData, SEM_CONEXAO, textoLetraFora, textoRecusa } from "./textos";
 
 // Tempos do plano (seção 5), iguais aos tokens --jogo-dur-*.
 const VIRAR = 350;
@@ -48,6 +48,7 @@ export function TelaJogo(p: {
   const [estado, setEstado] = useState<EstadoJogo | null>(null);
   const [falhou, setFalhou] = useState(false);
   const [pedindoDica, setPedindoDica] = useState(false);
+  const [desistindo, setDesistindo] = useState(false);
   const [digitado, setDigitado] = useState<Rascunho>(rascunhoVazio);
   const [anuncio, setAnuncio] = useState("");
   const [revelando, setRevelando] = useState<number | null>(null);
@@ -114,8 +115,9 @@ export function TelaJogo(p: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const enviar = useCallback(async (pular = false) => {
+  const enviar = useCallback(async (pular = false, desistir = false) => {
     if (!estado || estado.status !== "jogando" || ocupado.current || revelando !== null) return;
+    if (desistir) pular = true; // sem letras: nada a conferir antes de mandar
     if (!pular && !completa(digitado, total)) {
       recusar(textoRecusa("tamanho_errado", faltam(digitado, total)));
       return;
@@ -129,7 +131,7 @@ export function TelaJogo(p: {
     try {
       let resposta: Awaited<ReturnType<Sessao["jogar"]>>;
       try {
-        resposta = await sessao.jogar(estado, digitado.letras.join(""), { pular });
+        resposta = await sessao.jogar(estado, digitado.letras.join(""), desistir ? { desistir } : { pular });
       } catch {
         recusar(SEM_CONEXAO);
         return;
@@ -181,11 +183,15 @@ export function TelaJogo(p: {
   const letra = useCallback(
     (l: string) => {
       if (!estado || estado.status !== "jogando" || revelando !== null) return;
+      if (teclado.get(l) === "vermelho") {
+        recusar(textoLetraFora(l));
+        return;
+      }
       som.tecla(digitado.cursor);
       setMensagem((m) => (m?.tipo === "erro" ? null : m));
       setDigitado((d) => escrever(d, total, l));
     },
-    [estado, total, revelando, digitado.cursor],
+    [estado, total, revelando, digitado.cursor, teclado, recusar],
   );
   const selecionar = useCallback(
     (posicao: number) => {
@@ -259,7 +265,7 @@ export function TelaJogo(p: {
     if (r < estado.palpites.length) {
       const pal = estado.palpites[r];
       const verdes = estado.verdesExibicao[r] ?? [];
-      const pulada = pal === TENTATIVA_PULADA;
+      const pulada = semLetras(pal);
       linhas.push({
         letras: pulada ? [] : [...pal].map((c, i) => verdes[i] ?? c),
         pulada,
@@ -316,8 +322,14 @@ export function TelaJogo(p: {
                 ? () => setPedindoDica(true)
                 : undefined
             }
+            desistir={
+              !terminou && fase === "jogando" && podeDesistir(estado.palpites.length, estado.maxTentativas)
+                ? () => setDesistindo(true)
+                : undefined
+            }
             ocupado={revelando !== null}
           />
+          {desistindo && <ConfirmarDesistir confirmar={() => void enviar(false, true)} fechar={() => setDesistindo(false)} arquivo={estado.arquivo} />}
           {pedindoDica && (
             <ConfirmarDica
               tentativa={estado.palpites.length + 1}
@@ -396,7 +408,17 @@ export function TelaJogo(p: {
  * a de cima desce e encaixa na pilha, e a nova sobe de baixo dela até o topo (FLIP com a
  * Web Animations API; sem a API, a pilha só aparece no lugar novo).
  */
-export function PilhaDicas({ dicas, pedir, ocupado }: { dicas: string[]; pedir?: () => void; ocupado?: boolean }) {
+export function PilhaDicas({
+  dicas,
+  pedir,
+  desistir,
+  ocupado,
+}: {
+  dicas: string[];
+  pedir?: () => void;
+  desistir?: () => void;
+  ocupado?: boolean;
+}) {
   const lista = useRef<HTMLOListElement>(null);
   const antes = useRef<Map<number, number>>(new Map());
   const qtd = useRef(dicas.length);
@@ -498,6 +520,7 @@ export function PilhaDicas({ dicas, pedir, ocupado }: { dicas: string[]; pedir?:
           </span>
         )}
         {pedir && <BotaoPedirDica pedir={pedir} desligado={ocupado} />}
+        {desistir && <BotaoDesistir desistir={desistir} desligado={ocupado} />}
       </div>
       <ol className="pilha" ref={lista} onClick={() => dicas.length > 1 && alternar()}>
         {ordem.map(({ t, i }) => (
@@ -519,6 +542,7 @@ export function PilhaDicas({ dicas, pedir, ocupado }: { dicas: string[]; pedir?:
 function descreverTentativa(e: EstadoJogo, r: number): string {
   const pal = e.palpites[r];
   const cores = e.avaliacoes[r];
+  if (pal === TENTATIVA_DESISTENCIA) return `Você desistiu. O termo era ${e.resposta}.`;
   if (pal === TENTATIVA_PULADA) return `Tentativa ${r + 1} de ${e.maxTentativas} trocada por dica. Dica ${e.dicas.length}: ${e.dicas[e.dicas.length - 1]}`;
   const partes = [...pal].map((c, i) => `${c} ${NOME_COR[cores[i]]}`).join(", ");
   let t = `Tentativa ${r + 1} de ${e.maxTentativas}: ${partes}.`;

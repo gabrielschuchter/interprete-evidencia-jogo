@@ -4,7 +4,7 @@
 // Termos de várias palavras: a avaliação corre sobre todas as letras jogáveis juntas (D6).
 
 import type { Cor } from "./tipos";
-import { TENTATIVA_PULADA } from "./tipos";
+import { semLetras } from "./tipos";
 
 export function avaliar(resposta: string, palpite: string): Cor[] {
   if (resposta.length !== palpite.length) {
@@ -34,11 +34,28 @@ export function coresDoTeclado(palpites: string[], avaliacoes: Cor[][]): Map<str
   const mapa = new Map<string, Cor>();
   palpites.forEach((p, i) => {
     const av = avaliacoes[i];
-    if (!av || p === TENTATIVA_PULADA) return;
+    if (!av || semLetras(p)) return;
     for (let j = 0; j < p.length; j++) {
       const atual = mapa.get(p[j]);
       if (!atual || PESO[av[j]] > PESO[atual]) mapa.set(p[j], av[j]);
     }
   });
   return mapa;
+}
+
+/**
+ * Letras que já se sabe que não estão no termo: apareceram num palpite e nunca ficaram verdes
+ * nem amarelas. Uma letra repetida que fica vermelha numa casa e amarela ou verde em outra está
+ * no termo, então não entra. Não podem ser usadas nas tentativas seguintes (18/12/2026).
+ */
+export function letrasEliminadas(palpites: string[], avaliacoes: Cor[][]): Set<string> {
+  const fora = new Set<string>();
+  for (const [l, c] of coresDoTeclado(palpites, avaliacoes)) if (c === "vermelho") fora.add(l);
+  return fora;
+}
+
+/** Primeira letra do palpite que já foi eliminada, ou null. */
+export function letraEliminadaEm(palpite: string, eliminadas: Set<string>): string | null {
+  for (const l of palpite) if (eliminadas.has(l)) return l;
+  return null;
 }

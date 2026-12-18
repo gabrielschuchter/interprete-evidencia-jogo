@@ -61,6 +61,10 @@ export function textoRecusa(r: Recusa, faltam: number): string {
   switch (r) {
     case "sem_dica":
       return "Na última tentativa não dá para trocar por dica.";
+    case "letra_eliminada":
+      return "Essa palavra usa uma letra que já ficou fora do termo.";
+    case "sem_desistencia":
+      return "Dá para desistir só na última tentativa.";
     case "palpite_repetido":
       return "Você já tentou essa palavra.";
     case "tamanho_errado":
@@ -81,6 +85,9 @@ export function textoRecusa(r: Recusa, faltam: number): string {
       return "Não deu para enviar. Tente de novo.";
   }
 }
+
+/** Letra que já ficou vermelha (fora do termo) digitada de novo. */
+export const textoLetraFora = (l: string) => `A letra ${l} já ficou fora do termo.`;
 
 export function nomeDoMes(mes: string): string {
   const [a, m] = mes.split("-").map(Number);

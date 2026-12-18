@@ -71,3 +71,58 @@ export function ConfirmarDica(p: {
     </Folha>
   );
 }
+
+// ---------- Desistir (pedido do Gabriel, 18/12/2026) ----------
+// Só na última tentativa, quando a sexta dica já saiu: no lugar do "Pedir dica" entra "Desistir".
+// Confirmar mostra o gabarito com a explicação e conta como derrota (no termo do dia, a sequência
+// zera; nos dias anteriores, nada muda).
+
+/** Desistir vale na última tentativa, depois da última dica. */
+export function podeDesistir(palpitesFeitos: number, maxTentativas: number): boolean {
+  return palpitesFeitos === maxTentativas - 1;
+}
+
+export function BotaoDesistir(p: { desistir: () => void; desligado?: boolean }) {
+  return (
+    <button type="button" className="pedir-dica desistir" onClick={p.desistir} disabled={p.desligado} aria-haspopup="dialog">
+      Desistir
+    </button>
+  );
+}
+
+function CorpoDesistir(p: { confirmar: () => void; arquivo: boolean }) {
+  const sair = useSairDaFolha();
+  return (
+    <div className="texto-folha pedir-dica-corpo">
+      <p>
+        O termo aparece agora, com a explicação. A partida conta como <strong>não acertou</strong>.
+      </p>
+      <p className="nota">
+        {p.arquivo ? "Partida de dia anterior: a sua sequência não muda." : "A sua sequência de dias volta a zero."}
+      </p>
+      <div className="acoes">
+        <button
+          type="button"
+          className="botao botao-principal largo"
+          onClick={() => {
+            p.confirmar();
+            sair();
+          }}
+        >
+          Ver o termo
+        </button>
+        <button type="button" className="botao botao-fantasma" onClick={sair}>
+          Continuar tentando
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmarDesistir(p: { confirmar: () => void; fechar: () => void; arquivo: boolean }) {
+  return (
+    <Folha titulo="Desistir desta partida?" fechar={p.fechar} classe="folha-pedir-dica">
+      <CorpoDesistir confirmar={p.confirmar} arquivo={p.arquivo} />
+    </Folha>
+  );
+}

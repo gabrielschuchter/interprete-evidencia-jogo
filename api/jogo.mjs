@@ -1,9 +1,9 @@
 // GERADO por scripts/montar-api.mjs (npm run api). Não editar à mão.
-// fontes: e36a13e9c088e0e7
+// fontes: 3b2847e05cbdadc9
 // src/conteudo/banco.json
 var banco_default = {
-  versao: "1.2.1",
-  gerado_em: "2026-12-17",
+  versao: "1.2.2",
+  gerado_em: "2026-12-18",
   observacao: "Gerado por scripts/consolidar.py a partir dos rascunhos. Ver README.md e revisoes.md.",
   regras_de_jogo: {
     tentativas_max: 6,
@@ -3262,10 +3262,10 @@ var banco_default = {
       explicacao: {
         resumo: "Fazer exames em pessoas que se sentem bem, sem sintomas, para achar mais cedo quem tem uma doen\xE7a ou risco aumentado dela.",
         texto: [
-          "Achar a doen\xE7a cedo parece sempre bom, mas nem sempre \xE9. Pense na mamografia feita por uma mulher sem queixa nenhuma: ela pode salvar uma vida, mas tamb\xE9m pode gerar um susto, uma bi\xF3psia desnecess\xE1ria e custo. Al\xE9m disso, dois vieses enganam quem olha os n\xFAmeros de fora. No vi\xE9s de antecipa\xE7\xE3o, o diagn\xF3stico s\xF3 chega mais cedo e a pessoa parece viver mais com a doen\xE7a, sem viver mais de fato. No vi\xE9s de dura\xE7\xE3o, o exame pega mais os casos lentos, que j\xE1 teriam evolu\xE7\xE3o boa. S\xF3 ensaios randomizados escapam desses dois vieses [ref:pmid-11897304].",
-          "O custo mais trai\xE7oeiro \xE9 o sobrediagn\xF3stico: achar um c\xE2ncer que nunca daria sintoma nem mataria. Pelos ensaios randomizados, isso foi estimado em cerca de 25% dos c\xE2nceres de mama achados por mamografia, 50% dos de pulm\xE3o achados por radiografia ou escarro e 60% dos de pr\xF3stata achados pelo PSA [ref:pmid-20413742]."
+          "Achar a doen\xE7a cedo parece sempre bom, mas nem sempre \xE9. Pense na mamografia feita por uma mulher sem queixa nenhuma: ela pode salvar uma vida, mas tamb\xE9m pode gerar um susto, uma bi\xF3psia desnecess\xE1ria e custo. Al\xE9m disso, dois vieses enganam quem olha os n\xFAmeros de fora. No vi\xE9s de antecipa\xE7\xE3o, o diagn\xF3stico s\xF3 chega mais cedo e a pessoa parece viver mais com a doen\xE7a, sem viver mais de fato. No vi\xE9s de dura\xE7\xE3o, o exame pega mais os casos lentos, que j\xE1 teriam evolu\xE7\xE3o boa. S\xF3 ensaios cl\xEDnicos randomizados escapam desses dois vieses [ref:pmid-11897304].",
+          "O custo mais trai\xE7oeiro \xE9 o sobrediagn\xF3stico: achar um c\xE2ncer que nunca daria sintoma nem mataria. Pelos ensaios cl\xEDnicos randomizados, isso foi estimado em cerca de 25% dos c\xE2nceres de mama achados por mamografia, 50% dos de pulm\xE3o achados por radiografia ou escarro e 60% dos de pr\xF3stata achados pelo PSA [ref:pmid-20413742]."
         ],
-        na_pratica: "Antes de pedir um exame de rastreamento, pergunte: h\xE1 ensaio randomizado mostrando que ele reduz mortes? E quantos dos casos achados seriam sobrediagn\xF3stico?"
+        na_pratica: "Antes de pedir um exame de rastreamento, pergunte: h\xE1 ensaio cl\xEDnico randomizado mostrando que ele reduz mortes? E quantos dos casos achados seriam sobrediagn\xF3stico?"
       },
       referencias: [
         "pmid-11897304",
@@ -3467,7 +3467,7 @@ var banco_default = {
         resumo: "Valor do meio quando os dados s\xE3o postos em ordem: metade fica abaixo e metade acima. N\xE3o se deixa puxar por valores extremos.",
         texto: [
           "Pense em cinco pacientes internados por 2, 3, 3, 4 e 60 dias. A m\xE9dia d\xE1 14 dias, n\xFAmero que n\xE3o descreve ningu\xE9m do grupo. A mediana \xE9 o valor do meio da fila, 3 dias, e conta melhor a hist\xF3ria. Por isso, quando os dados s\xE3o muito desiguais, com poucos valores enormes puxando a m\xE9dia, a mediana descreve melhor o centro. Ao comparar medianas entre grupos, ainda \xE9 preciso ajustar para outras diferen\xE7as entre eles, e h\xE1 m\xE9todos estat\xEDsticos pr\xF3prios para isso [ref:pmid-19028825].",
-          "Um exemplo real de relato: numa revis\xE3o de ensaios cl\xEDnicos publicados em grandes revistas, a mediana da propor\xE7\xE3o de participantes perdidos no seguimento foi 6%, com intervalo interquartil de 2% a 14% [ref:pmid-22611167]. Ou seja, metade dos ensaios perdeu menos de 6% dos participantes, e um quarto perdeu mais de 14%."
+          "Um exemplo real de relato: numa revis\xE3o de ensaios cl\xEDnicos publicados em grandes revistas, a mediana da propor\xE7\xE3o de participantes perdidos no seguimento foi 6%, com intervalo interquartil de 2% a 14% [ref:pmid-22611167]. Ou seja, metade dos ensaios cl\xEDnicos perdeu menos de 6% dos participantes, e um quarto perdeu mais de 14%."
         ],
         na_pratica: "Tempo de interna\xE7\xE3o, custo e carga viral costumam ter poucos valores muito altos. Se o artigo mostra s\xF3 m\xE9dia e desvio-padr\xE3o para esse tipo de dado, procure a mediana antes de confiar no resumo."
       },
@@ -3662,7 +3662,7 @@ var banco_default = {
       explicacao: {
         resumo: "Documento com recomenda\xE7\xF5es para a pr\xE1tica, feito a partir de revis\xE3o da evid\xEAncia. Cada recomenda\xE7\xE3o deveria dizer sua for\xE7a e o grau de certeza que a sustenta.",
         texto: [
-          "Uma boa diretriz diz o que fazer e o quanto confiar em cada recomenda\xE7\xE3o. Pelo sistema GRADE, a certeza da evid\xEAncia \xE9 alta, moderada, baixa ou muito baixa, e vale para o conjunto dos estudos sobre a pergunta, n\xE3o para cada estudo. Ensaios randomizados come\xE7am como certeza alta e estudos observacionais como baixa. A certeza cai com risco de vi\xE9s, imprecis\xE3o, resultados que discordam, evid\xEAncia indireta e vi\xE9s de publica\xE7\xE3o. A for\xE7a da recomenda\xE7\xE3o \xE9 uma decis\xE3o \xE0 parte, que depende de mais coisas al\xE9m da evid\xEAncia [ref:pmid-21208779].",
+          "Uma boa diretriz diz o que fazer e o quanto confiar em cada recomenda\xE7\xE3o. Pelo sistema GRADE, a certeza da evid\xEAncia \xE9 alta, moderada, baixa ou muito baixa, e vale para o conjunto dos estudos sobre a pergunta, n\xE3o para cada estudo. Ensaios cl\xEDnicos randomizados come\xE7am como certeza alta e estudos observacionais como baixa. A certeza cai com risco de vi\xE9s, imprecis\xE3o, resultados que discordam, evid\xEAncia indireta e vi\xE9s de publica\xE7\xE3o. A for\xE7a da recomenda\xE7\xE3o \xE9 uma decis\xE3o \xE0 parte, que depende de mais coisas al\xE9m da evid\xEAncia [ref:pmid-21208779].",
           "Isso importa porque muita recomenda\xE7\xE3o se apoia em pouca evid\xEAncia. Nas diretrizes de cardiologia americanas vigentes em 2008, a mediana de recomenda\xE7\xF5es com n\xEDvel de evid\xEAncia A, o mais alto, foi de 11%, e a de n\xEDvel C, baseado sobretudo em opini\xE3o de especialistas, foi de 48% [ref:pmid-19244190]."
         ],
         na_pratica: "Ao seguir uma diretriz, olhe a for\xE7a e a certeza de cada recomenda\xE7\xE3o, n\xE3o s\xF3 o nome da sociedade. Recomenda\xE7\xE3o forte com certeza baixa pede ler a justificativa antes de aplicar."
@@ -3737,7 +3737,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece sobretudo em ensaios de interven\xE7\xF5es educativas e de servi\xE7os de sa\xFAde."
+          texto: "Aparece sobretudo em ensaios cl\xEDnicos de interven\xE7\xF5es educativas e de servi\xE7os de sa\xFAde."
         },
         {
           ordem: 3,
@@ -3763,10 +3763,10 @@ var banco_default = {
       explicacao: {
         resumo: "Quando quem est\xE1 no grupo controle recebe, no todo ou em parte, a interven\xE7\xE3o do outro grupo. Os grupos ficam parecidos e a diferen\xE7a entre eles encolhe.",
         texto: [
-          "Imagine um ensaio que ensina alimenta\xE7\xE3o saud\xE1vel a metade dos alunos de uma escola. No recreio, quem teve a aula conta tudo para os colegas do grupo controle. No fim, os dois grupos comem parecido, e a aula parece n\xE3o funcionar, mesmo que funcione. Isso \xE9 contamina\xE7\xE3o, e ela preocupa sobretudo em ensaios de interven\xE7\xF5es educativas [ref:pmid-17935683].",
+          "Imagine um ensaio cl\xEDnico que ensina alimenta\xE7\xE3o saud\xE1vel a metade dos alunos de uma escola. No recreio, quem teve a aula conta tudo para os colegas do grupo controle. No fim, os dois grupos comem parecido, e a aula parece n\xE3o funcionar, mesmo que funcione. Isso \xE9 contamina\xE7\xE3o, e ela preocupa sobretudo em ensaios cl\xEDnicos de interven\xE7\xF5es educativas [ref:pmid-17935683].",
           "A sa\xEDda cl\xE1ssica \xE9 sortear grupos inteiros, como escolas ou cl\xEDnicas, em vez de pessoas. Uma revis\xE3o com simula\xE7\xF5es mostrou que essa troca nem sempre resolve: dependendo do quanto e de quando a contamina\xE7\xE3o acontece, o sorteio por grupos pode ter vi\xE9s igual ou maior, e o sorteio por pessoa costuma ter mais poder estat\xEDstico. Quando d\xE1 para medir quem de fato recebeu a interven\xE7\xE3o, uma an\xE1lise chamada CACE gerou estimativas menos enviesadas [ref:pmid-17935683]."
         ],
-        na_pratica: "Em ensaio de interven\xE7\xE3o educativa ou de servi\xE7o, pergunte se os grupos conviviam e se o artigo mediu a contamina\xE7\xE3o. Efeito nulo com muita contamina\xE7\xE3o n\xE3o prova que a interven\xE7\xE3o falha."
+        na_pratica: "Em ensaio cl\xEDnico de interven\xE7\xE3o educativa ou de servi\xE7o, pergunte se os grupos conviviam e se o artigo mediu a contamina\xE7\xE3o. Efeito nulo com muita contamina\xE7\xE3o n\xE3o prova que a interven\xE7\xE3o falha."
       },
       referencias: [
         "pmid-17935683"
@@ -3790,7 +3790,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote; dicas 1 reescritas para abrir mais chutes do mesmo tamanho"
         ],
-        selo: "dc5fa5138efd"
+        selo: "a429ba1577a2"
       },
       ordem_sugerida: 6,
       ambiguidade: {
@@ -3866,9 +3866,9 @@ var banco_default = {
         resumo: "Previs\xE3o do curso prov\xE1vel de uma doen\xE7a em quem j\xE1 a tem: o que tende a acontecer e com que risco.",
         texto: [
           "Quando algu\xE9m recebe um diagn\xF3stico, as primeiras perguntas costumam ser de progn\xF3stico: vou melhorar? Em quanto tempo? Qual a chance de piorar? Responder bem a isso \xE9 prioridade da pesquisa cl\xEDnica. O grupo PROGRESS organizou essa pesquisa em quatro temas ligados, e o primeiro \xE9 descrever o que acontece com os pacientes ao longo do tempo com os diagn\xF3sticos e tratamentos de hoje [ref:pmid-23386360].",
-          "Outro tema \xE9 achar fatores progn\xF3sticos, ou seja, caracter\xEDsticas ligadas a uma evolu\xE7\xE3o melhor ou pior, como o tamanho de um tumor. Eles ajudam a orientar o paciente, a desenhar ensaios e a criar novos tratamentos, e os autores defendem que essa pesquisa precisa de mais qualidade [ref:pmid-23393429]."
+          "Outro tema \xE9 achar fatores progn\xF3sticos, ou seja, caracter\xEDsticas ligadas a uma evolu\xE7\xE3o melhor ou pior, como o tamanho de um tumor. Eles ajudam a orientar o paciente, a desenhar ensaios cl\xEDnicos e a criar novos tratamentos, e os autores defendem que essa pesquisa precisa de mais qualidade [ref:pmid-23393429]."
         ],
-        na_pratica: "Saber que um marcador prev\xEA pior evolu\xE7\xE3o n\xE3o mostra que mudar o marcador melhora o paciente. Para isso \xE9 preciso um ensaio de interven\xE7\xE3o."
+        na_pratica: "Saber que um marcador prev\xEA pior evolu\xE7\xE3o n\xE3o mostra que mudar o marcador melhora o paciente. Para isso \xE9 preciso um ensaio cl\xEDnico de interven\xE7\xE3o."
       },
       referencias: [
         "pmid-23386360",
@@ -4049,7 +4049,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Costuma ser medida em ensaios com pacientes escolhidos a dedo, em condi\xE7\xF5es ideais e com acompanhamento rigoroso."
+          texto: "Costuma ser medida em ensaios cl\xEDnicos com pacientes escolhidos a dedo, em condi\xE7\xF5es ideais e com acompanhamento rigoroso."
         },
         {
           ordem: 4,
@@ -4059,7 +4059,7 @@ var banco_default = {
         {
           ordem: 5,
           tipo: "detalhe",
-          texto: "\xC9 o efeito de uma interven\xE7\xE3o observado em condi\xE7\xF5es controladas, t\xEDpico de ensaios explicativos."
+          texto: "\xC9 o efeito de uma interven\xE7\xE3o observado em condi\xE7\xF5es controladas, t\xEDpico de ensaios cl\xEDnicos explicativos."
         },
         {
           ordem: 6,
@@ -4070,10 +4070,10 @@ var banco_default = {
       explicacao: {
         resumo: "Efeito de uma interven\xE7\xE3o medido em condi\xE7\xF5es ideais: participantes escolhidos a dedo, aplica\xE7\xE3o caprichada e acompanhamento de perto.",
         texto: [
-          "Efic\xE1cia responde \xE0 pergunta: isso funciona quando tudo d\xE1 certo? Pense num ensaio que testa um rem\xE9dio para press\xE3o s\xF3 em adultos sem outras doen\xE7as, com lembrete di\xE1rio para tomar e consulta todo m\xEAs. Se a press\xE3o cai, o rem\xE9dio tem efic\xE1cia. Esse desenho controla quase tudo para enxergar o efeito com clareza.",
-          "Os ensaios de efic\xE1cia e os de efetividade servem a prop\xF3sitos diferentes e se distinguem no desenho, nos pacientes inclu\xEDdos, no modo de aplicar a interven\xE7\xE3o, na an\xE1lise e no relato. Essa diferen\xE7a costuma ser mal compreendida [ref:pmid-24384867]. Na rotina, com pacientes mais variados e menos acompanhamento, o efeito pode ser menor do que o visto no ensaio de efic\xE1cia."
+          "Efic\xE1cia responde \xE0 pergunta: isso funciona quando tudo d\xE1 certo? Pense num ensaio cl\xEDnico que testa um rem\xE9dio para press\xE3o s\xF3 em adultos sem outras doen\xE7as, com lembrete di\xE1rio para tomar e consulta todo m\xEAs. Se a press\xE3o cai, o rem\xE9dio tem efic\xE1cia. Esse desenho controla quase tudo para enxergar o efeito com clareza.",
+          "Os ensaios cl\xEDnicos de efic\xE1cia e os de efetividade servem a prop\xF3sitos diferentes e se distinguem no desenho, nos pacientes inclu\xEDdos, no modo de aplicar a interven\xE7\xE3o, na an\xE1lise e no relato. Essa diferen\xE7a costuma ser mal compreendida [ref:pmid-24384867]. Na rotina, com pacientes mais variados e menos acompanhamento, o efeito pode ser menor do que o visto no ensaio cl\xEDnico de efic\xE1cia."
         ],
-        na_pratica: "Antes de levar um resultado ao consult\xF3rio, compare os participantes do ensaio com o seu paciente e veja se a interven\xE7\xE3o foi aplicada como seria na sua rotina."
+        na_pratica: "Antes de levar um resultado ao consult\xF3rio, compare os participantes do ensaio cl\xEDnico com o seu paciente e veja se a interven\xE7\xE3o foi aplicada como seria na sua rotina."
       },
       referencias: [
         "pmid-24384867"
@@ -4088,7 +4088,7 @@ var banco_default = {
         notas: [
           "ciclo13: desafio novo, escrito com a regra do tamanho; refer\xEAncia conferida no PubMed"
         ],
-        selo: "46a71d292558"
+        selo: "aa616d7d7836"
       },
       ambiguidade: {
         concorrentes: [
@@ -4339,7 +4339,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece no prontu\xE1rio de doen\xE7a cr\xF4nica e nos resultados de ensaios, em geral como porcentagem."
+          texto: "Aparece no prontu\xE1rio de doen\xE7a cr\xF4nica e nos resultados de ensaios cl\xEDnicos, em geral como porcentagem."
         },
         {
           ordem: 3,
@@ -4365,10 +4365,10 @@ var banco_default = {
       explicacao: {
         resumo: "Quanto a pessoa segue o tratamento combinado: dose, hor\xE1rio e dura\xE7\xE3o. Na vida real, muita gente toma s\xF3 parte do que foi prescrito.",
         texto: [
-          "Quem toma rem\xE9dio por conta pr\xF3pria costuma tomar s\xF3 cerca de metade das doses prescritas. Melhorar isso \xE9 dif\xEDcil. Uma revis\xE3o Cochrane reuniu 182 ensaios de estrat\xE9gias para aumentar a ades\xE3o. Entre os 17 de menor risco de vi\xE9s, s\xF3 5 melhoraram ao mesmo tempo a ades\xE3o e o desfecho cl\xEDnico, e nem as melhores estrat\xE9gias trouxeram ganhos grandes [ref:pmid-25412402].",
+          "Quem toma rem\xE9dio por conta pr\xF3pria costuma tomar s\xF3 cerca de metade das doses prescritas. Melhorar isso \xE9 dif\xEDcil. Uma revis\xE3o Cochrane reuniu 182 ensaios cl\xEDnicos de estrat\xE9gias para aumentar a ades\xE3o. Entre os 17 de menor risco de vi\xE9s, s\xF3 5 melhoraram ao mesmo tempo a ades\xE3o e o desfecho cl\xEDnico, e nem as melhores estrat\xE9gias trouxeram ganhos grandes [ref:pmid-25412402].",
           "A ades\xE3o tamb\xE9m engana quem compara pacientes. Numa metan\xE1lise de 21 estudos com 46.847 pessoas, quem tomava o tratamento direitinho morreu menos (raz\xE3o de chances 0,56). O curioso \xE9 que isso valeu at\xE9 para quem tomava placebo direitinho. A explica\xE7\xE3o prov\xE1vel \xE9 o efeito do aderente saud\xE1vel: quem segue o tratamento tende a cuidar melhor da sa\xFAde em geral [ref:pmid-16790458]."
         ],
-        na_pratica: "Comparar quem tomou com quem n\xE3o tomou o tratamento, num ensaio ou numa coorte, mistura o efeito do rem\xE9dio com o perfil de quem toma. A an\xE1lise por inten\xE7\xE3o de tratar evita essa armadilha."
+        na_pratica: "Comparar quem tomou com quem n\xE3o tomou o tratamento, num ensaio cl\xEDnico ou numa coorte, mistura o efeito do rem\xE9dio com o perfil de quem toma. A an\xE1lise por inten\xE7\xE3o de tratar evita essa armadilha."
       },
       referencias: [
         "pmid-25412402",
@@ -4390,7 +4390,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "01f89cbaaf6a"
+        selo: "4acc156e67e5"
       },
       ordem_sugerida: 12,
       ambiguidade: {
@@ -4545,7 +4545,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Costuma ser medida em ensaios pragm\xE1ticos, com crit\xE9rios de inclus\xE3o amplos e cuidado parecido com o do dia a dia."
+          texto: "Costuma ser medida em ensaios cl\xEDnicos pragm\xE1ticos, com crit\xE9rios de inclus\xE3o amplos e cuidado parecido com o do dia a dia."
         },
         {
           ordem: 4,
@@ -4566,10 +4566,10 @@ var banco_default = {
       explicacao: {
         resumo: "Efeito de uma interven\xE7\xE3o no mundo real, com pacientes, profissionais e ades\xE3o como os da rotina.",
         texto: [
-          "Efetividade responde \xE0 pergunta: isso funciona no dia a dia? Um rem\xE9dio que baixou bem a press\xE3o num ensaio com pacientes selecionados e consulta todo m\xEAs pode render menos num posto de sa\xFAde lotado, com pacientes que t\xEAm v\xE1rias doen\xE7as e esquecem doses. Ensaios de efetividade testam a interven\xE7\xE3o nessas condi\xE7\xF5es reais.",
-          "Eles diferem dos ensaios de efic\xE1cia no desenho, nos pacientes inclu\xEDdos, no modo de aplicar a interven\xE7\xE3o, na an\xE1lise e no relato, e essa distin\xE7\xE3o costuma ser mal compreendida [ref:pmid-24384867]. Quem a ignora espera na rotina o mesmo efeito visto no cen\xE1rio ideal, e se frustra quando ades\xE3o parcial, outras doen\xE7as e equipes sobrecarregadas reduzem o benef\xEDcio."
+          "Efetividade responde \xE0 pergunta: isso funciona no dia a dia? Um rem\xE9dio que baixou bem a press\xE3o num ensaio cl\xEDnico com pacientes selecionados e consulta todo m\xEAs pode render menos num posto de sa\xFAde lotado, com pacientes que t\xEAm v\xE1rias doen\xE7as e esquecem doses. Ensaios cl\xEDnicos de efetividade testam a interven\xE7\xE3o nessas condi\xE7\xF5es reais.",
+          "Eles diferem dos ensaios cl\xEDnicos de efic\xE1cia no desenho, nos pacientes inclu\xEDdos, no modo de aplicar a interven\xE7\xE3o, na an\xE1lise e no relato, e essa distin\xE7\xE3o costuma ser mal compreendida [ref:pmid-24384867]. Quem a ignora espera na rotina o mesmo efeito visto no cen\xE1rio ideal, e se frustra quando ades\xE3o parcial, outras doen\xE7as e equipes sobrecarregadas reduzem o benef\xEDcio."
         ],
-        na_pratica: "Para decidir se vale implantar uma interven\xE7\xE3o no seu servi\xE7o, procure ensaios pragm\xE1ticos feitos em cen\xE1rio parecido, n\xE3o s\xF3 o ensaio que a aprovou."
+        na_pratica: "Para decidir se vale implantar uma interven\xE7\xE3o no seu servi\xE7o, procure ensaios cl\xEDnicos pragm\xE1ticos feitos em cen\xE1rio parecido, n\xE3o s\xF3 o ensaio cl\xEDnico que a aprovou."
       },
       referencias: [
         "pmid-24384867"
@@ -4584,7 +4584,7 @@ var banco_default = {
         notas: [
           "ciclo13: desafio novo, escrito com a regra do tamanho; refer\xEAncia conferida no PubMed"
         ],
-        selo: "c02f0423946c"
+        selo: "29db15c5ec54"
       },
       ambiguidade: {
         concorrentes: [
@@ -4655,14 +4655,14 @@ var banco_default = {
         {
           ordem: 6,
           tipo: "quase_entrega",
-          texto: "Pode recortar o ensaio por sexo, idade ou gravidade, mas s\xF3 convence com teste de intera\xE7\xE3o."
+          texto: "Pode recortar o ensaio cl\xEDnico por sexo, idade ou gravidade, mas s\xF3 convence com teste de intera\xE7\xE3o."
         }
       ],
       explicacao: {
         resumo: "Parte dos participantes de um estudo, definida por uma caracter\xEDstica como sexo ou gravidade, analisada \xE0 parte para ver se o efeito muda.",
         texto: [
-          "Um ensaio mostra que um rem\xE9dio funciona. A\xED os autores perguntam: e nas mulheres? E nos mais velhos? E nos diab\xE9ticos? Cada pergunta \xE9 uma an\xE1lise de subgrupo. O problema \xE9 que, testando muitos subgrupos, algum vai dar positivo s\xF3 por acaso, como quem joga a moeda muitas vezes at\xE9 sair cara cinco vezes seguidas. Se a an\xE1lise for mesmo necess\xE1ria, o certo \xE9 usar um teste de intera\xE7\xE3o, que compara os subgrupos entre si, em vez de olhar cada um separadamente [ref:pmid-15885299].",
-          "Numa revis\xE3o de 207 ensaios com an\xE1lises de subgrupo, 64 alegaram efeito diferente num subgrupo. S\xF3 41% dessas alega\xE7\xF5es tinham hip\xF3tese claramente definida antes, e s\xF3 9% tinham teste de intera\xE7\xE3o significativo [ref:pmid-22422832]."
+          "Um ensaio cl\xEDnico mostra que um rem\xE9dio funciona. A\xED os autores perguntam: e nas mulheres? E nos mais velhos? E nos diab\xE9ticos? Cada pergunta \xE9 uma an\xE1lise de subgrupo. O problema \xE9 que, testando muitos subgrupos, algum vai dar positivo s\xF3 por acaso, como quem joga a moeda muitas vezes at\xE9 sair cara cinco vezes seguidas. Se a an\xE1lise for mesmo necess\xE1ria, o certo \xE9 usar um teste de intera\xE7\xE3o, que compara os subgrupos entre si, em vez de olhar cada um separadamente [ref:pmid-15885299].",
+          "Numa revis\xE3o de 207 ensaios cl\xEDnicos com an\xE1lises de subgrupo, 64 alegaram efeito diferente num subgrupo. S\xF3 41% dessas alega\xE7\xF5es tinham hip\xF3tese claramente definida antes, e s\xF3 9% tinham teste de intera\xE7\xE3o significativo [ref:pmid-22422832]."
         ],
         na_pratica: "Trate achado de subgrupo como hip\xF3tese. Pergunte se foi planejado antes, se houve teste de intera\xE7\xE3o e se o efeito se repete em outros estudos."
       },
@@ -4689,7 +4689,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote; dicas 2 reescritas para abrir mais chutes do mesmo tamanho"
         ],
-        selo: "7fc88a4c8407"
+        selo: "f0bac18cb5f9"
       },
       ordem_sugerida: 15,
       ambiguidade: {
@@ -4866,7 +4866,7 @@ var banco_default = {
         resumo: "Erro sistem\xE1tico que empurra o resultado de um estudo sempre para o mesmo lado, longe da verdade. Diferente do acaso, n\xE3o some quando a amostra cresce.",
         texto: [
           "Pense numa balan\xE7a que marca sempre 2 kg a mais. Pesar mil pessoas n\xE3o corrige o erro: s\xF3 deixa voc\xEA mais confiante num n\xFAmero errado. Isso \xE9 vi\xE9s. Em estudos observacionais, tr\xEAs tipos aparecem em algum grau: o de sele\xE7\xE3o, quando os grupos comparados n\xE3o s\xE3o parecidos; o de informa\xE7\xE3o, quando a exposi\xE7\xE3o ou o desfecho s\xE3o medidos errado; e o confundimento, quando um terceiro fator explica a associa\xE7\xE3o. Os autores sugerem pensar no acaso s\xF3 por \xFAltimo, porque vieses produzem resultados muito significativos e falsos [ref:pmid-11812579].",
-          "Ensaios cl\xEDnicos tamb\xE9m sofrem. Numa an\xE1lise de 1.973 ensaios, a falta de duplo-cego se associou a efeitos exagerados em 13%, em m\xE9dia, sobretudo quando o desfecho era subjetivo, como dor. Com morte e outros desfechos objetivos, quase n\xE3o houve sinal de vi\xE9s [ref:pmid-22945832]."
+          "Ensaios cl\xEDnicos tamb\xE9m sofrem. Numa an\xE1lise de 1.973 ensaios cl\xEDnicos, a falta de duplo-cego se associou a efeitos exagerados em 13%, em m\xE9dia, sobretudo quando o desfecho era subjetivo, como dor. Com morte e outros desfechos objetivos, quase n\xE3o houve sinal de vi\xE9s [ref:pmid-22945832]."
         ],
         na_pratica: "Antes de discutir o valor de p, pergunte se o resultado pode ser explicado por sele\xE7\xE3o, medida ou confundimento. Um p pequeno n\xE3o protege contra vi\xE9s."
       },
@@ -5053,7 +5053,7 @@ var banco_default = {
         {
           ordem: 5,
           tipo: "detalhe",
-          texto: "Serve de base para planejar, conduzir, relatar e avaliar um ensaio, e as vers\xF5es costumam ser numeradas e datadas."
+          texto: "Serve de base para planejar, conduzir, relatar e avaliar um ensaio cl\xEDnico, e as vers\xF5es costumam ser numeradas e datadas."
         },
         {
           ordem: 6,
@@ -5067,7 +5067,7 @@ var banco_default = {
           "O protocolo funciona como a receita escrita antes de cozinhar: quem vai participar, o que cada grupo recebe, qual o desfecho principal e como os dados ser\xE3o analisados. Como foi registrado antes, ele permite checar depois se os autores fizeram o que prometeram ou mudaram o plano ao ver os resultados. Por isso o protocolo \xE9 a base para planejar, conduzir, relatar e avaliar um ensaio cl\xEDnico [ref:pmid-23295957].",
           "Como os protocolos variavam muito em qualidade, a declara\xE7\xE3o SPIRIT 2013 prop\xF4s uma lista de 33 itens que todo protocolo de ensaio cl\xEDnico deveria conter. Ela diz o que descrever, sem ditar como desenhar o estudo, e busca dar mais transpar\xEAncia para pesquisadores, participantes, comit\xEAs de \xE9tica, revistas e reguladores [ref:pmid-23295957]."
         ],
-        na_pratica: "Ao ler um ensaio, procure o protocolo ou o registro e compare os desfechos planejados com os relatados. Mudan\xE7a sem explica\xE7\xE3o \xE9 sinal de alerta."
+        na_pratica: "Ao ler um ensaio cl\xEDnico, procure o protocolo ou o registro e compare os desfechos planejados com os relatados. Mudan\xE7a sem explica\xE7\xE3o \xE9 sinal de alerta."
       },
       referencias: [
         "pmid-23295957"
@@ -5082,7 +5082,7 @@ var banco_default = {
         notas: [
           "ciclo13: desafio novo, escrito com a regra do tamanho; refer\xEAncia conferida no PubMed"
         ],
-        selo: "af31434b287f"
+        selo: "a5161ff0999f"
       },
       ambiguidade: {
         concorrentes: [
@@ -5131,7 +5131,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Quem avalia a qualidade de um ensaio confere se isso foi feito e com quem."
+          texto: "Quem avalia a qualidade de um ensaio cl\xEDnico confere se isso foi feito e com quem."
         },
         {
           ordem: 3,
@@ -5158,9 +5158,9 @@ var banco_default = {
         resumo: "Manter participantes, equipe ou avaliadores sem saber quem recebeu qual tratamento, para que isso n\xE3o mude o cuidado nem a forma de medir os resultados.",
         texto: [
           "Se o fisioterapeuta sabe que o paciente recebeu o tratamento novo, pode, sem querer, achar que ele melhorou mais. O cegamento esconde essa informa\xE7\xE3o de quem n\xE3o deve saber: participantes, profissionais ou quem mede o desfecho. Ele reduz a avalia\xE7\xE3o diferente entre os grupos e tamb\xE9m evita cuidados extras para um lado s\xF3. R\xF3tulos como duplo-cego s\xE3o usados de jeitos diferentes, por isso o artigo deveria dizer quem foi cegado e como. Com desfecho objetivo, como morte, sobra pouco espa\xE7o para vi\xE9s [ref:pmid-11879884].",
-          "O custo de n\xE3o cegar aparece nos n\xFAmeros. Numa revis\xE3o de 21 ensaios que mediram o mesmo desfecho com avaliadores cegos e n\xE3o cegos, os n\xE3o cegos exageraram o efeito em 36%, em m\xE9dia. Bastou classificar diferente cerca de 3% dos pacientes [ref:pmid-22371859]."
+          "O custo de n\xE3o cegar aparece nos n\xFAmeros. Numa revis\xE3o de 21 ensaios cl\xEDnicos que mediram o mesmo desfecho com avaliadores cegos e n\xE3o cegos, os n\xE3o cegos exageraram o efeito em 36%, em m\xE9dia. Bastou classificar diferente cerca de 3% dos pacientes [ref:pmid-22371859]."
         ],
-        na_pratica: "Ao ler um ensaio, procure quem estava cego; o r\xF3tulo duplo-cego sozinho diz pouco. Desfecho subjetivo, como dor ou fun\xE7\xE3o, medido por quem sabia o grupo pede desconfian\xE7a do tamanho do efeito."
+        na_pratica: "Ao ler um ensaio cl\xEDnico, procure quem estava cego; o r\xF3tulo duplo-cego sozinho diz pouco. Desfecho subjetivo, como dor ou fun\xE7\xE3o, medido por quem sabia o grupo pede desconfian\xE7a do tamanho do efeito."
       },
       referencias: [
         "pmid-11879884",
@@ -5185,7 +5185,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "620b5eb064d3"
+        selo: "bfb6db99c3b3"
       },
       ordem_sugerida: 20,
       ambiguidade: {
@@ -5440,7 +5440,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Ensaios de rastreamento de c\xE2ncer relatam esse n\xFAmero pela doen\xE7a rastreada e tamb\xE9m no total."
+          texto: "Ensaios cl\xEDnicos de rastreamento de c\xE2ncer relatam esse n\xFAmero pela doen\xE7a rastreada e tamb\xE9m no total."
         },
         {
           ordem: 4,
@@ -5461,10 +5461,10 @@ var banco_default = {
       explicacao: {
         resumo: "Frequ\xEAncia de mortes numa popula\xE7\xE3o num per\xEDodo. Pode contar todas as causas ou uma causa espec\xEDfica, e o denominador \xE9 toda a popula\xE7\xE3o, doente ou n\xE3o.",
         texto: [
-          "Um ensaio de rastreamento de c\xE2ncer de mama costuma medir quantas mulheres morreram de c\xE2ncer de mama em cada grupo. Parece a medida certa, mas ela depende de acertar a causa de cada morte, e isso nem sempre \xE9 f\xE1cil. J\xE1 a mortalidade por todas as causas s\xF3 exige saber quem morreu e quando [ref:pmid-11830606].",
-          "Black e colaboradores compararam as duas medidas em 12 ensaios de rastreamento, com mamografia, sangue oculto nas fezes e radiografia de t\xF3rax. Em 5 deles, as duas apontaram para lados opostos: em 4 desses, morreu-se menos da doen\xE7a rastreada, mas o total de mortes ficou igual ou maior. Ao todo, 7 dos 12 ensaios mostraram essa incoer\xEAncia. Como a mortalidade geral n\xE3o depende de classificar a causa, os autores recomendam sempre olhar para ela [ref:pmid-11830606]."
+          "Um ensaio cl\xEDnico de rastreamento de c\xE2ncer de mama costuma medir quantas mulheres morreram de c\xE2ncer de mama em cada grupo. Parece a medida certa, mas ela depende de acertar a causa de cada morte, e isso nem sempre \xE9 f\xE1cil. J\xE1 a mortalidade por todas as causas s\xF3 exige saber quem morreu e quando [ref:pmid-11830606].",
+          "Black e colaboradores compararam as duas medidas em 12 ensaios cl\xEDnicos de rastreamento, com mamografia, sangue oculto nas fezes e radiografia de t\xF3rax. Em 5 deles, as duas apontaram para lados opostos: em 4 desses, morreu-se menos da doen\xE7a rastreada, mas o total de mortes ficou igual ou maior. Ao todo, 7 dos 12 ensaios cl\xEDnicos mostraram essa incoer\xEAncia. Como a mortalidade geral n\xE3o depende de classificar a causa, os autores recomendam sempre olhar para ela [ref:pmid-11830606]."
         ],
-        na_pratica: "Quando um ensaio comemora queda da mortalidade por uma causa, procure a mortalidade geral. Se ela n\xE3o se mexe, desconfie: a causa da morte pode ter sido classificada de forma enviesada."
+        na_pratica: "Quando um ensaio cl\xEDnico comemora queda da mortalidade por uma causa, procure a mortalidade geral. Se ela n\xE3o se mexe, desconfie: a causa da morte pode ter sido classificada de forma enviesada."
       },
       referencias: [
         "pmid-11830606"
@@ -5487,7 +5487,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "c0f4a3a1cec1"
+        selo: "6a80a6c4691e"
       },
       ordem_sugerida: 23,
       ambiguidade: {
@@ -5750,10 +5750,10 @@ var banco_default = {
         }
       ],
       explicacao: {
-        resumo: "Tratamento sem a\xE7\xE3o pr\xF3pria, com apar\xEAncia de tratamento, usado como compara\xE7\xE3o em ensaios para separar o efeito do rem\xE9dio do efeito de ser tratado.",
+        resumo: "Tratamento sem a\xE7\xE3o pr\xF3pria, com apar\xEAncia de tratamento, usado como compara\xE7\xE3o em ensaios cl\xEDnicos para separar o efeito do rem\xE9dio do efeito de ser tratado.",
         texto: [
-          "Num ensaio de um analg\xE9sico, um grupo recebe o comprimido verdadeiro e outro, um comprimido igual, sem princ\xEDpio ativo. Se os dois grupos melhoram, a diferen\xE7a entre eles \xE9 o efeito do rem\xE9dio. Mas quanto do que se v\xEA no grupo placebo \xE9 efeito placebo de verdade? Para saber, \xE9 preciso comparar placebo com nenhum tratamento.",
-          "Uma revis\xE3o Cochrane fez isso em 234 ensaios, de 60 condi\xE7\xF5es. Nos desfechos do tipo sim ou n\xE3o, o placebo reduziu o risco em s\xF3 7% (risco relativo 0,93). Os efeitos foram maiores em desfechos relatados pelo pr\xF3prio paciente, sobretudo dor e n\xE1usea, em ensaios pequenos e com placebos f\xEDsicos, como acupuntura simulada. Os autores n\xE3o viram efeito cl\xEDnico importante em geral e lembram que \xE9 dif\xEDcil separar esse efeito do relato enviesado do paciente [ref:pmid-20091554]."
+          "Num ensaio cl\xEDnico de um analg\xE9sico, um grupo recebe o comprimido verdadeiro e outro, um comprimido igual, sem princ\xEDpio ativo. Se os dois grupos melhoram, a diferen\xE7a entre eles \xE9 o efeito do rem\xE9dio. Mas quanto do que se v\xEA no grupo placebo \xE9 efeito placebo de verdade? Para saber, \xE9 preciso comparar placebo com nenhum tratamento.",
+          "Uma revis\xE3o Cochrane fez isso em 234 ensaios cl\xEDnicos, de 60 condi\xE7\xF5es. Nos desfechos do tipo sim ou n\xE3o, o placebo reduziu o risco em s\xF3 7% (risco relativo 0,93). Os efeitos foram maiores em desfechos relatados pelo pr\xF3prio paciente, sobretudo dor e n\xE1usea, em ensaios cl\xEDnicos pequenos e com placebos f\xEDsicos, como acupuntura simulada. Os autores n\xE3o viram efeito cl\xEDnico importante em geral e lembram que \xE9 dif\xEDcil separar esse efeito do relato enviesado do paciente [ref:pmid-20091554]."
         ],
         na_pratica: "Parte da melhora no grupo placebo \xE9 evolu\xE7\xE3o natural da doen\xE7a e vi\xE9s de relato. S\xF3 a compara\xE7\xE3o com um grupo sem tratamento mostra o efeito placebo de fato."
       },
@@ -5956,7 +5956,7 @@ var banco_default = {
         resumo: "Chance de um estudo detectar um efeito de certo tamanho, se ele existir. Cresce com o tamanho da amostra.",
         texto: [
           "Procurar um efeito com um estudo pequeno \xE9 como procurar uma chave no escuro com uma lanterna fraca: se voc\xEA n\xE3o acha, n\xE3o quer dizer que a chave n\xE3o est\xE1 l\xE1. Estudo com pouco poder perde efeitos verdadeiros. E h\xE1 um problema menos lembrado: quando ele acha algo significativo, a chance de ser verdade \xE9 menor, e o efeito tende a vir exagerado. Na neuroci\xEAncia, o poder m\xE9dio dos estudos foi descrito como muito baixo, com efeitos superestimados e achados que n\xE3o se repetem [ref:pmid-23571845].",
-          "O c\xE1lculo do tamanho da amostra depende de qual efeito se quer detectar, uma escolha cl\xEDnica subjetiva que muda muito a conta. Mesmo ensaios pequenos t\xEAm valor se forem bem feitos, bem relatados e sempre publicados, porque um resultado imprevisto mas sem vi\xE9s vale mais que nenhum resultado [ref:pmid-15823387]."
+          "O c\xE1lculo do tamanho da amostra depende de qual efeito se quer detectar, uma escolha cl\xEDnica subjetiva que muda muito a conta. Mesmo ensaios cl\xEDnicos pequenos t\xEAm valor se forem bem feitos, bem relatados e sempre publicados, porque um resultado imprevisto mas sem vi\xE9s vale mais que nenhum resultado [ref:pmid-15823387]."
         ],
         na_pratica: "Resultado negativo de estudo pequeno n\xE3o prova aus\xEAncia de efeito. Olhe o intervalo de confian\xE7a: se ele inclui benef\xEDcio relevante, o estudo s\xF3 n\xE3o teve tamanho para responder."
       },
@@ -6036,7 +6036,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Um exemplo reuniu ensaios de interven\xE7\xF5es de gratid\xE3o e separou os resultados pelo tipo de grupo de compara\xE7\xE3o."
+          texto: "Um exemplo reuniu ensaios cl\xEDnicos de interven\xE7\xF5es de gratid\xE3o e separou os resultados pelo tipo de grupo de compara\xE7\xE3o."
         },
         {
           ordem: 4,
@@ -6076,7 +6076,7 @@ var banco_default = {
         notas: [
           "ciclo13: desafio novo, escrito com a regra do tamanho; refer\xEAncia conferida no PubMed"
         ],
-        selo: "fab7e5650262"
+        selo: "9788daadadf7"
       },
       ambiguidade: {
         concorrentes: [
@@ -6119,12 +6119,12 @@ var banco_default = {
         {
           ordem: 1,
           tipo: "categoria",
-          texto: "\xC9 um termo usado ao interpretar o que acontece com os participantes de um ensaio."
+          texto: "\xC9 um termo usado ao interpretar o que acontece com os participantes de um ensaio cl\xEDnico."
         },
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece na discuss\xE3o de eventos adversos e de abandonos durante o ensaio."
+          texto: "Aparece na discuss\xE3o de eventos adversos e de abandonos durante o ensaio cl\xEDnico."
         },
         {
           ordem: 3,
@@ -6151,7 +6151,7 @@ var banco_default = {
         resumo: "Efeito ruim ou piora que vem da expectativa negativa do paciente, e n\xE3o da a\xE7\xE3o do tratamento. \xC9 o lado avesso do efeito placebo.",
         texto: [
           "Uma pessoa l\xEA na bula que o rem\xE9dio pode dar dor de cabe\xE7a e, dias depois, sente dor de cabe\xE7a. \xC0s vezes foi o rem\xE9dio; \xE0s vezes foi a expectativa. Esse segundo caso \xE9 o nocebo. Ele aparece com clareza nos ensaios cl\xEDnicos, porque quem recebe placebo, um comprimido sem princ\xEDpio ativo, tamb\xE9m relata efeitos adversos.",
-          "Uma s\xEDntese de 20 revis\xF5es sistem\xE1ticas, com 1.271 ensaios e mais de 250 mil pessoas no grupo placebo, achou que cerca de metade delas (49%) relatou algum evento adverso, e 5% abandonaram o estudo por isso. Nos ensaios que tamb\xE9m tinham um grupo sem tratamento nenhum, os eventos foram mais frequentes no placebo (6,5%) do que nesse grupo (4,3%). Para os autores, isso mostra que esses eventos n\xE3o v\xEAm s\xF3 da evolu\xE7\xE3o natural da doen\xE7a [ref:pmid-30526685]."
+          "Uma s\xEDntese de 20 revis\xF5es sistem\xE1ticas, com 1.271 ensaios cl\xEDnicos e mais de 250 mil pessoas no grupo placebo, achou que cerca de metade delas (49%) relatou algum evento adverso, e 5% abandonaram o estudo por isso. Nos ensaios cl\xEDnicos que tamb\xE9m tinham um grupo sem tratamento nenhum, os eventos foram mais frequentes no placebo (6,5%) do que nesse grupo (4,3%). Para os autores, isso mostra que esses eventos n\xE3o v\xEAm s\xF3 da evolu\xE7\xE3o natural da doen\xE7a [ref:pmid-30526685]."
         ],
         na_pratica: "Ao comparar efeitos adversos, olhe a taxa no grupo placebo. Se ela \xE9 alta, boa parte do que aparece no grupo tratado pode vir de expectativa, e n\xE3o do rem\xE9dio."
       },
@@ -6176,7 +6176,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "755902a16245"
+        selo: "4f4de4ad5b67"
       },
       ordem_sugerida: 30,
       ambiguidade: {
@@ -6235,7 +6235,7 @@ var banco_default = {
         {
           ordem: 4,
           tipo: "contraste",
-          texto: "Num ensaio, o equivalente \xE9 a interven\xE7\xE3o. Aqui ningu\xE9m sorteia, e cada pessoa chega com a sua."
+          texto: "Num ensaio cl\xEDnico, o equivalente \xE9 a interven\xE7\xE3o. Aqui ningu\xE9m sorteia, e cada pessoa chega com a sua."
         },
         {
           ordem: 5,
@@ -6249,7 +6249,7 @@ var banco_default = {
         }
       ],
       explicacao: {
-        resumo: "Aquilo cujo efeito se quer medir num estudo observacional: um h\xE1bito, uma caracter\xEDstica ou um agente. Faz o papel que a interven\xE7\xE3o tem num ensaio, sem sorteio.",
+        resumo: "Aquilo cujo efeito se quer medir num estudo observacional: um h\xE1bito, uma caracter\xEDstica ou um agente. Faz o papel que a interven\xE7\xE3o tem num ensaio cl\xEDnico, sem sorteio.",
         texto: [
           "Num estudo que acompanha fumantes e n\xE3o fumantes por 20 anos para ver quem tem c\xE2ncer de pulm\xE3o, fumar \xE9 a exposi\xE7\xE3o e o c\xE2ncer \xE9 o desfecho. Num estudo assim, chamado coorte, os grupos s\xE3o seguidos da exposi\xE7\xE3o at\xE9 o desfecho. Exposi\xE7\xE3o e desfecho precisam de defini\xE7\xE3o clara e medida o mais objetiva poss\xEDvel. O ideal seria que os n\xE3o expostos fossem iguais aos expostos em tudo, menos na exposi\xE7\xE3o. Como isso quase nunca acontece, outros fatores que confundem precisam ser medidos e controlados [ref:pmid-11830217].",
           "Medir mal a exposi\xE7\xE3o gera vi\xE9s de informa\xE7\xE3o. Se os grupos s\xE3o medidos de jeitos diferentes, o resultado distorce. Se o erro \xE9 igual nos dois grupos, a tend\xEAncia \xE9 apagar diferen\xE7as reais [ref:pmid-11812579]."
@@ -6277,7 +6277,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "f8ec40ca1327"
+        selo: "a654a0003bc6"
       },
       ordem_sugerida: 31,
       ambiguidade: {
@@ -6324,7 +6324,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece no registro do ensaio e na introdu\xE7\xE3o, e precisa estar definido antes da coleta."
+          texto: "Aparece no registro do ensaio cl\xEDnico e na introdu\xE7\xE3o, e precisa estar definido antes da coleta."
         },
         {
           ordem: 3,
@@ -6351,7 +6351,7 @@ var banco_default = {
         resumo: "O que um estudo mede para saber se a interven\xE7\xE3o funcionou, como morte, interna\xE7\xE3o, dor ou um exame de laborat\xF3rio.",
         texto: [
           "Um rem\xE9dio para diabetes baixa a glicose no exame. \xD3timo, mas o paciente quer saber outra coisa: vou ter menos infarto, menos cegueira, vou viver mais? A glicose \xE9 um desfecho substituto, uma medida intermedi\xE1ria usada no lugar do que importa de fato. Infarto e morte s\xE3o desfechos que importam ao paciente. Os substitutos s\xE3o tentadores porque mudam r\xE1pido e exigem estudos menores.",
-          "O problema \xE9 que eles tendem a prometer mais. Num estudo com 185 ensaios publicados em seis grandes revistas, os que usaram desfecho substituto mostraram efeitos maiores (raz\xE3o de chances 0,51) do que os que mediram desfechos importantes para o paciente (0,76). Essa diferen\xE7a n\xE3o foi explicada por risco de vi\xE9s nem por outras caracter\xEDsticas dos ensaios [ref:pmid-23360719]."
+          "O problema \xE9 que eles tendem a prometer mais. Num estudo com 185 ensaios cl\xEDnicos publicados em seis grandes revistas, os que usaram desfecho substituto mostraram efeitos maiores (raz\xE3o de chances 0,51) do que os que mediram desfechos importantes para o paciente (0,76). Essa diferen\xE7a n\xE3o foi explicada por risco de vi\xE9s nem por outras caracter\xEDsticas dos ensaios cl\xEDnicos [ref:pmid-23360719]."
         ],
         na_pratica: "Veja primeiro qual foi o desfecho principal e se ele importa ao paciente. Efeito grande em exame de laborat\xF3rio pode n\xE3o se repetir em morte, interna\xE7\xE3o ou qualidade de vida."
       },
@@ -6376,7 +6376,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "fdd5ac9f4b7d"
+        selo: "bce06dd64ac4"
       },
       ordem_sugerida: 32,
       ambiguidade: {
@@ -6423,7 +6423,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece nos m\xE9todos de coortes e ensaios, logo depois de como os participantes foram escolhidos."
+          texto: "Aparece nos m\xE9todos de coortes e ensaios cl\xEDnicos, logo depois de como os participantes foram escolhidos."
         },
         {
           ordem: 3,
@@ -6449,8 +6449,8 @@ var banco_default = {
       explicacao: {
         resumo: "Per\xEDodo em que os participantes s\xE3o acompanhados depois de entrar no estudo, at\xE9 a medida dos desfechos. Perder gente nessa fase amea\xE7a o resultado.",
         texto: [
-          "Um ensaio sorteia 1.000 pessoas, mas no fim s\xF3 consegue saber o que aconteceu com 900. E as outras 100? Se quem sumiu foi justamente quem piorou, o resultado engana. Numa revis\xE3o de 235 ensaios de cinco grandes revistas, 13% nem informaram se houve perdas. Entre os que informaram, a mediana de perdidos foi de 6% [ref:pmid-22611167].",
-          "Os autores testaram o que aconteceria com diferentes suposi\xE7\xF5es sobre os perdidos. No pior cen\xE1rio, 58% dos ensaios deixariam de ter resultado significativo; com suposi\xE7\xF5es plaus\xEDveis, de 0% a 33% [ref:pmid-22611167]. Em estudos de coorte vale o mesmo: perdas diferentes entre os grupos introduzem vi\xE9s [ref:pmid-11830217]."
+          "Um ensaio cl\xEDnico sorteia 1.000 pessoas, mas no fim s\xF3 consegue saber o que aconteceu com 900. E as outras 100? Se quem sumiu foi justamente quem piorou, o resultado engana. Numa revis\xE3o de 235 ensaios cl\xEDnicos de cinco grandes revistas, 13% nem informaram se houve perdas. Entre os que informaram, a mediana de perdidos foi de 6% [ref:pmid-22611167].",
+          "Os autores testaram o que aconteceria com diferentes suposi\xE7\xF5es sobre os perdidos. No pior cen\xE1rio, 58% dos ensaios cl\xEDnicos deixariam de ter resultado significativo; com suposi\xE7\xF5es plaus\xEDveis, de 0% a 33% [ref:pmid-22611167]. Em estudos de coorte vale o mesmo: perdas diferentes entre os grupos introduzem vi\xE9s [ref:pmid-11830217]."
         ],
         na_pratica: "Compare o n\xFAmero de perdidos com o n\xFAmero de eventos. Se as perdas superam a diferen\xE7a de eventos entre os grupos, o resultado pode virar com suposi\xE7\xF5es razo\xE1veis."
       },
@@ -6477,7 +6477,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "2b73e3eb1b83"
+        selo: "730d49269203"
       },
       ordem_sugerida: 33,
       ambiguidade: {
@@ -6934,7 +6934,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Um ensaio com 20 desfechos secund\xE1rios relata s\xF3 os dois com p abaixo de 0,05."
+          texto: "Um ensaio cl\xEDnico com 20 desfechos secund\xE1rios relata s\xF3 os dois com p abaixo de 0,05."
         },
         {
           ordem: 4,
@@ -6955,8 +6955,8 @@ var banco_default = {
       explicacao: {
         resumo: "Aumento da chance de um resultado falso-positivo quando se fazem muitas compara\xE7\xF5es no mesmo estudo: v\xE1rios desfechos, grupos, subgrupos ou an\xE1lises parciais.",
         texto: [
-          "Com o limite de p em 0,05, cada compara\xE7\xE3o tem cerca de 1 chance em 20 de dar positivo por puro acaso. Fa\xE7a 20 compara\xE7\xF5es e \xE9 quase certo que alguma vai dar positiva sem efeito real. Um s\xF3 ensaio pode gerar milhares de compara\xE7\xF5es poss\xEDveis entre desfechos e grupos. Publicar s\xF3 as que deram certo \xE9 anticient\xEDfico se for sem querer e fraude se for de prop\xF3sito; por isso todas as an\xE1lises feitas devem ser relatadas. Ajustes estat\xEDsticos fazem sentido quando a decis\xE3o depende de um desfecho principal ser significativo [ref:pmid-15866314].",
-          "Olhar os dados v\xE1rias vezes durante o ensaio tamb\xE9m multiplica o risco e exige regras de parada definidas antes. Ensaios interrompidos cedo por benef\xEDcio tendem a exagerar o efeito [ref:pmid-15885299]."
+          "Com o limite de p em 0,05, cada compara\xE7\xE3o tem cerca de 1 chance em 20 de dar positivo por puro acaso. Fa\xE7a 20 compara\xE7\xF5es e \xE9 quase certo que alguma vai dar positiva sem efeito real. Um s\xF3 ensaio cl\xEDnico pode gerar milhares de compara\xE7\xF5es poss\xEDveis entre desfechos e grupos. Publicar s\xF3 as que deram certo \xE9 anticient\xEDfico se for sem querer e fraude se for de prop\xF3sito; por isso todas as an\xE1lises feitas devem ser relatadas. Ajustes estat\xEDsticos fazem sentido quando a decis\xE3o depende de um desfecho principal ser significativo [ref:pmid-15866314].",
+          "Olhar os dados v\xE1rias vezes durante o ensaio cl\xEDnico tamb\xE9m multiplica o risco e exige regras de parada definidas antes. Ensaios cl\xEDnicos interrompidos cedo por benef\xEDcio tendem a exagerar o efeito [ref:pmid-15885299]."
         ],
         na_pratica: "Compare o registro do protocolo com o artigo. Desfecho principal trocado, muitos desfechos secund\xE1rios e s\xF3 os positivos no resumo s\xE3o sinal de multiplicidade mal tratada."
       },
@@ -6982,7 +6982,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "18d6e1ac82b9"
+        selo: "1c9acc6a88e7"
       },
       ordem_sugerida: 38,
       ambiguidade: {
@@ -7037,7 +7037,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "O resultado de um ensaio feito em centro de refer\xEAncia, sem pacientes com comorbidades, \xE9 levado ao ambulat\xF3rio do SUS."
+          texto: "O resultado de um ensaio cl\xEDnico feito em centro de refer\xEAncia, sem pacientes com comorbidades, \xE9 levado ao ambulat\xF3rio do SUS."
         },
         {
           ordem: 4,
@@ -7058,10 +7058,10 @@ var banco_default = {
       explicacao: {
         resumo: "Julgamento de se o resultado de um estudo vale para os seus pacientes, no seu cen\xE1rio de atendimento.",
         texto: [
-          "Um ensaio mostrou que um rem\xE9dio funciona em adultos de 40 a 65 anos, sem doen\xE7a renal, atendidos em hospitais universit\xE1rios. Seu paciente tem 82 anos, insufici\xEAncia renal e \xE9 atendido numa unidade b\xE1sica. O resultado vale para ele? Essa \xE9 a pergunta da aplicabilidade. Ela depende da validade externa: o quanto os resultados podem ser aplicados a um grupo de pacientes na pr\xE1tica de rotina [ref:pmid-15639683].",
-          "M\xE9dicos desconfiam da validade externa de muitos ensaios, sobretudo alguns da ind\xFAstria farmac\xEAutica, e essa desconfian\xE7a j\xE1 levou a deixar de usar tratamentos eficazes. Mesmo assim, pesquisadores, revistas e reguladores d\xE3o pouca aten\xE7\xE3o ao tema, e os artigos costumam relatar mal as informa\xE7\xF5es necess\xE1rias. O autor prop\xF5e uma lista de checagem para o cl\xEDnico [ref:pmid-15639683]."
+          "Um ensaio cl\xEDnico mostrou que um rem\xE9dio funciona em adultos de 40 a 65 anos, sem doen\xE7a renal, atendidos em hospitais universit\xE1rios. Seu paciente tem 82 anos, insufici\xEAncia renal e \xE9 atendido numa unidade b\xE1sica. O resultado vale para ele? Essa \xE9 a pergunta da aplicabilidade. Ela depende da validade externa: o quanto os resultados podem ser aplicados a um grupo de pacientes na pr\xE1tica de rotina [ref:pmid-15639683].",
+          "M\xE9dicos desconfiam da validade externa de muitos ensaios cl\xEDnicos, sobretudo alguns da ind\xFAstria farmac\xEAutica, e essa desconfian\xE7a j\xE1 levou a deixar de usar tratamentos eficazes. Mesmo assim, pesquisadores, revistas e reguladores d\xE3o pouca aten\xE7\xE3o ao tema, e os artigos costumam relatar mal as informa\xE7\xF5es necess\xE1rias. O autor prop\xF5e uma lista de checagem para o cl\xEDnico [ref:pmid-15639683]."
         ],
-        na_pratica: "Compare seu paciente com os crit\xE9rios de inclus\xE3o e o cen\xE1rio do ensaio. Ele n\xE3o precisa ser id\xEAntico; pergunte se h\xE1 raz\xE3o forte para o efeito ser diferente nele."
+        na_pratica: "Compare seu paciente com os crit\xE9rios de inclus\xE3o e o cen\xE1rio do ensaio cl\xEDnico. Ele n\xE3o precisa ser id\xEAntico; pergunte se h\xE1 raz\xE3o forte para o efeito ser diferente nele."
       },
       referencias: [
         "pmid-15639683"
@@ -7084,7 +7084,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "ffb32d3cc0e4"
+        selo: "de407c366308"
       },
       ordem_sugerida: 39,
       ambiguidade: {
@@ -7132,12 +7132,12 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece nos m\xE9todos de ensaios e de estudos observacionais, no plano de an\xE1lise."
+          texto: "Aparece nos m\xE9todos de ensaios cl\xEDnicos e de estudos observacionais, no plano de an\xE1lise."
         },
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Ajuda mais em ensaios pequenos, com menos de 400 pacientes, e com poucos fatores."
+          texto: "Ajuda mais em ensaios cl\xEDnicos pequenos, com menos de 400 pacientes, e com poucos fatores."
         },
         {
           ordem: 4,
@@ -7158,10 +7158,10 @@ var banco_default = {
       explicacao: {
         resumo: "Dividir os participantes em subgrupos parecidos por fatores que pesam no progn\xF3stico, antes do sorteio ou na an\xE1lise, para equilibrar esses fatores entre os grupos.",
         texto: [
-          "Num ensaio pequeno de um rem\xE9dio para AVC, o sorteio pode, por azar, colocar mais pacientes graves num dos grupos. Para evitar isso, separam-se os pacientes por gravidade e sorteia-se dentro de cada faixa. Isso \xE9 randomiza\xE7\xE3o estratificada: ela evita desequil\xEDbrio em fatores conhecidos que afetam o progn\xF3stico ou a resposta ao tratamento [ref:pmid-9973070].",
-          "O ganho aparece sobretudo em ensaios pequenos, com menos de 400 pacientes, e s\xF3 quando o fator tem grande peso no progn\xF3stico. Nesses casos, pode evitar falsos positivos e aumentar o poder. Os especialistas recomendam usar poucos estratos. E, uma vez que se estratifica, os fatores escolhidos precisam entrar tamb\xE9m na an\xE1lise [ref:pmid-9973070]."
+          "Num ensaio cl\xEDnico pequeno de um rem\xE9dio para AVC, o sorteio pode, por azar, colocar mais pacientes graves num dos grupos. Para evitar isso, separam-se os pacientes por gravidade e sorteia-se dentro de cada faixa. Isso \xE9 randomiza\xE7\xE3o estratificada: ela evita desequil\xEDbrio em fatores conhecidos que afetam o progn\xF3stico ou a resposta ao tratamento [ref:pmid-9973070].",
+          "O ganho aparece sobretudo em ensaios cl\xEDnicos pequenos, com menos de 400 pacientes, e s\xF3 quando o fator tem grande peso no progn\xF3stico. Nesses casos, pode evitar falsos positivos e aumentar o poder. Os especialistas recomendam usar poucos estratos. E, uma vez que se estratifica, os fatores escolhidos precisam entrar tamb\xE9m na an\xE1lise [ref:pmid-9973070]."
         ],
-        na_pratica: "Em ensaio pequeno, veja se o sorteio foi estratificado pelos fatores progn\xF3sticos fortes e se a an\xE1lise levou esses fatores em conta. Estratificar no desenho e ignorar na an\xE1lise desperdi\xE7a o ganho."
+        na_pratica: "Em ensaio cl\xEDnico pequeno, veja se o sorteio foi estratificado pelos fatores progn\xF3sticos fortes e se a an\xE1lise levou esses fatores em conta. Estratificar no desenho e ignorar na an\xE1lise desperdi\xE7a o ganho."
       },
       referencias: [
         "pmid-9973070"
@@ -7187,7 +7187,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "489dc44a292b"
+        selo: "57857f070142"
       },
       ordem_sugerida: 40,
       ambiguidade: {
@@ -7362,7 +7362,7 @@ var banco_default = {
         resumo: "A\xE7\xFAcar do leite, formado por glicose e galactose. Quando falta a enzima que o quebra no intestino, ele fermenta no c\xF3lon e pode causar gases, incha\xE7o e diarreia.",
         texto: [
           "Para ser absorvida, a lactose precisa ser cortada em duas partes pela lactase, uma enzima do intestino. Muita gente produz menos lactase na vida adulta. A lactose que sobra chega ao c\xF3lon, as bact\xE9rias a fermentam e aparecem gases, incha\xE7o e diarreia. Mas pouca lactase n\xE3o quer dizer que a pessoa precise cortar todo latic\xEDnio.",
-          "Uma revis\xE3o de 36 ensaios randomizados mostrou, com evid\xEAncia de qualidade moderada, que a maioria dos adultos com intoler\xE2ncia ou m\xE1 absor\xE7\xE3o tolera 12 a 15 g de lactose, mais ou menos um copo de leite. N\xE3o houve evid\xEAncia suficiente de que leite quase sem lactose reduza os sintomas em compara\xE7\xE3o com mais de 12 g, nem de que probi\xF3ticos ou adapta\xE7\xE3o gradual ajudem. A maioria dos estudos avaliou pessoas com m\xE1 absor\xE7\xE3o, e n\xE3o com sintomas, o que limita a conclus\xE3o [ref:pmid-20404262]."
+          "Uma revis\xE3o de 36 ensaios cl\xEDnicos randomizados mostrou, com evid\xEAncia de qualidade moderada, que a maioria dos adultos com intoler\xE2ncia ou m\xE1 absor\xE7\xE3o tolera 12 a 15 g de lactose, mais ou menos um copo de leite. N\xE3o houve evid\xEAncia suficiente de que leite quase sem lactose reduza os sintomas em compara\xE7\xE3o com mais de 12 g, nem de que probi\xF3ticos ou adapta\xE7\xE3o gradual ajudem. A maioria dos estudos avaliou pessoas com m\xE1 absor\xE7\xE3o, e n\xE3o com sintomas, o que limita a conclus\xE3o [ref:pmid-20404262]."
         ],
         na_pratica: "Antes de cortar todo latic\xEDnio, teste por\xE7\xF5es menores. A maioria tolera um copo de leite por vez, e a evid\xEAncia a favor de produtos sem lactose e probi\xF3ticos para os sintomas ainda \xE9 fraca."
       },
@@ -7462,7 +7462,7 @@ var banco_default = {
           "No intestino vivem trilh\xF5es de microrganismos. Eles se alimentam do que comemos, sobretudo do que n\xE3o digerimos, e produzem subst\xE2ncias que o corpo absorve. A dieta de longo prazo molda essa comunidade, mas um estudo mostrou que ela tamb\xE9m muda em poucos dias. Volunt\xE1rios comeram por um curto per\xEDodo s\xF3 produtos animais ou s\xF3 vegetais, e a microbiota mudou de forma clara e parecida em todos [ref:pmid-24336217].",
           "Com a dieta animal, cresceram bact\xE9rias que toleram bile, como Bilophila, e ca\xEDram as que digerem fibras vegetais. Os autores sugerem uma liga\xE7\xE3o entre gordura da dieta, \xE1cidos biliares e bact\xE9rias capazes de desencadear inflama\xE7\xE3o intestinal, mas isso \xE9 hip\xF3tese: o estudo n\xE3o mediu doen\xE7a [ref:pmid-24336217]."
         ],
-        na_pratica: "Mudar a dieta muda a microbiota em dias, e isso \xE9 mensur\xE1vel. Antes de prometer efeito na sa\xFAde, pe\xE7a o ensaio que mediu doen\xE7a ou sintoma."
+        na_pratica: "Mudar a dieta muda a microbiota em dias, e isso \xE9 mensur\xE1vel. Antes de prometer efeito na sa\xFAde, pe\xE7a o ensaio cl\xEDnico que mediu doen\xE7a ou sintoma."
       },
       referencias: [
         "pmid-24336217"
@@ -7561,7 +7561,7 @@ var banco_default = {
         resumo: "Parte dos alimentos vegetais que n\xE3o \xE9 digerida no intestino delgado. Comer mais fibra se associa a menor risco de v\xE1rias doen\xE7as cr\xF4nicas.",
         texto: [
           "Gr\xE3os integrais, feij\xE3o, frutas e verduras t\xEAm partes que o intestino delgado n\xE3o consegue digerir. Essa fibra segue at\xE9 o c\xF3lon, d\xE1 volume \xE0s fezes e serve de alimento \xE0s bact\xE9rias. Uma s\xE9rie de revis\xF5es sistem\xE1ticas de 2019 juntou 185 estudos prospectivos e 58 ensaios cl\xEDnicos para medir o quanto ela importa [ref:pmid-30638909].",
-          "Comparando quem comia mais fibra com quem comia menos, os estudos observacionais mostraram 15% a 30% menos mortes, doen\xE7a coronariana, AVC, diabetes tipo 2 e c\xE2ncer colorretal. Nos ensaios, mais fibra reduziu peso, press\xE3o e colesterol. O maior benef\xEDcio apareceu com 25 a 29 g por dia. A certeza foi moderada para a fibra e baixa para o \xEDndice glic\xEAmico [ref:pmid-30638909]."
+          "Comparando quem comia mais fibra com quem comia menos, os estudos observacionais mostraram 15% a 30% menos mortes, doen\xE7a coronariana, AVC, diabetes tipo 2 e c\xE2ncer colorretal. Nos ensaios cl\xEDnicos, mais fibra reduziu peso, press\xE3o e colesterol. O maior benef\xEDcio apareceu com 25 a 29 g por dia. A certeza foi moderada para a fibra e baixa para o \xEDndice glic\xEAmico [ref:pmid-30638909]."
         ],
         na_pratica: "Mire 25 g de fibra por dia ou mais, vindos de alimentos, trocando refinados por integrais. A quantidade de fibra tem evid\xEAncia mais firme que o \xEDndice glic\xEAmico."
       },
@@ -7927,7 +7927,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece em consensos de cuidados paliativos e em ensaios com pacientes com c\xE2ncer avan\xE7ado."
+          texto: "Aparece em consensos de cuidados paliativos e em ensaios cl\xEDnicos com pacientes com c\xE2ncer avan\xE7ado."
         },
         {
           ordem: 3,
@@ -7981,7 +7981,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "95c64a42d7c9"
+        selo: "12e41cde9d30"
       },
       ordem_sugerida: 7,
       ambiguidade: {
@@ -8248,7 +8248,7 @@ var banco_default = {
         resumo: "Vitamina B9, presente em folhas verde-escuras e no feij\xE3o; o \xE1cido f\xF3lico \xE9 sua forma sint\xE9tica. Tomada antes e no come\xE7o da gesta\xE7\xE3o, previne defeitos do tubo neural.",
         texto: [
           "Nas primeiras semanas de gravidez, muitas vezes antes de a mulher saber que est\xE1 gr\xE1vida, forma-se o tubo neural, que d\xE1 origem ao c\xE9rebro e \xE0 medula. Se ele n\xE3o fecha direito, o beb\xEA pode nascer com defeitos graves, como a espinha b\xEDfida. O folato participa dessa forma\xE7\xE3o. Por isso a suplementa\xE7\xE3o precisa come\xE7ar antes da concep\xE7\xE3o.",
-          "Uma revis\xE3o Cochrane com 5 ensaios e 7.391 mulheres mostrou que o \xE1cido f\xF3lico di\xE1rio reduziu os defeitos do tubo neural em cerca de 69% (risco relativo 0,31), com evid\xEAncia de alta qualidade, e tamb\xE9m a repeti\xE7\xE3o do defeito em quem j\xE1 tinha tido um beb\xEA afetado. A dose de 400 \xB5g por dia protegeu tanto quanto doses maiores. N\xE3o houve efeito claro sobre outras malforma\xE7\xF5es, como fenda palatina ou defeitos card\xEDacos [ref:pmid-26662928]."
+          "Uma revis\xE3o Cochrane com 5 ensaios cl\xEDnicos e 7.391 mulheres mostrou que o \xE1cido f\xF3lico di\xE1rio reduziu os defeitos do tubo neural em cerca de 69% (risco relativo 0,31), com evid\xEAncia de alta qualidade, e tamb\xE9m a repeti\xE7\xE3o do defeito em quem j\xE1 tinha tido um beb\xEA afetado. A dose de 400 \xB5g por dia protegeu tanto quanto doses maiores. N\xE3o houve efeito claro sobre outras malforma\xE7\xF5es, como fenda palatina ou defeitos card\xEDacos [ref:pmid-26662928]."
         ],
         na_pratica: "Para quem planeja engravidar, \xE1cido f\xF3lico desde antes da concep\xE7\xE3o; 400 \xB5g por dia protegeram tanto quanto doses maiores. N\xE3o prometa efeito sobre outras malforma\xE7\xF5es."
       },
@@ -8447,7 +8447,7 @@ var banco_default = {
         resumo: "Mineral presente sobretudo no sal de cozinha. A OMS recomenda menos de 2.000 mg por dia para adultos, o que equivale a menos de 5 g de sal.",
         texto: [
           "O sal de cozinha \xE9 cloreto de s\xF3dio, e cerca de 40% do peso dele \xE9 s\xF3dio. Por isso 5 g de sal, uma colher de ch\xE1, t\xEAm cerca de 2.000 mg de s\xF3dio, o limite di\xE1rio que a OMS recomenda para adultos. Em 2021, a m\xE9dia mundial foi de 4.278 mg por dia, mais que o dobro. Boa parte vem de alimentos processados, como p\xE3es, embutidos, salgadinhos e molhos [ref:oms-sodio-2026].",
-          "Reduzir funciona. Numa revis\xE3o de 34 ensaios randomizados, comer em m\xE9dia 4,4 g de sal a menos por dia, por quatro semanas ou mais, baixou a press\xE3o sist\xF3lica em cerca de 4 mmHg. A queda foi maior em hipertensos (5,4 mmHg) do que em quem tinha press\xE3o normal (2,4 mmHg), e quanto mais se reduziu o sal, mais a press\xE3o caiu [ref:pmid-23558162]."
+          "Reduzir funciona. Numa revis\xE3o de 34 ensaios cl\xEDnicos randomizados, comer em m\xE9dia 4,4 g de sal a menos por dia, por quatro semanas ou mais, baixou a press\xE3o sist\xF3lica em cerca de 4 mmHg. A queda foi maior em hipertensos (5,4 mmHg) do que em quem tinha press\xE3o normal (2,4 mmHg), e quanto mais se reduziu o sal, mais a press\xE3o caiu [ref:pmid-23558162]."
         ],
         na_pratica: "Converta sal em s\xF3dio ao orientar (5 g de sal equivalem a cerca de 2.000 mg de s\xF3dio) e leia o r\xF3tulo dos industrializados. Hipertensos ganham mais, mas quem tem press\xE3o normal tamb\xE9m responde."
       },
@@ -8716,7 +8716,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Num ensaio de 12 meses, a vers\xE3o com hor\xE1rio restrito n\xE3o somou perda relevante \xE0 restri\xE7\xE3o cal\xF3rica."
+          texto: "Num ensaio cl\xEDnico de 12 meses, a vers\xE3o com hor\xE1rio restrito n\xE3o somou perda relevante \xE0 restri\xE7\xE3o cal\xF3rica."
         },
         {
           ordem: 4,
@@ -8737,10 +8737,10 @@ var banco_default = {
       explicacao: {
         resumo: "Per\xEDodo sem ingerir calorias. No jejum intermitente, alternam-se janelas em que se come e janelas em que n\xE3o se come.",
         texto: [
-          "Uma das formas mais estudadas \xE9 limitar o hor\xE1rio das refei\xE7\xF5es, por exemplo comer s\xF3 entre 8h e 16h. A pergunta \xE9 se o hor\xE1rio traz algo al\xE9m de simplesmente comer menos. Um ensaio randomizado de 2022 testou isso em 139 pessoas com obesidade por 12 meses. Todos seguiram a mesma dieta com menos calorias; metade comia s\xF3 entre 8h e 16h, e a outra metade, em qualquer hor\xE1rio [ref:pmid-35443107].",
+          "Uma das formas mais estudadas \xE9 limitar o hor\xE1rio das refei\xE7\xF5es, por exemplo comer s\xF3 entre 8h e 16h. A pergunta \xE9 se o hor\xE1rio traz algo al\xE9m de simplesmente comer menos. Um ensaio cl\xEDnico randomizado de 2022 testou isso em 139 pessoas com obesidade por 12 meses. Todos seguiram a mesma dieta com menos calorias; metade comia s\xF3 entre 8h e 16h, e a outra metade, em qualquer hor\xE1rio [ref:pmid-35443107].",
           "Quem tinha a janela de hor\xE1rio perdeu 8,0 kg, e o outro grupo, 6,3 kg. A diferen\xE7a de 1,8 kg pode ter sido acaso (p = 0,11). Cintura, gordura corporal, press\xE3o e exames metab\xF3licos seguiram o mesmo padr\xE3o, e os efeitos adversos foram parecidos. Ou seja, o que fez o peso cair foi comer menos [ref:pmid-35443107]."
         ],
-        na_pratica: "Limitar o hor\xE1rio pode ajudar quem se adapta bem a isso. Neste ensaio, o que mexeu no peso foi a redu\xE7\xE3o de calorias, presente nos dois grupos; o hor\xE1rio n\xE3o acrescentou efeito relevante."
+        na_pratica: "Limitar o hor\xE1rio pode ajudar quem se adapta bem a isso. Neste ensaio cl\xEDnico, o que mexeu no peso foi a redu\xE7\xE3o de calorias, presente nos dois grupos; o hor\xE1rio n\xE3o acrescentou efeito relevante."
       },
       referencias: [
         "pmid-35443107"
@@ -8763,7 +8763,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "dab973a4cb75"
+        selo: "0f098e37103d"
       },
       ordem_sugerida: 15,
       ambiguidade: {
@@ -9143,7 +9143,7 @@ var banco_default = {
         resumo: "Quantidade de glicose no sangue, que sobe e desce ao longo do dia, sobretudo depois das refei\xE7\xF5es.",
         texto: [
           "Depois de comer, a glicose do sangue sobe e, em seguida, a insulina a traz de volta. Picos altos e frequentes depois das refei\xE7\xF5es s\xE3o um fator de risco importante para pr\xE9-diabetes e diabetes tipo 2. A surpresa veio quando se mediu isso de perto: um estudo monitorou a glicose de 800 pessoas por uma semana, em 46.898 refei\xE7\xF5es, e viu que a mesma refei\xE7\xE3o provocava respostas muito diferentes de uma pessoa para outra. Isso sugere que regras iguais para todos t\xEAm utilidade limitada [ref:pmid-26590418].",
-          "Os pesquisadores criaram um algoritmo que juntava exames de sangue, h\xE1bitos, medidas do corpo, atividade f\xEDsica e bact\xE9rias do intestino para prever a resposta de cada um. Ele funcionou tamb\xE9m em outro grupo de 100 pessoas, e, num ensaio randomizado, dietas montadas com ele reduziram os picos depois das refei\xE7\xF5es [ref:pmid-26590418]."
+          "Os pesquisadores criaram um algoritmo que juntava exames de sangue, h\xE1bitos, medidas do corpo, atividade f\xEDsica e bact\xE9rias do intestino para prever a resposta de cada um. Ele funcionou tamb\xE9m em outro grupo de 100 pessoas, e, num ensaio cl\xEDnico randomizado, dietas montadas com ele reduziram os picos depois das refei\xE7\xF5es [ref:pmid-26590418]."
         ],
         na_pratica: "Duas pessoas podem responder de forma diferente ao mesmo prato. Quando houver monitoriza\xE7\xE3o, ajuste a orienta\xE7\xE3o ao que os dados da pr\xF3pria pessoa mostram."
       },
@@ -9234,8 +9234,8 @@ var banco_default = {
       explicacao: {
         resumo: "Pigmento de frutas e hortali\xE7as amarelas, laranjas e vermelhas, como a cenoura; parte deles vira vitamina A no corpo. Em c\xE1psula, tem efeito diferente do alimento.",
         texto: [
-          "Estudos observacionais mostravam que quem comia mais frutas e hortali\xE7as ricas nesses pigmentos, ou tinha mais betacaroteno no sangue, tinha menos c\xE2ncer de pulm\xE3o. Parecia l\xF3gico dar betacaroteno em c\xE1psula. Um ensaio randomizado testou isso em 29.133 fumantes finlandeses de 50 a 69 anos, com 20 mg por dia por cinco a oito anos. O resultado foi o contr\xE1rio do esperado: quem tomou betacaroteno teve 18% mais c\xE2ncer de pulm\xE3o e 8% mais mortes [ref:pmid-8127329].",
-          "Uma revis\xE3o Cochrane de ensaios com baixo risco de vi\xE9s confirmou o alerta: o betacaroteno em suplemento aumentou a mortalidade em cerca de 5% (risco relativo 1,05) [ref:pmid-22419320]. O alimento inteiro e a subst\xE2ncia extra\xEDda em c\xE1psula n\xE3o s\xE3o a mesma coisa."
+          "Estudos observacionais mostravam que quem comia mais frutas e hortali\xE7as ricas nesses pigmentos, ou tinha mais betacaroteno no sangue, tinha menos c\xE2ncer de pulm\xE3o. Parecia l\xF3gico dar betacaroteno em c\xE1psula. Um ensaio cl\xEDnico randomizado testou isso em 29.133 fumantes finlandeses de 50 a 69 anos, com 20 mg por dia por cinco a oito anos. O resultado foi o contr\xE1rio do esperado: quem tomou betacaroteno teve 18% mais c\xE2ncer de pulm\xE3o e 8% mais mortes [ref:pmid-8127329].",
+          "Uma revis\xE3o Cochrane de ensaios cl\xEDnicos com baixo risco de vi\xE9s confirmou o alerta: o betacaroteno em suplemento aumentou a mortalidade em cerca de 5% (risco relativo 1,05) [ref:pmid-22419320]. O alimento inteiro e a subst\xE2ncia extra\xEDda em c\xE1psula n\xE3o s\xE3o a mesma coisa."
         ],
         na_pratica: "Oriente o consumo de frutas e hortali\xE7as coloridas. Em fumantes, suplemento de betacaroteno n\xE3o tem respaldo e pode fazer mal."
       },
@@ -9341,7 +9341,7 @@ var banco_default = {
           "Num tiro de 100 metros ou numa s\xE9rie pesada de muscula\xE7\xE3o, o m\xFAsculo gasta ATP, sua moeda de energia, mais r\xE1pido do que consegue fabricar. A fosfocreatina funciona como uma reserva de recarga imediata. Segundo a posi\xE7\xE3o da International Society of Sports Nutrition, suplementar creatina aumenta essa reserva no m\xFAsculo, o que ajuda a explicar a melhora em esfor\xE7os intensos e as maiores adapta\xE7\xF5es ao treino [ref:pmid-28615996].",
           "A revis\xE3o tamb\xE9m cita poss\xEDveis efeitos na recupera\xE7\xE3o e na reabilita\xE7\xE3o, e usos estudados em doen\xE7as neurodegenerativas, diabetes e envelhecimento, ainda como possibilidade. Sobre seguran\xE7a, relata uso curto e longo, de at\xE9 30 g por dia por 5 anos, seguro e bem tolerado em pessoas saud\xE1veis e em pacientes de v\xE1rias idades [ref:pmid-28615996]."
         ],
-        na_pratica: "Para desempenho em esfor\xE7o intenso e repetido, a evid\xEAncia \xE9 consistente. Para usos cl\xEDnicos, trate como hip\xF3tese e procure o ensaio da condi\xE7\xE3o espec\xEDfica antes de indicar."
+        na_pratica: "Para desempenho em esfor\xE7o intenso e repetido, a evid\xEAncia \xE9 consistente. Para usos cl\xEDnicos, trate como hip\xF3tese e procure o ensaio cl\xEDnico da condi\xE7\xE3o espec\xEDfica antes de indicar."
       },
       referencias: [
         "pmid-28615996"
@@ -9442,7 +9442,7 @@ var banco_default = {
           "Sem carboidrato, o corpo passa a queimar mais gordura, e o f\xEDgado transforma parte dela em corpos cet\xF4nicos, um combust\xEDvel alternativo que o c\xE9rebro tamb\xE9m usa. Esse estado \xE9 a cetose. As dietas cetog\xEAnicas, com muita gordura e pouqu\xEDssimo carboidrato, surgiram como tratamento para epilepsia. Uma revis\xE3o Cochrane de 2020 reuniu 13 estudos com 932 pessoas com epilepsia que n\xE3o respondia a rem\xE9dios, 711 delas crian\xE7as [ref:pmid-32588435].",
           "Nas crian\xE7as, a dieta aumentou a chance de ficar sem crises e de reduzir as crises pela metade, comparada ao cuidado usual. Mas todos os estudos tinham alto risco de vi\xE9s, por falta de cegamento, e a certeza foi baixa a muito baixa. Em adultos, a evid\xEAncia segue incerta. V\xF4mitos, pris\xE3o de ventre e diarreia foram os efeitos adversos mais comuns [ref:pmid-32588435]."
         ],
-        na_pratica: "A indica\xE7\xE3o com ensaios \xE9 a epilepsia que n\xE3o responde a rem\xE9dios, sobretudo em crian\xE7as, com equipe acompanhando. Entrar em cetose para emagrecer \xE9 outra pergunta, sem o respaldo desses ensaios."
+        na_pratica: "A indica\xE7\xE3o com ensaios cl\xEDnicos \xE9 a epilepsia que n\xE3o responde a rem\xE9dios, sobretudo em crian\xE7as, com equipe acompanhando. Entrar em cetose para emagrecer \xE9 outra pergunta, sem o respaldo desses ensaios cl\xEDnicos."
       },
       referencias: [
         "pmid-32588435"
@@ -9730,7 +9730,7 @@ var banco_default = {
         resumo: "Microrganismos vivos que, dados na quantidade certa, trazem benef\xEDcio \xE0 sa\xFAde. O efeito depende da cepa, da dose e da situa\xE7\xE3o.",
         texto: [
           "Iogurte com lactobacilos, c\xE1psulas com bifidobact\xE9rias: tudo isso \xE9 vendido como probi\xF3tico, mas o nome tem regra. A defini\xE7\xE3o da FAO e da OMS \xE9 microrganismos vivos que, administrados em quantidade adequada, conferem benef\xEDcio \xE0 sa\xFAde. Em 2014, um painel da ISAPP manteve essa defini\xE7\xE3o e pediu uso mais preciso do termo, para que profissionais e consumidores consigam distinguir os produtos \xE0 venda [ref:pmid-24912386].",
-          "Um uso com boa evid\xEAncia \xE9 prevenir a diarreia causada por antibi\xF3tico em crian\xE7as. Numa revis\xE3o Cochrane de 33 ensaios, ela aconteceu em 8% das crian\xE7as com probi\xF3tico e em 19% sem ele: a cada 9 crian\xE7as tratadas, uma diarreia a menos. Doses altas funcionaram melhor. N\xE3o houve efeito adverso grave nos ensaios, mas h\xE1 relatos de casos graves em crian\xE7as muito debilitadas ou com imunidade baixa [ref:pmid-31039287]."
+          "Um uso com boa evid\xEAncia \xE9 prevenir a diarreia causada por antibi\xF3tico em crian\xE7as. Numa revis\xE3o Cochrane de 33 ensaios cl\xEDnicos, ela aconteceu em 8% das crian\xE7as com probi\xF3tico e em 19% sem ele: a cada 9 crian\xE7as tratadas, uma diarreia a menos. Doses altas funcionaram melhor. N\xE3o houve efeito adverso grave nos ensaios cl\xEDnicos, mas h\xE1 relatos de casos graves em crian\xE7as muito debilitadas ou com imunidade baixa [ref:pmid-31039287]."
         ],
         na_pratica: "Pergunte qual cepa, qual dose e para qual problema. O benef\xEDcio na diarreia por antibi\xF3tico n\xE3o vale automaticamente para qualquer produto ou queixa."
       },
@@ -10111,7 +10111,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Somada ao treino de for\xE7a, aumentou um pouco a for\xE7a e a massa magra em ensaios com adultos saud\xE1veis."
+          texto: "Somada ao treino de for\xE7a, aumentou um pouco a for\xE7a e a massa magra em ensaios cl\xEDnicos com adultos saud\xE1veis."
         },
         {
           ordem: 4,
@@ -10132,7 +10132,7 @@ var banco_default = {
       explicacao: {
         resumo: "Nutriente formado por amino\xE1cidos, mat\xE9ria-prima do m\xFAsculo. Suplementar aumenta um pouco o ganho do treino de for\xE7a, at\xE9 certo consumo di\xE1rio.",
         texto: [
-          "O treino de for\xE7a \xE9 o est\xEDmulo; a prote\xEDna \xE9 a mat\xE9ria-prima para o m\xFAsculo crescer. Quanto o suplemento acrescenta? Uma revis\xE3o com 49 ensaios randomizados e 1.863 pessoas que treinaram for\xE7a por pelo menos seis semanas respondeu. Com suplemento de prote\xEDna, a for\xE7a m\xE1xima subiu 2,5 kg a mais e a massa livre de gordura, 0,3 kg a mais, em m\xE9dia. S\xE3o ganhos modestos [ref:pmid-28698222].",
+          "O treino de for\xE7a \xE9 o est\xEDmulo; a prote\xEDna \xE9 a mat\xE9ria-prima para o m\xFAsculo crescer. Quanto o suplemento acrescenta? Uma revis\xE3o com 49 ensaios cl\xEDnicos randomizados e 1.863 pessoas que treinaram for\xE7a por pelo menos seis semanas respondeu. Com suplemento de prote\xEDna, a for\xE7a m\xE1xima subiu 2,5 kg a mais e a massa livre de gordura, 0,3 kg a mais, em m\xE9dia. S\xE3o ganhos modestos [ref:pmid-28698222].",
           "O efeito foi menor quanto mais velha a pessoa e maior em quem j\xE1 treinava. E houve um teto: acima de cerca de 1,6 g de prote\xEDna por quilo de peso por dia, somando comida e suplemento, n\xE3o houve ganho extra de massa [ref:pmid-28698222]."
         ],
         na_pratica: "Para quem treina for\xE7a, mire cerca de 1,6 g de prote\xEDna por quilo por dia, da comida ou do suplemento. Acima disso, o ganho extra de massa magra n\xE3o apareceu."
@@ -10150,7 +10150,7 @@ var banco_default = {
         notas: [
           "ciclo13: desafio novo, escrito com a regra do tamanho; refer\xEAncia conferida no PubMed"
         ],
-        selo: "0122b68749d4"
+        selo: "05684c263882"
       },
       ambiguidade: {
         concorrentes: [
@@ -10224,7 +10224,7 @@ var banco_default = {
       explicacao: {
         resumo: "Amino\xE1cido essencial que funciona como sinal para o m\xFAsculo fabricar prote\xEDna. \xC9 estudada como suplemento para preservar m\xFAsculo em idosos.",
         texto: [
-          "Entre os amino\xE1cidos, a leucina tem um papel especial: ela age como um interruptor que avisa ao m\xFAsculo para fabricar prote\xEDna. Por isso virou candidata a ajudar idosos a n\xE3o perder m\xFAsculo. Numa metan\xE1lise de 16 estudos com 999 idosos, suplementos ricos em leucina aumentaram a massa magra em cerca de 1 kg em rela\xE7\xE3o aos controles, mais em quem j\xE1 tinha sarcopenia. A for\xE7a, por\xE9m, n\xE3o mudou, e os ensaios variaram muito entre si [ref:pmid-25809808].",
+          "Entre os amino\xE1cidos, a leucina tem um papel especial: ela age como um interruptor que avisa ao m\xFAsculo para fabricar prote\xEDna. Por isso virou candidata a ajudar idosos a n\xE3o perder m\xFAsculo. Numa metan\xE1lise de 16 estudos com 999 idosos, suplementos ricos em leucina aumentaram a massa magra em cerca de 1 kg em rela\xE7\xE3o aos controles, mais em quem j\xE1 tinha sarcopenia. A for\xE7a, por\xE9m, n\xE3o mudou, e os ensaios cl\xEDnicos variaram muito entre si [ref:pmid-25809808].",
           "Uma revis\xE3o de revis\xF5es, feita para a diretriz belga de sarcopenia, concluiu que a leucina tinha a melhor evid\xEAncia entre os suplementos para aumentar massa muscular em idosos com sarcopenia. Mas a qualidade das revis\xF5es era baixa a moderada [ref:pmid-32483625]."
         ],
         na_pratica: "Ganhar massa sem ganhar for\xE7a \xE9 desfecho intermedi\xE1rio. Para o idoso, a pergunta \xFAtil \xE9 se ele levanta da cadeira e anda melhor, e isso a leucina ainda n\xE3o mostrou."
@@ -10527,7 +10527,7 @@ var banco_default = {
         resumo: "Parte do metabolismo que constr\xF3i mol\xE9culas grandes, como prote\xEDnas e glicog\xEAnio, gastando energia. Em nutri\xE7\xE3o esportiva, aparece quando se fala em ganho de m\xFAsculo.",
         texto: [
           "O metabolismo tem dois lados. No catabolismo, o corpo quebra mol\xE9culas para tirar energia, como quando queima gordura. No anabolismo, faz o contr\xE1rio: usa energia e mat\xE9ria-prima para construir, como quando junta amino\xE1cidos para formar prote\xEDna muscular. Treino de for\xE7a mais comida suficiente empurram o m\xFAsculo para o lado anab\xF3lico.",
-          "Quanto a prote\xEDna extra ajuda nessa constru\xE7\xE3o? Uma metan\xE1lise de 49 ensaios com 1.863 adultos que treinaram for\xE7a por pelo menos seis semanas mostrou que suplementar prote\xEDna aumentou a for\xE7a m\xE1xima em 2,5 kg e a massa livre de gordura em 0,3 kg a mais, em m\xE9dia. O efeito foi menor nos mais velhos e maior em quem j\xE1 treinava. Acima de cerca de 1,6 g de prote\xEDna por quilo por dia, n\xE3o houve ganho extra [ref:pmid-28698222]."
+          "Quanto a prote\xEDna extra ajuda nessa constru\xE7\xE3o? Uma metan\xE1lise de 49 ensaios cl\xEDnicos com 1.863 adultos que treinaram for\xE7a por pelo menos seis semanas mostrou que suplementar prote\xEDna aumentou a for\xE7a m\xE1xima em 2,5 kg e a massa livre de gordura em 0,3 kg a mais, em m\xE9dia. O efeito foi menor nos mais velhos e maior em quem j\xE1 treinava. Acima de cerca de 1,6 g de prote\xEDna por quilo por dia, n\xE3o houve ganho extra [ref:pmid-28698222]."
         ],
         na_pratica: "Para ganhar massa com treino de for\xE7a, cerca de 1,6 g de prote\xEDna por quilo por dia cobre o efeito m\xE9dio. O ganho que o suplemento acrescenta \xE9 modesto: 0,3 kg."
       },
@@ -10595,12 +10595,12 @@ var banco_default = {
         {
           ordem: 1,
           tipo: "categoria",
-          texto: "\xC9 um composto de origem vegetal estudado em ensaios de nutri\xE7\xE3o."
+          texto: "\xC9 um composto de origem vegetal estudado em ensaios cl\xEDnicos de nutri\xE7\xE3o."
         },
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "Aparece em ensaios com ciclistas e corredores e em tabelas de composi\xE7\xE3o de bebidas."
+          texto: "Aparece em ensaios cl\xEDnicos com ciclistas e corredores e em tabelas de composi\xE7\xE3o de bebidas."
         },
         {
           ordem: 3,
@@ -10652,7 +10652,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "bd2385d1161f"
+        selo: "78072fc66dab"
       },
       ordem_sugerida: 34,
       ambiguidade: {
@@ -10705,7 +10705,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "C\xE1psulas desse tipo aumentaram a mortalidade nos ensaios com baixo risco de vi\xE9s."
+          texto: "C\xE1psulas desse tipo aumentaram a mortalidade nos ensaios cl\xEDnicos com baixo risco de vi\xE9s."
         },
         {
           ordem: 4,
@@ -10724,12 +10724,12 @@ var banco_default = {
         }
       ],
       explicacao: {
-        resumo: "Subst\xE2ncia que neutraliza radicais livres ou retarda a oxida\xE7\xE3o de outras mol\xE9culas. Em c\xE1psulas, n\xE3o reduziu mortes em ensaios randomizados.",
+        resumo: "Subst\xE2ncia que neutraliza radicais livres ou retarda a oxida\xE7\xE3o de outras mol\xE9culas. Em c\xE1psulas, n\xE3o reduziu mortes em ensaios cl\xEDnicos randomizados.",
         texto: [
-          "Radicais livres s\xE3o mol\xE9culas inst\xE1veis que podem danificar c\xE9lulas, e antioxidantes os neutralizam. A ideia de que tomar antioxidantes em c\xE1psula preveniria doen\xE7as parecia l\xF3gica. Uma revis\xE3o Cochrane de 2012 testou essa ideia em 78 ensaios randomizados com quase 300 mil pessoas, usando betacaroteno, vitaminas A, C e E e sel\xEAnio, contra placebo ou nada [ref:pmid-22419320].",
-          "No conjunto, os suplementos n\xE3o reduziram as mortes. Nos 56 ensaios com baixo risco de vi\xE9s, as mortes at\xE9 aumentaram um pouco (risco relativo 1,04). Betacaroteno e vitamina E aumentaram a mortalidade; vitamina A, vitamina C e sel\xEAnio n\xE3o tiveram efeito claro. Os autores concluem que n\xE3o h\xE1 evid\xEAncia para usar esses suplementos na preven\xE7\xE3o [ref:pmid-22419320]."
+          "Radicais livres s\xE3o mol\xE9culas inst\xE1veis que podem danificar c\xE9lulas, e antioxidantes os neutralizam. A ideia de que tomar antioxidantes em c\xE1psula preveniria doen\xE7as parecia l\xF3gica. Uma revis\xE3o Cochrane de 2012 testou essa ideia em 78 ensaios cl\xEDnicos randomizados com quase 300 mil pessoas, usando betacaroteno, vitaminas A, C e E e sel\xEAnio, contra placebo ou nada [ref:pmid-22419320].",
+          "No conjunto, os suplementos n\xE3o reduziram as mortes. Nos 56 ensaios cl\xEDnicos com baixo risco de vi\xE9s, as mortes at\xE9 aumentaram um pouco (risco relativo 1,04). Betacaroteno e vitamina E aumentaram a mortalidade; vitamina A, vitamina C e sel\xEAnio n\xE3o tiveram efeito claro. Os autores concluem que n\xE3o h\xE1 evid\xEAncia para usar esses suplementos na preven\xE7\xE3o [ref:pmid-22419320]."
         ],
-        na_pratica: "N\xE3o prescreva suplemento antioxidante para preven\xE7\xE3o. Os ensaios n\xE3o mostram benef\xEDcio e sugerem dano com betacaroteno e vitamina E."
+        na_pratica: "N\xE3o prescreva suplemento antioxidante para preven\xE7\xE3o. Os ensaios cl\xEDnicos n\xE3o mostram benef\xEDcio e sugerem dano com betacaroteno e vitamina E."
       },
       referencias: [
         "pmid-22419320"
@@ -10752,7 +10752,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "9810d477e759"
+        selo: "8c6531e06cde"
       },
       ordem_sugerida: 35,
       ambiguidade: {
@@ -11131,7 +11131,7 @@ var banco_default = {
           "A press\xE3o alta costuma n\xE3o doer nem dar sintoma, e por isso muita gente s\xF3 descobre depois de um AVC ou infarto. O sangue empurrando com for\xE7a demais desgasta os vasos ao longo dos anos. A boa not\xEDcia \xE9 que baixar a press\xE3o funciona, e de forma proporcional: quanto mais cai, maior o benef\xEDcio. Uma metan\xE1lise de 123 estudos com mais de 600 mil pessoas mostrou que cada 10 mmHg a menos na press\xE3o sist\xF3lica, a m\xE1xima, reduziu eventos cardiovasculares graves em 20%, AVC em 27%, insufici\xEAncia card\xEDaca em 28% e mortes por qualquer causa em 13% [ref:pmid-26724178].",
           "O benef\xEDcio foi parecido em quem come\xE7ava com press\xE3o mais alta ou mais baixa. Para insufici\xEAncia renal, o efeito n\xE3o foi claro. Entre os rem\xE9dios, os betabloqueadores protegeram menos que as outras classes contra eventos graves e AVC [ref:pmid-26724178]."
         ],
-        na_pratica: "O benef\xEDcio acompanha quantos mmHg caem. Ao ler um ensaio de rem\xE9dio para press\xE3o, olhe quanto a press\xE3o caiu em cada grupo antes de atribuir o efeito a algo especial da droga."
+        na_pratica: "O benef\xEDcio acompanha quantos mmHg caem. Ao ler um ensaio cl\xEDnico de rem\xE9dio para press\xE3o, olhe quanto a press\xE3o caiu em cada grupo antes de atribuir o efeito a algo especial da droga."
       },
       referencias: [
         "pmid-26724178"
@@ -11326,7 +11326,7 @@ var banco_default = {
         resumo: "Forma\xE7\xE3o de um co\xE1gulo dentro de um vaso, que bloqueia o fluxo de sangue. Quando acontece numa veia profunda da perna, o co\xE1gulo pode se soltar e ir para o pulm\xE3o.",
         texto: [
           "O sangue parado ou um vaso machucado favorecem a forma\xE7\xE3o de um co\xE1gulo. Numa veia profunda da perna, ele causa incha\xE7o e dor; se um peda\xE7o se solta e viaja at\xE9 o pulm\xE3o, vira embolia pulmonar, que pode matar. Juntas, essas duas formas s\xE3o chamadas de tromboembolismo venoso. \xC9 relativamente comum, sobretudo em idosos, e volta com frequ\xEAncia. Os principais fatores de risco s\xE3o interna\xE7\xE3o por cirurgia ou doen\xE7a aguda, c\xE2ncer ativo, paralisia de perna, trauma ou fratura, gravidez e p\xF3s-parto, anticoncepcional oral e terapia hormonal [ref:pmid-26076949].",
-          "O diagn\xF3stico pode poupar exames. Num ensaio, quem tinha baixa probabilidade cl\xEDnica e D-d\xEDmero negativo no sangue dispensou o ultrassom com seguran\xE7a, o que poupou o exame em 39% dos pacientes [ref:pmid-14507948]."
+          "O diagn\xF3stico pode poupar exames. Num ensaio cl\xEDnico, quem tinha baixa probabilidade cl\xEDnica e D-d\xEDmero negativo no sangue dispensou o ultrassom com seguran\xE7a, o que poupou o exame em 39% dos pacientes [ref:pmid-14507948]."
         ],
         na_pratica: "D-d\xEDmero serve para descartar quando a suspeita cl\xEDnica \xE9 baixa; positivo n\xE3o confirma. Em paciente internado, avaliar o risco e indicar preven\xE7\xE3o faz parte da rotina."
       },
@@ -11518,7 +11518,7 @@ var banco_default = {
           "O paciente real raramente tem uma doen\xE7a s\xF3. Pode chegar com diabetes, mas tamb\xE9m ter press\xE3o alta, artrose e depress\xE3o. Cada uma dessas \xE9 uma comorbidade, e elas mudam tudo: os rem\xE9dios interagem e as metas competem. Um estudo com 1,75 milh\xE3o de pessoas atendidas na aten\xE7\xE3o prim\xE1ria da Esc\xF3cia mostrou que 42% tinham ao menos uma doen\xE7a cr\xF4nica e 23% tinham duas ou mais. Embora isso aumente com a idade, o n\xFAmero de pessoas com v\xE1rias doen\xE7as era maior entre os com menos de 65 anos [ref:pmid-22579043].",
           "A desigualdade pesa: nas \xE1reas mais pobres, as doen\xE7as se acumulavam 10 a 15 anos mais cedo, e doen\xE7a f\xEDsica junto com transtorno mental era quase duas vezes mais comum [ref:pmid-22579043]."
         ],
-        na_pratica: "Diretrizes, ensaios e servi\xE7os costumam ser pensados para uma doen\xE7a s\xF3, e o paciente real tem v\xE1rias. Ao ler um ensaio, compare as doen\xE7as dos participantes com as dos seus pacientes."
+        na_pratica: "Diretrizes, ensaios cl\xEDnicos e servi\xE7os costumam ser pensados para uma doen\xE7a s\xF3, e o paciente real tem v\xE1rias. Ao ler um ensaio cl\xEDnico, compare as doen\xE7as dos participantes com as dos seus pacientes."
       },
       referencias: [
         "pmid-22579043"
@@ -11715,7 +11715,7 @@ var banco_default = {
       explicacao: {
         resumo: "Perda de sangue para fora dos vasos, vis\xEDvel ou dentro do corpo. \xC9 causa evit\xE1vel de morte no trauma e um risco esperado dos rem\xE9dios que afinam o sangue.",
         texto: [
-          "No trauma, sangrar \xE9 uma das principais causas de morte que d\xE1 para evitar. O ensaio CRASH-2 sorteou 20.211 adultos com sangramento importante para receber \xE1cido tranex\xE2mico, um rem\xE9dio que segura o co\xE1gulo, ou placebo. As mortes ca\xEDram de 16,0% para 14,5% [ref:pmid-20554319]. O tempo fez diferen\xE7a: numa an\xE1lise explorat\xF3ria do mesmo ensaio, o rem\xE9dio reduziu a morte por sangramento quando dado at\xE9 3 horas depois da les\xE3o; depois disso, pareceu aumentar [ref:pmid-21439633].",
+          "No trauma, sangrar \xE9 uma das principais causas de morte que d\xE1 para evitar. O ensaio cl\xEDnico CRASH-2 sorteou 20.211 adultos com sangramento importante para receber \xE1cido tranex\xE2mico, um rem\xE9dio que segura o co\xE1gulo, ou placebo. As mortes ca\xEDram de 16,0% para 14,5% [ref:pmid-20554319]. O tempo fez diferen\xE7a: numa an\xE1lise explorat\xF3ria do mesmo ensaio cl\xEDnico, o rem\xE9dio reduziu a morte por sangramento quando dado at\xE9 3 horas depois da les\xE3o; depois disso, pareceu aumentar [ref:pmid-21439633].",
           "Do outro lado est\xE1 o sangramento causado pelo pr\xF3prio tratamento. Em quem n\xE3o tinha doen\xE7a vascular, o AAS reduziu eventos vasculares graves em 12%, mas aumentou sangramentos graves no est\xF4mago e fora do cr\xE2nio, de 0,07% para 0,10% ao ano. Os fatores de risco para infarto tamb\xE9m eram fatores de risco para sangrar [ref:pmid-19482214]."
         ],
         na_pratica: "Ao indicar antiagregante ou anticoagulante, estime o risco de sangrar com o mesmo cuidado que o de trombose. No trauma, o \xE1cido tranex\xE2mico ajudou quando dado nas primeiras 3 horas."
@@ -11816,7 +11816,7 @@ var banco_default = {
       explicacao: {
         resumo: "Classe de rem\xE9dios que bloqueia uma enzima do f\xEDgado e baixa o colesterol LDL, com benef\xEDcio comprovado na preven\xE7\xE3o de infarto e AVC.",
         texto: [
-          "O f\xEDgado fabrica boa parte do colesterol do corpo, e a estatina freia uma enzima dessa f\xE1brica, a HMG-CoA redutase. Com isso, o LDL, o colesterol que se deposita nas art\xE9rias, cai. A metan\xE1lise do grupo CTT juntou dados de 26 ensaios e cerca de 170 mil pessoas. A cada 1 mmol/L a menos de LDL (cerca de 39 mg/dL), os eventos vasculares graves, como infarto e AVC isqu\xEAmico, ca\xEDram pouco mais de um quinto, e as mortes por qualquer causa ca\xEDram 10% [ref:pmid-21067804].",
+          "O f\xEDgado fabrica boa parte do colesterol do corpo, e a estatina freia uma enzima dessa f\xE1brica, a HMG-CoA redutase. Com isso, o LDL, o colesterol que se deposita nas art\xE9rias, cai. A metan\xE1lise do grupo CTT juntou dados de 26 ensaios cl\xEDnicos e cerca de 170 mil pessoas. A cada 1 mmol/L a menos de LDL (cerca de 39 mg/dL), os eventos vasculares graves, como infarto e AVC isqu\xEAmico, ca\xEDram pouco mais de um quinto, e as mortes por qualquer causa ca\xEDram 10% [ref:pmid-21067804].",
           "Doses mais intensas trouxeram 15% de redu\xE7\xE3o a mais do que doses menores. O benef\xEDcio apareceu mesmo em quem j\xE1 tinha LDL baixo, sem um limite a partir do qual parasse de ajudar. E n\xE3o houve aumento de c\xE2ncer nem de mortes por c\xE2ncer [ref:pmid-21067804]."
         ],
         na_pratica: "O efeito depende de quanto o LDL cai. A mesma redu\xE7\xE3o relativa evita mais eventos em quem tem risco cardiovascular alto, e \xE9 essa conta que orienta a indica\xE7\xE3o."
@@ -12691,7 +12691,7 @@ var banco_default = {
       explicacao: {
         resumo: "Horm\xF4nio do p\xE2ncreas que coloca a glicose do sangue para dentro das c\xE9lulas. Como rem\xE9dio, trata o diabetes tipo 1 e muitos casos de tipo 2.",
         texto: [
-          "A insulina funciona como uma chave que abre as c\xE9lulas para a glicose entrar. No diabetes tipo 1, o p\xE2ncreas deixa de produzi-la, e a reposi\xE7\xE3o \xE9 obrigat\xF3ria. No tipo 2, ela \xE9 usada quando outros rem\xE9dios n\xE3o bastam. O ensaio UKPDS 33 sorteou 3.867 pessoas com diabetes tipo 2 rec\xE9m-diagnosticado para controle intensivo da glicose, com sulfonilureia ou insulina, ou para tratamento convencional. Em 10 anos, a hemoglobina glicada m\xE9dia ficou em 7,0% no grupo intensivo e 7,9% no convencional [ref:pmid-9742976].",
+          "A insulina funciona como uma chave que abre as c\xE9lulas para a glicose entrar. No diabetes tipo 1, o p\xE2ncreas deixa de produzi-la, e a reposi\xE7\xE3o \xE9 obrigat\xF3ria. No tipo 2, ela \xE9 usada quando outros rem\xE9dios n\xE3o bastam. O ensaio cl\xEDnico UKPDS 33 sorteou 3.867 pessoas com diabetes tipo 2 rec\xE9m-diagnosticado para controle intensivo da glicose, com sulfonilureia ou insulina, ou para tratamento convencional. Em 10 anos, a hemoglobina glicada m\xE9dia ficou em 7,0% no grupo intensivo e 7,9% no convencional [ref:pmid-9742976].",
           "O controle intensivo reduziu em 25% as complica\xE7\xF5es dos pequenos vasos, como as de olhos e rins, sem diferen\xE7a clara em mortes. O pre\xE7o: mais hipoglicemias graves (1,8% ao ano com insulina) e mais ganho de peso (4,0 kg com insulina) [ref:pmid-9742976]."
         ],
         na_pratica: "No diabetes tipo 2, intensificar com insulina protege olhos e rins e cobra em hipoglicemia e peso. A meta precisa pesar os dois lados com o paciente."
@@ -12870,7 +12870,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Num grande ensaio com mais de 33 mil hipertensos, um representante dessa classe n\xE3o perdeu para dois rem\xE9dios mais novos."
+          texto: "Num grande ensaio cl\xEDnico com mais de 33 mil hipertensos, um representante dessa classe n\xE3o perdeu para dois rem\xE9dios mais novos."
         },
         {
           ordem: 4,
@@ -12891,7 +12891,7 @@ var banco_default = {
       explicacao: {
         resumo: "Rem\xE9dio que faz os rins eliminarem mais sal e \xE1gua. \xC9 usado para tratar press\xE3o alta e insufici\xEAncia card\xEDaca.",
         texto: [
-          "O diur\xE9tico faz o rim jogar mais s\xF3dio na urina, e a \xE1gua vai junto. Com menos l\xEDquido nos vasos, a press\xE3o cai. \xC9 um dos rem\xE9dios mais antigos e baratos para press\xE3o alta, e o ensaio ALLHAT mostrou que continua dos melhores. Ele sorteou 33.357 hipertensos com 55 anos ou mais para clortalidona (um diur\xE9tico tiaz\xEDdico), anlodipino ou lisinopril, por cerca de 5 anos. Infartos e mortes coronarianas foram iguais nos tr\xEAs grupos, assim como as mortes por qualquer causa [ref:pmid-12479763].",
+          "O diur\xE9tico faz o rim jogar mais s\xF3dio na urina, e a \xE1gua vai junto. Com menos l\xEDquido nos vasos, a press\xE3o cai. \xC9 um dos rem\xE9dios mais antigos e baratos para press\xE3o alta, e o ensaio cl\xEDnico ALLHAT mostrou que continua dos melhores. Ele sorteou 33.357 hipertensos com 55 anos ou mais para clortalidona (um diur\xE9tico tiaz\xEDdico), anlodipino ou lisinopril, por cerca de 5 anos. Infartos e mortes coronarianas foram iguais nos tr\xEAs grupos, assim como as mortes por qualquer causa [ref:pmid-12479763].",
           "Nos desfechos secund\xE1rios, o diur\xE9tico se saiu melhor: o anlodipino teve mais insufici\xEAncia card\xEDaca em seis anos (10,2% contra 7,7%), e o lisinopril teve mais AVC e insufici\xEAncia card\xEDaca. Os autores conclu\xEDram que os tiaz\xEDdicos previnem melhor algumas formas de doen\xE7a cardiovascular, custam menos e devem ser preferidos para come\xE7ar o tratamento [ref:pmid-12479763]."
         ],
         na_pratica: "Para come\xE7ar o tratamento da press\xE3o alta, um tiaz\xEDdico em dose baixa \xE9 op\xE7\xE3o com bom respaldo e custo baixo. Acompanhe s\xF3dio e pot\xE1ssio."
@@ -12909,7 +12909,7 @@ var banco_default = {
         notas: [
           "ciclo13: desafio novo, escrito com a regra do tamanho; refer\xEAncia conferida no PubMed"
         ],
-        selo: "ecbb6a8b6979"
+        selo: "0a7ae001e0d3"
       },
       ambiguidade: {
         concorrentes: [
@@ -13379,7 +13379,7 @@ var banco_default = {
         resumo: "Infec\xE7\xE3o do pulm\xE3o. A pneumonia adquirida fora do hospital \xE9 causa frequente de consultas e interna\xE7\xF5es de adultos.",
         texto: [
           "Na pneumonia, os alv\xE9olos, os saquinhos onde o ar troca oxig\xEAnio com o sangue, se enchem de pus e l\xEDquido. Da\xED v\xEAm febre, tosse e falta de ar. A adquirida na comunidade \xE9 a que a pessoa pega fora do hospital. Para tratar bem, \xE9 preciso decidir tr\xEAs coisas: que exames pedir, onde tratar (em casa, na enfermaria ou na UTI) e qual antibi\xF3tico come\xE7ar antes de saber o germe.",
-          "A diretriz de 2019 da American Thoracic Society e da Infectious Diseases Society of America respondeu a 16 perguntas sobre essas decis\xF5es. Um painel de v\xE1rias \xE1reas fez revis\xF5es sistem\xE1ticas e usou o GRADE. Parte das recomenda\xE7\xF5es de 2007 se manteve, mas novos ensaios e estudos mudaram o antibi\xF3tico inicial indicado e outras condutas [ref:pmid-31573350]."
+          "A diretriz de 2019 da American Thoracic Society e da Infectious Diseases Society of America respondeu a 16 perguntas sobre essas decis\xF5es. Um painel de v\xE1rias \xE1reas fez revis\xF5es sistem\xE1ticas e usou o GRADE. Parte das recomenda\xE7\xF5es de 2007 se manteve, mas novos ensaios cl\xEDnicos e estudos mudaram o antibi\xF3tico inicial indicado e outras condutas [ref:pmid-31573350]."
         ],
         na_pratica: "Decida onde tratar com uma regra de gravidade validada e escolha o antibi\xF3tico inicial pelo risco de germe resistente, n\xE3o pelo h\xE1bito."
       },
@@ -13751,7 +13751,7 @@ var banco_default = {
         {
           ordem: 3,
           tipo: "exemplo",
-          texto: "Corrigir esse achado \xE9 indicado, mas passar do ponto na corre\xE7\xE3o aumentou a mortalidade em ensaios com doentes agudos."
+          texto: "Corrigir esse achado \xE9 indicado, mas passar do ponto na corre\xE7\xE3o aumentou a mortalidade em ensaios cl\xEDnicos com doentes agudos."
         },
         {
           ordem: 4,
@@ -13800,7 +13800,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "9158c30776c8"
+        selo: "75f8db4e139c"
       },
       ordem_sugerida: 28,
       ambiguidade: {
@@ -14170,7 +14170,7 @@ var banco_default = {
       explicacao: {
         resumo: "Dor ou aperto no peito causado por falta passageira de sangue no cora\xE7\xE3o. Costuma vir com esfor\xE7o e passar com repouso ou nitrato.",
         texto: [
-          "As art\xE9rias do cora\xE7\xE3o podem estreitar com placas de gordura. Em repouso, o sangue que passa basta; no esfor\xE7o, o cora\xE7\xE3o pede mais e a falta aparece como aperto no peito. Na forma est\xE1vel, o stent serve principalmente para aliviar esse sintoma. O ensaio ORBITA testou se esse al\xEDvio vem do stent ou da expectativa: 200 pacientes com estreitamento grave em uma art\xE9ria, j\xE1 com rem\xE9dios ajustados por 6 semanas, foram sorteados para receber o stent ou um procedimento simulado, sem saber qual [ref:pmid-29103656].",
+          "As art\xE9rias do cora\xE7\xE3o podem estreitar com placas de gordura. Em repouso, o sangue que passa basta; no esfor\xE7o, o cora\xE7\xE3o pede mais e a falta aparece como aperto no peito. Na forma est\xE1vel, o stent serve principalmente para aliviar esse sintoma. O ensaio cl\xEDnico ORBITA testou se esse al\xEDvio vem do stent ou da expectativa: 200 pacientes com estreitamento grave em uma art\xE9ria, j\xE1 com rem\xE9dios ajustados por 6 semanas, foram sorteados para receber o stent ou um procedimento simulado, sem saber qual [ref:pmid-29103656].",
           "Depois de 6 semanas, o grupo do stent andou na esteira s\xF3 16,6 segundos a mais, diferen\xE7a sem signific\xE2ncia estat\xEDstica. Os autores concluem que procedimentos invasivos tamb\xE9m podem ser testados contra placebo, como j\xE1 se faz com rem\xE9dios [ref:pmid-29103656]."
         ],
         na_pratica: "Melhora relatada depois de um procedimento n\xE3o prova que o procedimento funcionou. Ao ler um estudo de procedimento invasivo, procure um controle com placebo, como no ORBITA."
@@ -14370,8 +14370,8 @@ var banco_default = {
       explicacao: {
         resumo: "Incha\xE7o r\xE1pido nas camadas mais fundas da pele e nas mucosas. Quando atinge l\xEDngua e garganta, pode fechar a passagem do ar.",
         texto: [
-          "O angioedema incha l\xE1bios, p\xE1lpebras, l\xEDngua ou garganta em minutos ou horas. Uma causa conhecida s\xE3o os rem\xE9dios para press\xE3o que agem no sistema renina-angiotensina, como o enalapril e a losartana. \xC9 raro, mas pode matar. Uma meta-an\xE1lise de ensaios randomizados encontrou incid\xEAncia de 0,30% com inibidores da ECA, contra 0,11% com bloqueadores do receptor de angiotensina (BRA), 0,13% com inibidor direto da renina e 0,07% com placebo [ref:pmid-22521308].",
-          "Nos 7 ensaios que compararam os dois grupos diretamente, o risco com inibidores da ECA foi 2,2 vezes o dos BRA. Com BRA, a taxa n\xE3o diferiu do placebo de forma significativa. O angioedema foi mais frequente em pacientes com insufici\xEAncia card\xEDaca [ref:pmid-22521308]."
+          "O angioedema incha l\xE1bios, p\xE1lpebras, l\xEDngua ou garganta em minutos ou horas. Uma causa conhecida s\xE3o os rem\xE9dios para press\xE3o que agem no sistema renina-angiotensina, como o enalapril e a losartana. \xC9 raro, mas pode matar. Uma meta-an\xE1lise de ensaios cl\xEDnicos randomizados encontrou incid\xEAncia de 0,30% com inibidores da ECA, contra 0,11% com bloqueadores do receptor de angiotensina (BRA), 0,13% com inibidor direto da renina e 0,07% com placebo [ref:pmid-22521308].",
+          "Nos 7 ensaios cl\xEDnicos que compararam os dois grupos diretamente, o risco com inibidores da ECA foi 2,2 vezes o dos BRA. Com BRA, a taxa n\xE3o diferiu do placebo de forma significativa. O angioedema foi mais frequente em pacientes com insufici\xEAncia card\xEDaca [ref:pmid-22521308]."
         ],
         na_pratica: "Incha\xE7o de l\xE1bio ou l\xEDngua em quem usa IECA pede suspender o rem\xE9dio e n\xE3o voltar a ele. Como milh\xF5es de pessoas usam, uma taxa baixa ainda gera muitos casos."
       },
@@ -14469,7 +14469,7 @@ var banco_default = {
       explicacao: {
         resumo: "Uso de rem\xE9dios que deixam o sangue coagular mais devagar, para prevenir ou tratar trombose e embolia. O pre\xE7o \xE9 um risco maior de sangramento.",
         texto: [
-          "Na fibrila\xE7\xE3o atrial, o cora\xE7\xE3o bate desorganizado e o sangue pode formar co\xE1gulos que sobem para o c\xE9rebro e causam AVC. Por d\xE9cadas, o rem\xE9dio padr\xE3o foi a varfarina, que exige exames frequentes. Uma meta-an\xE1lise dos quatro grandes ensaios dos anticoagulantes orais diretos contra varfarina reuniu 71.683 participantes. Os rem\xE9dios novos reduziram AVC ou embolia em 19%, efeito puxado sobretudo pela queda de AVC hemorr\xE1gico, que caiu pela metade [ref:pmid-24315724].",
+          "Na fibrila\xE7\xE3o atrial, o cora\xE7\xE3o bate desorganizado e o sangue pode formar co\xE1gulos que sobem para o c\xE9rebro e causam AVC. Por d\xE9cadas, o rem\xE9dio padr\xE3o foi a varfarina, que exige exames frequentes. Uma meta-an\xE1lise dos quatro grandes ensaios cl\xEDnicos dos anticoagulantes orais diretos contra varfarina reuniu 71.683 participantes. Os rem\xE9dios novos reduziram AVC ou embolia em 19%, efeito puxado sobretudo pela queda de AVC hemorr\xE1gico, que caiu pela metade [ref:pmid-24315724].",
           "Eles tamb\xE9m reduziram a mortalidade total em 10% e o sangramento dentro do cr\xE2nio em 52%, mas aumentaram o sangramento gastrointestinal em 25%. A vantagem em sangramento grave foi maior nos centros onde a varfarina era mal controlada [ref:pmid-24315724]."
         ],
         na_pratica: "A prote\xE7\xE3o contra AVC vem junto com algum risco de sangramento. Revise fun\xE7\xE3o renal, intera\xE7\xF5es e ades\xE3o, e lembre que o resultado da varfarina depende de qu\xE3o bem ela \xE9 controlada."
@@ -14674,7 +14674,7 @@ var banco_default = {
         resumo: "A rea\xE7\xE3o \xE0 morte de algu\xE9m pr\xF3ximo. Na maioria das pessoas a dor diminui com o tempo; em cerca de uma em cada dez, vira transtorno de luto prolongado, diagn\xF3stico da CID-11.",
         texto: [
           "Sentir saudade, tristeza e at\xE9 raiva depois de uma morte \xE9 esperado, e a maioria das pessoas volta a funcionar aos poucos. Em algumas, a dor fica presa e domina a vida por muito tempo. Uma metan\xE1lise de 14 estudos com adultos que perderam algu\xE9m por morte n\xE3o violenta estimou que 9,8% desenvolvem transtorno de luto prolongado, mais em pessoas mais velhas. Os estudos eram bem diferentes entre si, ent\xE3o o n\xFAmero \xE9 uma estimativa aproximada [ref:pmid-28167398].",
-          "O que ajuda tamb\xE9m foi estudado. Numa metan\xE1lise de 14 ensaios randomizados, oferecer acompanhamento a todos os enlutados, para prevenir complica\xE7\xF5es, n\xE3o pareceu funcionar. J\xE1 tratar quem tinha luto complicado reduziu os sintomas, e o efeito at\xE9 cresceu com o tempo [ref:pmid-21130937]."
+          "O que ajuda tamb\xE9m foi estudado. Numa metan\xE1lise de 14 ensaios cl\xEDnicos randomizados, oferecer acompanhamento a todos os enlutados, para prevenir complica\xE7\xF5es, n\xE3o pareceu funcionar. J\xE1 tratar quem tinha luto complicado reduziu os sintomas, e o efeito at\xE9 cresceu com o tempo [ref:pmid-21130937]."
         ],
         na_pratica: "Oferecer terapia a todo enlutado n\xE3o mostrou benef\xEDcio. O esfor\xE7o rende mais quando identifica quem continua com sofrimento intenso meses depois e trata esse grupo."
       },
@@ -15052,7 +15052,7 @@ var banco_default = {
         {
           ordem: 5,
           tipo: "detalhe",
-          texto: "\xC9 a volta dos sintomas ou do uso ap\xF3s melhora. Em ensaios, manter o antidepressivo baixou a taxa de 41% para 18%."
+          texto: "\xC9 a volta dos sintomas ou do uso ap\xF3s melhora. Em ensaios cl\xEDnicos, manter o antidepressivo baixou a taxa de 41% para 18%."
         },
         {
           ordem: 6,
@@ -15063,7 +15063,7 @@ var banco_default = {
       explicacao: {
         resumo: "A volta dos sintomas ou do uso depois de um per\xEDodo de melhora. \xC9 esperada em problemas cr\xF4nicos e define quanto tempo o tratamento e o acompanhamento precisam durar.",
         texto: [
-          "Melhorar n\xE3o \xE9 o mesmo que estar livre do problema. Na depress\xE3o, uma revis\xE3o sistem\xE1tica de 31 ensaios randomizados, com 4.410 pessoas que tinham respondido ao antidepressivo, comparou continuar com parar o rem\xE9dio. Continuar reduziu as chances de reca\xEDda em 70%: 41% dos que receberam placebo tiveram reca\xEDda, contra 18% dos que seguiram com o medicamento [ref:pmid-12606176].",
+          "Melhorar n\xE3o \xE9 o mesmo que estar livre do problema. Na depress\xE3o, uma revis\xE3o sistem\xE1tica de 31 ensaios cl\xEDnicos randomizados, com 4.410 pessoas que tinham respondido ao antidepressivo, comparou continuar com parar o rem\xE9dio. Continuar reduziu as chances de reca\xEDda em 70%: 41% dos que receberam placebo tiveram reca\xEDda, contra 18% dos que seguiram com o medicamento [ref:pmid-12606176].",
           "Na depend\xEAncia de \xE1lcool e outras drogas, uma revis\xE3o comparou o quadro com diabetes tipo 2, hipertens\xE3o e asma e encontrou taxas parecidas de ades\xE3o ao rem\xE9dio e de reca\xEDda. Mesmo assim, a depend\xEAncia costuma ser tratada como problema de curto prazo. Os autores mostram que acompanhamento prolongado, com manejo da medica\xE7\xE3o e monitoramento cont\xEDnuo, traz benef\xEDcio duradouro [ref:pmid-11015800]."
         ],
         na_pratica: "Reca\xEDda depois de um tratamento que funcionou \xE9 comum, como em outras doen\xE7as cr\xF4nicas. Planeje manuten\xE7\xE3o e acompanhamento desde o in\xEDcio, sobretudo em quem tem risco alto."
@@ -15090,7 +15090,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "571fc3f21496"
+        selo: "6bbc6eb3409e"
       },
       ordem_sugerida: 5,
       ambiguidade: {
@@ -16529,7 +16529,7 @@ var banco_default = {
         {
           ordem: 2,
           tipo: "funcao",
-          texto: "J\xE1 foi testada em ensaios contra lista de espera, \xE0s vezes s\xF3 com material impresso."
+          texto: "J\xE1 foi testada em ensaios cl\xEDnicos contra lista de espera, \xE0s vezes s\xF3 com material impresso."
         },
         {
           ordem: 3,
@@ -16555,7 +16555,7 @@ var banco_default = {
       explicacao: {
         resumo: "Ensinar ao paciente e \xE0 fam\xEDlia o que \xE9 o transtorno, como ele se comporta e como se trata. Costuma abrir a terapia, mas tamb\xE9m foi testada sozinha.",
         texto: [
-          "Muita gente acredita que s\xF3 informar n\xE3o muda sintoma. Uma meta-an\xE1lise de ensaios randomizados testou a forma mais simples, um material para ler sem contato com terapeuta, contra nenhuma interven\xE7\xE3o ou lista de espera. Em quatro estudos, os sintomas de depress\xE3o e sofrimento psicol\xF3gico ca\xEDram pouco, mas de forma significativa: a cada 9 pessoas que receberam o material, uma melhorou a mais do que melhoraria sem ele [ref:pmid-20015347].",
+          "Muita gente acredita que s\xF3 informar n\xE3o muda sintoma. Uma meta-an\xE1lise de ensaios cl\xEDnicos randomizados testou a forma mais simples, um material para ler sem contato com terapeuta, contra nenhuma interven\xE7\xE3o ou lista de espera. Em quatro estudos, os sintomas de depress\xE3o e sofrimento psicol\xF3gico ca\xEDram pouco, mas de forma significativa: a cada 9 pessoas que receberam o material, uma melhorou a mais do que melhoraria sem ele [ref:pmid-20015347].",
           "S\xE3o poucos estudos e o efeito \xE9 pequeno. Os autores veem a psicoeduca\xE7\xE3o como um primeiro passo barato e f\xE1cil de aplicar na aten\xE7\xE3o prim\xE1ria e na comunidade, e apontam que a qualidade do material parece fazer diferen\xE7a [ref:pmid-20015347]."
         ],
         na_pratica: "Material claro e bem feito j\xE1 conta como interven\xE7\xE3o. Serve como primeiro degrau e n\xE3o substitui tratamento para quem precisa de mais."
@@ -16581,7 +16581,7 @@ var banco_default = {
           "ciclo12: dicas reescritas como frases completas, com verbo e artigo; conte\xFAdo, termo e refer\xEAncias sem mudan\xE7a",
           "ciclo13: lista de chutes das dicas 1 e 2 e conta do mesmo tamanho; selo do pacote"
         ],
-        selo: "0c5bff6984a3"
+        selo: "41f33cfba850"
       },
       ambiguidade: {
         concorrentes: [
@@ -16655,7 +16655,7 @@ var banco_default = {
         resumo: "O que a pessoa sabe e controla sobre o pr\xF3prio pensar. Na cl\xEDnica, inclui cren\xE7as sobre para que serve e o quanto \xE9 perigoso pensar de certo jeito.",
         texto: [
           'Uma coisa \xE9 o pensamento "e se eu perder o emprego?". Outra \xE9 o que a pessoa acha desse pensamento: "preocupar-me me prepara" ou "n\xE3o consigo parar de me preocupar". Isso \xE9 metacogni\xE7\xE3o. A terapia metacognitiva trabalha esse segundo n\xEDvel e deixa de lado o conte\xFAdo das preocupa\xE7\xF5es. Uma meta-an\xE1lise reuniu 25 estudos, 15 deles randomizados. Comparada \xE0 lista de espera, o efeito foi grande; comparada a terapias cognitivas e comportamentais, foi moderado ao fim do tratamento e menor no seguimento [ref:pmid-30487770].',
-          "A evid\xEAncia mais forte \xE9 em ansiedade e depress\xE3o. Os autores sugerem vantagem sobre outras terapias, mas pedem ensaios maiores antes de conclus\xF5es firmes [ref:pmid-30487770]. Comparar com lista de espera quase sempre d\xE1 efeito maior; para escolher entre terapias, vale a compara\xE7\xE3o com tratamento ativo."
+          "A evid\xEAncia mais forte \xE9 em ansiedade e depress\xE3o. Os autores sugerem vantagem sobre outras terapias, mas pedem ensaios cl\xEDnicos maiores antes de conclus\xF5es firmes [ref:pmid-30487770]. Comparar com lista de espera quase sempre d\xE1 efeito maior; para escolher entre terapias, vale a compara\xE7\xE3o com tratamento ativo."
         ],
         na_pratica: "Pergunte ao paciente o que ele acha que a preocupa\xE7\xE3o faz por ele. A cren\xE7a de que ela protege, ou de que \xE9 incontrol\xE1vel, \xE9 alvo direto de interven\xE7\xE3o."
       },
@@ -16856,7 +16856,7 @@ var banco_default = {
         resumo: "Apreens\xE3o diante de uma amea\xE7a futura ou incerta. Faz parte da vida; vira transtorno quando \xE9 desproporcional, dura muito e atrapalha o dia a dia.",
         texto: [
           "Ficar nervoso antes de uma prova ajuda a estudar. O problema come\xE7a quando o medo \xE9 grande demais para a situa\xE7\xE3o, n\xE3o passa e impede a pessoa de viver. Os transtornos de ansiedade, como p\xE2nico, ansiedade generalizada, fobia social e fobias espec\xEDficas, s\xE3o os transtornos mentais mais comuns: em grandes inqu\xE9ritos, at\xE9 33,7% das pessoas s\xE3o afetadas em algum momento da vida. Muitas nunca recebem diagn\xF3stico nem tratamento, e o quadro tende a ser cr\xF4nico [ref:pmid-26487813].",
-          "A terapia cognitivo-comportamental funciona melhor que placebo. Numa meta-an\xE1lise de 41 ensaios com 2.843 pacientes, ela quase triplicou a chance de resposta em rela\xE7\xE3o ao placebo. O efeito foi grande em transtorno obsessivo-compulsivo, ansiedade generalizada e estresse agudo, e menor em estresse p\xF3s-traum\xE1tico, fobia social e p\xE2nico [ref:pmid-29451967]."
+          "A terapia cognitivo-comportamental funciona melhor que placebo. Numa meta-an\xE1lise de 41 ensaios cl\xEDnicos com 2.843 pacientes, ela quase triplicou a chance de resposta em rela\xE7\xE3o ao placebo. O efeito foi grande em transtorno obsessivo-compulsivo, ansiedade generalizada e estresse agudo, e menor em estresse p\xF3s-traum\xE1tico, fobia social e p\xE2nico [ref:pmid-29451967]."
         ],
         na_pratica: "Para separar ansiedade comum de transtorno, pergunte por intensidade, dura\xE7\xE3o e preju\xEDzo. Quando h\xE1 transtorno, a TCC funciona melhor que placebo, com efeito que muda conforme o diagn\xF3stico."
       },
@@ -17349,10 +17349,10 @@ var banco_default = {
       explicacao: {
         resumo: "Desconforto de sustentar cren\xE7as, ou cren\xE7a e a\xE7\xE3o, que n\xE3o combinam. A pessoa alivia mudando uma delas ou arranjando justificativas. Teoria de Festinger, de 1957.",
         texto: [
-          'Quem fuma e sabe que fumar faz mal sente um inc\xF4modo: ou para de fumar, ou se convence de que "o av\xF4 fumou e viveu at\xE9 os 90". Esse inc\xF4modo \xE9 a disson\xE2ncia. Ela \xE9 usada na preven\xE7\xE3o de transtornos alimentares: as participantes argumentam contra o ideal de magreza e, para manter a coer\xEAncia, passam a acreditar menos nele. Num ensaio com 481 adolescentes insatisfeitas com o corpo, o programa reduziu em 60% o risco de come\xE7ar um transtorno alimentar em 3 anos, comparado a s\xF3 avaliar [ref:pmid-18377128].',
-          "Uma meta-an\xE1lise de 56 ensaios com 7.808 participantes encontrou efeito pequeno nos sintomas contra controles m\xEDnimos e ainda menor contra outras interven\xE7\xF5es s\xE9rias. Programas com mais atividades que geram disson\xE2ncia tiveram efeito maior [ref:pmid-31004832]."
+          'Quem fuma e sabe que fumar faz mal sente um inc\xF4modo: ou para de fumar, ou se convence de que "o av\xF4 fumou e viveu at\xE9 os 90". Esse inc\xF4modo \xE9 a disson\xE2ncia. Ela \xE9 usada na preven\xE7\xE3o de transtornos alimentares: as participantes argumentam contra o ideal de magreza e, para manter a coer\xEAncia, passam a acreditar menos nele. Num ensaio cl\xEDnico com 481 adolescentes insatisfeitas com o corpo, o programa reduziu em 60% o risco de come\xE7ar um transtorno alimentar em 3 anos, comparado a s\xF3 avaliar [ref:pmid-18377128].',
+          "Uma meta-an\xE1lise de 56 ensaios cl\xEDnicos com 7.808 participantes encontrou efeito pequeno nos sintomas contra controles m\xEDnimos e ainda menor contra outras interven\xE7\xF5es s\xE9rias. Programas com mais atividades que geram disson\xE2ncia tiveram efeito maior [ref:pmid-31004832]."
         ],
-        na_pratica: "O efeito desses programas encolhe quando a compara\xE7\xE3o \xE9 com outra interven\xE7\xE3o s\xE9ria. Ao ler um ensaio, veja com o que ele comparou: controle m\xEDnimo e tratamento ativo d\xE3o n\xFAmeros diferentes."
+        na_pratica: "O efeito desses programas encolhe quando a compara\xE7\xE3o \xE9 com outra interven\xE7\xE3o s\xE9ria. Ao ler um ensaio cl\xEDnico, veja com o que ele comparou: controle m\xEDnimo e tratamento ativo d\xE3o n\xFAmeros diferentes."
       },
       referencias: [
         "pmid-18377128",
@@ -17540,7 +17540,7 @@ var banco_default = {
         resumo: "Querer e n\xE3o querer mudar ao mesmo tempo. Na entrevista motivacional, \xE9 vista como etapa normal e trabalhada a partir das palavras do pr\xF3prio paciente.",
         texto: [
           '"Sei que preciso parar de beber, mas \xE9 o \xFAnico momento em que relaxo." Essa frase mostra a ambival\xEAncia: os dois lados existem de verdade. Quando o profissional insiste s\xF3 no lado da mudan\xE7a, o paciente tende a defender o outro. A entrevista motivacional, criada por Miller e Rollnick, foi constru\xEDda em torno desse conflito e \xE9 usada em problemas de estilo de vida e doen\xE7as [ref:pmid-15826439].',
-          "Numa meta-an\xE1lise de 72 ensaios randomizados, ela superou o conselho tradicional em peso, colesterol, press\xE3o arterial e consumo de \xE1lcool, sem efeito no n\xFAmero de cigarros e na glicemia. Funcionou em cerca de tr\xEAs de cada quatro estudos, e mais de um encontro com o paciente ajudou a garantir o efeito [ref:pmid-15826439]."
+          "Numa meta-an\xE1lise de 72 ensaios cl\xEDnicos randomizados, ela superou o conselho tradicional em peso, colesterol, press\xE3o arterial e consumo de \xE1lcool, sem efeito no n\xFAmero de cigarros e na glicemia. Funcionou em cerca de tr\xEAs de cada quatro estudos, e mais de um encontro com o paciente ajudou a garantir o efeito [ref:pmid-15826439]."
         ],
         na_pratica: 'Diante de um "sim, mas", pe\xE7a ao paciente os motivos dele para mudar e segure a vontade de argumentar por esse lado. A meta-an\xE1lise \xE9 de 2005 e mistura desfechos muito diferentes.'
       },
@@ -17640,9 +17640,9 @@ var banco_default = {
         resumo: "Dificuldade persistente para pegar no sono ou mant\xEA-lo, mesmo com tempo e lugar para dormir, que atrapalha o dia seguinte. No quadro cr\xF4nico, o primeiro tratamento \xE9 a terapia cognitivo-comportamental.",
         texto: [
           "A diretriz do American College of Physicians recomenda a terapia cognitivo-comportamental para ins\xF4nia como primeiro tratamento para todos os adultos com ins\xF4nia cr\xF4nica, com recomenda\xE7\xE3o forte. Rem\xE9dio entra depois, por decis\xE3o conjunta com o paciente, quando a terapia sozinha n\xE3o resolveu [ref:pmid-27136449].",
-          "A terapia junta v\xE1rias t\xE9cnicas: mudar cren\xE7as sobre o sono, usar a cama s\xF3 para dormir, restringir o tempo na cama, cuidar dos h\xE1bitos de sono e relaxar. Numa meta-an\xE1lise de 20 ensaios com 1.162 adultos, a pessoa passou a dormir 19 minutos mais r\xE1pido e a ficar 26 minutos a menos acordada no meio da noite. O tempo total de sono quase n\xE3o mudou; o que melhorou foi a qualidade do tempo na cama [ref:pmid-26054060]."
+          "A terapia junta v\xE1rias t\xE9cnicas: mudar cren\xE7as sobre o sono, usar a cama s\xF3 para dormir, restringir o tempo na cama, cuidar dos h\xE1bitos de sono e relaxar. Numa meta-an\xE1lise de 20 ensaios cl\xEDnicos com 1.162 adultos, a pessoa passou a dormir 19 minutos mais r\xE1pido e a ficar 26 minutos a menos acordada no meio da noite. O tempo total de sono quase n\xE3o mudou; o que melhorou foi a qualidade do tempo na cama [ref:pmid-26054060]."
         ],
-        na_pratica: "A terapia combina v\xE1rias t\xE9cnicas; higiene do sono \xE9 s\xF3 uma delas. Em ensaios de ins\xF4nia, o tempo total de sono muda pouco; os ganhos aparecem em adormecer e em acordar menos."
+        na_pratica: "A terapia combina v\xE1rias t\xE9cnicas; higiene do sono \xE9 s\xF3 uma delas. Em ensaios cl\xEDnicos de ins\xF4nia, o tempo total de sono muda pouco; os ganhos aparecem em adormecer e em acordar menos."
       },
       referencias: [
         "pmid-27136449",
@@ -17943,9 +17943,9 @@ var banco_default = {
         resumo: "Tratar a si mesmo com gentileza diante de falhas e sofrimento, lembrando que errar e sofrer fazem parte da vida de todo mundo.",
         texto: [
           "\xC9 falar consigo mesmo como se falaria com um amigo que errou: reconhecer o erro sem se humilhar. Uma meta-an\xE1lise de 14 estudos que usaram a escala de Neff encontrou uma associa\xE7\xE3o forte: quem tem mais autocompaix\xE3o tende a ter menos sintomas de transtornos mentais [ref:pmid-22796446]. S\xE3o dados de associa\xE7\xE3o: n\xE3o mostram se pouca autocompaix\xE3o leva ao sofrimento ou se o sofrimento reduz a autocompaix\xE3o.",
-          "Nas interven\xE7\xF5es, uma meta-an\xE1lise de 21 ensaios randomizados com 1.285 participantes mostrou que terapias baseadas em compaix\xE3o aumentaram a autocompaix\xE3o e reduziram depress\xE3o e ansiedade, com efeitos moderados que se mantiveram na compara\xE7\xE3o com outros tratamentos. A base, por\xE9m, \xE9 feita sobretudo de estudos pequenos [ref:pmid-29029675]."
+          "Nas interven\xE7\xF5es, uma meta-an\xE1lise de 21 ensaios cl\xEDnicos randomizados com 1.285 participantes mostrou que terapias baseadas em compaix\xE3o aumentaram a autocompaix\xE3o e reduziram depress\xE3o e ansiedade, com efeitos moderados que se mantiveram na compara\xE7\xE3o com outros tratamentos. A base, por\xE9m, \xE9 feita sobretudo de estudos pequenos [ref:pmid-29029675]."
         ],
-        na_pratica: "Ao propor esse trabalho, deixe claro que ser gentil consigo n\xE3o \xE9 baixar a exig\xEAncia. A evid\xEAncia das interven\xE7\xF5es \xE9 promissora, mas vem de ensaios pequenos."
+        na_pratica: "Ao propor esse trabalho, deixe claro que ser gentil consigo n\xE3o \xE9 baixar a exig\xEAncia. A evid\xEAncia das interven\xE7\xF5es \xE9 promissora, mas vem de ensaios cl\xEDnicos pequenos."
       },
       referencias: [
         "pmid-22796446",
@@ -18494,6 +18494,8 @@ function montarAgenda(desafios, publicados = []) {
 
 // src/motor/tipos.ts
 var TENTATIVA_PULADA = "-";
+var TENTATIVA_DESISTENCIA = "!";
+var semLetras = (p) => p === TENTATIVA_PULADA || p === TENTATIVA_DESISTENCIA;
 var JOGOS = ["pbe", "nutricao", "medicina", "psicologia"];
 
 // src/motor/avaliar.ts
@@ -18517,6 +18519,28 @@ function avaliar(resposta, palpite) {
   }
   return cores;
 }
+var PESO = { vermelho: 1, amarelo: 2, verde: 3 };
+function coresDoTeclado(palpites, avaliacoes) {
+  const mapa = /* @__PURE__ */ new Map();
+  palpites.forEach((p, i) => {
+    const av = avaliacoes[i];
+    if (!av || semLetras(p)) return;
+    for (let j = 0; j < p.length; j++) {
+      const atual = mapa.get(p[j]);
+      if (!atual || PESO[av[j]] > PESO[atual]) mapa.set(p[j], av[j]);
+    }
+  });
+  return mapa;
+}
+function letrasEliminadas(palpites, avaliacoes) {
+  const fora = /* @__PURE__ */ new Set();
+  for (const [l, c] of coresDoTeclado(palpites, avaliacoes)) if (c === "vermelho") fora.add(l);
+  return fora;
+}
+function letraEliminadaEm(palpite, eliminadas) {
+  for (const l of palpite) if (eliminadas.has(l)) return l;
+  return null;
+}
 
 // src/motor/config.ts
 var REGRAS_PADRAO = {
@@ -18526,8 +18550,8 @@ var REGRAS_PADRAO = {
   // Q3, E7, D5
   recusarPalpiteRepetido: true,
   // E7, P7
-  sequencia: "dias_jogados",
-  // D15, E18 (frente 01 propõe "vitorias")
+  sequencia: "vitorias",
+  // 18/12/2026: Gabriel decidiu que errar ou desistir no termo do dia zera (antes D15 contava dias jogados)
   emojis: { verde: "\u{1F7E9}", amarelo: "\u{1F7E8}", vermelho: "\u{1F7E5}" },
   // E20, D8b: fixos; vermelho como Gabriel pediu
   separadorPalavras: "  ",
@@ -18817,11 +18841,19 @@ var ServidorLocal = class {
           validos.push(p);
           continue;
         }
+      } else if (p === TENTATIVA_DESISTENCIA) {
+        if (validos.length !== this.regras.maxTentativas - 1 || i !== palpites.length - 1) erro = "sem_desistencia";
+        if (!erro) {
+          validos.push(p);
+          continue;
+        }
       } else if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
       else if (p.length !== resposta.length) erro = "tamanho_errado";
       else if (!parecePalavra(p, tamanhosDasPalavras(segs))) erro = "nao_parece_palavra";
       else if (!this.palavrasExistem(p, segs)) erro = "palavra_desconhecida";
       else if (this.regras.recusarPalpiteRepetido && validos.includes(p)) erro = "palpite_repetido";
+      else if (i === palpites.length - 1 && !opcoes.reavaliar && validos.length < this.regras.maxTentativas && !validos.includes(resposta) && letraEliminadaEm(p, this.eliminadasAte(resposta, validos)))
+        erro = "letra_eliminada";
       if (erro) {
         if (i < palpites.length - 1) return { ...vazio, motivo: erro };
         motivo = erro;
@@ -18834,7 +18866,7 @@ var ServidorLocal = class {
     const MAX = this.regras.maxTentativas;
     if (validos.length > MAX) return { ...vazio, motivo: "partida_encerrada" };
     const avaliacoes = validos.map(
-      (p) => p === TENTATIVA_PULADA ? Array.from({ length: resposta.length }, () => "vermelho") : avaliar(resposta, p)
+      (p) => semLetras(p) ? Array.from({ length: resposta.length }, () => "vermelho") : avaliar(resposta, p)
     );
     const verdesExibicao = avaliacoes.map((av) => av.map((c, j) => c === "verde" ? exib[j] : null));
     const status = venceuEm >= 0 ? "ganhou" : validos.length >= MAX ? "perdeu" : "jogando";
@@ -18857,6 +18889,9 @@ var ServidorLocal = class {
   }
   async palpite(jogo, agendaId, palpites, opcoes) {
     return this.palpiteSync(jogo, agendaId, palpites, opcoes);
+  }
+  eliminadasAte(resposta, anteriores) {
+    return letrasEliminadas(anteriores, anteriores.map((p) => semLetras(p) ? [] : avaliar(resposta, p)));
   }
   palavrasExistem(palpite, segs) {
     let i = 0;

@@ -1,7 +1,7 @@
 // Janela Dias anteriores: o acervo de cada jogo, do dia mais recente ao primeiro. Cada dia é um
 // cartão com o número, a data e o que a pessoa fez nele; tocar abre aquele dia para jogar.
 // Partida jogada pelo acervo não entra na estatística nem na sequência.
-import { useEffect, useState } from "react";
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { DiaAnterior, Sessao } from "../app/sessao";
 import type { JogoId } from "../motor/tipos";
 import { Folha } from "./Folhas";
@@ -20,6 +20,35 @@ function estadoDoDia(d: DiaAnterior) {
   if (d.status === "jogando") return `${d.tentativas} de 6`;
   if (d.status === "ganhou") return `Em ${d.tentativas}`;
   return "Não acertou";
+}
+
+/**
+ * Colunas que o primeiro cartão (o dia mais recente) ocupa para a última fileira não ficar com
+ * buraco: com 17 dias em 4 colunas, ele ocupa as 4 e as outras 16 fecham 4 fileiras cheias.
+ */
+export function vaoDoPrimeiro(dias: number, colunas: number): number {
+  if (colunas <= 1 || dias <= 1) return 1;
+  const sobra = dias % colunas;
+  return sobra === 0 ? 1 : colunas - sobra + 1;
+}
+
+/** Quantas colunas a grade tem agora (muda com a largura e com o zoom do navegador). */
+function useColunas(ref: RefObject<HTMLElement | null>, depois: unknown): number {
+  const [n, setN] = useState(1);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const medir = () => {
+      const t = getComputedStyle(el).gridTemplateColumns;
+      setN(t && t !== "none" ? t.trim().split(/\s+/).length : 1);
+    };
+    medir();
+    if (typeof ResizeObserver !== "function") return;
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref, depois]);
+  return n;
 }
 
 export function DiasAnteriores(p: {
@@ -50,6 +79,10 @@ export function DiasAnteriores(p: {
     };
   }, [jogo, p.sessao]);
 
+  const grade = useRef<HTMLUListElement>(null);
+  const colunas = useColunas(grade, dias);
+  const vao = dias ? vaoDoPrimeiro(dias.length, colunas) : 1;
+
   const feitos = dias?.filter((d) => d.status === "ganhou" || d.status === "perdeu").length ?? 0;
 
   return (
@@ -77,12 +110,12 @@ export function DiasAnteriores(p: {
               : `${feitos} de ${dias.length} ${dias.length === 1 ? "dia jogado" : "dias jogados"}. Partidas daqui não mudam a sua sequência.`}
           </p>
         )}
-        <ul className="grade-dias" aria-label={`Dias anteriores de ${JOGOS_INFO[jogo].nome}`}>
-          {dias?.map((d) => {
+        <ul className="grade-dias" ref={grade} aria-label={`Dias anteriores de ${JOGOS_INFO[jogo].nome}`}>
+          {dias?.map((d, i) => {
             const c = diaCurto(d.data);
             const aberto = p.diaAtual === d.data && p.atual === jogo;
             return (
-              <li key={d.data}>
+              <li key={d.data} className={i === 0 && vao > 1 ? "dia-largo" : undefined} style={i === 0 && vao > 1 ? { gridColumn: `span ${vao}` } : undefined}>
                 <button
                   type="button"
                   data-som="trocar"

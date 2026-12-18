@@ -141,7 +141,7 @@ describe("tela de jogo", () => {
       await act(async () => espera(1300));
       expect(document.querySelector(".mensagem")).toBeNull();
       // Palpite errado que parece palavra, começando por Z.
-      await digitar(palpiteFalso(n));
+      await digitar(palpiteFalso(n, 0, alvo));
       expect(document.querySelectorAll(".linha-grade")[0].querySelectorAll(".casa.cheia")).toHaveLength(n);
       await enviar(revelar(n) + 400);
       const casas = [...document.querySelectorAll(".linha-grade")[0].querySelectorAll(".casa:not(.fixa)")];
@@ -153,14 +153,20 @@ describe("tela de jogo", () => {
       const dd = desafioDoDia(banco, jogo, LANC, DATA).dicas;
       expect(cartas()).toEqual([`Dica 2: ${dd[1].texto}`, `Dica 1: ${dd[0].texto}`]);
       expect(document.querySelector(".carta-dica.atual .dica-texto")?.textContent).toBe(`Dica 2: ${dd[1].texto}`);
-      // Repetir o mesmo palpite não gasta tentativa.
-      await digitar(palpiteFalso(n));
-      await enviar(30);
-      expect(document.querySelector(".mensagem")?.textContent).toBe("Você já tentou essa palavra.");
-      await act(async () => espera(1300));
+      // Letra que ficou fora do termo apaga no teclado e não entra mais, nem pelo teclado físico.
+      if (!alvo.includes("Z")) {
+        const z = [...document.querySelectorAll(".teclado .tecla")].find((t) => t.textContent === "Z") as HTMLButtonElement;
+        expect(z.disabled).toBe(true);
+        expect(z.className).toContain("fora");
+        await act(async () => {
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "z" }));
+        });
+        expect(document.querySelector(".mensagem")?.textContent).toBe("A letra Z já ficou fora do termo.");
+        expect(document.querySelectorAll(".linha-grade")[1].querySelectorAll(".casa.cheia")).toHaveLength(0);
+        await act(async () => espera(1300));
+      }
       expect(pontos()).toBe("Dicas do Crivo, 2 de 6");
       // Acerta na segunda.
-      for (let i = 0; i < n; i++) await clicar(botao("Apagar"));
       await digitar(alvo);
       await enviar(vencer(n));
       const d = desafioDoDia(banco, jogo, LANC, DATA);
@@ -195,7 +201,7 @@ describe("tela de jogo", () => {
     await fecharFolha();
     const n = resposta("medicina").length;
     for (let k = 0; k < 6; k++) {
-      await digitar(palpiteFalso(n, k + 1));
+      await digitar(palpiteFalso(n, k + 1, resposta("medicina")));
       await enviar(revelar(n) + (k === 5 ? 1200 : 400));
     }
     expect(texto()).toContain("O termo de hoje era");
@@ -286,7 +292,7 @@ describe("tela de jogo", () => {
     };
     const avaliadas = () => [...document.querySelectorAll(".linha-grade")].filter((l) => l.querySelector(".casa.verde, .casa.amarelo, .casa.vermelho")).length;
     const errar = async (j: JogoId, k: number) => {
-      await digitar(palpiteFalso(resposta(j).length, k));
+      await digitar(palpiteFalso(resposta(j).length, k, resposta(j)));
       await enviar(revelar(resposta(j).length) + 400);
     };
 

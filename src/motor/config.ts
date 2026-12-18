@@ -30,7 +30,7 @@ export const REGRAS_PADRAO: Regras = {
   maxTentativas: 6, // Q2, E10
   exigirDicionario: false, // Q3, E7, D5
   recusarPalpiteRepetido: true, // E7, P7
-  sequencia: "dias_jogados", // D15, E18 (frente 01 propõe "vitorias")
+  sequencia: "vitorias", // 18/12/2026: Gabriel decidiu que errar ou desistir no termo do dia zera (antes D15 contava dias jogados)
   emojis: { verde: "🟩", amarelo: "🟨", vermelho: "🟥" }, // E20, D8b: fixos; vermelho como Gabriel pediu
   separadorPalavras: "  ", // E20
   linkCompartilhar: "", // D8: sem link enquanto o site não for divulgado

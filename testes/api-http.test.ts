@@ -19,7 +19,7 @@ const ligar = (servidorIso: string, aparelhoMs: number) => {
   const buscar: Buscar = (url, init) => tratar(new Request(`http://local${url}`, { method: init.method }));
   return new ApiHttp("/api/jogo", buscar, () => aparelhoMs);
 };
-const errado = (n: number, k: number) => palpiteFalso(n, k + 1);
+const errado = (n: number, k: number, r?: string) => palpiteFalso(n, k + 1, r);
 
 describe("api http: relógio do servidor", () => {
   it("aparelho três dias adiantado continua no dia do servidor", async () => {
@@ -73,7 +73,7 @@ describe("api http: a resposta só chega no fim", () => {
     const n = totalLetras(h.segmentos);
     const lista: string[] = [];
     for (let k = 0; k < 6; k++) {
-      lista.push(errado(n, k));
+      lista.push(errado(n, k, d.termo.normalizado));
       const r = await api.palpite(jogo, h.agendaId, [...lista]);
       expect(r.valido).toBe(true);
       if (k < 5) {

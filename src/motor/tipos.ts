@@ -12,6 +12,16 @@ export type JogoId = "pbe" | "nutricao" | "medicina" | "psicologia";
  */
 export const TENTATIVA_PULADA = "-";
 
+/**
+ * Desistência (botão "Desistir", pedido do Gabriel em 18/12/2026). Só vale na última tentativa,
+ * depois que a sexta dica saiu: ocupa a última linha, a partida termina como derrota e o
+ * gabarito aparece com a explicação.
+ */
+export const TENTATIVA_DESISTENCIA = "!";
+
+/** Linha que não tem letras: tentativa trocada por dica ou desistência. */
+export const semLetras = (p: string) => p === TENTATIVA_PULADA || p === TENTATIVA_DESISTENCIA;
+
 export const JOGOS: readonly JogoId[] = ["pbe", "nutricao", "medicina", "psicologia"];
 
 /** Um pedaço da grade: letras a digitar, ou texto fixo já escrito (hífen, palavra de ligação). */
@@ -134,7 +144,7 @@ export type Status = "jogando" | "ganhou" | "perdeu";
 
 export interface RespostaPalpite {
   valido: boolean;
-  motivo?: "tamanho_errado" | "caractere_invalido" | "palavra_desconhecida" | "partida_encerrada" | "desafio_inexistente" | "palpite_repetido" | "dia_encerrado" | "sem_dica" | "nao_parece_palavra";
+  motivo?: "tamanho_errado" | "caractere_invalido" | "palavra_desconhecida" | "partida_encerrada" | "desafio_inexistente" | "palpite_repetido" | "dia_encerrado" | "sem_dica" | "nao_parece_palavra" | "letra_eliminada" | "sem_desistencia";
   avaliacoes: Cor[][];
   /** Para cada palpite, a letra com acento da resposta nas casas verdes (null nas outras). */
   verdesExibicao: (string | null)[][];

@@ -13,7 +13,7 @@ const JOGOS: JogoId[] = ["pbe", "nutricao", "medicina", "psicologia"];
 const em = (iso: string) => () => new Date(iso);
 const tamanho = (srv: ServidorLocal, jogo: JogoId) =>
   srv.hojeSync(jogo).segmentos.reduce((s, x) => s + (x.tipo === "letras" ? x.tamanho : 0), 0);
-const errado = (n: number, k: number) => palpiteFalso(n, k + 1);
+const errado = (n: number, k: number, r?: string) => palpiteFalso(n, k + 1, r);
 const resposta = (data: string, jogo: JogoId = "pbe") => letrasJogaveis(segmentarResposta(desafioDoDia(banco, jogo, LANC, data).termo.exibicao));
 
 describe("servidor: a resposta não vaza antes do fim (P8)", () => {
@@ -33,14 +33,14 @@ describe("servidor: a resposta não vaza antes do fim (P8)", () => {
     const n = tamanho(srv, jogo);
     const ps: string[] = [];
     for (let k = 0; k < 5; k++) {
-      ps.push(errado(n, k + 20));
+      ps.push(errado(n, k + 20, resposta(h.data, jogo)));
       const r = srv.palpiteSync(jogo, h.agendaId, ps);
       expect(r.valido).toBe(true);
       expect(r.dicas.length).toBe(k + 2);
       expect(r.resposta).toBeNull();
       expect(r.explicacao).toBeNull();
     }
-    ps.push(errado(n, 25));
+    ps.push(errado(n, 25, resposta(h.data, jogo)));
     const fim = srv.palpiteSync(jogo, h.agendaId, ps);
     expect(fim.status).toBe("perdeu");
     expect(fim.dicas.length).toBe(6);

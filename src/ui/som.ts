@@ -1,16 +1,23 @@
-// Sons do jogo, sintetizados na hora com a Web Audio API: nenhum arquivo de áudio, nada a
-// baixar. Timbre de madeira, papel e sino pequeno, baixo e curto, para combinar com a mesa de
-// estudo do Interprete; nada de bipe de fliperama. Sem botão de mudo (pedido do Gabriel,
-// 16/12/2026): o volume do aparelho resolve.
+// Sons do jogo com a Web Audio API. Teclas, botões e recusas usam toques gravados de um teclado
+// mecânico de verdade (sons-teclas.ts, CC0; registro em docs/registro-de-sons.md), embutidos na
+// página: nada a baixar. O resto é sintetizado na hora: marimba de madeira para as cores e o
+// fim da partida, papel para janelas e dicas. Baixo e curto, para combinar com a mesa de estudo do
+// Interprete; nada de bipe de fliperama. Sem botão de mudo (pedido do Gabriel, 16/12/2026): o
+// volume do aparelho resolve. Revisão de 18/12/2026: tecla realista e menos timbre genérico.
 //
 // O navegador só deixa tocar depois de um gesto da pessoa. O contexto nasce no primeiro toque
 // ou tecla; antes disso, as funções não fazem nada. Sem Web Audio (testes), também não.
+
+import { TECLAS } from "./sons-teclas";
 
 type Ctx = AudioContext;
 
 let ctx: Ctx | null = null;
 let mestre: GainNode | null = null;
 let ruido: AudioBuffer | null = null;
+/** Toques gravados, [descida, subida], decodificados quando o áudio liga. */
+let toques: [AudioBuffer, AudioBuffer][] = [];
+let ultimoToque = -1;
 
 const VOLUME = 0.32;
 
@@ -33,6 +40,7 @@ function criar(): Ctx | null {
     ruido = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.6), ctx.sampleRate);
     const d = ruido.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    void carregarToques(ctx);
   } catch {
     ctx = null;
   }
@@ -74,7 +82,54 @@ export function prepararSom() {
   );
 }
 
+async function carregarToques(c: Ctx) {
+  const decodificar = (b64: string) => {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return c.decodeAudioData(bytes.buffer);
+  };
+  try {
+    toques = await Promise.all(TECLAS.map(async ([b, s]) => [await decodificar(b), await decodificar(s)] as [AudioBuffer, AudioBuffer]));
+  } catch {
+    toques = [];
+  }
+}
+
 // ---------- Peças ----------
+
+/** Toca um trecho gravado, com altura, volume e um passa-baixa opcionais. */
+function amostra(c: Ctx, buf: AudioBuffer, quando: number, o: { taxa?: number; vol?: number; corte?: number } = {}) {
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.playbackRate.value = o.taxa ?? 1;
+  const g = c.createGain();
+  g.gain.value = o.vol ?? 1;
+  let saida: AudioNode = src;
+  if (o.corte) {
+    const f = c.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.value = o.corte;
+    f.Q.value = 0.5;
+    saida = src.connect(f);
+  }
+  saida.connect(g).connect(mestre!);
+  src.start(quando);
+}
+
+/** Um toque de tecla de verdade: descida e, um instante depois, a subida mais fraca. Nunca repete o anterior. */
+function toqueDeTecla(c: Ctx, quando: number, o: { taxa?: number; vol?: number; corte?: number; subida?: boolean } = {}): boolean {
+  if (toques.length === 0) return false;
+  let i = Math.floor(Math.random() * toques.length);
+  if (i === ultimoToque) i = (i + 1) % toques.length;
+  ultimoToque = i;
+  const varia = 1 + (Math.random() - 0.5) * 0.04;
+  const taxa = (o.taxa ?? 1) * varia;
+  const vol = (o.vol ?? 1) * (0.9 + Math.random() * 0.1);
+  amostra(c, toques[i][0], quando, { taxa, vol, corte: o.corte });
+  if (o.subida !== false) amostra(c, toques[i][1], quando + 0.075 + Math.random() * 0.035, { taxa, vol: vol * 0.35, corte: o.corte });
+  return true;
+}
 
 /** Nota com envelope de ataque rápido e queda exponencial. */
 function nota(
@@ -96,13 +151,6 @@ function nota(
   osc.connect(g).connect(o.destino ?? mestre!);
   osc.start(quando);
   osc.stop(quando + dur + 0.02);
-}
-
-/** Sino pequeno: fundamental mais parciais inarmônicas que somem antes. */
-function sino(c: Ctx, freq: number, quando: number, vol = 0.32, dur = 0.9) {
-  nota(c, freq, quando, { dur, vol, ataque: 0.003 });
-  nota(c, freq * 2.76, quando, { dur: dur * 0.35, vol: vol * 0.22, ataque: 0.002 });
-  nota(c, freq * 5.4, quando, { dur: dur * 0.15, vol: vol * 0.08, ataque: 0.002 });
 }
 
 /** Ruído filtrado: papel, madeira, sopro. */
@@ -136,16 +184,61 @@ function madeira(c: Ctx, quando: number, altura = 1, vol = 1) {
   nota(c, 190 * altura, quando, { dur: 0.08, vol: 0.12 * vol, ataque: 0.002 });
 }
 
-// Escala do jogo: ré dórico, grave e de madeira (combina com o vinho e o osso da paleta).
+// Escala do jogo: ré dórico, grave (combina com o vinho e o osso da paleta).
 const RE = 293.66;
 const ESCALA = [0, 2, 3, 5, 7, 9, 10, 12, 14, 15].map((s) => RE * 2 ** (s / 12));
 
+/**
+ * Lâmina de marimba: fundamental de madeira, o parcial de 3,9x que dá o "toc" do instrumento e um
+ * estalo curto da baqueta. Mais quente que um sino puro.
+ */
+function marimba(c: Ctx, freq: number, quando: number, vol = 0.3, dur = 0.7) {
+  nota(c, freq, quando, { dur, vol, ataque: 0.002 });
+  nota(c, freq * 3.93, quando, { dur: dur * 0.18, vol: vol * 0.32, ataque: 0.001 });
+  nota(c, freq * 9.2, quando, { dur: dur * 0.05, vol: vol * 0.1, ataque: 0.001 });
+  sopro(c, quando, { dur: 0.012, vol: vol * 0.35, de: 5200, q: 1.4 });
+}
+
+/** Papel: ruído com pequenas rajadas irregulares, como uma folha passando pelos dedos. */
+function papel(c: Ctx, quando: number, o: { dur?: number; vol?: number; de?: number; ate?: number } = {}) {
+  if (!ruido) return;
+  const dur = o.dur ?? 0.2;
+  const vol = o.vol ?? 0.14;
+  const src = c.createBufferSource();
+  src.buffer = ruido;
+  const passa = c.createBiquadFilter();
+  passa.type = "bandpass";
+  passa.Q.value = 0.9;
+  passa.frequency.setValueAtTime(o.de ?? 1200, quando);
+  passa.frequency.exponentialRampToValueAtTime(o.ate ?? 3600, quando + dur);
+  const agudo = c.createBiquadFilter();
+  agudo.type = "highpass";
+  agudo.frequency.value = 500;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, quando);
+  // Rajadas: o volume sobe e cai em passos irregulares, mais forte no meio do gesto.
+  const passos = Math.max(4, Math.round(dur / 0.012));
+  for (let i = 1; i <= passos; i++) {
+    const t = quando + (i / passos) * dur;
+    const forma = Math.sin((Math.PI * i) / passos);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0001, vol * forma * (0.45 + Math.random() * 0.55)), t);
+  }
+  g.gain.exponentialRampToValueAtTime(0.0001, quando + dur + 0.02);
+  src.connect(passa).connect(agudo).connect(g).connect(mestre!);
+  src.start(quando, Math.random() * 0.3);
+  src.stop(quando + dur + 0.05);
+}
+
 // ---------- Sons do jogo ----------
 
-/** Toque genérico de botão. */
+/** Toque genérico de botão: a subida de uma tecla, leve. */
 export function toque() {
   const c = pronto();
   if (!c) return;
+  if (toques.length) {
+    amostra(c, toques[Math.floor(Math.random() * toques.length)][1], c.currentTime, { taxa: 0.95, vol: 0.55 });
+    return;
+  }
   madeira(c, c.currentTime, 1.15, 0.7);
 }
 
@@ -154,45 +247,59 @@ export function chave(ligada: boolean) {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
+  if (toqueDeTecla(c, t, { taxa: ligada ? 1 : 0.9, vol: 0.6, subida: false })) {
+    toqueDeTecla(c, t + 0.07, { taxa: ligada ? 1.08 : 0.84, vol: 0.5, subida: false });
+    return;
+  }
   madeira(c, t, ligada ? 1 : 1.3, 0.7);
   madeira(c, t + 0.06, ligada ? 1.3 : 1, 0.7);
 }
 
-/** Letra entrou na casa: estalo de tecla de máquina de escrever, um pouco mais agudo a cada casa. */
+/** Letra entrou na casa: tecla de teclado mecânico gravada, um quase nada mais aguda a cada casa. */
 export function tecla(posicao = 0) {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
+  if (toqueDeTecla(c, t, { taxa: 1 + Math.min(posicao, 14) * 0.006, vol: 0.95 })) return;
   const a = 1 + Math.min(posicao, 14) * 0.018 + (Math.random() - 0.5) * 0.03;
   sopro(c, t, { dur: 0.025, vol: 0.25, de: 4200 * a, q: 3 });
   nota(c, 880 * a, t, { dur: 0.045, vol: 0.12, tipo: "triangle", ataque: 0.002 });
   nota(c, 220 * a, t, { dur: 0.05, vol: 0.1, ataque: 0.002 });
 }
 
-/** Letra apagada: estalo mais grave e abafado. */
+/** Letra apagada: a tecla de apagar, maior, soa mais grave e abafada. */
 export function apagar() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
+  if (toqueDeTecla(c, t, { taxa: 0.86, vol: 0.85, corte: 5200 })) return;
   sopro(c, t, { dur: 0.04, vol: 0.18, de: 1400, ate: 700, q: 2 });
   nota(c, 160, t, { dur: 0.07, vol: 0.14, ataque: 0.002 });
 }
 
-/** Palpite enviado: carimbo. */
+/** Palpite enviado: a tecla Enter, grande e grave, com um baque de mesa por baixo. */
 export function enviar() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
+  if (toqueDeTecla(c, t, { taxa: 0.74, vol: 1, corte: 4200 })) {
+    nota(c, 82, t + 0.004, { dur: 0.12, vol: 0.18, ataque: 0.004 });
+    return;
+  }
   sopro(c, t, { dur: 0.06, vol: 0.3, de: 1800, ate: 500, q: 1 });
   nota(c, 110, t, { dur: 0.14, vol: 0.32, ataque: 0.003 });
-  nota(c, 165, t + 0.005, { dur: 0.09, vol: 0.12, tipo: "triangle" });
 }
 
-/** Palpite recusado (faltam letras, repetido): duas batidas secas e graves. */
+/** Recusado (faltam letras, repetido, letra fora do termo): duas batidas abafadas, como tecla travada. */
 export function recusa() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
+  if (toques.length) {
+    for (const d of [0, 0.1]) toqueDeTecla(c, t + d, { taxa: 0.62, vol: 0.9, corte: 1400, subida: false });
+    nota(c, 73.4, t, { dur: 0.18, vol: 0.12, ataque: 0.004 });
+    return;
+  }
   for (const d of [0, 0.11]) {
     nota(c, 98, t + d, { dur: 0.09, vol: 0.3, tipo: "triangle" });
     sopro(c, t + d, { dur: 0.05, vol: 0.12, de: 600, q: 1.5 });
@@ -200,8 +307,8 @@ export function recusa() {
 }
 
 /**
- * Linha virando: uma nota por casa, no meio do giro, quando a cor aparece. Verde é sino na
- * escala subindo; amarelo, sino mais baixo e curto; vermelho, batida de madeira abafada.
+ * Linha virando: cada casa gira com um toque seco e, quando a cor aparece, verde é marimba na
+ * escala subindo; amarelo, marimba mais baixa e curta; vermelho, só a batida abafada.
  */
 export function revelar(cores: ("verde" | "amarelo" | "vermelho")[], escadaMs: number, meioDoGiroMs: number) {
   const c = pronto();
@@ -209,80 +316,81 @@ export function revelar(cores: ("verde" | "amarelo" | "vermelho")[], escadaMs: n
   const t0 = c.currentTime + meioDoGiroMs / 1000;
   cores.forEach((cor, i) => {
     const t = t0 + (i * escadaMs) / 1000;
-    sopro(c, t - 0.02, { dur: 0.05, vol: 0.08, de: 2600, ate: 1200, q: 0.8 });
-    if (cor === "verde") sino(c, ESCALA[Math.min(i, ESCALA.length - 1)] * 2, t, 0.2, 0.6);
-    else if (cor === "amarelo") sino(c, ESCALA[Math.min(i, ESCALA.length - 1)], t, 0.14, 0.35);
-    else madeira(c, t, 0.7, 0.8);
+    const altura = ESCALA[Math.min(i, ESCALA.length - 1)];
+    if (cor === "verde") marimba(c, altura * 2, t, 0.24, 0.6);
+    else if (cor === "amarelo") marimba(c, altura, t, 0.17, 0.32);
+    else if (!toqueDeTecla(c, t, { taxa: 0.55, vol: 0.55, corte: 1100, subida: false })) madeira(c, t, 0.7, 0.8);
   });
 }
 
-/** Dica nova do Crivo: folha de papel virando e um sino baixo. */
+/** Dica nova do Crivo: folha de papel passando e uma nota de marimba baixa. */
 export function dica() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
-  sopro(c, t, { dur: 0.22, vol: 0.16, de: 900, ate: 3200, q: 0.7 });
-  sino(c, ESCALA[4], t + 0.12, 0.12, 0.7);
+  papel(c, t, { dur: 0.24, vol: 0.13, de: 900, ate: 3400 });
+  marimba(c, ESCALA[4], t + 0.16, 0.16, 0.7);
 }
 
-/** Acertou: arpejo em sino, subindo, com o acorde no fim. */
+/** Acertou: arpejo de marimba subindo e o acorde no fim, com um grave longo por baixo. */
 export function vitoria() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
   const passos = [0, 2, 4, 7];
-  passos.forEach((p, i) => sino(c, ESCALA[p] * 2, t + i * 0.09, 0.2, 0.9));
-  const fim = t + passos.length * 0.09 + 0.05;
-  for (const p of [0, 4, 7]) sino(c, ESCALA[p] * 2, fim, 0.13, 1.6);
-  nota(c, RE / 2, fim, { dur: 1.2, vol: 0.14, tipo: "triangle", ataque: 0.02 });
+  passos.forEach((p, i) => marimba(c, ESCALA[p] * 2, t + i * 0.085, 0.22, 0.8));
+  const fim = t + passos.length * 0.085 + 0.06;
+  for (const p of [0, 4, 7]) marimba(c, ESCALA[p] * 2, fim, 0.15, 1.6);
+  nota(c, RE / 2, fim, { dur: 1.4, vol: 0.12, ataque: 0.03 });
 }
 
-/** Não acertou: três notas descendo, graves, sem drama. */
+/** Não acertou (ou desistiu): três notas descendo, graves, sem drama. */
 export function derrota() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
-  [4, 2, 0].forEach((p, i) => nota(c, ESCALA[p], t + i * 0.16, { dur: 0.5, vol: 0.2, tipo: "triangle", ataque: 0.01 }));
-  nota(c, RE / 2, t + 0.32, { dur: 0.9, vol: 0.14, ataque: 0.02 });
+  [4, 2, 0].forEach((p, i) => marimba(c, ESCALA[p], t + i * 0.18, 0.2, 0.9));
+  nota(c, RE / 2, t + 0.36, { dur: 1, vol: 0.12, ataque: 0.03 });
 }
 
-/** Janela abrindo: sopro que sobe. */
+/** Janela abrindo: papel deslizando para cima. */
 export function abrirJanela() {
   const c = pronto();
   if (!c) return;
-  sopro(c, c.currentTime, { dur: 0.18, vol: 0.12, de: 500, ate: 2400, q: 0.8 });
+  papel(c, c.currentTime, { dur: 0.2, vol: 0.11, de: 700, ate: 2800 });
 }
 
-/** Janela fechando: sopro que desce. */
+/** Janela fechando: papel deslizando para baixo, mais curto. */
 export function fecharJanela() {
   const c = pronto();
   if (!c) return;
-  sopro(c, c.currentTime, { dur: 0.16, vol: 0.1, de: 2200, ate: 450, q: 0.8 });
+  papel(c, c.currentTime, { dur: 0.16, vol: 0.09, de: 2600, ate: 650 });
 }
 
-/** Resultado copiado: dois sinos curtos. */
+/** Resultado copiado: duas notas curtas de marimba. */
 export function copiado() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
-  sino(c, ESCALA[4] * 2, t, 0.14, 0.4);
-  sino(c, ESCALA[7] * 2, t + 0.08, 0.14, 0.5);
+  marimba(c, ESCALA[4] * 2, t, 0.16, 0.4);
+  marimba(c, ESCALA[7] * 2, t + 0.08, 0.16, 0.5);
 }
 
-/** Jogo ou dia escolhido: página virando, com um estalo no fim. */
+/** Jogo ou dia escolhido: página virando, com uma tecla no fim. */
 export function trocar() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
-  sopro(c, t, { dur: 0.2, vol: 0.14, de: 3000, ate: 800, q: 0.6 });
-  madeira(c, t + 0.16, 0.9, 0.6);
+  papel(c, t, { dur: 0.22, vol: 0.13, de: 3000, ate: 900 });
+  if (!toqueDeTecla(c, t + 0.18, { taxa: 0.9, vol: 0.5, subida: false })) madeira(c, t + 0.16, 0.9, 0.6);
 }
 
-/** Abertura: acorde grave de sino quando o brasão aparece. */
+/** Abertura: acorde grave de marimba quando o brasão aparece. */
 export function abertura() {
   const c = pronto();
   if (!c) return;
   const t = c.currentTime;
-  sino(c, RE, t, 0.14, 1.8);
-  sino(c, ESCALA[4], t + 0.05, 0.08, 1.6);
+  marimba(c, RE, t, 0.16, 1.8);
+  marimba(c, ESCALA[4], t + 0.06, 0.1, 1.6);
+  nota(c, RE / 2, t, { dur: 1.6, vol: 0.08, ataque: 0.05 });
 }
