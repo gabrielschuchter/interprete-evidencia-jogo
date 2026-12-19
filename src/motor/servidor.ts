@@ -37,7 +37,7 @@ export const VERSAO_REGRAS = 1;
 /** Até quantos minutos depois da meia-noite a partida de ontem ainda aceita palpite (E15 0.3). */
 export const TOLERANCIA_MEIA_NOITE_MIN = 30;
 
-/** Decide se uma palavra digitada existe (E7, decisão D5). No protótipo aceita tudo; ver decisoes.md. */
+/** Decide se uma palavra digitada existe (E7, decisão D5). Sem validador aceita tudo; o jogo publicado usa o dicionário (src/servidor/jogo.ts). */
 export type ValidadorPalavras = (palavraNormalizada: string) => boolean;
 export const aceitaTudo: ValidadorPalavras = () => true;
 
@@ -272,7 +272,9 @@ export class ServidorLocal implements ApiJogos {
       } else if (!/^[A-Z]*$/.test(p)) erro = "caractere_invalido";
       else if (p.length !== resposta.length) erro = "tamanho_errado";
       else if (!parecePalavra(p, tamanhosDasPalavras(segs))) erro = "nao_parece_palavra";
-      else if (!this.palavrasExistem(p, segs)) erro = "palavra_desconhecida";
+      // Dicionário só no palpite novo: partidas abertas antes dele continuam abrindo.
+      else if (i === palpites.length - 1 && !opcoes.reavaliar && p !== resposta && !this.palavrasExistem(p, segs))
+        erro = "palavra_desconhecida";
       else if (this.regras.recusarPalpiteRepetido && validos.includes(p)) erro = "palpite_repetido";
       // Letra que já ficou fora do termo não volta. Vale para o palpite novo; os anteriores já
       // foram aceitos (partidas de antes da regra continuam abrindo).

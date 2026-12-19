@@ -10,12 +10,12 @@ import { ApiHttp, ErroDoServidor, enderecoDaApi, type Buscar } from "../src/pers
 import { ArmazenamentoMemoria } from "../src/persistencia/armazenamento";
 import { lerPedido, parametrosDoPedido } from "../src/servidor/http";
 import { BANCO_DO_JOGO, ESTREIA, LANCAMENTO, tratadorDoJogo } from "../src/servidor/jogo";
-import { desafioDoDia } from "../src/motor/servidor";
+import { aceitaTudo, desafioDoDia } from "../src/motor/servidor";
 import { assinaturaDasFontes } from "../scripts/assinatura-api.mjs";
 
 const SERVIDOR = "2026-12-20T15:00:00Z"; // meio-dia em São Paulo
 const ligar = (servidorIso: string, aparelhoMs: number) => {
-  const tratar = tratadorDoJogo(() => new Date(servidorIso));
+  const tratar = tratadorDoJogo(() => new Date(servidorIso), aceitaTudo);
   const buscar: Buscar = (url, init) => tratar(new Request(`http://local${url}`, { method: init.method }));
   return new ApiHttp("/api/jogo", buscar, () => aparelhoMs);
 };
@@ -90,7 +90,7 @@ describe("api http: a resposta só chega no fim", () => {
 });
 
 describe("api http: pedidos malformados", () => {
-  const tratar = tratadorDoJogo(() => new Date(SERVIDOR));
+  const tratar = tratadorDoJogo(() => new Date(SERVIDOR), aceitaTudo);
   const get = (q: string) => tratar(new Request(`http://local/api/jogo?${q}`));
 
   it("só aceita GET", async () => {
