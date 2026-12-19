@@ -119,10 +119,15 @@ export function criarTratador(opcoes: OpcoesServidor): Tratador {
           return responder(200, { resultado: await servidor.diasAnteriores(pedido.jogo) });
         case "dia":
           return responder(200, { resultado: await servidor.dia(pedido.jogo, pedido.data) });
-        case "palpite":
-          return responder(200, {
-            resultado: await servidor.palpite(pedido.jogo, pedido.agendaId, pedido.palpites, pedido.opcoes),
-          });
+        case "palpite": {
+          const resultado = await servidor.palpite(pedido.jogo, pedido.agendaId, pedido.palpites, pedido.opcoes);
+          // Registro das palavras que o dicionário recusou, para achar palavra real que falte
+          // (src/conteudo/glossario.json). Só a palavra e o jogo: nada que identifique quem jogou.
+          if (resultado.motivo === "palavra_desconhecida") {
+            console.info(JSON.stringify({ evento: "palavra_recusada", jogo: pedido.jogo, palavra: pedido.palpites.at(-1) }));
+          }
+          return responder(200, { resultado });
+        }
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";

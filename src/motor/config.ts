@@ -28,7 +28,7 @@ export interface Regras {
 
 export const REGRAS_PADRAO: Regras = {
   maxTentativas: 6, // Q2, E10
-  exigirDicionario: false, // Q3, E7, D5
+  exigirDicionario: true, // 19/12/2026: Gabriel pediu dicionário de verdade (VERO + vocabulário do jogo); sem validador o servidor aceita tudo
   recusarPalpiteRepetido: true, // E7, P7
   sequencia: "vitorias", // 18/12/2026: Gabriel decidiu que errar ou desistir no termo do dia zera (antes D15 contava dias jogados)
   emojis: { verde: "🟩", amarelo: "🟨", vermelho: "🟥" }, // E20, D8b: fixos; vermelho como Gabriel pediu

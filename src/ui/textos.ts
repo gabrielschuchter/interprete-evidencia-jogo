@@ -80,7 +80,7 @@ export function textoRecusa(r: Recusa, faltam: number): string {
     case "nao_parece_palavra":
       return "Isso não parece uma palavra. Tente um termo de verdade.";
     case "palavra_desconhecida":
-      return "Essa palavra não está na lista.";
+      return "Essa palavra não está no dicionário.";
     default:
       return "Não deu para enviar. Tente de novo.";
   }

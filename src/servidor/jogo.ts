@@ -1,7 +1,12 @@
 // O jogo publicado: banco, datas da agenda e o tratador HTTP prontos para qualquer hospedagem.
 import bancoJson from "../conteudo/banco.json";
+import glossarioJson from "../conteudo/glossario.json";
 import { bancoParaPagina } from "../conteudo/paraPagina";
+import { criarVerificador, type DadosDicionario } from "../motor/dicionario";
+import type { ValidadorPalavras } from "../motor/servidor";
 import type { Banco } from "../motor/tipos";
+import { vocabularioDoJogo } from "../motor/vocabulario";
+import dicionarioJson from "./dicionario.json";
 import { criarTratador, type Tratador } from "./http";
 
 /**
@@ -19,6 +24,22 @@ export const ESTREIA = "2026-12-15";
 /** Só o que o jogo mostra (paraPagina.ts); a curadoria fica de fora. */
 export const BANCO_DO_JOGO: Banco = bancoParaPagina(bancoJson as unknown as Banco);
 
-export function tratadorDoJogo(relogio?: () => Date): Tratador {
-  return criarTratador({ banco: BANCO_DO_JOGO, lancamento: LANCAMENTO, estreia: ESTREIA, relogio });
+let palavraExiste: ValidadorPalavras | null = null;
+
+/**
+ * Palavra que o servidor aceita: está no VERO (com prefixos e sufixos) ou no vocabulário do jogo.
+ * Monta na primeira chamada (uns 300 ms) para não pesar nos pedidos que não avaliam palpite.
+ */
+export const validadorDoJogo: ValidadorPalavras = (w) => {
+  if (!palavraExiste) {
+    const vero = criarVerificador(dicionarioJson as unknown as DadosDicionario);
+    const vocabulario = vocabularioDoJogo(bancoJson as unknown as Banco, glossarioJson.termos);
+    palavraExiste = (p) => vocabulario.has(p) || vero(p);
+  }
+  return palavraExiste(w);
+};
+
+/** `validador` só muda em teste que joga com palpites inventados (testes/palpite-falso.ts). */
+export function tratadorDoJogo(relogio?: () => Date, validador: ValidadorPalavras = validadorDoJogo): Tratador {
+  return criarTratador({ banco: BANCO_DO_JOGO, lancamento: LANCAMENTO, estreia: ESTREIA, relogio, validador });
 }
