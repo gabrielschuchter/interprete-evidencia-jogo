@@ -426,7 +426,7 @@ const DORICO = [0, 2, 3, 5, 7, 9, 10];
 const RE4 = 62;
 const DEGRAUS = 14;
 /** Tempos de `acender` em TelaCruzada.tsx: a nota soa quando a casa está subindo. */
-const ENTRE_LETRAS = 0.045;
+const ENTRE_LETRAS = 0.05;
 const ENTRE_PALAVRAS = 0.16;
 const ATE_A_COR = 0.09;
 
