@@ -772,3 +772,114 @@
     --cz: 22px;
   }
 }
+
+/* ---------- Progresso: barra que anda a cada letra, semana e caderno de palavras ---------- */
+.cz-barra i {
+  overflow: hidden;
+}
+.cz-barra i b {
+  display: block;
+  height: 100%;
+  background-color: var(--violet-60);
+  transform-origin: 0 50%;
+  transition: transform 180ms var(--ease-standard);
+}
+
+.cz-semana ul {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 44px));
+  gap: 4px;
+}
+.cz-dia {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--violet-15);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cz-dia.fechado {
+  background-color: var(--jogo-certa);
+  color: var(--jogo-certa-letra);
+}
+.cz-dia.hoje {
+  outline: 2px solid var(--crimson-violet);
+  outline-offset: -2px;
+}
+.cz-dia.futuro {
+  background-color: var(--violet-08);
+  color: var(--violet-60);
+}
+.cz-semana p,
+.cz-caderno p {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.cz-semana p {
+  margin-top: var(--space-2);
+}
+
+.cz-caderno-barra {
+  display: block;
+  height: 10px;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--violet-15);
+}
+.cz-caderno-barra i {
+  display: block;
+  height: 100%;
+  background-color: var(--dark-amaranth);
+  transform-origin: 0 50%;
+  animation: cz-enche 900ms var(--ease-standard) 350ms backwards;
+}
+@keyframes cz-enche {
+  from {
+    transform: scaleX(var(--de));
+  }
+}
+
+/* Dois botões no topo: em celular estreito eles se aproximam e a edição diminui, para não encostar no título */
+@media (max-width: 400px) {
+  .tela-cruzada .controles {
+    gap: 0;
+  }
+  .tela-cruzada .controles .icone {
+    width: 38px;
+  }
+  .cz-edicao {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .tela-cruzada .controles .icone {
+    width: 34px;
+  }
+  .cz-edicao {
+    font-size: 11px;
+  }
+}
+@media (max-width: 340px) {
+  .cz-edicao {
+    font-size: 10px;
+  }
+}
+/* Tela baixa: a barra divide a faixa do topo com os dois botões */
+@media (orientation: portrait) and (max-height: 700px) {
+  .cz-avanco {
+    right: 106px;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) and (max-width: 400px) {
+  .cz-avanco {
+    right: 92px;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) and (max-width: 370px) {
+  .cz-avanco {
+    right: 80px;
+  }
+}

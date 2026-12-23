@@ -21,6 +21,7 @@ export type QualFolha =
   | "cruzada-pistas"
   | "cruzada-fim"
   | "cruzada-dias"
+  | "cruzada-progresso"
   | null;
 
 const DUR_FOLHA = 260; // saída: caixa some e o desfoque do fundo se desfaz
