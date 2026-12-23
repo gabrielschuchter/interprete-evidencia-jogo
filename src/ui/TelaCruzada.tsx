@@ -8,6 +8,8 @@ import {
   type DiaDaSemana,
   type PartidaCruzada,
   amanha,
+  type PassoGuia,
+  TEXTO_GUIA,
   andar,
   apagarLetra,
   aplicarResposta,
@@ -17,10 +19,12 @@ import {
   comecou,
   escreverLetra,
   irParaPalavra,
+  maisFacil,
   marcaAnterior,
   marcaDoQuadro,
   melhorProxima,
   outraPalavra,
+  palavraEmTexto,
   palavrasPorConferir,
   parteDaPalavra,
   partidaNova,
@@ -71,6 +75,8 @@ export function TelaCruzada(p: {
   const [nova, setNova] = useState(-1);
   const [treme, setTreme] = useState(0);
   const [festa, setFesta] = useState(false);
+  const [recusadas, setRecusadas] = useState<ReadonlySet<string>>(new Set());
+  const [guia, setGuia] = useState<PassoGuia | null>(null);
   const quadro = useRef<HTMLDivElement>(null);
   const area = useRef<HTMLDivElement>(null);
   const conta = useRef<HTMLSpanElement>(null);
@@ -85,6 +91,8 @@ export function TelaCruzada(p: {
   const adiadas = useRef(new Set<number>());
   const relogioAviso = useRef(0);
   const relogioFim = useRef(0);
+  /** Palavras completas que o servidor não confirmou, com as letras que tinham. */
+  const negadas = useRef(new Set<string>());
 
   const avisar = useCallback((t: string) => {
     setAviso(t);
@@ -117,8 +125,7 @@ export function TelaCruzada(p: {
       (novo) => {
         if (!ativo) return;
         const partida = caderno.ler(novo);
-        const abertas = novo.palavras.findIndex((_, k) => !partida.certas.includes(k));
-        perguntadas.current.clear();
+        esquecer();
         adiadas.current.clear();
         vivo.current = { ...vivo.current, q: novo, m: partida, notas: null };
         setQ(novo);
@@ -126,8 +133,9 @@ export function TelaCruzada(p: {
         setNotas(null);
         setExplicadas({});
         setFesta(false);
-        mover(irParaPalavra(novo, partida, Math.max(0, abertas)));
-        void verificar(partida.certas.length > 0);
+        mover(irParaPalavra(novo, partida, maisFacil(novo, partida)));
+        setGuia(caderno.viuComoJogar || partida.fim ? null : partida.certas.length ? "andar" : "escrever");
+        void verificar(true, partida.certas.length > 0);
       },
       () => {
         if (ativo) setFalhou(true);
@@ -152,13 +160,17 @@ export function TelaCruzada(p: {
     return () => document.removeEventListener("visibilitychange", f);
   }, [p.dia, p.agora]);
 
-  // Primeira visita: Como jogar abre sozinho uma vez.
-  useEffect(() => {
-    if (p.coberta || !q || caderno.viuComoJogar) return;
-    caderno.marcarComoJogar();
-    p.abrirFolha("cruzada-ajuda");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p.coberta, q]);
+  // Primeira visita: o guia ensina durante a partida, no lugar das ajudas. Não há janela para ler antes.
+  const encerrarGuia = () => {
+    if (!caderno.viuComoJogar) caderno.marcarComoJogar();
+    setGuia(null);
+  };
+
+  const esquecer = () => {
+    perguntadas.current.clear();
+    negadas.current.clear();
+    setRecusadas(new Set());
+  };
 
   // ---------- Conferir com o servidor ----------
 
@@ -190,6 +202,18 @@ export function TelaCruzada(p: {
       { duration: 360, easing: "ease-out" },
     );
 
+  /** Palavra completa com letra errada: só ela balança, e o aviso diz o que houve. */
+  const estranhar = (k: number) => {
+    som.czQuase();
+    encerrarGuia(); // as ajudas voltam bem na hora em que servem
+    avisar("Completa, mas tem letra errada.");
+    vivo.current.q?.palavras[k].casas.forEach((i) =>
+      quadro.current
+        ?.querySelector(`[data-casa="${i}"]`)
+        ?.animate?.([{}, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-3px)" }, {}], { duration: 340 }),
+    );
+  };
+
   const recusar = (t: string, tocar = som.recusa) => {
     tocar();
     setTreme((n) => n + 1);
@@ -200,11 +224,15 @@ export function TelaCruzada(p: {
    * Pergunta ao servidor só quando alguma palavra ficou cheia e ele ainda não a viu, ou ao reabrir
    * uma partida, para trazer de volta as explicações das palavras já certas.
    */
-  const verificar = async (reabriu = false) => {
-    const { q, m, notas } = vivo.current;
+  const verificar = async (calado = false, reabriu = false) => {
+    const { q, m, c, notas } = vivo.current;
     if (!q || !m) return;
     const porVer = palavrasPorConferir(q, m).filter((t) => !perguntadas.current.has(t));
-    if (!porVer.length && !reabriu && !(m.fim && !notas)) return;
+    if (!porVer.length && !reabriu && !(m.fim && !notas)) {
+      // Refez a mesma palavra errada: o servidor já respondeu essa.
+      if (!calado && negadas.current.has(palavraEmTexto(q, m, c.palavra))) estranhar(c.palavra);
+      return;
+    }
     porVer.forEach((t) => perguntadas.current.add(t));
     const enviadas = m.letras;
     try {
@@ -214,6 +242,11 @@ export function TelaCruzada(p: {
       const entraram = caderno.anotar(r.notas ?? Object.values(r.explicadas));
       const partida = { ...junta, ganho: (junta.ganho ?? 0) + entraram };
       const total = q.palavras.length;
+      const negou = porVer.filter((t) => !r.certas.includes(Number(t.split(":")[0])));
+      if (negou.length) {
+        negou.forEach((t) => negadas.current.add(t));
+        setRecusadas(new Set(negadas.current));
+      }
       setExplicadas((antes) => ({ ...antes, ...r.explicadas }));
       if (r.notas && partida.certas.length === total) {
         vivo.current.notas = r.notas;
@@ -232,6 +265,9 @@ export function TelaCruzada(p: {
         gravar({ ...partida, embalo });
         som.czCertas(partida.certas.length - novas.length, partida.certas.length, total, novas.map((k) => q.palavras[k].casas.length));
         acender(novas);
+        if (guia === "escrever") setGuia("cruzar");
+        else if (guia === "cruzar") setGuia("andar");
+        else if (guia) encerrarGuia();
         adiadas.current.clear();
         if (passouDaMetade(novas.length, partida.certas.length, total)) window.setTimeout(som.czMarco, 700);
         avisar(textoCerta(novas.length, partida.certas.length, total, embalo));
@@ -240,7 +276,7 @@ export function TelaCruzada(p: {
       if (porVer.length && partida.embalo) gravar({ ...partida, embalo: 0 });
       if (r.faltam && Object.keys(vivo.current.m.letras).length === casasDoQuadro(q).length) {
         recusar(r.faltam === 1 ? "Falta corrigir 1 letra." : `Faltam corrigir ${r.faltam} letras.`, som.czQuase);
-      }
+      } else if (!calado && negou.includes(palavraEmTexto(q, vivo.current.m, vivo.current.c.palavra))) estranhar(vivo.current.c.palavra);
     } catch {
       porVer.forEach((t) => perguntadas.current.delete(t)); // tenta de novo na próxima letra
       if (vivo.current.q === q) avisar(SEM_CONEXAO);
@@ -268,9 +304,10 @@ export function TelaCruzada(p: {
   };
 
   const tocar = (i: number) => {
-    const { q, c } = vivo.current;
-    if (!q) return;
-    const n = tocarCasa(q, c, i);
+    const { q, m, c } = vivo.current;
+    if (!q || !m) return;
+    if (guia === "escrever" || guia === "cruzar") setGuia("andar");
+    const n = tocarCasa(q, m, c, i);
     if (n.casa === c.casa && n.palavra !== c.palavra) som.czVirar(q.palavras[n.palavra].d);
     else som.toque();
     irPara(n);
@@ -279,6 +316,9 @@ export function TelaCruzada(p: {
   const escrever = (l: string) => {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim) return;
+    // A palavra já acendeu e a explicação dela está na tela: escrever leva à próxima. Só não conta
+    // a letra pronta do fim, que ainda pode ser digitada.
+    if (m.certas.includes(c.palavra) && m.letras[c.saltadas?.[0] ?? -1] !== l) return proxima();
     const r = escreverLetra(q, m, c, l);
     if (!r) return som.czSemEfeito();
     const { casas } = q.palavras[c.palavra];
@@ -287,7 +327,7 @@ export function TelaCruzada(p: {
     setNova(r.casa);
     setAviso("");
     mover(r.cursor);
-    void verificar();
+    if (r.partida !== m) void verificar();
   };
 
   const apagar = () => {
@@ -306,6 +346,7 @@ export function TelaCruzada(p: {
     const { q, m, c } = vivo.current;
     if (!q || !m) return;
     som.toque();
+    if (guia === "escrever" || guia === "cruzar") setGuia("andar");
     irPara(outraPalavra(q, m, c, passo, soAbertas && !m.fim));
   };
 
@@ -322,6 +363,7 @@ export function TelaCruzada(p: {
     const k = melhorProxima(q, m, c.palavra, adiadas.current);
     if (k === null) return pular(1, true);
     som.toque();
+    if (guia === "escrever" || guia === "cruzar") setGuia("andar");
     irPara(irParaPalavra(q, m, k));
   };
 
@@ -330,11 +372,15 @@ export function TelaCruzada(p: {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim || ocupado.current) return;
     if (qual === "conferir" && !comecou(q, m)) return avisar("Escreva alguma letra antes.");
-    if (qual === "revelar" && casaPresa(q, m, c.casa)) return avisar("Escolha uma casa vazia para revelar.");
+    // Numa casa que já está certa, revela a próxima da palavra que ainda pode mudar.
+    const casas = q.palavras[c.palavra].casas;
+    const livre = (i: number) => !casaPresa(q, m, i);
+    const alvo = livre(c.casa) ? c.casa : (casas.find((i) => livre(i) && !m.letras[i]) ?? casas.find(livre));
+    if (qual === "revelar" && alvo === undefined) return avisar("Esta palavra já está certa. Escolha outra.");
     ocupado.current = true;
     const enviadas = m.letras;
     try {
-      const r = await api.cruzadaVer(q.data, letrasEmTexto(enviadas), qual === "conferir" ? { conferir: true } : { revelar: c.casa });
+      const r = await api.cruzadaVer(q.data, letrasEmTexto(enviadas), qual === "conferir" ? { conferir: true } : { revelar: alvo });
       if (vivo.current.q !== q || !vivo.current.m) return;
       if (qual === "conferir") {
         const { partida } = aplicarResposta(q, vivo.current.m, enviadas, { ...r, certas: [] });
@@ -345,13 +391,13 @@ export function TelaCruzada(p: {
           som.czTudoCerto();
           avisar("Até aqui, tudo certo.");
         }
-      } else if (r.letra) {
-        const nova = { ...revelarLetra(vivo.current.m, c.casa, r.letra), embalo: 0 };
+      } else if (r.letra && alvo !== undefined) {
+        const nova = { ...revelarLetra(vivo.current.m, alvo, r.letra), embalo: 0 };
         som.czRevelada();
         gravar(nova);
-        setNova(c.casa);
-        const prox = q.palavras[c.palavra].casas.find((i) => !nova.letras[i]);
-        if (prox !== undefined && vivo.current.c.casa === c.casa) mover({ ...c, casa: prox });
+        setNova(alvo);
+        const prox = casas.find((i) => !nova.letras[i]);
+        if (prox !== undefined && vivo.current.c.casa === c.casa) mover({ palavra: c.palavra, casa: prox });
         void verificar();
       }
     } catch {
@@ -365,7 +411,7 @@ export function TelaCruzada(p: {
     const { q } = vivo.current;
     if (!q) return;
     window.clearTimeout(relogioFim.current);
-    perguntadas.current.clear();
+    esquecer();
     // Quem já terminou no dia não perde a sequência por jogar de novo.
     const nova = { ...partidaNova(q), noDia: vivo.current.m?.noDia ?? false };
     gravar(nova);
@@ -374,7 +420,7 @@ export function TelaCruzada(p: {
     setExplicadas({});
     setFesta(false);
     adiadas.current.clear();
-    mover(irParaPalavra(q, nova, 0));
+    mover(irParaPalavra(q, nova, maisFacil(q, nova)));
   };
 
   // ---------- Teclado físico, relógio e medida ----------
@@ -456,7 +502,10 @@ export function TelaCruzada(p: {
   const total = q?.palavras.length ?? 0;
   const certas = m?.certas.length ?? 0;
   const numeros = new Map(q?.palavras.map((x) => [x.casas[0], x.n]));
-  const pronta = Boolean(m && atual && (m.fim || atual.casas.every((i) => m.letras[i])));
+  const pronta = Boolean(m && atual && (m.fim || (atual.casas.every((i) => m.letras[i]) && !recusadas.has(palavraEmTexto(q!, m, c.palavra)))));
+  // Casas que ainda podem mudar nas palavras completas com letra errada.
+  const emDuvida = new Set(q && m ? q.palavras.flatMap((x, k) => (recusadas.has(palavraEmTexto(q, m, k)) ? x.casas.filter((i) => !casaPresa(q, m, i)) : [])) : []);
+  const textoGuia = guia && q && m && !m.fim ? TEXTO_GUIA[guia === "escrever" && comecou(q, m) ? "continuar" : guia] : "";
   const textoPista = nota ? nota.nota : (atual?.pista ?? "");
   const cabecaPista = aviso || (nota ? nota.grafia : atual ? `${atual.n} ${nomeDirecao[atual.d]}, ${atual.casas.length} letras` : "");
 
@@ -523,6 +572,7 @@ export function TelaCruzada(p: {
                 "cz-casa",
                 atual?.casas.includes(i) && "linha",
                 i === c.casa && !m.fim && "aqui",
+                emDuvida.has(i) && "duvida",
                 errada && "errada",
                 certa && "certa",
                 pronto && "dada",
@@ -537,7 +587,7 @@ export function TelaCruzada(p: {
                   className={classes.filter(Boolean).join(" ")}
                   style={{ "--ordem": Math.floor(i / LADO) + (i % LADO), "--lugar": Math.max(0, atual?.casas.indexOf(i) ?? 0) } as React.CSSProperties}
                   tabIndex={i === c.casa ? 0 : -1}
-                  aria-label={`Linha ${Math.floor(i / LADO) + 1}, coluna ${(i % LADO) + 1}, ${l || "vazia"}${errada ? ", errada" : certa ? ", certa" : pronto ? ", já preenchida" : ""}`}
+                  aria-label={`Linha ${Math.floor(i / LADO) + 1}, coluna ${(i % LADO) + 1}, ${l || "vazia"}${errada ? ", errada" : emDuvida.has(i) ? ", palavra com letra errada" : certa ? ", certa" : pronto ? ", já preenchida" : ""}`}
                   onClick={() => tocar(i)}
                 >
                   <small>{numeros.get(i) ?? ""}</small>
@@ -576,7 +626,15 @@ export function TelaCruzada(p: {
           </span>
         </div>
 
-        <div className="cz-ajudas">
+        <div className={`cz-ajudas${textoGuia ? " com-guia" : ""}`}>
+          {textoGuia && (
+            <div className="cz-guia" role="status">
+              <p>{textoGuia}</p>
+              <button type="button" onClick={encerrarGuia}>
+                Entendi
+              </button>
+            </div>
+          )}
           {!m?.fim && (
             <>
               <button type="button" onClick={() => void pedirAjuda("conferir")}>
@@ -936,15 +994,42 @@ function ComoJogarCruzada({ fechar }: { fechar: () => void }) {
   );
 }
 
+/** Uma regra com o desenho dela ao lado, nas mesmas cores do quadro. */
+function Regra({ letras, classes, children }: { letras: string[]; classes: string[]; children: ReactNode }) {
+  return (
+    <li>
+      <span className="cz-exemplo" aria-hidden="true">
+        {letras.map((l, i) => (
+          <span key={i} className={`cz-casa ${classes[i]}`}>
+            {l}
+          </span>
+        ))}
+      </span>
+      <span>{children}</span>
+    </li>
+  );
+}
+
 function ComoJogarCorpo() {
   const sair = useSairDaFolha();
   return (
     <div className="texto-folha cz-como">
-      <p className="abertura-texto">Preencha o quadro com as palavras das pistas. Todo dia sai um quadro novo, sempre de prática baseada em evidências.</p>
-      <p>Toque numa casa para escolher a palavra. Toque de novo na mesma casa para trocar entre horizontal e vertical.</p>
-      <p>Algumas letras já vêm no quadro: mais na segunda, menos a cada dia, até domingo. Quando uma palavra fica certa, ela acende, trava e conta na barra do alto. Se ela está completa e não acendeu, tem letra errada.</p>
-      <p>Escreva sem acento e sem cedilha. Quando a palavra acende, a pista dá lugar à grafia certa e a uma explicação curta, com exemplo. No fim, todas ficam reunidas.</p>
-      <p>Travou? Conferir pinta as letras erradas, e Revelar letra preenche a casa marcada. As duas contam como ajuda no resultado.</p>
+      <p className="abertura-texto">Um quadro novo por dia. Na segunda ele traz mais letras prontas, e no domingo, menos.</p>
+      <ul className="cz-regras">
+        <Regra letras={["", "A", "", ""]} classes={["linha aqui", "linha dada", "linha", "linha"]}>
+          Leia a pista e escreva, sem acento nem cedilha.
+        </Regra>
+        <Regra letras={["G", "A", "T", "O"]} classes={["certa", "certa", "certa", "certa"]}>
+          Palavra certa acende, trava e mostra uma explicação curta.
+        </Regra>
+        <Regra letras={["G", "A", "L", "O"]} classes={["duvida", "duvida", "duvida", "duvida"]}>
+          Traço embaixo: completa, mas com letra errada.
+        </Regra>
+        <Regra letras={["G", "A", "L", "O"]} classes={["", "", "errada", ""]}>
+          Conferir pinta as letras erradas. Revelar letra preenche uma casa. As duas contam como ajuda.
+        </Regra>
+      </ul>
+      <p>Toque de novo na mesma casa para trocar a direção.</p>
       <button type="button" className="botao botao-principal largo" onClick={sair}>
         Jogar
       </button>

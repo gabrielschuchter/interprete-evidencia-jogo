@@ -25,6 +25,13 @@ export interface PartidaCruzada {
 export interface Cursor {
   palavra: number;
   casa: number;
+  /**
+   * Casas já preenchidas que o cursor acabou de saltar. Quem digita a palavra inteira repete essas
+   * letras, e a repetição não pode cair na casa seguinte.
+   */
+  saltadas?: number[];
+  /** Letras repetidas até agora, para desfazer se a pessoa não estava repetindo. */
+  repetidas?: string;
 }
 
 export const partidaNova = (q: CruzadaPublica): PartidaCruzada => ({
@@ -47,17 +54,24 @@ export const casaPresa = (q: CruzadaPublica, m: PartidaCruzada, i: number) => i 
 export const comecou = (q: CruzadaPublica, m: PartidaCruzada) => Object.keys(m.letras).length > Object.keys(q.dadas).length;
 export const ajudas = (m: PartidaCruzada) => m.conferidas + m.reveladas.length;
 
-const primeiraVazia = (q: CruzadaPublica, m: PartidaCruzada, k: number) =>
-  q.palavras[k].casas.find((i) => !m.letras[i]) ?? q.palavras[k].casas[0];
+export function irParaPalavra(q: CruzadaPublica, m: PartidaCruzada, k: number): Cursor {
+  const casas = q.palavras[k].casas;
+  const x = casas.findIndex((i) => !m.letras[i]);
+  return x < 0 ? { palavra: k, casa: casas[0] } : { palavra: k, casa: casas[x], saltadas: casas.slice(0, x) };
+}
 
-export const irParaPalavra = (q: CruzadaPublica, m: PartidaCruzada, k: number): Cursor => ({ palavra: k, casa: primeiraVazia(q, m, k) });
-
-/** Toque numa casa: escolhe a palavra dela; na casa já escolhida, troca entre horizontal e vertical. */
-export function tocarCasa(q: CruzadaPublica, c: Cursor, i: number): Cursor {
+/**
+ * Toque numa casa: escolhe a palavra dela; na casa já escolhida, troca entre horizontal e vertical.
+ * Onde duas palavras se cruzam, vence a que ainda está aberta e, entre duas abertas, a que começa ali.
+ */
+export function tocarCasa(q: CruzadaPublica, m: PartidaCruzada, c: Cursor, i: number): Cursor {
   const ks = q.palavras.flatMap((p, k) => (p.casas.includes(i) ? [k] : []));
   if (!ks.length) return c;
   if (i === c.casa && ks.length > 1) return { palavra: ks.find((k) => k !== c.palavra)!, casa: i };
-  return { palavra: ks.includes(c.palavra) ? c.palavra : ks[0], casa: i };
+  if (ks.includes(c.palavra)) return { palavra: c.palavra, casa: i };
+  const abertas = ks.filter((k) => !m.certas.includes(k));
+  const entre = abertas.length ? abertas : ks;
+  return { palavra: entre.find((k) => q.palavras[k].casas[0] === i) ?? entre[0], casa: i };
 }
 
 /** Pista anterior ou seguinte. Com `soAbertas`, pula as palavras que já estão certas. */
@@ -74,16 +88,23 @@ const vazias = (q: CruzadaPublica, m: PartidaCruzada, k: number) => q.palavras[k
 
 /**
  * A palavra aberta mais perto de fechar: a que tem maior parte das letras no quadro. É a ordem do
- * botão Próxima. `pular` são as que a pessoa já deixou para depois; quando só restam elas, a volta recomeça.
+ * botão Próxima. No empate, a mais curta; depois de um acerto, as que cruzam com ele vêm antes. `pular` são as que a pessoa já deixou para depois; quando só restam elas, a volta recomeça.
  */
 export function melhorProxima(q: CruzadaPublica, m: PartidaCruzada, atual: number, pular: ReadonlySet<number> = new Set()): number | null {
   const abertas = q.palavras.map((_, k) => k).filter((k) => k !== atual && !m.certas.includes(k) && vazias(q, m, k) > 0);
   const novas = abertas.filter((k) => !pular.has(k));
-  const grupo = novas.length ? novas : abertas;
+  const doAcerto = m.certas.includes(atual) ? q.palavras[atual].casas : [];
+  const cruzam = novas.filter((k) => q.palavras[k].casas.some((i) => doAcerto.includes(i)));
+  const grupo = [cruzam, novas, abertas].find((ks) => ks.length) ?? [];
   if (!grupo.length) return null;
   const parte = (k: number) => 1 - vazias(q, m, k) / q.palavras[k].casas.length;
-  return grupo.reduce((a, b) => (parte(b) > parte(a) ? b : a));
+  const tamanho = (k: number) => q.palavras[k].casas.length;
+  return grupo.reduce((a, b) => (parte(b) - parte(a) || tamanho(a) - tamanho(b)) > 0 ? b : a);
 }
+
+/** Por onde abrir o quadro: a palavra mais perto de fechar ou, se todas estão cheias, a primeira ainda errada. */
+export const maisFacil = (q: CruzadaPublica, m: PartidaCruzada): number =>
+  melhorProxima(q, m, -1) ?? Math.max(0, q.palavras.findIndex((_, k) => !m.certas.includes(k)));
 
 /** Quanto da palavra em curso já está escrito, de 0 a 1. A barra do alto anda com isso a cada letra. */
 export function parteDaPalavra(q: CruzadaPublica, m: PartidaCruzada, k: number): number {
@@ -112,10 +133,20 @@ export function andar(q: CruzadaPublica, c: Cursor, dl: number, dc: number): Cur
 
 /**
  * Escreve na casa do cursor e avança para a próxima vazia da palavra. Numa casa presa, a mesma
- * letra só avança; outra letra vai para a próxima casa vazia. Devolve null quando não há onde pôr.
+ * letra só avança; outra letra vai para a próxima casa vazia. Letra que repete uma casa saltada não
+ * escreve nada. Devolve null quando não há onde pôr.
  */
 export function escreverLetra(q: CruzadaPublica, m: PartidaCruzada, c: Cursor, l: string): { partida: PartidaCruzada; cursor: Cursor; casa: number } | null {
   const casas = q.palavras[c.palavra].casas;
+  const [salto, ...outras] = c.saltadas ?? [];
+  if (salto !== undefined && m.letras[salto] === l)
+    return { partida: m, cursor: { ...c, saltadas: outras, repetidas: (c.repetidas ?? "") + l }, casa: salto };
+  if (salto !== undefined && c.repetidas) {
+    // Começou igual às saltadas e mudou no meio: eram letras novas. Escreve todas.
+    let r = { partida: m, cursor: { palavra: c.palavra, casa: c.casa } as Cursor };
+    for (const x of c.repetidas) r = escreverLetra(q, r.partida, { palavra: c.palavra, casa: r.cursor.casa }, x) ?? r;
+    return escreverLetra(q, r.partida, { palavra: c.palavra, casa: r.cursor.casa }, l) ?? { ...r, casa: r.cursor.casa };
+  }
   let casa = c.casa;
   if (casaPresa(q, m, casa) && m.letras[casa] !== l) {
     const v = casas.slice(casas.indexOf(casa) + 1).find((i) => !m.letras[i]);
@@ -124,12 +155,14 @@ export function escreverLetra(q: CruzadaPublica, m: PartidaCruzada, c: Cursor, l
   }
   const partida = casaPresa(q, m, casa) ? m : { ...m, letras: { ...m.letras, [casa]: l }, erradas: m.erradas.filter((i) => i !== casa) };
   const resto = casas.slice(casas.indexOf(casa) + 1);
-  const proxima = resto.find((i) => !partida.letras[i]) ?? resto.find((i) => !casaPresa(q, partida, i)) ?? casa;
-  return { partida, cursor: { ...c, casa: proxima }, casa };
+  const proxima = resto.find((i) => !partida.letras[i]) ?? resto.find((i) => !casaPresa(q, partida, i));
+  const saltadas = proxima === undefined ? resto : resto.slice(0, resto.indexOf(proxima));
+  return { partida, cursor: { palavra: c.palavra, casa: proxima ?? casa, saltadas }, casa };
 }
 
 /** Apaga a casa do cursor; se ela está vazia ou presa, volta para a anterior que dá para apagar. */
 export function apagarLetra(q: CruzadaPublica, m: PartidaCruzada, c: Cursor): { partida: PartidaCruzada; cursor: Cursor } | null {
+  if (c.repetidas) return { partida: m, cursor: { palavra: c.palavra, casa: c.casa } };
   let casa = c.casa;
   if (!m.letras[casa] || casaPresa(q, m, casa)) {
     const casas = q.palavras[c.palavra].casas;
@@ -139,12 +172,15 @@ export function apagarLetra(q: CruzadaPublica, m: PartidaCruzada, c: Cursor): { 
   }
   const letras = { ...m.letras };
   delete letras[casa];
-  return { partida: { ...m, letras, erradas: m.erradas.filter((i) => i !== casa) }, cursor: { ...c, casa } };
+  return { partida: { ...m, letras, erradas: m.erradas.filter((i) => i !== casa) }, cursor: { palavra: c.palavra, casa } };
 }
+
+/** Uma palavra e as letras que estão nela, como texto. */
+export const palavraEmTexto = (q: CruzadaPublica, m: PartidaCruzada, k: number) => `${k}:${q.palavras[k].casas.map((i) => m.letras[i] ?? ".").join("")}`;
 
 /** Palavras cheias que o servidor ainda não confirmou, como texto. Serve para saber quando perguntar. */
 export const palavrasPorConferir = (q: CruzadaPublica, m: PartidaCruzada): string[] =>
-  q.palavras.flatMap((p, k) => (!m.certas.includes(k) && p.casas.every((i) => m.letras[i]) ? [`${k}:${p.casas.map((i) => m.letras[i]).join("")}`] : []));
+  q.palavras.flatMap((p, k) => (!m.certas.includes(k) && p.casas.every((i) => m.letras[i]) ? [palavraEmTexto(q, m, k)] : []));
 
 /**
  * Junta a resposta do servidor à partida. `enviadas` são as letras que ele avaliou: a pessoa pode
@@ -167,6 +203,18 @@ export function aplicarResposta(
 export function revelarLetra(m: PartidaCruzada, casa: number, letra: string): PartidaCruzada {
   return { ...m, letras: { ...m.letras, [casa]: letra }, reveladas: [...m.reveladas, casa], erradas: m.erradas.filter((i) => i !== casa) };
 }
+
+// ---------- Guia da primeira partida ----------
+
+/** Escrever a primeira palavra, ver que ela ajuda a que cruza, e andar pelo quadro. */
+export type PassoGuia = "escrever" | "cruzar" | "andar";
+
+export const TEXTO_GUIA: Record<PassoGuia | "continuar", string> = {
+  escrever: "Escreva a resposta da pista. As letras que já estão no quadro são certas.",
+  continuar: "Continue até a última casa. Não precisa de acento nem de cedilha.",
+  cruzar: "Palavra certa. Toque em Próxima: as letras dela já ajudam a seguinte.",
+  andar: "Toque numa casa para escolhê-la. De novo nela, muda a direção.",
+};
 
 // ---------- Guardar no aparelho ----------
 
