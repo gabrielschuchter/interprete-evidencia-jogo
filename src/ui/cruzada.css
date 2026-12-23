@@ -66,6 +66,15 @@
 
 .cz-barra i.cheia {
   background-color: var(--jogo-certa);
+  animation: cz-enche 420ms var(--ease-standard);
+}
+@keyframes cz-enche {
+  from {
+    transform: scaleX(0.2);
+  }
+  55% {
+    transform: scaleY(1.9);
+  }
 }
 
 .cz-conta {
@@ -78,11 +87,13 @@
   transform-origin: 100% 50%;
 }
 
-/* ---------- Quadro ---------- */
+/* ---------- Quadro ----------
+   Sem fundo: só as palavras aparecem, como peças sobre o papel. Casa em branco é papel com fio;
+   palavra certa vira peça verde, com a mesma borda de baixo das teclas. */
 .cz-area {
   flex: 1 1 0;
   min-height: 0;
-  margin: var(--space-2) var(--margem, 16px);
+  margin: var(--space-2) 6px;
   display: grid;
   place-items: center;
   --cz: 28px;
@@ -94,30 +105,35 @@
   grid-auto-rows: var(--cz);
   gap: 1px;
   padding: 2px;
-  background-color: var(--crimson-violet);
 }
 
-.cz-quadro.carregando {
-  opacity: 0.35;
+/* Enquanto o quadro não chega, o lugar dele já aparece */
+.cz-quadro.carregando > span {
+  background-color: var(--violet-08);
 }
 
 .cz-casa {
+  --fio: var(--cruzada-fio);
   position: relative;
   display: grid;
   place-items: center;
-  padding: calc(var(--cz) * 0.14) 0 0 calc(var(--cz) * 0.08);
-  background-color: var(--paper-light);
+  padding: calc(var(--cz) * 0.16) 0 0 calc(var(--cz) * 0.12);
+  background-color: var(--cruzada-vazia);
+  outline: 1px solid var(--fio);
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: calc(var(--cz) * 0.58);
+  font-size: calc(var(--cz) * 0.62);
   line-height: 1;
-  transition: background-color var(--dur-fast) var(--ease-standard);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    transform 90ms var(--ease-standard);
 }
 
+/* O número fica encostado no canto para não disputar com a letra */
 .cz-casa small {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: calc(var(--cz) * 0.05);
+  left: calc(var(--cz) * 0.06);
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: max(8px, calc(var(--cz) * 0.27));
@@ -128,33 +144,34 @@
 .cz-casa.dada {
   background-color: var(--cruzada-dada);
 }
-.cz-casa.certa {
-  background-color: var(--cruzada-certa);
-}
 .cz-casa.linha {
   background-color: var(--cruzada-linha);
 }
 .cz-casa.linha.dada {
   background-color: var(--cruzada-linha-dada);
 }
-.cz-casa.linha.certa {
-  background-color: var(--cruzada-linha-certa);
-}
 .cz-casa.revelada {
   font-style: italic;
   color: var(--dark-amaranth);
 }
-.cz-casa.aqui {
+
+.cz-casa.certa {
+  --fio: var(--cruzada-certa-fio);
   z-index: 1;
-  background-color: var(--white);
-  outline: 2.5px solid var(--classic-crimson);
-  outline-offset: -2.5px;
+  background-color: var(--cruzada-certa);
+  border-bottom: max(2px, calc(var(--cz) * 0.08)) solid var(--cruzada-certa-fio);
+  color: var(--jogo-certa-letra);
 }
-/* Quem mostra onde se escreve é o cursor; o foco pode ter ficado na casa tocada antes. */
-.cz-casa:focus-visible:not(.aqui) {
-  outline: none;
+.cz-casa.certa small {
+  color: var(--jogo-certa-letra);
 }
+.cz-casa.linha.certa {
+  background-color: var(--cruzada-linha-certa);
+}
+
 .cz-casa.errada {
+  --fio: var(--jogo-ausente-base);
+  z-index: 1;
   background-color: var(--jogo-ausente);
   color: var(--jogo-ausente-letra);
 }
@@ -162,39 +179,101 @@
   color: var(--jogo-ausente-letra);
 }
 
+.cz-casa.aqui {
+  z-index: 2;
+  outline: 3px solid var(--classic-crimson);
+  outline-offset: -1px;
+}
+.cz-casa.aqui:not(.certa):not(.errada) {
+  background-color: var(--white);
+}
+/* Quem mostra onde se escreve é o cursor; o foco pode ter ficado na casa tocada antes. */
+.cz-casa:focus-visible:not(.aqui) {
+  outline: 1px solid var(--fio);
+  outline-offset: 0;
+}
+
+/* ---------- Movimento do quadro ---------- */
+
+/* O quadro do dia é posto na mesa, em diagonal */
+.cz-quadro.chega .cz-casa {
+  animation: cz-chega 300ms var(--ease-standard) backwards;
+  animation-delay: calc(var(--ordem) * 24ms);
+}
+@keyframes cz-chega {
+  from {
+    opacity: 0;
+    transform: translateY(-40%) scale(0.8);
+  }
+}
+
+/* Escolher uma palavra: ela responde da primeira à última casa */
+.cz-quadro .cz-casa.linha {
+  animation: cz-onda 220ms var(--ease-standard) calc(var(--lugar, 0) * 16ms);
+}
+/* A chegada continua na lista: se saísse, voltaria a tocar quando a casa deixasse a palavra */
+.cz-quadro.chega .cz-casa.linha {
+  animation:
+    cz-chega 300ms var(--ease-standard) calc(var(--ordem) * 24ms) backwards,
+    cz-onda 220ms var(--ease-standard) calc(var(--lugar, 0) * 16ms);
+}
+@keyframes cz-onda {
+  45% {
+    transform: translateY(-12%);
+  }
+}
+
+.cz-casa:active {
+  transform: scale(0.9);
+}
+
 .cz-casa.nova span {
-  animation: cz-cai 140ms var(--ease-standard);
+  animation: cz-cai 170ms var(--ease-standard);
 }
 @keyframes cz-cai {
   from {
-    opacity: 0.4;
-    transform: scale(1.35);
+    opacity: 0.3;
+    transform: translateY(-35%) scale(1.45);
+  }
+  70% {
+    transform: scale(0.94);
   }
 }
 
 .cz-quadro.treme {
-  animation: cz-treme 380ms;
+  animation: cz-treme 340ms;
 }
 @keyframes cz-treme {
   20%,
   60% {
-    transform: translateX(-5px);
+    transform: translateX(-4px);
   }
   40%,
   80% {
-    transform: translateX(5px);
+    transform: translateX(4px);
+  }
+}
+
+.cz-quadro.treme .cz-casa.errada {
+  animation: cz-marca 320ms var(--ease-standard);
+}
+@keyframes cz-marca {
+  from {
+    transform: scale(1.3);
   }
 }
 
 .cz-quadro.festa .cz-casa {
-  animation: cz-festa 480ms var(--ease-standard) both;
-  animation-delay: calc(var(--ordem) * 22ms);
+  animation: cz-festa 560ms var(--ease-standard) both;
+  animation-delay: calc(var(--ordem) * 36ms);
 }
 @keyframes cz-festa {
-  40% {
-    background-color: var(--jogo-certa);
-    color: var(--jogo-certa-letra);
-    transform: translateY(-22%);
+  35% {
+    background-color: var(--cruzada-certa-fio);
+    transform: translateY(-32%) scale(1.06);
+  }
+  70% {
+    transform: translateY(5%) scale(1, 0.95);
   }
 }
 
@@ -212,19 +291,34 @@
   gap: var(--space-2);
 }
 
+/* A pista é um cartão, como as dicas do Evidência */
 .cz-pista {
   display: flex;
   align-items: center;
-  height: 84px;
+  height: 88px;
+  padding: 0 2px;
+  background-color: var(--jogo-carta-fundo);
+  border: 1px solid var(--jogo-carta-fio);
+  border-radius: var(--radius-md);
 }
 
 .cz-seta {
   flex: none;
-  width: 32px;
-  height: 64px;
+  width: 36px;
+  height: 100%;
   display: grid;
   place-items: center;
   border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+.cz-seta svg {
+  transition: transform 120ms var(--ease-standard);
+}
+.cz-seta:first-child:active svg {
+  transform: translateX(-4px);
+}
+.cz-seta:active svg {
+  transform: translateX(4px);
 }
 
 .cz-abre {
@@ -268,10 +362,18 @@
   height: 40px;
   padding: 0 6px;
   border-radius: var(--radius-sm);
-  background-color: var(--violet-08);
+  border: 1px solid var(--violet-40);
+  color: var(--dark-amaranth);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    transform 90ms var(--ease-standard);
+}
+.cz-ajudas button:active {
+  transform: scale(0.96);
+  background-color: var(--violet-15);
 }
 
 @media (hover: hover) {
@@ -363,17 +465,88 @@
   color: var(--text-secondary);
 }
 
+/* ---------- Miniatura do quadro terminado ---------- */
+.cz-feito {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.cz-mini {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(11, 8px);
+  grid-auto-rows: 8px;
+  gap: 1px;
+}
+.cz-mini i {
+  border-radius: 2px;
+  background-color: var(--jogo-certa);
+  animation: cz-chega 260ms var(--ease-standard) backwards;
+  animation-delay: calc(160ms + var(--ordem) * 22ms);
+}
+.cz-mini i.ajuda {
+  background-color: var(--jogo-deslocada);
+}
+@media (max-width: 350px) {
+  .cz-mini {
+    grid-template-columns: repeat(11, 6px);
+    grid-auto-rows: 6px;
+  }
+}
+
 /* ---------- Telas baixas e celular deitado ---------- */
+
+/* Tela baixa: a barra de avanço sobe para o topo, embaixo do nome, e a altura que ela ocupava
+   vira casa maior. Num dia anterior, a data toma o lugar do nome. */
 @media (orientation: portrait) and (max-height: 700px) {
+  .cz-titulo {
+    top: 4px;
+    transform: translateX(-50%);
+  }
+  .cz-titulo .titulo-jogo {
+    font-size: 18px;
+  }
+  .cz-titulo:not(.acervo) .cz-edicao,
+  .cz-titulo.acervo .titulo-jogo {
+    display: none;
+  }
+  .cz-titulo.acervo .cz-edicao {
+    font-size: 15px;
+    line-height: 18px;
+  }
+  .cz-avanco {
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + 26px);
+    left: 60px;
+    right: 60px;
+    min-height: 0;
+    padding: 0;
+    gap: 8px;
+  }
+  .cz-barra {
+    gap: 2px;
+    height: 6px;
+  }
+  .cz-conta {
+    min-width: 0;
+    font-size: 12px;
+  }
   .cz-area {
-    margin-top: var(--space-1);
-    margin-bottom: var(--space-1);
+    margin-top: 2px;
+    margin-bottom: 3px;
   }
   .cz-lado {
     gap: 5px;
   }
   .cz-pista {
     height: 70px;
+  }
+  .cz-texto {
+    line-height: 1.24;
+  }
+  .cz-texto b {
+    font-size: 12px;
+    line-height: 1.3;
   }
   .cz-ajudas button {
     height: 34px;
@@ -383,13 +556,47 @@
   }
 }
 
+@media (orientation: portrait) and (min-height: 800px) {
+  .cz-pista {
+    height: 98px;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 600px) {
+  .tela-cruzada {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .cz-pista {
+    height: 66px;
+  }
+  .cz-ajudas button {
+    height: 32px;
+  }
+  .tela-cruzada .tecla {
+    height: 40px;
+  }
+}
+
+/* Com mouse e teclado de verdade, as teclas da tela cedem altura ao quadro */
+@media (min-width: 768px) and (max-height: 960px) and (hover: hover) {
+  .tela-cruzada .tecla {
+    height: min(var(--tecla-alt), 44px);
+  }
+  .cz-ajudas button {
+    height: 34px;
+  }
+}
+
 @media (max-width: 350px) {
   .cz-crivo {
     display: none;
   }
+  .cz-seta {
+    width: 28px;
+  }
   .cz-ajudas button {
     font-size: 12px;
-    padding: 0 4px;
+    padding: 0 3px;
   }
 }
 
@@ -421,6 +628,9 @@
 }
 [data-modo="deitado"] .cz-pista {
   height: 70px;
+}
+[data-modo="deitado"] .cz-texto {
+  line-height: 1.24;
 }
 [data-modo="deitado"] .cz-crivo,
 [data-modo="deitado"] .cz-edicao {
@@ -525,5 +735,21 @@
 @media (max-width: 340px) {
   .cz-edicao {
     font-size: 10px;
+  }
+}
+/* Tela baixa: a barra divide a faixa do topo com os dois botões */
+@media (orientation: portrait) and (max-height: 700px) {
+  .cz-avanco {
+    right: 106px;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) and (max-width: 400px) {
+  .cz-avanco {
+    right: 92px;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) and (max-width: 370px) {
+  .cz-avanco {
+    right: 80px;
   }
 }

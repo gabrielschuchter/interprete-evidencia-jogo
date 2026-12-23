@@ -163,15 +163,20 @@ export function TelaCruzada(p: {
   const acender = (novas: number[]) => {
     const { q } = vivo.current;
     novas.forEach((k, ordem) =>
-      q?.palavras[k].casas.forEach((i, x) =>
-        quadro.current
-          ?.querySelector(`[data-casa="${i}"]`)
-          ?.animate?.([{}, { backgroundColor: "var(--jogo-certa)", color: "var(--jogo-certa-letra)", transform: "translateY(-14%)", offset: 0.35 }, {}], {
-            duration: 520,
-            delay: ordem * 160 + x * 45,
-            easing: "ease-out",
-          }),
-      ),
+      q?.palavras[k].casas.forEach((i, x) => {
+        const casa = quadro.current?.querySelector(`[data-casa="${i}"]`);
+        // Casa que já era certa (cruzamento) só pula. As outras esperam a vez e viram peça verde.
+        const cor = casa?.classList.contains("certa")
+          ? [{}]
+          : [
+              { backgroundColor: "var(--cruzada-linha)", color: "var(--text-primary)" },
+              { backgroundColor: "var(--cruzada-certa)", color: "var(--jogo-certa-letra)", offset: 0.15 },
+            ];
+        casa?.animate?.(
+          [...cor, { transform: "translateY(-30%) scale(1.08)", offset: 0.4 }, { transform: "translateY(4%) scale(1, 0.95)", offset: 0.75 }, {}],
+          { duration: 440, delay: ordem * 160 + x * 50, easing: "ease-out", fill: "backwards" },
+        );
+      }),
     );
     conta.current?.animate?.([{ transform: "none" }, { transform: "scale(1.25)" }, { transform: "none" }], { duration: 380, easing: "ease-out" });
     pulinho();
@@ -183,8 +188,8 @@ export function TelaCruzada(p: {
       { duration: 360, easing: "ease-out" },
     );
 
-  const recusar = (t: string) => {
-    som.recusa();
+  const recusar = (t: string, tocar = som.recusa) => {
+    tocar();
     setTreme((n) => n + 1);
     avisar(t);
   };
@@ -211,7 +216,7 @@ export function TelaCruzada(p: {
           gravar({ ...partida, fim: true, noDia: partida.noDia || dataSP(p.agora()) === q.data });
           setAviso("");
           setFesta(true);
-          som.vitoria();
+          som.czCompleto(total);
           relogioFim.current = window.setTimeout(() => p.abrirFolha("cruzada-fim"), 1500);
         }
         return;
@@ -219,15 +224,16 @@ export function TelaCruzada(p: {
       if (novas.length) {
         const embalo = (partida.embalo ?? 0) + novas.length;
         gravar({ ...partida, embalo });
-        som.palavraCerta(partida.certas.length / total);
+        som.czCertas(partida.certas.length - novas.length, partida.certas.length, total, novas.map((k) => q.palavras[k].casas.length));
         acender(novas);
         adiadas.current.clear();
+        if (passouDaMetade(novas.length, partida.certas.length, total)) window.setTimeout(som.czMarco, 700);
         avisar(textoCerta(novas.length, partida.certas.length, total, embalo));
         return;
       }
       if (porVer.length && partida.embalo) gravar({ ...partida, embalo: 0 });
       if (r.faltam && Object.keys(vivo.current.m.letras).length === casasDoQuadro(q).length) {
-        recusar(r.faltam === 1 ? "Falta corrigir 1 letra." : `Faltam corrigir ${r.faltam} letras.`);
+        recusar(r.faltam === 1 ? "Falta corrigir 1 letra." : `Faltam corrigir ${r.faltam} letras.`, som.czQuase);
       }
     } catch {
       porVer.forEach((t) => perguntadas.current.delete(t)); // tenta de novo na próxima letra
@@ -258,16 +264,19 @@ export function TelaCruzada(p: {
   const tocar = (i: number) => {
     const { q, c } = vivo.current;
     if (!q) return;
-    som.toque();
-    irPara(tocarCasa(q, c, i));
+    const n = tocarCasa(q, c, i);
+    if (n.casa === c.casa && n.palavra !== c.palavra) som.czVirar(q.palavras[n.palavra].d);
+    else som.toque();
+    irPara(n);
   };
 
   const escrever = (l: string) => {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim) return;
     const r = escreverLetra(q, m, c, l);
-    if (!r) return;
-    som.tecla(q.palavras[c.palavra].casas.indexOf(r.casa));
+    if (!r) return som.czSemEfeito();
+    const { casas } = q.palavras[c.palavra];
+    som.czLetra(casas.indexOf(r.casa), !m.letras[r.casa] && casas.every((i) => r.partida.letras[i]));
     if (r.partida !== m) gravar(r.partida);
     setNova(r.casa);
     setAviso("");
@@ -279,8 +288,9 @@ export function TelaCruzada(p: {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim) return;
     const r = apagarLetra(q, m, c);
-    if (!r) return;
-    if (r.partida.letras !== m.letras) som.apagar();
+    if (!r) return som.czSemEfeito();
+    if (m.letras[r.cursor.casa]) som.apagar();
+    else som.czAndar();
     gravar(r.partida);
     setAviso("");
     mover(r.cursor);
@@ -326,12 +336,12 @@ export function TelaCruzada(p: {
         const n = partida.erradas.length;
         if (n) recusar(n === 1 ? "1 letra errada." : `${n} letras erradas.`);
         else {
-          som.dica();
+          som.czTudoCerto();
           avisar("Até aqui, tudo certo.");
         }
       } else if (r.letra) {
         const nova = { ...revelarLetra(vivo.current.m, c.casa, r.letra), embalo: 0 };
-        som.dica();
+        som.czRevelada();
         gravar(nova);
         setNova(c.casa);
         const prox = q.palavras[c.palavra].casas.find((i) => !nova.letras[i]);
@@ -373,7 +383,12 @@ export function TelaCruzada(p: {
       const foco = document.activeElement;
       const noJogo = !foco || foco === document.body || Boolean(foco.closest(".cz-quadro, .teclado"));
       const seta = ({ ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] } as Record<string, [number, number]>)[ev.key];
-      if (seta) a.irPara(andar(q, c, ...seta));
+      if (seta) {
+        const n = andar(q, c, ...seta);
+        if (n.casa !== c.casa) som.czAndar();
+        else if (n.palavra !== c.palavra) som.czVirar(q.palavras[n.palavra].d);
+        a.irPara(n);
+      }
       else if (ev.key === "Backspace" || ev.key === "Delete") a.apagar();
       else if (ev.key === "Enter" && noJogo) ev.shiftKey ? a.pular(-1, true) : a.proxima();
       else if (ev.key === " " && noJogo) a.tocar(c.casa);
@@ -446,7 +461,7 @@ export function TelaCruzada(p: {
             <Wordmark />
           </button>
         </span>
-        <h1 className="cz-titulo">
+        <h1 className={`cz-titulo${p.dia ? " acervo" : ""}`}>
           <span className="titulo-jogo">{NOME_CRUZADA}</span>
           <span className="cz-edicao">{p.dia ? rotuloDaData(p.dia) : EDICAO.pbe}</span>
         </h1>
@@ -485,7 +500,7 @@ export function TelaCruzada(p: {
           <div
             key={treme}
             ref={quadro}
-            className={`cz-quadro${treme ? " treme" : ""}${festa ? " festa" : ""}${q ? "" : " carregando"}`}
+            className={`cz-quadro${treme ? " treme" : q ? " chega" : ""}${festa ? " festa" : ""}${q ? "" : " carregando"}`}
             role="group"
             aria-label="Quadro da palavra cruzada"
             data-som="proprio"
@@ -512,7 +527,7 @@ export function TelaCruzada(p: {
                   type="button"
                   data-casa={i}
                   className={classes.filter(Boolean).join(" ")}
-                  style={{ "--ordem": Math.floor(i / LADO) + (i % LADO) } as React.CSSProperties}
+                  style={{ "--ordem": Math.floor(i / LADO) + (i % LADO), "--lugar": Math.max(0, atual?.casas.indexOf(i) ?? 0) } as React.CSSProperties}
                   tabIndex={i === c.casa ? 0 : -1}
                   aria-label={`Linha ${Math.floor(i / LADO) + 1}, coluna ${(i % LADO) + 1}, ${l || "vazia"}${errada ? ", errada" : certa ? ", certa" : pronto ? ", já preenchida" : ""}`}
                   onClick={() => tocar(i)}
@@ -696,13 +711,17 @@ function Pistas(p: { q: CruzadaPublica; m: PartidaCruzada; atual: number; escolh
   );
 }
 
+const passouDaMetade = (novas: number, certas: number, total: number) => {
+  const meio = Math.ceil(total / 2);
+  return certas >= meio && certas - novas < meio && certas < total - 1;
+};
+
 /** O aviso da palavra certa: sempre diz quanto falta e, quando há, o que a pessoa conseguiu. */
 export function textoCerta(novas: number, certas: number, total: number, embalo: number): string {
   const falta = total - certas;
   const resto = falta === 1 ? "Só falta 1 palavra." : `Faltam ${falta}.`;
-  const meio = Math.ceil(total / 2);
   if (falta === 1) return `Certa. ${resto}`;
-  if (certas >= meio && certas - novas < meio) return `Metade do quadro pronta. ${resto}`;
+  if (passouDaMetade(novas, certas, total)) return `Metade do quadro pronta. ${resto}`;
   if (novas > 1) return `${novas} palavras certas de uma vez. ${resto}`;
   if ([3, 5, 10].includes(embalo)) return `${embalo} certas seguidas. ${resto}`;
   return `Certa. ${resto}`;
@@ -785,11 +804,11 @@ function Progresso(p: { caderno: CadernoCruzada; hoje: string; lancamento: strin
         <p>Feche o primeiro quadro e as palavras dele ficam guardadas aqui, com a explicação de cada uma.</p>
       )}
       {fechadas.length > 0 && (
-          <p className="abertura-texto">
-            {fechadas.length === 1 ? "Você já fechou 1 quadro" : `Você já fechou ${fechadas.length} quadros`}
-            {semAjuda > 0 && (fechadas.length === 1 ? ", sem ajuda" : `, ${semAjuda} sem ajuda`)}. O mais rápido levou {tempoCurto(Math.min(...fechadas.map((f) => f.segundos)))}.
-            {seguidos > 1 && ` São ${seguidos} dias seguidos.`}
-          </p>
+        <p className="abertura-texto">
+          {fechadas.length === 1 ? "Você já fechou 1 quadro" : `Você já fechou ${fechadas.length} quadros`}
+          {semAjuda > 0 && (fechadas.length === 1 ? ", sem ajuda" : `, ${semAjuda} sem ajuda`)}. O mais rápido levou {tempoCurto(Math.min(...fechadas.map((f) => f.segundos)))}.
+          {seguidos > 1 && ` São ${seguidos} dias seguidos.`}
+        </p>
       )}
       {termos.length > 0 && (
         <>
@@ -812,6 +831,24 @@ const ListaDeNotas = ({ notas }: { notas: NotaCruzada[] }) => (
   </dl>
 );
 
+/** O desenho do quadro terminado, sem letras: verde o que a pessoa escreveu, amarelo o que revelou. */
+function MiniQuadro({ q, m }: { q: CruzadaPublica; m: PartidaCruzada }) {
+  return (
+    <span className="cz-mini" aria-hidden="true">
+      {casasDoQuadro(q).map((i) => {
+        const [l, k] = [Math.floor(i / LADO), i % LADO];
+        return (
+          <i
+            key={i}
+            className={m.reveladas.includes(i) ? "ajuda" : undefined}
+            style={{ gridArea: `${l + 1} / ${k + 1}`, "--ordem": l + k } as React.CSSProperties}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
 function Fim(p: {
   q: CruzadaPublica;
   m: PartidaCruzada;
@@ -826,6 +863,15 @@ function Fim(p: {
   abrirDia: (data: string | null) => void;
 }) {
   const marca = marcaDoQuadro(p.q.data, p.caderno.fechadas());
+  // Recorde ou marca do caderno, só quando o quadro acabou de ser fechado.
+  const total = p.caderno.termos().length;
+  const marcou = p.ganho > 0 && (marca !== null || total - p.ganho < marcaAnterior(total));
+  useEffect(() => {
+    if (!marcou) return;
+    const t = window.setTimeout(som.czMarco, 900);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [copiado, setCopiado] = useState("");
   const copiar = async () => {
     try {
@@ -839,12 +885,15 @@ function Fim(p: {
   };
   return (
     <div className="texto-folha">
-      <p className="abertura-texto">
-        Você fechou a Cruzada nº {p.q.numero} em {tempoCurto(p.m.segundos)}, {textoAjudas(p.m)}.
-        {marca && ` ${marca}`}
-        {p.sequencia > 1 && ` São ${p.sequencia} dias seguidos.`}
-      </p>
-      <Caderno total={p.caderno.termos().length} ganho={p.ganho} />
+      <div className="cz-feito">
+        <MiniQuadro q={p.q} m={p.m} />
+        <p className="abertura-texto">
+          Você fechou a Cruzada nº {p.q.numero} em {tempoCurto(p.m.segundos)}, {textoAjudas(p.m)}.
+          {marca && ` ${marca}`}
+          {p.sequencia > 1 && ` São ${p.sequencia} dias seguidos.`}
+        </p>
+      </div>
+      <Caderno total={total} ganho={p.ganho} />
       <Semana caderno={p.caderno} hoje={p.dataDeHoje} lancamento={somarDias(p.q.data, 1 - p.q.numero)} abrirDia={p.abrirDia} />
       {p.hoje && <p>{amanha(p.q.data)}</p>}
       <button type="button" className="botao botao-principal largo" data-som="proprio" onClick={() => void copiar()}>
