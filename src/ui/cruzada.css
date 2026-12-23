@@ -432,3 +432,102 @@
 [data-modo="deitado"] .tela-cruzada .teclado {
   --jogo-fileira-teclado-vao: 4px;
 }
+
+/* ---------- Primeira partida, palavra em dúvida e exemplos do Como jogar ---------- */
+
+/* Palavra completa com letra errada: traço embaixo, sem dizer qual letra. */
+.cz-casa.duvida::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: 2px;
+  left: 12%;
+  height: 2px;
+  background-color: var(--dark-amaranth);
+}
+
+/* Guia da primeira partida: ocupa o lugar das ajudas, com a mesma altura. */
+.cz-ajudas[hidden] {
+  display: none;
+}
+
+.cz-guia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+}
+
+.cz-guia p {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--dark-amaranth);
+  text-wrap: pretty;
+}
+
+.cz-guia button {
+  flex: none;
+  height: 100%;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--violet-08);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .cz-guia button:hover {
+    background-color: var(--violet-15);
+  }
+}
+
+.cz-regras {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+
+.cz-regras li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  line-height: 1.4;
+}
+
+.cz-exemplo {
+  --cz: 26px;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, var(--cz));
+  grid-auto-rows: var(--cz);
+  gap: 1px;
+  padding: 1px;
+  background-color: var(--crimson-violet);
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .cz-guia {
+    height: 34px;
+  }
+  .cz-guia p {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 350px) {
+  .cz-guia p {
+    font-size: 12px;
+  }
+}
+
+[data-modo="deitado"] .cz-guia {
+  height: 32px;
+}
+[data-modo="deitado"] .cz-guia p {
+  font-size: 13px;
+  line-height: 1.2;
+}

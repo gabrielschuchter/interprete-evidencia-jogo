@@ -11,6 +11,7 @@ import {
   escreverLetra,
   irParaPalavra,
   outraPalavra,
+  palavraSugerida,
   palavrasPorConferir,
   partidaNova,
   revelarLetra,
@@ -271,16 +272,80 @@ describe("partida", () => {
 
   it("toque na mesma casa troca a direção; setas andam; a próxima pula as certas", () => {
     const cruz = q.palavras[0].casas.find((i) => q.palavras.some((p, k) => k && p.casas.includes(i)))!;
-    const a = tocarCasa(q, { palavra: 0, casa: -1 }, cruz);
+    const a = tocarCasa(q, partidaNova(q), { palavra: 0, casa: -1 }, cruz);
     expect(a.palavra).toBe(0);
-    const b = tocarCasa(q, a, cruz);
+    const b = tocarCasa(q, partidaNova(q), a, cruz);
     expect(q.palavras[b.palavra].d).toBe("v");
-    expect(tocarCasa(q, b, cruz).palavra).toBe(0);
+    expect(tocarCasa(q, partidaNova(q), b, cruz).palavra).toBe(0);
     const casas = q.palavras[0].casas;
     expect(andar(q, { palavra: 0, casa: casas[0] }, 0, 1).casa).toBe(casas[1]);
     const m = { ...partidaNova(q), certas: [1, 2] };
     expect(outraPalavra(q, m, { palavra: 0, casa: casas[0] }, 1, true).palavra).toBe(3);
     expect(outraPalavra(q, m, { palavra: 0, casa: casas[0] }, 1, false).palavra).toBe(1);
+  });
+});
+
+describe("sem atrito", () => {
+  // Quadro mínimo e inventado: DADOS na horizontal (0 a 4) e DIA na vertical (0, 11, 22).
+  const q = {
+    data: HOJE,
+    numero: 1,
+    palavras: [
+      { n: 1, d: "h" as const, casas: [0, 1, 2, 3, 4], pista: "" },
+      { n: 1, d: "v" as const, casas: [0, 11, 22], pista: "" },
+      { n: 2, d: "v" as const, casas: [4, 15, 26, 37], pista: "" },
+    ],
+    dadas: {} as Record<number, string>,
+  };
+  const digitar = (dadas: Record<number, string>, k: number, texto: string) => {
+    const qd = { ...q, dadas };
+    let m = partidaNova(qd);
+    let c = irParaPalavra(qd, m, k);
+    for (const l of texto) {
+      const r = escreverLetra(qd, m, c, l);
+      if (r) ({ partida: m, cursor: c } = r);
+    }
+    return q.palavras[k].casas.map((i) => m.letras[i] ?? ".").join("");
+  };
+
+  it("digitar a palavra inteira ou só o que falta dá no mesmo", () => {
+    for (const [dadas, falta] of [
+      [{ 0: "D" }, "ADOS"],
+      [{ 2: "D" }, "DAOS"],
+      [{ 4: "S" }, "DADO"],
+      [{ 0: "D", 1: "A" }, "DOS"],
+      [{ 1: "A", 3: "O" }, "DDS"],
+    ] as [Record<number, string>, string][]) {
+      expect(digitar(dadas, 0, "DADOS"), JSON.stringify(dadas)).toBe("DADOS");
+      expect(digitar(dadas, 0, falta), JSON.stringify(dadas)).toBe("DADOS");
+    }
+  });
+
+  it("apagar depois de repetir uma letra pronta não tira a letra anterior", () => {
+    const qd = { ...q, dadas: { 2: "D" } };
+    let m = partidaNova(qd);
+    let c = irParaPalavra(qd, m, 0);
+    for (const l of "DAD") ({ partida: m, cursor: c } = escreverLetra(qd, m, c, l)!);
+    ({ partida: m, cursor: c } = apagarLetra(qd, m, c)!);
+    expect(m.letras).toEqual({ 0: "D", 1: "A", 2: "D" });
+    expect(apagarLetra(qd, m, c)!.partida.letras[1]).toBeUndefined();
+  });
+
+  it("começa pela palavra com menos por preencher e, depois do acerto, vai para uma que cruza", () => {
+    const qd = { ...q, dadas: { 11: "I", 1: "A" } };
+    const m = partidaNova(qd);
+    expect(palavraSugerida(qd, m)).toBe(1);
+    const depois = { ...m, certas: [1], letras: { ...m.letras, 0: "D", 22: "A" } };
+    expect(palavraSugerida(qd, depois, 1)).toBe(0);
+    // Completa com letra errada só volta a ser sugerida quando não há outra.
+    const cheia = { ...depois, letras: { ...depois.letras, 2: "X", 3: "X", 4: "X" } };
+    expect(palavraSugerida(qd, cheia, 1)).toBe(2);
+  });
+
+  it("no cruzamento, o toque escolhe a palavra ainda aberta", () => {
+    const m = { ...partidaNova(q), certas: [0] };
+    expect(tocarCasa(q, m, { palavra: 2, casa: 15 }, 0).palavra).toBe(1);
+    expect(tocarCasa(q, partidaNova(q), { palavra: 1, casa: 0 }, 4).palavra).toBe(2);
   });
 });
 
