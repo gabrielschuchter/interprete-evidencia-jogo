@@ -1,5 +1,5 @@
 // GERADO por scripts/montar-api.mjs (npm run api). Não editar à mão.
-// fontes: 59bb7f4d6adf6c38
+// fontes: 30c96fa1399f3bb0
 // src/conteudo/banco.json
 var banco_default = {
   versao: "1.2.2",
@@ -23653,6 +23653,27 @@ function proximaVirada(instante) {
 
 // src/servidor/cruzada.ts
 var LANCAMENTO_CRUZADA = "2026-12-22";
+var LETRAS_NO_DIA = [0, 17, 15, 13, 12, 11, 10];
+function letrasDoDia(palavras, dadas, data) {
+  const total = LETRAS_NO_DIA[(/* @__PURE__ */ new Date(`${data}T12:00:00Z`)).getUTCDay()];
+  const prontas = new Set(dadas);
+  const vazias = (p) => p.casas.filter((i) => !prontas.has(i)).length;
+  const cabe = (i) => !prontas.has(i) && palavras.every((p) => !p.casas.includes(i) || vazias(p) > 2);
+  const vizinha = (p, x) => prontas.has(p.casas[x - 1]) || prontas.has(p.casas[x + 1]);
+  while (prontas.size < total) {
+    let melhor = -1;
+    let nota = -Infinity;
+    for (const p of palavras)
+      p.casas.forEach((i, x) => {
+        if (!cabe(i)) return;
+        const n = vazias(p) / p.casas.length - (x === 0 ? 0.5 : 0) - (vizinha(p, x) ? 0.25 : 0);
+        if (n > nota) [nota, melhor] = [n, i];
+      });
+    if (melhor < 0) break;
+    prontas.add(melhor);
+  }
+  return [...prontas].sort((a, b) => a - b);
+}
 var ServidorCruzada = class {
   constructor(banco = cruzada_default, lancamento = LANCAMENTO_CRUZADA, relogio = () => /* @__PURE__ */ new Date()) {
     this.lancamento = lancamento;
@@ -23691,7 +23712,7 @@ var ServidorCruzada = class {
       data,
       numero: diasEntre(this.lancamento, data) + 1,
       palavras: q.palavras.map(({ n, d, casas, pista }) => ({ n, d, casas, pista })),
-      dadas: Object.fromEntries(q.dadas.map((i) => [i, q.solucao[i]]))
+      dadas: Object.fromEntries(letrasDoDia(q.palavras, q.dadas, data).map((i) => [i, q.solucao[i]]))
     };
   }
   /** Dias que já passaram, do mais recente ao primeiro. */

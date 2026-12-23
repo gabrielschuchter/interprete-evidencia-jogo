@@ -211,7 +211,7 @@ export function TelaCruzada(p: {
       const r = await api.cruzadaVer(q.data, letrasEmTexto(enviadas));
       if (vivo.current.q !== q || !vivo.current.m) return;
       const { partida: junta, novas } = aplicarResposta(q, vivo.current.m, enviadas, r);
-      const entraram = caderno.anotar(r.notas ?? Object.values(r.explicadas ?? {}));
+      const entraram = caderno.anotar(r.notas ?? Object.values(r.explicadas));
       const partida = { ...junta, ganho: (junta.ganho ?? 0) + entraram };
       const total = q.palavras.length;
       setExplicadas((antes) => ({ ...antes, ...r.explicadas }));
@@ -942,7 +942,7 @@ function ComoJogarCorpo() {
     <div className="texto-folha cz-como">
       <p className="abertura-texto">Preencha o quadro com as palavras das pistas. Todo dia sai um quadro novo, sempre de prática baseada em evidências.</p>
       <p>Toque numa casa para escolher a palavra. Toque de novo na mesma casa para trocar entre horizontal e vertical.</p>
-      <p>Algumas letras já vêm no quadro. Quando uma palavra fica certa, ela acende, trava e conta na barra do alto. Se ela está completa e não acendeu, tem letra errada.</p>
+      <p>Algumas letras já vêm no quadro: mais na segunda, menos a cada dia, até domingo. Quando uma palavra fica certa, ela acende, trava e conta na barra do alto. Se ela está completa e não acendeu, tem letra errada.</p>
       <p>Escreva sem acento e sem cedilha. Quando a palavra acende, a pista dá lugar à grafia certa e a uma explicação curta, com exemplo. No fim, todas ficam reunidas.</p>
       <p>Travou? Conferir pinta as letras erradas, e Revelar letra preenche a casa marcada. As duas contam como ajuda no resultado.</p>
       <button type="button" className="botao botao-principal largo" onClick={sair}>
