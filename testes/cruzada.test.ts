@@ -3,16 +3,24 @@ import { describe, expect, it } from "vitest";
 import {
   CHAVE_CRUZADA,
   CadernoCruzada,
+  MARCAS,
   type PartidaCruzada,
   andar,
   apagarLetra,
+  amanha,
   aplicarResposta,
   casaPresa,
   escreverLetra,
   irParaPalavra,
+  marcaAnterior,
+  marcaDoQuadro,
+  melhorProxima,
   outraPalavra,
   palavrasPorConferir,
+  parteDaPalavra,
   partidaNova,
+  proximaMarca,
+  recadoDoInicio,
   revelarLetra,
   textoResultado,
   tocarCasa,
@@ -23,7 +31,7 @@ import { CASAS, LADO, letrasEmTexto, palavrasDoDesenho } from "../src/motor/cruz
 import { somarDias } from "../src/motor/dia";
 import type { Banco } from "../src/motor/tipos";
 import { criarTratador } from "../src/servidor/http";
-import { type BancoCruzada, LANCAMENTO_CRUZADA, ServidorCruzada } from "../src/servidor/cruzada";
+import { type BancoCruzada, LANCAMENTO_CRUZADA, LETRAS_NO_DIA, letrasDoDia, ServidorCruzada } from "../src/servidor/cruzada";
 // @ts-expect-error script em JavaScript, sem tipos
 import { DESCANSO } from "../scripts/montar-cruzada.mjs";
 
@@ -153,7 +161,7 @@ describe("servidor", () => {
     expect(q.numero).toBe(3);
     expect(Object.keys(q).sort()).toEqual(["dadas", "data", "numero", "palavras"]);
     for (const p of q.palavras) expect(Object.keys(p).sort()).toEqual(["casas", "d", "n", "pista"]);
-    expect(Object.keys(q.dadas).length).toBe(quadros[2].dadas.length);
+    expect(Object.keys(q.dadas).length).toBe(LETRAS_NO_DIA[5]); // 25/12/2026 é sexta
   });
 
   it("não abre dia futuro, dia antes do lançamento nem data malformada", () => {
@@ -312,6 +320,116 @@ describe("caderno do aparelho", () => {
     expect(c.sequencia(HOJE)).toBe(1);
     c.guardar(HOJE, feita);
     expect(c.sequencia(HOJE)).toBe(2);
+  });
+});
+
+describe("dificuldade da semana", () => {
+  it("segunda traz mais letras prontas, cada dia menos, e domingo só as do quadro", () => {
+    for (const [n, q] of quadros.entries()) {
+      const de = (data: string) => letrasDoDia(q.palavras, q.dadas, data);
+      const semana = ["21", "22", "23", "24", "25", "26", "27"].map((d) => de(`2026-12-${d}`));
+      expect(semana[6], `quadro ${n + 1}`).toEqual(q.dadas);
+      for (let i = 1; i < 7; i++) expect(semana[i].length, `quadro ${n + 1}, dia ${i + 1}`).toBeLessThan(semana[i - 1].length);
+      for (const s of semana) {
+        expect(q.dadas.every((i) => s.includes(i))).toBe(true);
+        expect(s.every((i) => q.s[i] !== ".")).toBe(true);
+      }
+      // Mesmo na segunda, toda palavra tem pelo menos duas letras por escrever.
+      for (const p of q.palavras) expect(p.casas.filter((i) => !semana[0].includes(i)).length, `quadro ${n + 1}`).toBeGreaterThanOrEqual(2);
+      expect(de("2026-12-21")).toEqual(de("2027-01-11"));
+    }
+  });
+
+  it("o recado de amanhã acompanha a semana", () => {
+    expect(amanha("2026-12-26")).toContain("mais difícil");
+    expect(amanha("2026-12-27")).toContain("recomeça");
+    expect(amanha("2026-12-23")).toContain("menos letras");
+  });
+});
+
+describe("embalo e progresso", () => {
+  const q = servidor.hoje();
+  const s = solucao(HOJE);
+  const completar = (m: PartidaCruzada, k: number) => {
+    const letras = { ...m.letras };
+    for (const i of q.palavras[k].casas) letras[i] = s[i];
+    return { ...m, letras, certas: [...m.certas, k] };
+  };
+  const caixa = () => {
+    let v: string | null = null;
+    return { getItem: () => v, setItem: (_: string, x: string) => void (v = x) };
+  };
+
+  it("a Próxima vai para a palavra mais perto de fechar e não volta às adiadas antes das outras", () => {
+    const m = completar(partidaNova(q), 0);
+    const parte = (k: number) => parteDaPalavra(q, m, k);
+    expect(parte(melhorProxima(q, m, 0)!)).toBe(Math.max(...q.palavras.map((_, k) => (k ? parte(k) : 0)).filter((x) => x < 1)));
+    const adiadas = new Set([0]);
+    const vistas: number[] = [];
+    for (let atual = 0; vistas.length < q.palavras.length - 1; ) {
+      atual = melhorProxima(q, m, atual, adiadas)!;
+      adiadas.add(atual);
+      vistas.push(atual);
+    }
+    expect(new Set(vistas).size).toBe(q.palavras.length - 1);
+    const tudo = q.palavras.reduce((x, _, i) => completar(x, i), partidaNova(q));
+    expect(melhorProxima(q, tudo, 0)).toBeNull();
+  });
+
+  it("a barra anda a cada letra da palavra em curso", () => {
+    const m = partidaNova(q);
+    const c = irParaPalavra(q, m, 0);
+    const depois = escreverLetra(q, m, c, "X")!.partida;
+    expect(parteDaPalavra(q, depois, 0)).toBeGreaterThan(parteDaPalavra(q, m, 0));
+    expect(parteDaPalavra(q, completar(m, 0), 0)).toBe(0);
+  });
+
+  it("caderno junta palavras sem repetir e sobrevive a recarregar", () => {
+    const ls = caixa();
+    const c = new CadernoCruzada(ls);
+    const notas = servidor.ver(HOJE, s).notas!;
+    expect(c.anotar(notas)).toBe(notas.length);
+    expect(c.anotar(notas)).toBe(0);
+    expect(new CadernoCruzada(ls).termos().length).toBe(notas.length);
+    for (const n of [0, 14, 15, 99, 400, 403, 512]) {
+      expect(proximaMarca(n)).toBeGreaterThan(n);
+      expect(marcaAnterior(n)).toBeLessThanOrEqual(n);
+    }
+    expect(MARCAS).toEqual([...MARCAS].sort((a, b) => a - b));
+    expect(marcaAnterior(512)).toBe(500);
+  });
+
+  it("vale o primeiro fechamento; recomeçar não apaga a semana nem melhora o tempo", () => {
+    const c = new CadernoCruzada(caixa());
+    const fim = { ...partidaNova(q), fim: true, noDia: true, segundos: 600 };
+    c.guardar(HOJE, fim);
+    c.guardar(HOJE, { ...partidaNova(q), noDia: true });
+    c.guardar(HOJE, { ...fim, segundos: 20 });
+    expect(c.fechadas()[HOJE].segundos).toBe(600);
+    c.guardar("2026-12-23", { ...fim, noDia: false });
+    expect(c.semana(HOJE).map((d) => d.estado)).toEqual(["aberto", "aberto", "fechado", "aberto", "fechado", "futuro", "futuro"]);
+    expect(c.semana("2026-12-27")[6]).toEqual({ data: "2026-12-27", estado: "hoje" });
+  });
+
+  it("a marca do quadro só aparece quando é boa notícia", () => {
+    const f = (segundos: number, ajudas: number) => ({ segundos, ajudas, palavras: 14, noDia: true });
+    expect(marcaDoQuadro("a", {})).toBeNull();
+    expect(marcaDoQuadro("a", { a: f(500, 2) })).toBeNull();
+    expect(marcaDoQuadro("a", { a: f(500, 0) })).toContain("primeiro que você fecha assim");
+    expect(marcaDoQuadro("b", { a: f(500, 0), b: f(400, 1) })).toContain("mais rápido até aqui");
+    expect(marcaDoQuadro("b", { a: f(500, 0), b: f(900, 4) })).toBeNull();
+    expect(marcaDoQuadro("d", { a: f(500, 0), b: f(900, 1), c: f(1000, 1), d: f(600, 1) })).toContain("3 minutos");
+  });
+
+  it("a tela inicial diz onde a pessoa parou", () => {
+    const c = new CadernoCruzada(caixa());
+    expect(recadoDoInicio(c, HOJE)).toBeNull();
+    c.guardar(HOJE, completar(partidaNova(q), 0));
+    expect(recadoDoInicio(c, HOJE)).toBe(`Seu quadro de hoje está em 1 de ${q.palavras.length} palavras.`);
+    c.guardar(HOJE, { ...partidaNova(q), fim: true, noDia: true });
+    expect(recadoDoInicio(c, HOJE)).toContain("Amanhã sai outro");
+    c.guardar("2026-12-24", { ...partidaNova(q), fim: true, noDia: true });
+    expect(recadoDoInicio(c, HOJE)).toContain("2 dias seguidos");
   });
 });
 

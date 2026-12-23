@@ -6,7 +6,7 @@
 // do Android fecha a folha em vez de sair da página.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { CadernoCruzada } from "../app/cruzada";
+import { CadernoCruzada, recadoDoInicio } from "../app/cruzada";
 import type { Sessao } from "../app/sessao";
 import type { ApiCruzada } from "../motor/cruzada";
 import { dataSP } from "../motor/dia";
@@ -292,6 +292,7 @@ export function App({
         <Inicio
           key={inicio}
           entrando={inicio === "voltando"}
+          recados={{ cruzada: recadoDoInicio(caderno, dataSP(agora())) ?? undefined }}
           aoEscolher={aoEscolherNoInicio}
           aoEntrar={() => setInicio(null)}
         />

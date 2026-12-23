@@ -23,6 +23,38 @@ export interface BancoCruzada {
 /** Dia do quadro nº 1. */
 export const LANCAMENTO_CRUZADA = "2026-12-22";
 
+/**
+ * A semana começa leve e vai ficando mais difícil: quantas letras já vêm no quadro, de domingo a
+ * sábado. Domingo fica só com as do próprio quadro (7 a 9), que é a dificuldade máxima do jogo.
+ */
+export const LETRAS_NO_DIA = [0, 17, 15, 13, 12, 11, 10];
+
+/**
+ * Letras prontas do dia: as do quadro e mais algumas, uma por vez, sempre na palavra que está com
+ * menos letras à vista. Evita a primeira letra e deixa pelo menos duas por escrever em cada palavra.
+ * O mesmo quadro no mesmo dia da semana dá sempre as mesmas casas.
+ */
+export function letrasDoDia(palavras: PalavraCruzada[], dadas: number[], data: string): number[] {
+  const total = LETRAS_NO_DIA[new Date(`${data}T12:00:00Z`).getUTCDay()];
+  const prontas = new Set(dadas);
+  const vazias = (p: PalavraCruzada) => p.casas.filter((i) => !prontas.has(i)).length;
+  const cabe = (i: number) => !prontas.has(i) && palavras.every((p) => !p.casas.includes(i) || vazias(p) > 2);
+  const vizinha = (p: PalavraCruzada, x: number) => prontas.has(p.casas[x - 1]) || prontas.has(p.casas[x + 1]);
+  while (prontas.size < total) {
+    let melhor = -1;
+    let nota = -Infinity;
+    for (const p of palavras)
+      p.casas.forEach((i, x) => {
+        if (!cabe(i)) return;
+        const n = vazias(p) / p.casas.length - (x === 0 ? 0.5 : 0) - (vizinha(p, x) ? 0.25 : 0);
+        if (n > nota) [nota, melhor] = [n, i];
+      });
+    if (melhor < 0) break;
+    prontas.add(melhor);
+  }
+  return [...prontas].sort((a, b) => a - b);
+}
+
 interface QuadroPronto {
   solucao: string;
   dadas: number[];
@@ -75,7 +107,7 @@ export class ServidorCruzada {
       data,
       numero: diasEntre(this.lancamento, data) + 1,
       palavras: q.palavras.map(({ n, d, casas, pista }) => ({ n, d, casas, pista })),
-      dadas: Object.fromEntries(q.dadas.map((i) => [i, q.solucao[i]])),
+      dadas: Object.fromEntries(letrasDoDia(q.palavras, q.dadas, data).map((i) => [i, q.solucao[i]])),
     };
   }
 
