@@ -5,7 +5,8 @@
 //   11 x 11 no máximo, tudo ligado, nenhuma sequência de letras fora de uma palavra com pista;
 //   de 13 a 16 palavras, e cada uma cruza pelo menos duas outras;
 //   palavra só volta depois de DESCANSO quadros;
-//   no mesmo quadro, nada de palavras da mesma família, par quase sinônimo ou pista que cite outra resposta.
+//   no mesmo quadro, nada de palavras da mesma família, par quase sinônimo, ou pista ou explicação que cite outra
+//   resposta (a explicação aparece no meio da partida, assim que a palavra fica certa).
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -36,7 +37,7 @@ function incompativeis(palavras, sinonimos) {
     mapa.get(a)?.add(b);
     mapa.get(b)?.add(a);
   };
-  const citadas = new Map(ks.map((k) => [k, new Set(palavras[k].pistas.flatMap((p) => semAcento(p).match(/[A-Z]+/g) ?? []))]));
+  const citadas = new Map(ks.map((k) => [k, new Set([...palavras[k].pistas, palavras[k].nota].flatMap((p) => semAcento(p).match(/[A-Z]+/g) ?? []))]));
   for (const a of ks)
     for (const b of ks) {
       if (a === b) continue;
