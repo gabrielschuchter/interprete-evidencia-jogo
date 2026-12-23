@@ -531,3 +531,17 @@
   font-size: 13px;
   line-height: 1.2;
 }
+@media (orientation: portrait) and (max-height: 700px) {
+  .cz-regras {
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .cz-regras li,
+  .cz-regras + p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .cz-exemplo {
+    --cz: 22px;
+  }
+}

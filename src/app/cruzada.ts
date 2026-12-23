@@ -193,7 +193,7 @@ export const TEXTO_GUIA: Record<PassoGuia | "continuar", string> = {
   escrever: "Escreva a resposta da pista. As letras que já estão no quadro são certas.",
   continuar: "Continue até a última casa. Não precisa de acento nem de cedilha.",
   cruzar: "As letras da palavra certa já ajudam nesta, que cruza com ela.",
-  andar: "Toque numa casa para mudar de palavra. Toque nela de novo para trocar a direção.",
+  andar: "Toque numa casa para mudar de palavra. De novo nela, troca a direção.",
 };
 
 // ---------- Guardar no aparelho ----------

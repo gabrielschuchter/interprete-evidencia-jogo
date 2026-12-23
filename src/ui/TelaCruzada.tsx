@@ -84,6 +84,7 @@ export function TelaCruzada(p: {
   const relogioAviso = useRef(0);
   const relogioFim = useRef(0);
   const relogioSeguir = useRef(0);
+  const seguindo = useRef(false);
   /** Palavras completas que o servidor não confirmou, com as letras que tinham. */
   const negadas = useRef(new Set<string>());
 
@@ -106,6 +107,7 @@ export function TelaCruzada(p: {
 
   const mover = useCallback((n: Cursor) => {
     window.clearTimeout(relogioSeguir.current);
+    seguindo.current = false;
     vivo.current.c = n;
     setC(n);
   }, []);
@@ -190,6 +192,17 @@ export function TelaCruzada(p: {
       { duration: 360, easing: "ease-out" },
     );
 
+  const seguir = (feita: number) => {
+    window.clearTimeout(relogioSeguir.current);
+    seguindo.current = true;
+    // Se faltam letras prontas no fim da palavra, espera quem ainda vai digitá-las.
+    const espera = SEGUIR + (vivo.current.c.saltadas?.length ? 700 : 0);
+    relogioSeguir.current = window.setTimeout(() => {
+      const { q, m } = vivo.current;
+      if (q && m) mover(irParaPalavra(q, m, palavraSugerida(q, m, feita)));
+    }, espera);
+  };
+
   /** Palavra completa com letra errada: só ela balança, e o aviso diz o que houve. */
   const estranhar = (k: number) => {
     som.recusa();
@@ -249,13 +262,7 @@ export function TelaCruzada(p: {
         acender(novas);
         // O cursor segue sozinho para uma palavra que cruza com a que acabou de acender.
         const feita = novas.find((k) => k === vivo.current.c.palavra);
-        if (feita !== undefined) {
-          window.clearTimeout(relogioSeguir.current);
-          relogioSeguir.current = window.setTimeout(() => {
-            const { q: agora, m } = vivo.current;
-            if (agora === q && m) mover(irParaPalavra(q, m, palavraSugerida(q, m, feita)));
-          }, SEGUIR);
-        }
+        if (feita !== undefined) seguir(feita);
         if (guia === "escrever") setGuia("cruzar");
         else if (guia === "cruzar") setGuia("andar");
         else if (guia) encerrarGuia();
@@ -306,8 +313,10 @@ export function TelaCruzada(p: {
     if (r.partida !== m) gravar(r.partida);
     setNova(r.casa);
     setAviso("");
+    const ia = seguindo.current;
     mover(r.cursor);
     if (r.partida !== m) void verificar();
+    else if (ia) seguir(c.palavra); // repetiu a letra pronta do fim: segue do mesmo jeito
   };
 
   const apagar = () => {
@@ -797,17 +806,17 @@ function ComoJogarCorpo() {
     <div className="texto-folha cz-como">
       <p className="abertura-texto">Um quadro novo por dia, sempre de prática baseada em evidências.</p>
       <ul className="cz-regras">
-        <Regra letras={["", "R", "", ""]} classes={["linha aqui", "linha dada", "linha", "linha"]}>
-          Leia a pista e escreva a resposta, sem acento e sem cedilha.
+        <Regra letras={["", "A", "", ""]} classes={["linha aqui", "linha dada", "linha", "linha"]}>
+          Leia a pista e escreva, sem acento nem cedilha.
         </Regra>
-        <Regra letras={["C", "R", "I", "V"]} classes={["certa", "certa", "certa", "certa"]}>
-          Palavra certa acende e trava. As letras dela ajudam as que cruzam.
+        <Regra letras={["G", "A", "T", "O"]} classes={["certa", "certa", "certa", "certa"]}>
+          Palavra certa acende, trava e ajuda as que cruzam.
         </Regra>
-        <Regra letras={["C", "R", "A", "V"]} classes={["duvida", "duvida", "duvida", "duvida"]}>
-          Traço embaixo: a palavra está completa, mas tem letra errada.
+        <Regra letras={["G", "A", "L", "O"]} classes={["duvida", "duvida", "duvida", "duvida"]}>
+          Traço embaixo: completa, mas com letra errada.
         </Regra>
-        <Regra letras={["C", "R", "A", "V"]} classes={["", "", "errada", ""]}>
-          Travou? Conferir pinta as letras erradas, e Revelar letra preenche uma casa. As duas contam como ajuda.
+        <Regra letras={["G", "A", "L", "O"]} classes={["", "", "errada", ""]}>
+          Conferir pinta as letras erradas. Revelar letra preenche uma casa. As duas contam como ajuda.
         </Regra>
       </ul>
       <p>Toque de novo na mesma casa para trocar entre horizontal e vertical.</p>
