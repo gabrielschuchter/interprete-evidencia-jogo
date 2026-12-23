@@ -1,0 +1,3938 @@
+{
+ "versao": "1.1.0",
+ "palavras": {
+  "ABANDONO": {
+   "grafia": "Abandono",
+   "pistas": [
+    "É a saída do participante antes de o estudo terminar."
+   ],
+   "nota": "Pergunte por que saíram. Se foi por enjoo com o remédio, contar só quem ficou esconde o problema."
+  },
+  "ABERTO": {
+   "grafia": "Aberto",
+   "pistas": [
+    "É o estudo em que todos sabem quem recebe cada tratamento.",
+    "Completa: sem esconder o tratamento de ninguém, o estudo clínico tem rótulo..."
+   ],
+   "nota": "Não dá para esconder de alguém que ele fez fisioterapia. Nesses casos, ajuda medir algo que não dependa de torcida."
+  },
+  "ABSOLUTO": {
+   "grafia": "Absoluto",
+   "pistas": [
+    "Completa: cair de 4 para 2 infartos em cada cem pessoas é uma redução do risco em valor..."
+   ],
+   "nota": "De 4 para 2 em cada cem, o remédio poupou 2 pessoas. \"Caiu pela metade\" descreve a mesma conta e parece bem mais."
+  },
+  "ACASO": {
+   "grafia": "Acaso",
+   "pistas": [
+    "É o que pode explicar uma diferença entre os grupos mesmo sem efeito do remédio.",
+    "É a sorte ou o azar que, num estudo, pode criar diferença entre grupos iguais."
+   ],
+   "nota": "Jogue uma moeda dez vezes e podem sair 7 caras sem truque nenhum. Em pesquisa pequena, diferenças assim também surgem sem motivo."
+  },
+  "ACESSO": {
+   "grafia": "Acesso",
+   "pistas": [
+    "Completa: artigo que qualquer pessoa lê de graça está em... aberto.",
+    "Completa: a revista científica que não cobra do leitor é de... aberto."
+   ],
+   "nota": "Muitos estudos ficam atrás de uma cobrança de dezenas de dólares. No PubMed, há um filtro para os gratuitos."
+  },
+  "ACHADO": {
+   "grafia": "Achado",
+   "pistas": [
+    "É aquilo que o estudo encontrou, antes de qualquer interpretação.",
+    "É cada resultado que o artigo relata, esperado ou não."
+   ],
+   "nota": "\"Dormiram 20 minutos a mais\" é o fato medido. \"Revolucionou o sono\" já é opinião de quem escreveu."
+  },
+  "ACURACIA": {
+   "grafia": "Acurácia",
+   "pistas": [
+    "É o quanto um teste acerta, tanto em doentes quanto em saudáveis."
+   ],
+   "nota": "Se só 1 em cem tem a doença, um teste que diz \"não\" para todos acerta 99%. E não acha ninguém."
+  },
+  "ADVERSO": {
+   "grafia": "Adverso",
+   "pistas": [
+    "Completa: um problema de saúde durante o uso do remédio é um evento..."
+   ],
+   "nota": "Pode ter vindo do remédio ou não. Por isso se compara quantos tiveram o mesmo no grupo sem ele."
+  },
+  "AFERICAO": {
+   "grafia": "Aferição",
+   "pistas": [
+    "É o ato de medir a pressão dos participantes, sempre do mesmo jeito."
+   ],
+   "nota": "Medir alguém que acabou de subir a escada mostra um número maior que o de costume. Por isso todos descansam alguns minutos antes."
+  },
+  "AJUSTE": {
+   "grafia": "Ajuste",
+   "pistas": [
+    "É a conta que desconta idade e cigarro na hora de comparar os grupos.",
+    "Completa: na análise dos dados, descontar o peso da idade é fazer um... estatístico."
+   ],
+   "nota": "É como dar vantagem ao corredor mais velho para a corrida ficar justa. Só funciona com o que foi medido."
+  },
+  "ALEATORIO": {
+   "grafia": "Aleatório",
+   "pistas": [
+    "É como deve ser a divisão das pessoas entre os grupos: por sorteio, sem ninguém escolher."
+   ],
+   "nota": "\"Um para cá, outro para lá\" parece sorteio, mas dá para prever o próximo. No dado, ninguém consegue."
+  },
+  "ALOCACAO": {
+   "grafia": "Alocação",
+   "pistas": [
+    "É a distribuição dos participantes entre os grupos do estudo."
+   ],
+   "nota": "Se o médico já sabe para onde vai o próximo, pode mandar o mais forte para o remédio novo."
+  },
+  "ALTO": {
+   "grafia": "Alto",
+   "pistas": [
+    "É o nível máximo de certeza da evidência no sistema GRADE.",
+    "É como fica o risco de viés quando o sorteio do estudo é malfeito."
+   ],
+   "nota": "Quer dizer que um estudo novo dificilmente vai mudar a resposta. Ainda assim, pode acontecer."
+  },
+  "ALVO": {
+   "grafia": "Alvo",
+   "pistas": [
+    "Completa: a população sobre a qual o estudo quer falar é a população...",
+    "Completa: a doença que o teste diagnóstico procura é a condição..."
+   ],
+   "nota": "Se a ideia é falar de todos os idosos do Brasil, ouvir só os de uma academia deixa muita gente de fora."
+  },
+  "AMOSTRAGEM": {
+   "grafia": "Amostragem",
+   "pistas": [
+    "É a técnica de escolher quem entra na pesquisa para representar todos os outros."
+   ],
+   "nota": "É como provar a sopa: uma colher basta se ela estiver bem mexida. Ouvir só quem está na fila do hospital é não mexer a sopa."
+  },
+  "AMPLITUDE": {
+   "grafia": "Amplitude",
+   "pistas": [
+    "É a distância entre o menor e o maior valor dos dados do estudo."
+   ],
+   "nota": "Idades de 20 a 90 dão 70. Basta uma pessoa muito velha para esse número crescer, mesmo com todos os outros jovens."
+  },
+  "AMPLO": {
+   "grafia": "Amplo",
+   "pistas": [
+    "É como fica o intervalo de confiança quando o estudo tem pouca gente.",
+    "É o contrário de um intervalo de confiança estreito."
+   ],
+   "nota": "\"O remédio evita entre 1 e 40 mortes\" é uma faixa enorme. Com mais gente estudada, ela encolhe."
+  },
+  "ANALISE": {
+   "grafia": "Análise",
+   "pistas": [
+    "É o que se faz com os dados da pesquisa depois que a coleta termina."
+   ],
+   "nota": "Combinar as contas antes evita a tentação de testar vinte jeitos e mostrar só o que deu bonito."
+  },
+  "AND": {
+   "grafia": "AND",
+   "pistas": [
+    "É o operador que pede ao PubMed artigos com os dois termos juntos.",
+    "É a palavrinha em inglês que estreita a busca no PubMed, ligando dois termos."
+   ],
+   "nota": "Com \"asma\" e \"criança\" ligados por ele, vêm só textos que falam das duas coisas. Cada termo a mais encolhe a lista."
+  },
+  "ANEDOTA": {
+   "grafia": "Anedota",
+   "pistas": [
+    "É o \"meu tio tomou e melhorou\" usado como se fosse evidência."
+   ],
+   "nota": "O tio pode ter melhorado mesmo. Falta saber se melhoraria sem tomar, e quantos tomaram e não contaram."
+  },
+  "ANIMAL": {
+   "grafia": "Animal",
+   "pistas": [
+    "Completa: pesquisa feita em ratos, antes de testar em gente, é estudo em modelo...",
+    "Completa: resultado que ainda não foi testado em gente pode vir de estudo..."
+   ],
+   "nota": "Se a manchete diz \"cientistas curam diabetes\", veja em quem foi. Muitas vezes a resposta é: em camundongos."
+  },
+  "ANTES": {
+   "grafia": "Antes",
+   "pistas": [
+    "Completa: medir as mesmas pessoas no começo e no fim é um estudo do tipo... e depois.",
+    "É quando o estudo deve ser registrado: ... de incluir o primeiro participante."
+   ],
+   "nota": "Falta saber o que ocorreria sem o tratamento. Muita coisa muda sozinha em três meses, e só outro grupo mostra isso."
+  },
+  "APENDICE": {
+   "grafia": "Apêndice",
+   "pistas": [
+    "É a parte no fim do artigo com tabelas e detalhes que não couberam no texto."
+   ],
+   "nota": "É onde costuma ir o questionário completo. Dá para ver a pergunta exata que as pessoas responderam."
+  },
+  "APLICAR": {
+   "grafia": "Aplicar",
+   "pistas": [
+    "É o passo da PBE em que a evidência chega ao paciente."
+   ],
+   "nota": "O estudo foi com gente de 50 anos, e o seu paciente tem 85 e toma seis remédios. Dá para usar igual?"
+  },
+  "ARTIGO": {
+   "grafia": "Artigo",
+   "pistas": [
+    "É o texto em que os pesquisadores contam o que fizeram e o que acharam.",
+    "É o que se lê por inteiro para fazer a avaliação crítica de um estudo."
+   ],
+   "nota": "Comece pela parte que conta como foi feito. A conclusão é a parte mais fácil de enfeitar."
+  },
+  "ASPAS": {
+   "grafia": "Aspas",
+   "pistas": [
+    "São os sinais que, na busca do PubMed, trazem a expressão exata.",
+    "São os sinais que mantêm \"dor lombar\" como uma expressão só na busca do PubMed."
+   ],
+   "nota": "Com elas, \"dor nas costas\" vem junta. Sem elas, pode aparecer texto que fala de dor num canto e de costas no outro."
+  },
+  "ASSIMETRIA": {
+   "grafia": "Assimetria",
+   "pistas": [
+    "É o que se vê no gráfico de funil quando faltam estudos de um lado."
+   ],
+   "nota": "O desenho deveria parecer uma pirâmide de pontos. Se um canto está vazio, talvez haja estudo que ninguém publicou."
+  },
+  "ASSOCIACAO": {
+   "grafia": "Associação",
+   "pistas": [
+    "É o que o estudo acha quando duas coisas andam juntas, sem provar que uma causa a outra."
+   ],
+   "nota": "O sorvete não afoga ninguém. É o calor que aumenta os dois. Coisas que andam juntas podem ter um motivo em comum."
+  },
+  "ATRITO": {
+   "grafia": "Atrito",
+   "pistas": [
+    "Completa: quando muitos saem de um grupo e poucos do outro, há viés de...",
+    "É o nome do viés causado pela saída de participantes durante o estudo."
+   ],
+   "nota": "Começaram iguais, mas terminaram diferentes. Quem ficou até o fim já não representa quem entrou."
+  },
+  "ATUALIZAR": {
+   "grafia": "Atualizar",
+   "pistas": [
+    "É o que se faz com a revisão sistemática quando saem estudos novos."
+   ],
+   "nota": "Uma de 2005 pode ter perdido vinte estudos. Olhe a data da última busca, que vem na parte de métodos."
+  },
+  "AUMENTO": {
+   "grafia": "Aumento",
+   "pistas": [
+    "Completa: passar de 5 para 8 casos em cada cem pessoas é um... do risco."
+   ],
+   "nota": "Dá para dizer \"60% a mais\" ou \"3 casos a mais\". É a mesma mudança, e só a primeira assusta."
+  },
+  "AUTONOMIA": {
+   "grafia": "Autonomia",
+   "pistas": [
+    "É o princípio que garante ao paciente informado dizer sim ou não ao tratamento."
+   ],
+   "nota": "Só existe escolha se a pessoa sabe o que ganha, o que arrisca e quais são as outras opções."
+  },
+  "AUTOR": {
+   "grafia": "Autor",
+   "pistas": [
+    "É quem assina o artigo científico.",
+    "É quem responde pelo que está escrito no artigo e declara seus conflitos."
+   ],
+   "nota": "Procure no fim do texto a declaração de interesses. Ali ele conta se recebeu dinheiro de quem fabrica o produto."
+  },
+  "AUTORIDADE": {
+   "grafia": "Autoridade",
+   "pistas": [
+    "Completa: \"é verdade porque o professor disse\", sem estudo, é argumento de..."
+   ],
+   "nota": "O professor pode até estar certo. Peça o estudo, com educação: se ele existe, não custa mostrar."
+  },
+  "AVALIADOR": {
+   "grafia": "Avaliador",
+   "pistas": [
+    "É quem mede o desfecho e, de preferência, não sabe quem tomou o quê."
+   ],
+   "nota": "Sabendo, ele pode ver melhora onde queria ver. Nem precisa ser má-fé."
+  },
+  "AVALIAR": {
+   "grafia": "Avaliar",
+   "pistas": [
+    "É o passo da PBE que vem depois de achar o artigo: julgar se ele é confiável."
+   ],
+   "nota": "Comece simples: houve comparação? Quem mediu sabia quem tomou o quê? Quantos sumiram no caminho?"
+  },
+  "BANCO": {
+   "grafia": "Banco",
+   "pistas": [
+    "Completa: as respostas de todos os participantes ficam guardadas em um... de dados.",
+    "Completa: o conjunto organizado das informações do estudo é o... de dados."
+   ],
+   "nota": "Pense numa planilha com uma linha por pessoa. O nome fica fora dela, trocado por um código."
+  },
+  "BARRA": {
+   "grafia": "Barra",
+   "pistas": [
+    "Completa: no gráfico, o traço que mostra a incerteza de cada valor é a... de erro.",
+    "É cada coluna do gráfico que compara os grupos do estudo."
+   ],
+   "nota": "Traço comprido quer dizer valor pouco certo. Olhe para ele antes de comparar as alturas."
+  },
+  "BASAL": {
+   "grafia": "Basal",
+   "pistas": [
+    "Completa: a probabilidade de adoecer antes de qualquer tratamento é o risco...",
+    "Completa: a medida feita no participante antes do tratamento é o valor..."
+   ],
+   "nota": "Cortar pela metade um risco de 20 em cem poupa 10 pessoas. Cortar um de 2 em cem poupa uma."
+  },
+  "BASE": {
+   "grafia": "Base",
+   "pistas": [
+    "Completa: PubMed e LILACS são exemplos de... de dados.",
+    "Completa: Embase e SciELO são exemplos de... de dados de artigos."
+   ],
+   "nota": "Cada uma guarda revistas diferentes. Quem procura só no PubMed pode perder estudos feitos na América Latina."
+  },
+  "BENEFICIO": {
+   "grafia": "Benefício",
+   "pistas": [
+    "É o ganho que o tratamento traz, comparado com não tratar."
+   ],
+   "nota": "Dormir melhor é um. A pergunta seguinte é quanto: uma hora a mais por noite ou cinco minutos?"
+  },
+  "BIBLIOTECA": {
+   "grafia": "Biblioteca",
+   "pistas": [
+    "Completa: as revisões sistemáticas da Cochrane ficam reunidas na... Cochrane."
+   ],
+   "nota": "A Cochrane chama assim o site onde publica suas revisões. Em vez de estantes, ele guarda resumos de muitos estudos."
+  },
+  "BINARIO": {
+   "grafia": "Binário",
+   "pistas": [
+    "É o desfecho que só tem duas opções, como infartou ou não infartou."
+   ],
+   "nota": "É fácil de contar e de transformar em risco. O preço é perder o meio do caminho, como \"melhorou um pouco\"."
+  },
+  "BIOLOGICA": {
+   "grafia": "Biológica",
+   "pistas": [
+    "Completa: se o corpo explica o resultado do estudo, há plausibilidade..."
+   ],
+   "nota": "\"Vitamina ajuda a imunidade, então evita gripe\" faz sentido no papel. Falta ver se quem toma fica menos gripado."
+  },
+  "BLOCO": {
+   "grafia": "Bloco",
+   "pistas": [
+    "Completa: sortear de quatro em quatro, para os grupos empatarem, é sortear em...",
+    "É cada conjunto de vagas que mantém os grupos do estudo com tamanho igual no sorteio."
+   ],
+   "nota": "A cada 4 pessoas, 2 vão para cada lado, em ordem sorteada. Assim nenhum grupo termina com gente demais."
+  },
+  "BOOLEANOS": {
+   "grafia": "Booleanos",
+   "pistas": [
+    "Completa: AND, OR e NOT, na busca do PubMed, são operadores..."
+   ],
+   "nota": "O nome vem do matemático George Boole. Com três palavrinhas, dez mil resultados viram oitenta."
+  },
+  "BRACO": {
+   "grafia": "Braço",
+   "pistas": [
+    "É outro nome para cada grupo de um ensaio clínico.",
+    "Completa: no ensaio clínico, quem recebe placebo está no... controle."
+   ],
+   "nota": "Um estudo com três deles pode comparar remédio, exercício e nada, tudo ao mesmo tempo."
+  },
+  "BUSCA": {
+   "grafia": "Busca",
+   "pistas": [
+    "É o que se faz no PubMed para achar os estudos sobre uma pergunta.",
+    "É a etapa da revisão sistemática feita em várias bases de dados."
+   ],
+   "nota": "Quem digita só \"infarto\" perde os textos que dizem \"ataque cardíaco\". Vale tentar os dois nomes."
+  },
+  "CASO": {
+   "grafia": "Caso",
+   "pistas": [
+    "É a história de um único paciente, contada em um artigo.",
+    "Completa: no estudo que começa pelos doentes, cada doente é um... e cada sadio, controle."
+   ],
+   "nota": "Um médico viu uma reação estranha e publicou. Isso acende o alerta para os colegas, mas não diz com que frequência acontece."
+  },
+  "CAUSA": {
+   "grafia": "Causa",
+   "pistas": [
+    "É o que o estudo quer achar: o que provoca a doença, e não só aparece junto dela.",
+    "É o que uma simples associação no estudo não consegue provar."
+   ],
+   "nota": "O galo canta e o sol nasce, todo dia. Os dois vêm sempre juntos, e nem por isso o galo faz amanhecer."
+  },
+  "CAUSAL": {
+   "grafia": "Causal",
+   "pistas": [
+    "Completa: o estudo que mostra que o cigarro provoca câncer aponta uma relação...",
+    "Completa: associação que se deve mesmo ao fator estudado é uma associação..."
+   ],
+   "nota": "Aparecer junto é o começo da conversa. Falta ver o que veio antes e se outra coisa explica os dois."
+  },
+  "CEGO": {
+   "grafia": "Cego",
+   "pistas": [
+    "Descreve o estudo em que a pessoa não sabe qual tratamento recebeu.",
+    "É como fica o avaliador do estudo quando não sabe o grupo de cada paciente."
+   ],
+   "nota": "Se você sabe que tomou o remédio novo, já espera melhorar. Sem saber, sua resposta fica mais honesta."
+  },
+  "CENSO": {
+   "grafia": "Censo",
+   "pistas": [
+    "É a pesquisa que ouve a população inteira, sem usar amostra.",
+    "É o levantamento feito com toda a população, como o do IBGE."
+   ],
+   "nota": "Contar todo mundo custa caro e demora. Por isso a maioria das pesquisas ouve uma parte e calcula o resto."
+  },
+  "CEP": {
+   "grafia": "CEP",
+   "pistas": [
+    "É a sigla do comitê que aprova pesquisas com pessoas no Brasil.",
+    "É a sigla de quem analisa o projeto de pesquisa antes do primeiro participante."
+   ],
+   "nota": "Quer dizer comitê de ética em pesquisa. O artigo costuma trazer o número da aprovação na parte de métodos."
+  },
+  "CERTEZA": {
+   "grafia": "Certeza",
+   "pistas": [
+    "Completa: alta, moderada, baixa ou muito baixa é a... da evidência no GRADE."
+   ],
+   "nota": "Muito baixa quer dizer que ainda não dá para saber. O tratamento pode funcionar ou não."
+  },
+  "CETICO": {
+   "grafia": "Cético",
+   "pistas": [
+    "É quem ouve \"isso cura tudo\" e pergunta: \"cadê o estudo?\".",
+    "É quem pede a evidência antes de acreditar na promessa."
+   ],
+   "nota": "Ele aceita mudar de ideia quando vê bons dados. Quem nega tudo, mesmo com dados, faz outra coisa."
+  },
+  "CHANCE": {
+   "grafia": "Chance",
+   "pistas": [
+    "É o que a palavra \"odds\" quer dizer em português, nos artigos.",
+    "Completa: nos artigos, \"odds ratio\" costuma ser traduzido como razão de..."
+   ],
+   "nota": "\"Pequena\" quer dizer uma coisa para cada pessoa. \"3 em cada 100\" quer dizer o mesmo para todas."
+  },
+  "CHUVA": {
+   "grafia": "Chuva",
+   "pistas": [
+    "Completa: a revisão que reúne outras revisões é a revisão guarda-...",
+    "Completa: guarda-... é o apelido da revisão feita só com outras revisões."
+   ],
+   "nota": "Ela cobre várias de uma vez, como uma sombrinha grande. Se as de baixo são fracas, ela também fica."
+  },
+  "CIENCIA": {
+   "grafia": "Ciência",
+   "pistas": [
+    "É o modo de testar hipóteses comparando com o que se observa."
+   ],
+   "nota": "Mudar de conselho quando chegam dados melhores faz parte dela. Foi assim com a posição de dormir dos bebês."
+  },
+  "CIENTISTA": {
+   "grafia": "Cientista",
+   "pistas": [
+    "É quem testa hipóteses e publica o resultado para outros conferirem."
+   ],
+   "nota": "Também se engana e torce pela própria ideia. Por isso outros conferem o trabalho dele, inclusive depois de publicado."
+  },
+  "CINCO": {
+   "grafia": "Cinco",
+   "pistas": [
+    "Completa: a PBE costuma ser ensinada em... passos.",
+    "Completa: nos estudos, o limite mais usado para o valor de p é de... por cento."
+   ],
+   "nota": "Perguntar, buscar, julgar, usar e conferir. Na vida real, às vezes o último faz voltar ao primeiro."
+  },
+  "CITACAO": {
+   "grafia": "Citação",
+   "pistas": [
+    "É a menção, dentro do artigo, ao trabalho de outros autores."
+   ],
+   "nota": "Um artigo pode ser muito mencionado porque é ótimo ou porque todos apontam o erro dele. O número não conta qual."
+  },
+  "CLINICA": {
+   "grafia": "Clínica",
+   "pistas": [
+    "Completa: a PBE junta evidência, valores do paciente e experiência..."
+   ],
+   "nota": "Ela ajuda a ver se o estudo combina com quem está na sua frente. Sozinha, engana: a gente lembra mais dos acertos."
+  },
+  "CLUBE": {
+   "grafia": "Clube",
+   "pistas": [
+    "Completa: o grupo que se reúne para discutir artigos é o... de revista.",
+    "Completa: a reunião para discutir um artigo por vez é o... do artigo."
+   ],
+   "nota": "Um lê e apresenta, os outros cutucam. Em uma hora, dá para aprender a achar defeitos que passariam batido."
+  },
+  "CLUSTER": {
+   "grafia": "Cluster",
+   "pistas": [
+    "É o grupo inteiro, como uma escola, sorteado de uma vez no estudo, na palavra em inglês."
+   ],
+   "nota": "Para testar uma merenda nova, sorteia-se a escola toda. Não dá para servir um prato a um aluno e outro ao colega do lado."
+  },
+  "COAUTOR": {
+   "grafia": "Coautor",
+   "pistas": [
+    "É quem assina o artigo junto com outros pesquisadores."
+   ],
+   "nota": "Todos respondem pelo que está escrito. Nome que entrou só por amizade ou por chefia é problema ético."
+  },
+  "COCHRANE": {
+   "grafia": "Cochrane",
+   "pistas": [
+    "É a organização conhecida por suas revisões sistemáticas."
+   ],
+   "nota": "O nome homenageia o médico escocês Archie Cochrane, que cobrava resumos confiáveis do que funcionava em saúde."
+  },
+  "COERENCIA": {
+   "grafia": "Coerência",
+   "pistas": [
+    "É o que falta quando o resumo do artigo diz \"funcionou\" e a tabela mostra empate."
+   ],
+   "nota": "Compare o resumo com os números do artigo. Se contam histórias diferentes, fique com os números."
+  },
+  "COLETA": {
+   "grafia": "Coleta",
+   "pistas": [
+    "É a fase do estudo em que se reúnem as informações dos participantes.",
+    "É a etapa da pesquisa que vem depois do plano e antes da análise."
+   ],
+   "nota": "Se cada entrevistador pergunta de um jeito, as respostas mudam. Por isso a equipe treina antes."
+  },
+  "COMBINAR": {
+   "grafia": "Combinar",
+   "pistas": [
+    "É o que a metanálise faz com os resultados de vários estudos."
+   ],
+   "nota": "Só vale se eles perguntam a mesma coisa. Misturar criança com idoso dá um número que não serve a ninguém."
+  },
+  "COMITE": {
+   "grafia": "Comitê",
+   "pistas": [
+    "Completa: projeto de pesquisa com pessoas passa antes pelo... de ética.",
+    "É o grupo que avalia se a pesquisa respeita os participantes."
+   ],
+   "nota": "No Brasil, pesquisa com pessoas passa por ele antes de começar. Ele pode exigir mudanças ou barrar o projeto."
+  },
+  "COMPARACAO": {
+   "grafia": "Comparação",
+   "pistas": [
+    "É o \"C\" da estratégia PICO."
+   ],
+   "nota": "\"O chá funciona?\" Em relação a quê: água morna, remédio ou nada? Sem dizer isso, a pergunta fica pela metade."
+  },
+  "COMPARADOR": {
+   "grafia": "Comparador",
+   "pistas": [
+    "É o tratamento com que o novo é medido: placebo ou o que já se usa."
+   ],
+   "nota": "Ganhar de nada é fácil. Pergunte se o remédio novo ganhou do melhor que já existia."
+  },
+  "COMPARAR": {
+   "grafia": "Comparar",
+   "pistas": [
+    "É o que o estudo faz com dois grupos para ver qual melhorou mais."
+   ],
+   "nota": "\"70% melhoraram com o xarope\" impressiona. Se 70% também melhoraram sem ele, o xarope não fez diferença."
+  },
+  "COMPOSTO": {
+   "grafia": "Composto",
+   "pistas": [
+    "Completa: juntar infarto, derrame e internação em uma conta só é usar desfecho..."
+   ],
+   "nota": "Veja qual deles mudou. Às vezes caiu só a internação, e a propaganda fala como se fosse o infarto."
+  },
+  "COMUNICAR": {
+   "grafia": "Comunicar",
+   "pistas": [
+    "É contar ao paciente o risco em números que ele entenda."
+   ],
+   "nota": "\"2 em cada cem\" costuma funcionar melhor que \"raro\". Peça que a pessoa repita com as palavras dela."
+  },
+  "CONCLUSAO": {
+   "grafia": "Conclusão",
+   "pistas": [
+    "É a última parte do artigo, onde o autor diz o que aprendeu."
+   ],
+   "nota": "Se o estudo foi com 20 atletas e o final fala em \"toda a população\", o autor foi além do que mediu."
+  },
+  "CONDUTA": {
+   "grafia": "Conduta",
+   "pistas": [
+    "É o que o profissional resolve fazer depois de pesar a evidência e ouvir o paciente."
+   ],
+   "nota": "Antes de pedir um exame, pergunte: se der positivo, faço algo diferente? Se a resposta é não, talvez ele seja dispensável."
+  },
+  "CONFIANCA": {
+   "grafia": "Confiança",
+   "pistas": [
+    "Completa: a faixa que acompanha um resultado é o intervalo de..."
+   ],
+   "nota": "\"Perdeu 3 quilos, entre 1 e 5\": o 3 é a melhor estimativa, e a faixa mostra o quanto ela pode variar."
+  },
+  "CONFIRMAR": {
+   "grafia": "Confirmar",
+   "pistas": [
+    "É o que um teste muito específico ajuda a fazer quando dá positivo."
+   ],
+   "nota": "Se ele quase nunca apita à toa, um apito merece crédito. Já o silêncio dele diz pouco."
+  },
+  "CONFLITO": {
+   "grafia": "Conflito",
+   "pistas": [
+    "Completa: autor de estudo pago pelo fabricante pode ter... de interesse."
+   ],
+   "nota": "Um estudo sobre café pago por quem vende café pode estar certo. Mas você merece saber disso antes de ler."
+  },
+  "CONFUSAO": {
+   "grafia": "Confusão",
+   "pistas": [
+    "Completa: no estudo, quem toma café fuma mais, e o cigarro vira fator de..."
+   ],
+   "nota": "Um terceiro fator se mistura e engana. Aí o culpado pode ser o cigarro, que ninguém tinha separado do café."
+  },
+  "CONITEC": {
+   "grafia": "Conitec",
+   "pistas": [
+    "É a comissão que avalia a evidência dos tratamentos para o SUS."
+   ],
+   "nota": "Ela olha se funciona, se é seguro e quanto custa. Os relatórios são públicos e abrem para consulta."
+  },
+  "CONSENSO": {
+   "grafia": "Consenso",
+   "pistas": [
+    "É o acordo a que os especialistas chegam quando faltam bons estudos."
+   ],
+   "nota": "Vinte pessoas concordarem não basta. Pergunte se elas leram os estudos ou só trocaram experiências."
+  },
+  "CONSORT": {
+   "grafia": "CONSORT",
+   "pistas": [
+    "É a norma que diz o que um ensaio clínico randomizado deve relatar."
+   ],
+   "nota": "Ela pede um desenho com quantos entraram, saíram e foram analisados. Procure essa figura no artigo."
+  },
+  "CONTEXTO": {
+   "grafia": "Contexto",
+   "pistas": [
+    "É o lugar e a situação em que a evidência será usada."
+   ],
+   "nota": "Um programa que deu certo em hospital rico pode travar no posto sem internet. Pergunte o que muda aqui."
+  },
+  "CONTINUA": {
+   "grafia": "Contínua",
+   "pistas": [
+    "Completa: nos dados, a pressão, que pode ser 121 ou 121,5, é uma variável..."
+   ],
+   "nota": "Dá para tirar média. Se alguém a corta em \"alta\" e \"normal\", joga fora boa parte da informação."
+  },
+  "CONTROLE": {
+   "grafia": "Controle",
+   "pistas": [
+    "Completa: quem não recebe o tratamento novo fica no grupo..."
+   ],
+   "nota": "Se um resfriado passa em 7 dias com o xarope e em 7 dias sem ele, foi esse grupo que revelou."
+  },
+  "CORRECAO": {
+   "grafia": "Correção",
+   "pistas": [
+    "É o que a revista científica publica quando descobre um número errado no artigo."
+   ],
+   "nota": "Trocar 1,5 por 15 muda uma dose inteira. Quem avisa o engano em público ajuda o leitor a não repeti-lo."
+  },
+  "CORRELACAO": {
+   "grafia": "Correlação",
+   "pistas": [
+    "É quando duas medidas do estudo variam juntas, para o mesmo lado ou para lados opostos."
+   ],
+   "nota": "Criança com pé maior lê melhor. O pé não ensina: as duas coisas crescem com a idade."
+  },
+  "CORTE": {
+   "grafia": "Corte",
+   "pistas": [
+    "Completa: no exame, o valor que separa normal de alterado é o ponto de...",
+    "Completa: mudar o ponto de... de um exame muda quem é chamado de doente."
+   ],
+   "nota": "Com glicose de jejum, 126 já aponta diabetes e 125 ainda não. O corpo quase não muda, mas o rótulo muda."
+  },
+  "CRITERIO": {
+   "grafia": "Critério",
+   "pistas": [
+    "Completa: ter mais de 18 anos pode ser... de inclusão no estudo."
+   ],
+   "nota": "Quanto mais exigências, mais parecidos ficam os participantes, e menos parecidos com quem você atende."
+  },
+  "CRITICA": {
+   "grafia": "Crítica",
+   "pistas": [
+    "Completa: ler um artigo procurando os pontos fortes e os defeitos é leitura..."
+   ],
+   "nota": "Três perguntas já ajudam: com quem compararam, quantas pessoas eram e quem pagou."
+  },
+  "CRUZADO": {
+   "grafia": "Cruzado",
+   "pistas": [
+    "É o estudo em que cada pessoa passa pelos dois tratamentos, um depois do outro."
+   ],
+   "nota": "A pessoa vira a própria comparação. Só serve para doença estável: se ela cura no primeiro mês, o segundo não vale."
+  },
+  "CURVA": {
+   "grafia": "Curva",
+   "pistas": [
+    "Completa: o gráfico que mostra quantos seguem vivos a cada mês é a... de sobrevida.",
+    "Completa: o desenho de Kaplan-Meier, comum em artigos de câncer, é uma..."
+   ],
+   "nota": "Nos estudos de câncer, ela vai descendo como escada: cada degrau é alguém que morreu ou teve a doença de volta."
+  },
+  "CUSTO": {
+   "grafia": "Custo",
+   "pistas": [
+    "Completa: comparar o gasto e o ganho de dois tratamentos é análise de...-efetividade.",
+    "É o que o SUS pesa junto com a evidência antes de oferecer um tratamento."
+   ],
+   "nota": "O remédio grátis que exige exame toda semana sai caro para quem falta ao trabalho. A conta inclui isso."
+  },
+  "DADO": {
+   "grafia": "Dado",
+   "pistas": [
+    "É cada informação anotada de um participante do estudo.",
+    "É a unidade de informação da pesquisa, como o peso de um participante."
+   ],
+   "nota": "Sozinho diz pouco. Junto com o de outras 500 pessoas, começa a responder perguntas."
+  },
+  "DADOS": {
+   "grafia": "Dados",
+   "pistas": [
+    "São os números e as respostas coletados em uma pesquisa.",
+    "São o que o pesquisador coleta, guarda e analisa."
+   ],
+   "nota": "\"Todo mundo aqui melhorou\" é impressão. \"Melhoraram 12 de 40\" já é informação que outra pessoa pode conferir."
+  },
+  "DANO": {
+   "grafia": "Dano",
+   "pistas": [
+    "É o prejuízo que um tratamento pode causar ao paciente.",
+    "É o que se conta ao lado do benefício no estudo de um tratamento."
+   ],
+   "nota": "Até o que parece inofensivo tem o seu. Exame demais acha manchinhas sem importância e leva a biópsias à toa."
+  },
+  "DECISAO": {
+   "grafia": "Decisão",
+   "pistas": [
+    "Completa: quando paciente e profissional escolhem juntos, a... é compartilhada."
+   ],
+   "nota": "Dois pacientes com o mesmo joelho podem escolher diferente: um quer correr, o outro tem medo da anestesia."
+  },
+  "DECLARAR": {
+   "grafia": "Declarar",
+   "pistas": [
+    "É o que o autor do artigo deve fazer com seus conflitos de interesse."
+   ],
+   "nota": "Ter recebido de uma empresa não anula o trabalho. Esconder isso é que acende a luz vermelha."
+  },
+  "DECS": {
+   "grafia": "DeCS",
+   "pistas": [
+    "É o vocabulário em português e espanhol usado para buscar artigos de saúde.",
+    "É a sigla dos descritores em ciências da saúde, usados na busca de artigos."
+   ],
+   "nota": "Você digita \"pressão alta\" e ele mostra o nome oficial, \"hipertensão\". Com o nome certo, a busca perde menos."
+  },
+  "DENOMINADOR": {
+   "grafia": "Denominador",
+   "pistas": [
+    "É o número de baixo na conta do risco: o total de pessoas acompanhadas."
+   ],
+   "nota": "\"Dez casos!\" Entre vinte ou entre um milhão? Sem essa parte, a manchete não quer dizer nada."
+  },
+  "DEPOIMENTO": {
+   "grafia": "Depoimento",
+   "pistas": [
+    "É a história de cliente que a propaganda usa no lugar de estudos."
+   ],
+   "nota": "Quem não melhorou não foi convidado a gravar o vídeo. Você vê os aplausos, e não a sala inteira."
+  },
+  "DESCARTAR": {
+   "grafia": "Descartar",
+   "pistas": [
+    "É o que um teste muito sensível ajuda a fazer quando dá negativo."
+   ],
+   "nota": "Se ele quase nunca deixa passar um doente e não achou nada, dá para respirar. Já o alarme dele pede outro exame."
+  },
+  "DESCRITIVO": {
+   "grafia": "Descritivo",
+   "pistas": [
+    "É o estudo que conta quantos e quem são os doentes, sem comparar grupos."
+   ],
+   "nota": "Diz que 30 em cem dormem mal. Para saber o motivo, é preciso outro tipo de estudo."
+  },
+  "DESCRITOR": {
+   "grafia": "Descritor",
+   "pistas": [
+    "É o termo oficial que organiza a busca por artigos de saúde."
+   ],
+   "nota": "Cada pessoa chama a mesma coisa de um jeito. Ele junta todos os apelidos debaixo de um nome só."
+  },
+  "DESENHO": {
+   "grafia": "Desenho",
+   "pistas": [
+    "Completa: coorte e caso-controle são tipos de... de estudo."
+   ],
+   "nota": "É a planta da casa. Cada pergunta pede uma: para causa rara, uma; para saber se o remédio funciona, outra."
+  },
+  "DESISTENCIA": {
+   "grafia": "Desistência",
+   "pistas": [
+    "É o que acontece quando um participante larga o estudo no meio."
+   ],
+   "nota": "Se quem passa mal com o remédio vai embora, sobram só os que se deram bem. O resultado fica bonito demais."
+  },
+  "DESVIO": {
+   "grafia": "Desvio",
+   "pistas": [
+    "Completa: a medida de quanto os dados se espalham em volta da média é o...-padrão.",
+    "Completa: artigos costumam mostrar a média e o...-padrão."
+   ],
+   "nota": "Duas turmas com média 6: numa, todos tiraram 6; na outra, metade tirou 2 e metade tirou 10. Esse número mostra a diferença."
+  },
+  "DIAGNOSTICO": {
+   "grafia": "Diagnóstico",
+   "pistas": [
+    "É o tipo de pergunta clínica que quer saber qual doença o paciente tem."
+   ],
+   "nota": "Febre e dor no corpo servem para gripe, dengue e covid. Os exames ajudam a separar, e cada um tem sua chance de falhar."
+  },
+  "DIFERENCA": {
+   "grafia": "Diferença",
+   "pistas": [
+    "É o que sobra ao subtrair o risco de um grupo do risco do outro."
+   ],
+   "nota": "Ela pode existir e não valer a pena: um xarope que encurta a tosse em duas horas, por exemplo."
+  },
+  "DISCUSSAO": {
+   "grafia": "Discussão",
+   "pistas": [
+    "É a parte do artigo em que os autores interpretam o que acharam."
+   ],
+   "nota": "Aqui entra a opinião. Um mesmo número pode virar \"promissor\" ou \"decepcionante\", conforme quem escreve."
+  },
+  "DISPERSAO": {
+   "grafia": "Dispersão",
+   "pistas": [
+    "É o quanto os valores dos participantes se espalham em volta da média."
+   ],
+   "nota": "Duas cidades têm média de 25 graus: uma vai de 24 a 26, e a outra, de 5 a 45. Faça a mala olhando para isso."
+  },
+  "DISTORCAO": {
+   "grafia": "Distorção",
+   "pistas": [
+    "É o que um viés provoca no resultado do estudo."
+   ],
+   "nota": "A balança que marca 2 quilos a mais engorda todo mundo no papel. Pesar mais gente não conserta."
+  },
+  "DOI": {
+   "grafia": "DOI",
+   "pistas": [
+    "É o código fixo que identifica um artigo na internet.",
+    "É a sigla que vem antes do código 10.1000/182 na referência de um artigo."
+   ],
+   "nota": "É como o CPF do artigo. A revista pode mudar de site, e ele continua levando ao mesmo texto."
+  },
+  "DOIS": {
+   "grafia": "Dois",
+   "pistas": [
+    "Completa: na revisão sistemática, cada estudo é avaliado por pelo menos... revisores.",
+    "É o número de revisores que costuma separar os estudos em uma revisão, cada um por si."
+   ],
+   "nota": "Cada um lê sem ver a nota do outro, e depois comparam. Um sozinho deixa passar coisa."
+  },
+  "DOSE": {
+   "grafia": "Dose",
+   "pistas": [
+    "Completa: se o risco sobe a cada cigarro a mais, há uma relação...-resposta.",
+    "É a quantidade de remédio que o estudo precisa informar no método."
+   ],
+   "nota": "Um cigarro por dia, dez, vinte: se o risco sobe junto, fica mais difícil culpar a coincidência."
+  },
+  "DUPLO": {
+   "grafia": "Duplo",
+   "pistas": [
+    "Completa: quando paciente e equipe não sabem o tratamento, o estudo é...-cego.",
+    "Completa: o estudo em que nem paciente nem avaliador sabem o grupo é o...-cego."
+   ],
+   "nota": "O paciente não sabe, e o médico que avalia também não. Assim nenhum dos dois empurra a nota para cima."
+  },
+  "DURACAO": {
+   "grafia": "Duração",
+   "pistas": [
+    "É quanto tempo o estudo acompanhou os participantes."
+   ],
+   "nota": "Oito semanas mostram se a pessoa emagreceu. Se ela engordou tudo de volta em um ano, ninguém ficou para ver."
+  },
+  "DURO": {
+   "grafia": "Duro",
+   "pistas": [
+    "Completa: morte e infarto são exemplos de desfecho...",
+    "Completa: o desfecho que não depende de opinião, como a morte, é o desfecho..."
+   ],
+   "nota": "É aquele que não depende de quem olha. Contar infartos dá menos briga que contar quem \"se sente melhor\"."
+  },
+  "DUVIDA": {
+   "grafia": "Dúvida",
+   "pistas": [
+    "É o que vira pergunta clínica no primeiro passo da PBE.",
+    "É de onde parte a PBE, antes da busca por estudos."
+   ],
+   "nota": "\"Compressa quente ou fria?\" Quando a equipe não sabe responder, ali pode haver uma boa pesquisa."
+  },
+  "ECOLOGICO": {
+   "grafia": "Ecológico",
+   "pistas": [
+    "É o estudo que compara cidades ou países inteiros, e não pessoas."
+   ],
+   "nota": "País que come mais chocolate tem mais prêmio Nobel. Isso não diz se quem ganhou o prêmio come chocolate."
+  },
+  "ECR": {
+   "grafia": "ECR",
+   "pistas": [
+    "É a sigla do estudo que sorteia quem recebe cada tratamento.",
+    "É a sigla do ensaio clínico com sorteio dos participantes."
+   ],
+   "nota": "Quer dizer ensaio clínico randomizado. Como a moeda decide, os grupos começam parecidos até no que ninguém mediu."
+  },
+  "EDITOR": {
+   "grafia": "Editor",
+   "pistas": [
+    "É quem decide, na revista científica, se o artigo será publicado.",
+    "É quem recebe o artigo na revista e escolhe os revisores."
+   ],
+   "nota": "Dois especialistas podem discordar sobre o texto. É ele quem desempata e responde ao autor."
+  },
+  "EFEITO": {
+   "grafia": "Efeito",
+   "pistas": [
+    "É a mudança que o tratamento provoca a mais que o controle.",
+    "Completa: a força da diferença entre os grupos do estudo é o tamanho do..."
+   ],
+   "nota": "Pergunte o tamanho. \"Emagrece\" pode ser 10 quilos ou 300 gramas em um ano."
+  },
+  "EFICAZ": {
+   "grafia": "Eficaz",
+   "pistas": [
+    "É o tratamento que funciona nas condições ideais do estudo.",
+    "É como se chama o tratamento que venceu o placebo em um estudo bem controlado."
+   ],
+   "nota": "No estudo, alguém liga para lembrar do comprimido. Em casa, a pessoa esquece. O ganho costuma encolher."
+  },
+  "EFICIENCIA": {
+   "grafia": "Eficiência",
+   "pistas": [
+    "É o tratamento alcançar o mesmo ganho em saúde com menos dinheiro."
+   ],
+   "nota": "Dois remédios baixam a pressão igual, e um custa dez vezes mais. Com a sobra, dá para tratar outras pessoas."
+  },
+  "EIXO": {
+   "grafia": "Eixo",
+   "pistas": [
+    "É a linha do gráfico que, sem começar no zero, faz a diferença parecer maior.",
+    "É cada uma das duas linhas com números que formam a moldura do gráfico."
+   ],
+   "nota": "Repare onde a linha em pé começa. Se for em 50 e não em zero, um degrauzinho vira um abismo."
+  },
+  "ELEGIVEL": {
+   "grafia": "Elegível",
+   "pistas": [
+    "É quem preenche os critérios para entrar no estudo."
+   ],
+   "nota": "De 500 convidados, às vezes só 80 podem entrar. Vale perguntar o que os outros 420 tinham de diferente."
+  },
+  "EMBASE": {
+   "grafia": "Embase",
+   "pistas": [
+    "É a base de dados europeia, paga, que completa a busca do PubMed.",
+    "É a base de dados de artigos forte em remédios, com nome parecido com \"em base\"."
+   ],
+   "nota": "Ela tem muita coisa sobre remédios e revistas que o PubMed não cobre. Revisão boa procura nas duas."
+  },
+  "EMPIRICO": {
+   "grafia": "Empírico",
+   "pistas": [
+    "É o conhecimento que vem dos dados observados, e não só da teoria."
+   ],
+   "nota": "\"Deveria funcionar\" é teoria. \"Testamos em 200 pessoas e funcionou\" já é outra conversa."
+  },
+  "ENTREVISTA": {
+   "grafia": "Entrevista",
+   "pistas": [
+    "É a conversa com roteiro usada para colher dados na pesquisa qualitativa."
+   ],
+   "nota": "Ela mostra o porquê: \"parei o remédio porque tinha vergonha\". Questionário de marcar X não contaria isso."
+  },
+  "ENVELOPE": {
+   "grafia": "Envelope",
+   "pistas": [
+    "É onde o sorteio do estudo fica escondido, lacrado, até a pessoa ser incluída."
+   ],
+   "nota": "Lacrado e numerado, ele impede a espiada. Quem espia pode guardar a melhor vaga para o paciente preferido."
+  },
+  "ENVIESADO": {
+   "grafia": "Enviesado",
+   "pistas": [
+    "É o resultado que puxa sempre para o mesmo lado por defeito do estudo."
+   ],
+   "nota": "Perguntar sobre exercício na porta da academia dá um país de atletas. Mais entrevistas ali não resolvem."
+  },
+  "ERRATA": {
+   "grafia": "Errata",
+   "pistas": [
+    "É a nota que a revista publica para corrigir um engano no artigo.",
+    "É o aviso de correção publicado depois do artigo."
+   ],
+   "nota": "Antes de copiar uma dose de um artigo, veja se existe uma nota dessas. No PubMed, ela aparece ligada ao texto original."
+  },
+  "ERRO": {
+   "grafia": "Erro",
+   "pistas": [
+    "Completa: concluir que o remédio funciona, quando não funciona, é o... tipo um.",
+    "Completa: todo estudo com amostra tem uma margem de..."
+   ],
+   "nota": "É o alarme falso da estatística. Com cem remédios inúteis e limite de 0,05, uns cinco vão parecer que funcionam."
+  },
+  "ESCALA": {
+   "grafia": "Escala",
+   "pistas": [
+    "É o instrumento de zero a dez que transforma a dor do paciente em número.",
+    "É a régua do estudo para medir o que não tem aparelho, como a dor."
+   ],
+   "nota": "Se nada mudou de ontem para hoje, a resposta deveria ser parecida. Quando pula sozinha, a régua não presta."
+  },
+  "ESCOLHA": {
+   "grafia": "Escolha",
+   "pistas": [
+    "Completa: decidir sabendo os riscos e os benefícios é fazer uma... informada."
+   ],
+   "nota": "Saber que 2 em cem têm sangramento ajuda mais que ouvir \"é seguro\". Com o número na mão, cada um pesa do seu jeito."
+  },
+  "ESCOPO": {
+   "grafia": "Escopo",
+   "pistas": [
+    "Completa: a revisão que mapeia tudo o que já se estudou é a revisão de...",
+    "É a revisão que faz um levantamento amplo do que já foi pesquisado."
+   ],
+   "nota": "Ela responde \"o que existe sobre isso?\". Para saber se o tratamento funciona, a pergunta é outra."
+  },
+  "ESCORE": {
+   "grafia": "Escore",
+   "pistas": [
+    "É a soma dos pontos do participante em um questionário validado.",
+    "É o número final que resume as respostas do participante a um questionário."
+   ],
+   "nota": "O Apgar do recém-nascido vai de 0 a 10 e junta cinco sinais, como choro e cor da pele. Um 7 pode vir de vários jeitos."
+  },
+  "ESPECIFICO": {
+   "grafia": "Específico",
+   "pistas": [
+    "É o teste que quase não dá positivo em quem está saudável."
+   ],
+   "nota": "Pense no alarme que só toca com ladrão, nunca com gato. Se esse tocar, leve a sério."
+  },
+  "ESPURIA": {
+   "grafia": "Espúria",
+   "pistas": [
+    "É a associação que aparece nos dados sem uma coisa causar a outra."
+   ],
+   "nota": "Cidades com mais bombeiros têm mais incêndios. Ninguém pensa em demitir os bombeiros."
+  },
+  "ESTATISTICA": {
+   "grafia": "Estatística",
+   "pistas": [
+    "É a ciência que ajuda a separar o efeito do acaso nos dados."
+   ],
+   "nota": "Ela não conserta estudo malfeito. Conta certa sobre dado torto dá resposta torta com casas decimais."
+  },
+  "ESTIMATIVA": {
+   "grafia": "Estimativa",
+   "pistas": [
+    "É o valor que o estudo calcula para o efeito, sempre com incerteza em volta."
+   ],
+   "nota": "\"Uns 3 quilos\" é o melhor palpite com aquelas pessoas. Com outras cem, daria 2,5 ou 3,4."
+  },
+  "ESTRATEGIA": {
+   "grafia": "Estratégia",
+   "pistas": [
+    "Completa: os termos e operadores digitados no PubMed formam a... de busca."
+   ],
+   "nota": "Em revisão boa, ela vem copiada no fim do artigo. Outra pessoa deve conseguir colar e achar o mesmo."
+  },
+  "ESTUDO": {
+   "grafia": "Estudo",
+   "pistas": [
+    "É a investigação científica feita para responder a uma pergunta.",
+    "É cada pesquisa que entra em uma revisão sistemática."
+   ],
+   "nota": "Um diz que café faz bem, outro que faz mal. Olhe o conjunto deles antes de largar a xícara."
+  },
+  "ETAPA": {
+   "grafia": "Etapa",
+   "pistas": [
+    "É cada uma das cinco partes da PBE, da pergunta à avaliação do resultado.",
+    "É cada parte do caminho da PBE, como a busca por estudos."
+   ],
+   "nota": "São cinco: perguntar, buscar, julgar, usar e conferir. Quem pula a terceira acredita em qualquer artigo."
+  },
+  "ETICA": {
+   "grafia": "Ética",
+   "pistas": [
+    "Completa: pesquisa com pessoas precisa ser aprovada por um comitê de...",
+    "É o que o comitê avalia no projeto de pesquisa com pessoas."
+   ],
+   "nota": "Já houve estudo que deixou doentes sem tratamento só para observar. As regras de hoje nasceram de histórias assim."
+  },
+  "ETIOLOGIA": {
+   "grafia": "Etiologia",
+   "pistas": [
+    "É o tipo de pergunta clínica que investiga de onde vem a doença."
+   ],
+   "nota": "Úlcera de estômago já foi culpa do estresse. Depois se viu que uma bactéria, a H. pylori, está por trás de muitas."
+  },
+  "EVENTO": {
+   "grafia": "Evento",
+   "pistas": [
+    "É o que se conta em uma pesquisa, como um infarto ou uma queda.",
+    "Completa: a queda de um participante durante o estudo é um... adverso."
+   ],
+   "nota": "Se houve 2 infartos num grupo e 1 no outro, não diga \"metade\". Com tão poucos, um a mais muda tudo."
+  },
+  "EVIDENCIA": {
+   "grafia": "Evidência",
+   "pistas": [
+    "É o que a pesquisa oferece para apoiar uma decisão em saúde."
+   ],
+   "nota": "Ela divide a mesa com a experiência do profissional e com o que o paciente quer. Nenhum dos três decide sozinho."
+  },
+  "EXAME": {
+   "grafia": "Exame",
+   "pistas": [
+    "Completa: a sensibilidade e a especificidade são medidas de um... diagnóstico.",
+    "É o que o estudo de acurácia avalia, comparando com o padrão-ouro."
+   ],
+   "nota": "Pedir vinte de uma vez, em quem não sente nada, costuma achar alguma alteração por azar. E lá vem mais agulha."
+  },
+  "EXCLUSAO": {
+   "grafia": "Exclusão",
+   "pistas": [
+    "Completa: gravidez é critério de... em muitos estudos de remédios."
+   ],
+   "nota": "Se tiram idosos, grávidas e quem toma outros remédios, sobra um paciente que quase não aparece no consultório."
+  },
+  "EXPERIENCIA": {
+   "grafia": "Experiência",
+   "pistas": [
+    "É o que o profissional traz para a PBE, além dos estudos."
+   ],
+   "nota": "É ela que percebe que o paciente não vai conseguir tomar quatro comprimidos por dia, mesmo dizendo que sim."
+  },
+  "EXPERIMENTO": {
+   "grafia": "Experimento",
+   "pistas": [
+    "É o estudo em que o pesquisador decide quem recebe o quê."
+   ],
+   "nota": "Perguntar quem já toma café é só olhar. Sortear quem vai tomar já é mexer em algo."
+  },
+  "EXPOSTO": {
+   "grafia": "Exposto",
+   "pistas": [
+    "É quem teve contato com o fator estudado, como o fumante."
+   ],
+   "nota": "Defina antes: um cigarro na festa conta? Se cada um entende de um jeito, a comparação embola."
+  },
+  "EXTERNA": {
+   "grafia": "Externa",
+   "pistas": [
+    "Completa: se o resultado do estudo vale para outras pessoas, há validade..."
+   ],
+   "nota": "Um treino que funcionou com atletas de 20 anos pode não servir para a sua avó. É essa a pergunta aqui."
+  },
+  "EXTRAIR": {
+   "grafia": "Extrair",
+   "pistas": [
+    "É copiar os números de cada estudo para a ficha da revisão sistemática."
+   ],
+   "nota": "Parece chato e é onde mora o erro: trocar 0,5 por 5 muda tudo. Por isso duas pessoas conferem."
+  },
+  "EXTRAPOLAR": {
+   "grafia": "Extrapolar",
+   "pistas": [
+    "É usar o resultado em pessoas bem diferentes das que foram estudadas."
+   ],
+   "nota": "Às vezes é preciso, como com crianças. O cuidado é dizer em voz alta que se está supondo."
+  },
+  "FALACIA": {
+   "grafia": "Falácia",
+   "pistas": [
+    "É o argumento que parece bom e engana, como \"todo mundo usa, então há evidência\"."
+   ],
+   "nota": "Outra comum é \"é natural, então não faz mal\". Veneno de cobra também é natural."
+  },
+  "FALSO": {
+   "grafia": "Falso",
+   "pistas": [
+    "Completa: teste alterado em quem não tem a doença é um...-positivo.",
+    "Completa: teste normal em quem tem a doença é um...-negativo."
+   ],
+   "nota": "O susto passa, mas até lá pode haver exame extra e até tratamento à toa. Todo teste produz alguns."
+  },
+  "FASE": {
+   "grafia": "Fase",
+   "pistas": [
+    "Completa: o teste de um remédio com milhares de pessoas costuma ser de... três.",
+    "É cada etapa do teste de um remédio novo em pessoas: um, dois, três e quatro."
+   ],
+   "nota": "É como degrau: primeiro poucas pessoas, para ver se é seguro. Só depois vêm as centenas e os milhares."
+  },
+  "FATOR": {
+   "grafia": "Fator",
+   "pistas": [
+    "Completa: fumar é um... de risco para câncer de pulmão.",
+    "Completa: o que confunde a comparação entre os grupos é o... de confusão."
+   ],
+   "nota": "Quem tem um deles corre mais perigo, sem sentença. Há fumante sem câncer e câncer em quem nunca fumou."
+  },
+  "FICHA": {
+   "grafia": "Ficha",
+   "pistas": [
+    "Completa: na revisão sistemática, os dados de cada estudo vão para a... de extração.",
+    "É o formulário em que os revisores anotam os dados de cada estudo."
+   ],
+   "nota": "Se cada um anota de um jeito, um escreve \"alto\" e outro \"1,80\". A folha igual para todos resolve."
+  },
+  "FILTRO": {
+   "grafia": "Filtro",
+   "pistas": [
+    "É o botão do PubMed que mostra só artigos dos últimos cinco anos.",
+    "É o recurso da busca no PubMed que deixa só um tipo de estudo."
+   ],
+   "nota": "Apertar logo de cara pode esconder o melhor estudo, que talvez tenha seis anos. Primeiro procure, depois aperte."
+  },
+  "FINANCIADOR": {
+   "grafia": "Financiador",
+   "pistas": [
+    "É quem paga a pesquisa e precisa aparecer declarado no artigo."
+   ],
+   "nota": "Pode ser o governo, uma fundação ou a fábrica do remédio. O artigo deve dizer quem foi e se deu palpite no texto."
+  },
+  "FLORESTA": {
+   "grafia": "Floresta",
+   "pistas": [
+    "Completa: o gráfico que mostra todos os estudos da metanálise é o gráfico de..."
+   ],
+   "nota": "Em inglês, \"forest plot\". Cada linha é uma árvore, e a figura no pé mostra a mata inteira."
+  },
+  "FONTE": {
+   "grafia": "Fonte",
+   "pistas": [
+    "Completa: o artigo original de um estudo é uma... primária de informação.",
+    "Completa: a revisão que resume outros estudos é uma... secundária."
+   ],
+   "nota": "A notícia conta o que alguém contou do estudo. Cada vez que passa adiante, some um detalhe. Vá ao original."
+  },
+  "FORTE": {
+   "grafia": "Forte",
+   "pistas": [
+    "É a recomendação do GRADE que serve para quase todos os pacientes.",
+    "Completa: no GRADE, a recomendação pode ser fraca ou..."
+   ],
+   "nota": "Quase todo mundo, sabendo dos prós e contras, aceitaria. Quando muita gente recusaria, a recomendação é outra."
+  },
+  "FRACA": {
+   "grafia": "Fraca",
+   "pistas": [
+    "É a recomendação do GRADE que depende mais da preferência do paciente.",
+    "Completa: no GRADE, a recomendação pode ser forte ou..."
+   ],
+   "nota": "Quer dizer que ganhos e perdas estão próximos. A conversa com o paciente pesa mais que o texto da diretriz."
+  },
+  "FRAMINGHAM": {
+   "grafia": "Framingham",
+   "pistas": [
+    "É a cidade americana do estudo que acompanha o coração dos moradores desde 1948."
+   ],
+   "nota": "Foi de lá que se espalhou a expressão \"fator de risco\". Os netos dos primeiros participantes também entraram."
+  },
+  "FRAUDE": {
+   "grafia": "Fraude",
+   "pistas": [
+    "É inventar dados de pesquisa e publicar como se fossem reais.",
+    "É o motivo de retratação em que o autor inventou os dados."
+   ],
+   "nota": "Um artigo de 1998 ligou vacina a autismo com dados manipulados. A revista o retirou, mas o medo ficou."
+  },
+  "FREQUENCIA": {
+   "grafia": "Frequência",
+   "pistas": [
+    "É quantas vezes um evento aparece entre os participantes do estudo."
+   ],
+   "nota": "Na bula, reação \"comum\" atinge entre 1 e 10 de cada 100 pessoas. \"Rara\" é menos de 1 em cada 1.000."
+  },
+  "FUNIL": {
+   "grafia": "Funil",
+   "pistas": [
+    "É o gráfico usado para suspeitar de estudos que não foram publicados.",
+    "É o gráfico que sugere viés de publicação quando fica torto."
+   ],
+   "nota": "Cada ponto é um estudo. Se falta uma metade do desenho, talvez os que deram errado tenham ficado na gaveta."
+  },
+  "GAVETA": {
+   "grafia": "Gaveta",
+   "pistas": [
+    "É onde ficam os estudos sem efeito que ninguém publica.",
+    "Completa: o sumiço de estudos sem efeito é o problema da..., ou viés de publicação."
+   ],
+   "nota": "Dez equipes testam, uma acha efeito por sorte e publica. Quem lê acha que deu certo de primeira."
+  },
+  "GENERALIZAR": {
+   "grafia": "Generalizar",
+   "pistas": [
+    "É levar o resultado da amostra para outras pessoas."
+   ],
+   "nota": "\"Funciona em jovens saudáveis\" não vira \"funciona\". Veja quem ficou de fora antes de esticar a frase."
+  },
+  "GRADE": {
+   "grafia": "GRADE",
+   "pistas": [
+    "É o sistema que classifica a certeza da evidência e a força da recomendação.",
+    "É o sistema que dá nota de alta a muito baixa para a certeza da evidência."
+   ],
+   "nota": "Estudo com sorteio começa no nível alto e perde pontos se tiver defeitos. Assim o leitor vê o motivo da nota."
+  },
+  "GRAFICO": {
+   "grafia": "Gráfico",
+   "pistas": [
+    "É a figura do artigo que mostra os números em linhas ou barras."
+   ],
+   "nota": "O mesmo dado pode parecer um morro ou uma planície, conforme se estica o desenho. Leia os números do lado."
+  },
+  "GRAU": {
+   "grafia": "Grau",
+   "pistas": [
+    "Completa: o sistema GRADE informa o... de certeza de cada resultado.",
+    "Completa: a diretriz costuma mostrar o... de recomendação ao lado do conselho."
+   ],
+   "nota": "São quatro: alto, moderado, baixo e muito baixo. No mais baixo, um estudo novo pode virar a resposta."
+  },
+  "GRUPO": {
+   "grafia": "Grupo",
+   "pistas": [
+    "É cada um dos times de pessoas comparados no estudo.",
+    "É para onde o sorteio manda cada participante do estudo."
+   ],
+   "nota": "Um toma o remédio, o outro não. Se começaram parecidos, a distância no placar fala do remédio."
+  },
+  "GUIA": {
+   "grafia": "Guia",
+   "pistas": [
+    "Completa: a diretriz clínica também é chamada de... de prática clínica.",
+    "É o documento com recomendações para a prática, feito a partir da evidência."
+   ],
+   "nota": "Um mapa de 1990 não mostra a rua nova. Com recomendação de saúde é igual: veja o ano e quem escreveu."
+  },
+  "HAWTHORNE": {
+   "grafia": "Hawthorne",
+   "pistas": [
+    "Completa: o participante que muda por saber que é observado mostra o efeito..."
+   ],
+   "nota": "O nome vem de uma fábrica americana. É o que acontece quando o dentista pergunta do fio dental: nessa semana você usa."
+  },
+  "HELSINQUE": {
+   "grafia": "Helsinque",
+   "pistas": [
+    "Completa: a Declaração de... reúne os princípios éticos da pesquisa com pessoas."
+   ],
+   "nota": "É de 1964 e já foi revista várias vezes. Ela diz que o bem da pessoa vem antes do interesse da ciência."
+  },
+  "HETEROGENEO": {
+   "grafia": "Heterogêneo",
+   "pistas": [
+    "É o conjunto de estudos com resultados muito diferentes entre si."
+   ],
+   "nota": "Um diz que ajuda muito, outro diz que atrapalha. Antes de tirar a média, descubra por que discordam."
+  },
+  "HIERARQUIA": {
+   "grafia": "Hierarquia",
+   "pistas": [
+    "É a ordem dos tipos de estudo, do mais exposto a viés ao menos exposto."
+   ],
+   "nota": "Ajuda a saber por onde começar. Só que posição não garante qualidade: há revisão ruim e estudo simples ótimo."
+  },
+  "HIPOTESE": {
+   "grafia": "Hipótese",
+   "pistas": [
+    "É a resposta provisória que o estudo vai testar."
+   ],
+   "nota": "\"Acho que alongar reduz a dor nas costas.\" Escreva antes de medir, para não mudar a aposta depois do jogo."
+  },
+  "HISTORIA": {
+   "grafia": "História",
+   "pistas": [
+    "Completa: o caminho da doença sem tratamento é a... natural dela."
+   ],
+   "nota": "Quem conhece esse caminho não dá ao xarope o mérito de um resfriado que ia embora de qualquer jeito."
+  },
+  "IMPACTO": {
+   "grafia": "Impacto",
+   "pistas": [
+    "Completa: o número que mede o quanto uma revista é citada é o fator de..."
+   ],
+   "nota": "É a fama do restaurante, e não a nota do seu prato. Revista famosa também publica artigo ruim."
+  },
+  "IMPARCIAL": {
+   "grafia": "Imparcial",
+   "pistas": [
+    "É como deve ser quem mede o desfecho: sem torcer por nenhum grupo."
+   ],
+   "nota": "Na dúvida, esconda dele quem tomou o quê. É mais seguro que confiar na boa vontade."
+  },
+  "IMPORTANCIA": {
+   "grafia": "Importância",
+   "pistas": [
+    "É o que um resultado \"significativo\" pode não ter para o paciente."
+   ],
+   "nota": "Emagrecer 200 gramas em um ano pode passar no teste estatístico. A calça continua apertada."
+  },
+  "IMPRECISO": {
+   "grafia": "Impreciso",
+   "pistas": [
+    "É o resultado com intervalo de confiança muito aberto."
+   ],
+   "nota": "\"Entre 1 e 40 dias a menos de dor\" quase não ajuda a decidir. Costuma ser falta de gente no estudo."
+  },
+  "INCERTEZA": {
+   "grafia": "Incerteza",
+   "pistas": [
+    "É o que um intervalo de confiança mostra sobre o resultado."
+   ],
+   "nota": "\"Entre 9 e 11 dias\" ajuda a planejar. \"Entre 1 e 60 dias\" quer dizer que ainda se sabe pouco."
+  },
+  "INCLUSAO": {
+   "grafia": "Inclusão",
+   "pistas": [
+    "Completa: ter mais de 18 anos é critério de... em muitos estudos."
+   ],
+   "nota": "É a lista da porta da festa. Leia quem pôde entrar e veja se o seu paciente estaria nela."
+  },
+  "INDEXADA": {
+   "grafia": "Indexada",
+   "pistas": [
+    "É a revista que faz parte de bases como o MEDLINE."
+   ],
+   "nota": "Entrar exige passar por uma seleção. É um bom sinal, mas o artigo ainda precisa ser lido com atenção."
+  },
+  "INDICACAO": {
+   "grafia": "Indicação",
+   "pistas": [
+    "Completa: se o remédio vai para os mais graves, parece que ele mata. É confusão por..."
+   ],
+   "nota": "Quem usa UTI morre mais do que quem não usa. O motivo é a gravidade, que levou a pessoa até lá."
+  },
+  "INDIRETA": {
+   "grafia": "Indireta",
+   "pistas": [
+    "É a evidência que vem de pacientes ou desfechos diferentes dos seus."
+   ],
+   "nota": "Você quer saber de idosos e só achou estudo com adultos jovens. Ajuda, com um desconto na confiança."
+  },
+  "INDUSTRIA": {
+   "grafia": "Indústria",
+   "pistas": [
+    "É quem fabrica os remédios e paga boa parte dos estudos."
+   ],
+   "nota": "Sem ela, muito remédio nem seria testado. Com ela, vale ler com um pé atrás e procurar quem fez as contas."
+  },
+  "INERTE": {
+   "grafia": "Inerte",
+   "pistas": [
+    "É como deve ser o comprimido de placebo: sem efeito próprio.",
+    "É o que se espera que o placebo seja: sem ação própria sobre a doença."
+   ],
+   "nota": "Por fora, ele imita o remédio na cor, no gosto e no tamanho. Se der para notar, o segredo acaba."
+  },
+  "INFERENCIA": {
+   "grafia": "Inferência",
+   "pistas": [
+    "É concluir algo sobre a população a partir da amostra."
+   ],
+   "nota": "Você prova uma colher e fala da panela. Dá certo se a colher foi tirada ao acaso."
+  },
+  "INFORMADO": {
+   "grafia": "Informado",
+   "pistas": [
+    "Completa: aceitar participar da pesquisa depois de entender tudo é o consentimento..."
+   ],
+   "nota": "Teste rápido: a pessoa sabe dizer que pode cair no grupo do placebo? Se não sabe, a conversa não acabou."
+  },
+  "INQUERITO": {
+   "grafia": "Inquérito",
+   "pistas": [
+    "É o estudo que entrevista parte da população sobre saúde e hábitos."
+   ],
+   "nota": "É uma foto do momento. Mostra quantos fumam e quantos tossem hoje, mas não quem começou primeiro."
+  },
+  "INSTRUMENTO": {
+   "grafia": "Instrumento",
+   "pistas": [
+    "É o questionário ou aparelho usado para medir o desfecho."
+   ],
+   "nota": "Questionário feito em inglês precisa de teste no Brasil. \"Feeling blue\" não tem nada a ver com azul."
+  },
+  "INTEGRATIVA": {
+   "grafia": "Integrativa",
+   "pistas": [
+    "Completa: a revisão que junta estudos de métodos diferentes é a revisão..."
+   ],
+   "nota": "É comum em trabalhos de enfermagem no Brasil. Veja se ela conta onde buscou e como avaliou cada estudo."
+  },
+  "INTENCAO": {
+   "grafia": "Intenção",
+   "pistas": [
+    "Completa: contar cada um no grupo em que foi sorteado é análise por... de tratar."
+   ],
+   "nota": "Mesmo quem parou o remédio conta no grupo dele. Isso mantém a comparação justa que o sorteio criou."
+  },
+  "INTERESSE": {
+   "grafia": "Interesse",
+   "pistas": [
+    "Completa: autor que recebe do fabricante do remédio tem conflito de..."
+   ],
+   "nota": "É como o vendedor falando do próprio carro. Pode ser verdade, e você vai querer uma segunda opinião."
+  },
+  "INTERNA": {
+   "grafia": "Interna",
+   "pistas": [
+    "Completa: um estudo bem feito, com pouco viés, tem boa validade..."
+   ],
+   "nota": "Pergunte primeiro: dá para acreditar no que aconteceu ali dentro? Só depois pense se vale para o seu paciente."
+  },
+  "INTERVALO": {
+   "grafia": "Intervalo",
+   "pistas": [
+    "Completa: a faixa de valores compatíveis com os dados é o... de confiança."
+   ],
+   "nota": "\"Chego entre 7h e 7h15\" ajuda mais que \"chego umas 7h\". A faixa conta o quanto dá para confiar no palpite."
+  },
+  "INTERVENCAO": {
+   "grafia": "Intervenção",
+   "pistas": [
+    "É o \"I\" da estratégia PICO."
+   ],
+   "nota": "É o que você quer testar: um remédio, uma cirurgia ou meia hora de caminhada. Diga também quanto e por quanto tempo."
+  },
+  "INTRODUCAO": {
+   "grafia": "Introdução",
+   "pistas": [
+    "É a primeira parte do artigo, que explica por que o estudo foi feito."
+   ],
+   "nota": "Procure o objetivo no último parágrafo dela. Se ele não aparece ali, desconfie do resto."
+  },
+  "INTUICAO": {
+   "grafia": "Intuição",
+   "pistas": [
+    "É o \"eu sinto que funciona\", que a PBE pede para conferir nos estudos."
+   ],
+   "nota": "Ela acerta em casos que a gente viu mil vezes. Em caso raro, costuma lembrar do último paciente."
+  },
+  "JUSTICA": {
+   "grafia": "Justiça",
+   "pistas": [
+    "É o princípio da ética em pesquisa que reparte riscos e ganhos entre todos."
+   ],
+   "nota": "Quem corre o risco da pesquisa deveria também poder ganhar com ela. É um dos princípios do trabalho com pessoas."
+  },
+  "LACUNA": {
+   "grafia": "Lacuna",
+   "pistas": [
+    "É a pergunta que os estudos ainda não responderam.",
+    "É o vazio de evidência que justifica fazer um estudo novo."
+   ],
+   "nota": "Muita diretriz fala de adultos e se cala sobre gestantes. Dizer \"ainda não se sabe\" também é informação."
+  },
+  "LEITURA": {
+   "grafia": "Leitura",
+   "pistas": [
+    "Completa: procurar acertos e falhas em um artigo é fazer uma... crítica."
+   ],
+   "nota": "Citar só pelo título é contar um filme pelo cartaz. Abra ao menos a parte que diz como o estudo foi feito."
+  },
+  "LILACS": {
+   "grafia": "LILACS",
+   "pistas": [
+    "É a base de dados com artigos de saúde da América Latina e do Caribe.",
+    "É a base de dados latino-americana, mantida pela Bireme, com artigos em português."
+   ],
+   "nota": "Doença de Chagas, dengue, atenção básica: muito do que se escreve por aqui não aparece nas bases de fora."
+  },
+  "LIMIAR": {
+   "grafia": "Limiar",
+   "pistas": [
+    "É o valor a partir do qual o exame conta como alterado.",
+    "É a fronteira entre teste positivo e teste negativo."
+   ],
+   "nota": "Baixar essa linha acha mais doentes e também assusta mais gente saudável. Alguém precisou decidir onde ela fica."
+  },
+  "LIMITACAO": {
+   "grafia": "Limitação",
+   "pistas": [
+    "É o ponto fraco que o autor reconhece no próprio estudo."
+   ],
+   "nota": "\"Só acompanhamos por um mês\" é um exemplo honesto. Todo trabalho tem alguma, e importa se ela muda a resposta."
+  },
+  "LIMITES": {
+   "grafia": "Limites",
+   "pistas": [
+    "Completa: em \"de 2 a 8\", os números 2 e 8 são os... do intervalo de confiança."
+   ],
+   "nota": "Se um deles é ótimo e o outro é ruim, o estudo ainda não decidiu. Olhe os dois antes de comemorar."
+  },
+  "LINHA": {
+   "grafia": "Linha",
+   "pistas": [
+    "Completa: no gráfico de floresta, cada estudo ocupa uma...",
+    "Completa: no gráfico de floresta, a... do meio marca \"nenhuma diferença\"."
+   ],
+   "nota": "O quadradinho mostra o resultado, e o traço mostra a incerteza. Leia uma por vez e depois veja se combinam."
+  },
+  "LISTA": {
+   "grafia": "Lista",
+   "pistas": [
+    "Completa: o CONSORT é a... do que um ensaio clínico randomizado deve contar.",
+    "Completa: PRISMA e CONSORT trazem uma... de itens que o artigo deve relatar."
+   ],
+   "nota": "Pede coisas simples: como sortearam, quantos saíram, quem pagou. Se falta alguma, o leitor fica no escuro."
+  },
+  "LIVRE": {
+   "grafia": "Livre",
+   "pistas": [
+    "Completa: o termo de consentimento da pesquisa é... e esclarecido.",
+    "É como deve ser a decisão de participar da pesquisa, sem pressão."
+   ],
+   "nota": "Se o convite vem do próprio médico, o paciente pode ter medo de recusar. Melhor que outra pessoa convide."
+  },
+  "LOSANGO": {
+   "grafia": "Losango",
+   "pistas": [
+    "É a figura que mostra o resultado final no gráfico de floresta."
+   ],
+   "nota": "A largura dele é a incerteza. Se encosta na linha do meio, pode não haver diferença nenhuma."
+  },
+  "MALEFICIO": {
+   "grafia": "Malefício",
+   "pistas": [
+    "É o que se pesa contra o benefício antes de indicar um tratamento."
+   ],
+   "nota": "Anúncio de tratamento fala do ganho em letra grande. O outro lado costuma vir no rodapé."
+  },
+  "MAPA": {
+   "grafia": "Mapa",
+   "pistas": [
+    "Completa: o desenho que mostra onde há estudos e onde faltam é o... de evidências.",
+    "Completa: o levantamento visual de estudos sobre um tema é um... de evidências."
+   ],
+   "nota": "Ele mostra os vazios. Um tema com cem estudos em adultos e nenhum em crianças salta aos olhos."
+  },
+  "MARGEM": {
+   "grafia": "Margem",
+   "pistas": [
+    "Completa: dois pontos para mais ou para menos é a... de erro da pesquisa.",
+    "Completa: na pesquisa com amostra, o resultado vem com uma... de erro."
+   ],
+   "nota": "Um candidato com 40% e outro com 38%, com 2 pontos para mais ou para menos: ninguém sabe quem está na frente."
+  },
+  "MASCARAR": {
+   "grafia": "Mascarar",
+   "pistas": [
+    "É esconder de quem participa qual tratamento cada um recebeu."
+   ],
+   "nota": "Comprimidos iguais por fora já resolvem boa parte. Em cirurgia, já se chegou a fazer só o corte na pele."
+  },
+  "MBE": {
+   "grafia": "MBE",
+   "pistas": [
+    "É a sigla da medicina baseada em evidências.",
+    "É a sigla que deu origem à PBE e fala só de medicina."
+   ],
+   "nota": "Ela ganhou nome nos anos 1990. Depois a ideia se espalhou para enfermagem, nutrição, psicologia e fisioterapia."
+  },
+  "MEDIA": {
+   "grafia": "Média",
+   "pistas": [
+    "É a soma dos valores dos participantes dividida pela quantidade deles.",
+    "É o valor que um único participante muito fora do comum consegue puxar."
+   ],
+   "nota": "Nove amigos ganham 2 mil e o décimo ganha 100 mil. A conta dá quase 12 mil, valor que ninguém ali recebe."
+  },
+  "MEDICAO": {
+   "grafia": "Medição",
+   "pistas": [
+    "Completa: no estudo, aparelho descalibrado causa erro de..."
+   ],
+   "nota": "Fita que começa no 2 erra sempre para o mesmo lado. Repetir cem vezes só repete o erro."
+  },
+  "MEDIDA": {
+   "grafia": "Medida",
+   "pistas": [
+    "Completa: o risco relativo é uma... de efeito.",
+    "Completa: a razão de riscos é uma... de associação usada em artigos."
+   ],
+   "nota": "Há várias: diferença, razão, número necessário para tratar. A mesma queda parece grande em uma e pequena em outra."
+  },
+  "MEDIR": {
+   "grafia": "Medir",
+   "pistas": [
+    "É o que se faz com o desfecho no começo e no fim do estudo.",
+    "É o que o avaliador do estudo faz com a dor, o peso ou a pressão."
+   ],
+   "nota": "Se cada dia for de um jeito, o número muda sozinho. Pressão se toma sentado, em silêncio e com o braço apoiado."
+  },
+  "MEDLINE": {
+   "grafia": "MEDLINE",
+   "pistas": [
+    "É a base de dados que forma a maior parte do PubMed."
+   ],
+   "nota": "O PubMed é o site, e ela é o grosso do estoque. As revistas passam por uma seleção para entrar."
+  },
+  "MEMORIA": {
+   "grafia": "Memória",
+   "pistas": [
+    "Completa: quem adoeceu lembra mais do que comeu. É o viés de..."
+   ],
+   "nota": "Quem adoeceu fica procurando o motivo e lembra de tudo. Quem está bem nem pensa nisso, e a comparação entorta."
+  },
+  "MESH": {
+   "grafia": "MeSH",
+   "pistas": [
+    "É o vocabulário em inglês que organiza os artigos no PubMed.",
+    "É a lista de termos oficiais em inglês usada na busca do PubMed."
+   ],
+   "nota": "Funciona como etiqueta. Um texto que diz \"heart attack\" e outro que diz \"infarction\" ganham a mesma."
+  },
+  "META": {
+   "grafia": "Meta",
+   "pistas": [
+    "Completa: juntar os números de vários estudos em uma conta só é fazer...-análise.",
+    "Completa: a conta que junta vários estudos é a...-análise."
+   ],
+   "nota": "Dez estudos pequenos, juntos, podem enxergar o que nenhum viu sozinho. Se todos têm a mesma falha, ela vem junto."
+  },
+  "METODO": {
+   "grafia": "Método",
+   "pistas": [
+    "É a receita do estudo: quem entrou, o que foi feito e como se mediu.",
+    "É a parte do artigo que permite a outra equipe repetir o estudo."
+   ],
+   "nota": "Bolo bonito com receita errada é sorte. Leia essa parte antes da conclusão, porque é ela que diz se dá para confiar."
+  },
+  "MINIMA": {
+   "grafia": "Mínima",
+   "pistas": [
+    "Completa: a menor mudança que o paciente percebe é a diferença... importante.",
+    "Completa: melhora que o paciente nota passou da diferença... importante."
+   ],
+   "nota": "Cair de 7 para 6,8 na escala de dor aparece na conta. Quem sente a dor não nota nada."
+  },
+  "MODA": {
+   "grafia": "Moda",
+   "pistas": [
+    "É o valor que mais se repete entre os dados de um estudo.",
+    "É a medida que aponta o valor mais comum nos dados."
+   ],
+   "nota": "É o número do sapato que mais sai na loja. O lojista não quer saber a média: ninguém calça 37,4."
+  },
+  "MODELO": {
+   "grafia": "Modelo",
+   "pistas": [
+    "Completa: o rato usado para estudar uma doença humana é um... animal.",
+    "Completa: a fórmula que prevê o risco de cada paciente é um... de predição."
+   ],
+   "nota": "Muito remédio que cura camundongo falha em gente. Serve para escolher o que testar depois."
+  },
+  "MORTE": {
+   "grafia": "Morte",
+   "pistas": [
+    "É o desfecho mais grave que um estudo pode registrar.",
+    "É o evento contado no desfecho \"por todas as causas\" de um estudo."
+   ],
+   "nota": "Dor cada um relata de um jeito. Isto não: quase ninguém discorda na hora de anotar."
+  },
+  "MUNDO": {
+   "grafia": "Mundo",
+   "pistas": [
+    "Completa: dados da rotina, fora dos ensaios clínicos, são dados de... real.",
+    "Completa: estudo com pacientes da rotina traz evidência de... real."
+   ],
+   "nota": "Vêm de prontuários e farmácias. Mostram o paciente que esquece, mistura remédios e falta à consulta."
+  },
+  "NARRATIVA": {
+   "grafia": "Narrativa",
+   "pistas": [
+    "É a revisão em que o autor escolhe os estudos sem dizer como procurou."
+   ],
+   "nota": "É boa para conhecer um assunto. Para decidir um tratamento, falta saber o que ele deixou de fora."
+  },
+  "NATURAL": {
+   "grafia": "Natural",
+   "pistas": [
+    "Completa: melhorar sem remédio nenhum faz parte da história... de muitas doenças."
+   ],
+   "nota": "Dor nas costas costuma aliviar em poucas semanas. Quem faz algo no pior dia dá o crédito ao que fez."
+  },
+  "NEGATIVO": {
+   "grafia": "Negativo",
+   "pistas": [
+    "É o resultado do teste que não encontrou a doença."
+   ],
+   "nota": "Feito no primeiro dia de sintoma, pode não achar nada mesmo com o vírus ali. Repetir depois ajuda."
+  },
+  "NEXO": {
+   "grafia": "Nexo",
+   "pistas": [
+    "Completa: o estudo que mostra que uma coisa provocou a outra mostra o... causal.",
+    "Completa: provar que o trabalho causou a doença do paciente é provar o... causal."
+   ],
+   "nota": "Duas coisas no mesmo dia não bastam para ligar uma à outra. Falta explicar por onde uma levou à outra."
+  },
+  "NIVEL": {
+   "grafia": "Nível",
+   "pistas": [
+    "Completa: 95% é o... de confiança mais usado nos estudos.",
+    "Completa: revisão sistemática e relato de caso têm... de evidência diferente."
+   ],
+   "nota": "Para ter mais segurança de acertar o alvo, usa-se uma rede maior. Por isso 99% dá uma faixa mais larga que 95%."
+  },
+  "NNH": {
+   "grafia": "NNH",
+   "pistas": [
+    "É a sigla de quantos pacientes tratados bastam para um sofrer um dano.",
+    "É a sigla parecida com NNT, mas que conta pacientes até aparecer um dano."
+   ],
+   "nota": "Aqui, quanto maior, melhor. Coloque ao lado do número de quem se beneficia e veja qual chega primeiro."
+  },
+  "NNT": {
+   "grafia": "NNT",
+   "pistas": [
+    "É a sigla de quantos pacientes é preciso tratar para um se beneficiar.",
+    "É a sigla que, igual a 10, diz: trate dez pacientes para um se beneficiar."
+   ],
+   "nota": "Se for 50, 49 tomam o remédio sem ganhar aquilo. Quanto menor o número, melhor para quem toma."
+  },
+  "NORMAL": {
+   "grafia": "Normal",
+   "pistas": [
+    "Completa: quando os dados formam uma curva em sino, a distribuição é...",
+    "É a distribuição dos dados em que média, mediana e moda são iguais."
+   ],
+   "nota": "A altura das pessoas é assim: muita gente no meio e pouca nas pontas. Tempo de internação não é."
+  },
+  "NOT": {
+   "grafia": "NOT",
+   "pistas": [
+    "É o operador que tira um termo da busca no PubMed.",
+    "É a palavrinha em inglês que exclui um assunto da busca no PubMed."
+   ],
+   "nota": "Use pouco. Tirar \"adultos\" também elimina o artigo que estudou adultos e crianças ao mesmo tempo."
+  },
+  "NULA": {
+   "grafia": "Nula",
+   "pistas": [
+    "Completa: a hipótese que diz não haver diferença se chama hipótese...",
+    "É a hipótese que o valor de p coloca à prova."
+   ],
+   "nota": "É o \"inocente até prova em contrário\" da estatística. O teste pergunta se os dados combinam com essa ideia."
+  },
+  "NULO": {
+   "grafia": "Nulo",
+   "pistas": [
+    "É como fica o efeito quando os dois grupos terminam iguais.",
+    "É o resultado do estudo que não mostra diferença alguma."
+   ],
+   "nota": "Cuidado: com só dez pessoas em cada lado, o empate pode ser falta de gente, e não falta de efeito."
+  },
+  "NUMERADOR": {
+   "grafia": "Numerador",
+   "pistas": [
+    "É o número de cima na conta do risco: quantas pessoas adoeceram."
+   ],
+   "nota": "Ele depende de quem procura. Com mais exames, aparecem mais casos, mesmo sem mais gente doente."
+  },
+  "NUMERO": {
+   "grafia": "Número",
+   "pistas": [
+    "Completa: NNT é o... necessário para tratar, uma medida de efeito.",
+    "Completa: quantos pacientes tratar para um se beneficiar é o... necessário para tratar."
+   ],
+   "nota": "NNT de 20 quer dizer: vinte pessoas tomam o remédio para uma escapar do infarto. As outras tomam sem esse ganho."
+  },
+  "OBITO": {
+   "grafia": "Óbito",
+   "pistas": [
+    "É o desfecho anotado quando um participante morre.",
+    "É o evento que os estudos contam para calcular a sobrevida."
+   ],
+   "nota": "No Brasil, um atestado assinado registra o motivo. Somando todos, dá para saber do que mais se morre em cada cidade."
+  },
+  "OBJETIVO": {
+   "grafia": "Objetivo",
+   "pistas": [
+    "É a frase do artigo que diz o que o estudo quis descobrir."
+   ],
+   "nota": "Compare com a conclusão. Se um fala de dor e a outra comemora o sono, alguém mudou de assunto."
+  },
+  "OBSERVADOR": {
+   "grafia": "Observador",
+   "pistas": [
+    "É quem mede o desfecho e pode favorecer um lado se souber quem recebeu o quê."
+   ],
+   "nota": "O pai acha que o filho é o melhor do time. Quem avalia o paciente sem saber o que ele tomou escapa dessa torcida."
+  },
+  "OBSERVAR": {
+   "grafia": "Observar",
+   "pistas": [
+    "É só o que o pesquisador faz no estudo de coorte, sem mexer em nada."
+   ],
+   "nota": "Às vezes é o único jeito: não se pode mandar alguém fumar para ver o que dá. O preço é ficar mais difícil provar a causa."
+  },
+  "ODDS": {
+   "grafia": "Odds",
+   "pistas": [
+    "É a palavra inglesa que aparece antes de \"ratio\" nos artigos.",
+    "Completa: a medida comum em estudos de caso-controle é a... ratio."
+   ],
+   "nota": "Se 20 em cem adoecem, ela é 20 contra 80, ou 0,25. O risco é 20 em cem, ou 0,20. São parecidos, sem serem iguais."
+  },
+  "OMISSAO": {
+   "grafia": "Omissão",
+   "pistas": [
+    "É deixar fora do artigo o desfecho que não agradou."
+   ],
+   "nota": "A equipe mediu dor, sono e humor, e o artigo só fala de sono. O que aconteceu com os outros dois?"
+  },
+  "OPACO": {
+   "grafia": "Opaco",
+   "pistas": [
+    "É como deve ser o envelope do sorteio no estudo, para ninguém espiar o grupo.",
+    "É o envelope que não deixa ver, contra a luz, o grupo do participante."
+   ],
+   "nota": "Contra a luz, papel fino mostra tudo. Quem vê o próximo grupo pode escolher quem entra nele."
+  },
+  "OPINIAO": {
+   "grafia": "Opinião",
+   "pistas": [
+    "É o que o especialista dá quando não apresenta estudos."
+   ],
+   "nota": "\"Na minha experiência\" vale quando não há pesquisa. Quando há, a conversa começa por ela."
+  },
+  "PACIENTE": {
+   "grafia": "Paciente",
+   "pistas": [
+    "Completa: na sigla PICO, a letra P quer dizer... ou população."
+   ],
+   "nota": "O médico olha o exame, e a pessoa quer voltar a subir a escada. Boa pesquisa mede as duas coisas."
+  },
+  "PADRAO": {
+   "grafia": "Padrão",
+   "pistas": [
+    "Completa: o melhor teste que existe, usado para julgar os outros, é o...-ouro.",
+    "Completa: no estudo, desvio-... mede o quanto os dados se espalham."
+   ],
+   "nota": "Às vezes é a biópsia. O teste novo é barato e rápido, e a pergunta é quantas vezes ele concorda com o melhor."
+  },
+  "PAINEL": {
+   "grafia": "Painel",
+   "pistas": [
+    "É o grupo de especialistas reunido para escrever a diretriz.",
+    "Completa: a diretriz é votada por um... de especialistas."
+   ],
+   "nota": "Eles leem os estudos, votam e devem dizer quem ali recebe dinheiro de empresa. Procure essa parte."
+  },
+  "PALAVRA": {
+   "grafia": "Palavra",
+   "pistas": [
+    "Completa: o termo que resume o assunto do artigo e ajuda na busca é a...-chave."
+   ],
+   "nota": "\"Pressão alta\", \"hipertensão\" e \"hypertension\" trazem listas diferentes. Tente as três."
+  },
+  "PARALELO": {
+   "grafia": "Paralelo",
+   "pistas": [
+    "Completa: dois grupos acompanhados ao mesmo tempo formam um estudo..."
+   ],
+   "nota": "Cada pessoa fica no seu grupo até o fim. É o formato mais comum entre os estudos com sorteio."
+  },
+  "PARECER": {
+   "grafia": "Parecer",
+   "pistas": [
+    "É o documento em que o revisor avalia o artigo enviado à revista."
+   ],
+   "nota": "Costuma ser direto: \"faltou explicar como sortearam\". O autor responde, corrige e manda de novo."
+  },
+  "PARES": {
+   "grafia": "Pares",
+   "pistas": [
+    "Completa: quando colegas da área avaliam o artigo, há revisão por...",
+    "São os colegas cientistas que avaliam o artigo antes da publicação."
+   ],
+   "nota": "Dois ou três deles leem e apontam falhas. Eles não repetem o estudo, e muita coisa errada passa."
+  },
+  "PASSO": {
+   "grafia": "Passo",
+   "pistas": [
+    "Completa: formular uma boa pergunta é o primeiro... da PBE.",
+    "É cada parte do caminho da PBE: a busca é o segundo."
+   ],
+   "nota": "Quem pula esse e vai direto ao Google acha de tudo, menos o que precisava."
+  },
+  "PATROCINIO": {
+   "grafia": "Patrocínio",
+   "pistas": [
+    "É o dinheiro da empresa que banca o estudo e precisa ser declarado."
+   ],
+   "nota": "A informação costuma ficar no fim do artigo. Veja se quem pagou também escolheu com o que comparar."
+  },
+  "PBE": {
+   "grafia": "PBE",
+   "pistas": [
+    "É a sigla da prática baseada em evidências.",
+    "É a sigla que une evidência, experiência clínica e valores do paciente."
+   ],
+   "nota": "Junta três coisas na mesma conversa: os estudos, a vivência do profissional e o que o paciente quer."
+  },
+  "PEDRO": {
+   "grafia": "PEDro",
+   "pistas": [
+    "É a base de dados com estudos de fisioterapia que tem nome de gente.",
+    "É a base de fisioterapia que dá nota aos ensaios clínicos."
+   ],
+   "nota": "Foi criada na Austrália e é gratuita. Cada ensaio clínico ganha uma nota de 0 a 10 pelo método."
+  },
+  "PERDA": {
+   "grafia": "Perda",
+   "pistas": [
+    "Completa: participante que some antes do fim é uma... de seguimento.",
+    "É a saída de um participante, que o artigo deve contar e explicar."
+   ],
+   "nota": "Um que sai faz pouca falta. Trinta de cem, todos do grupo do remédio, já pedem explicação."
+  },
+  "PERDAS": {
+   "grafia": "Perdas",
+   "pistas": [
+    "São os participantes que não chegaram ao fim do estudo.",
+    "Completa: o estudo com muitas... de seguimento merece desconfiança."
+   ],
+   "nota": "Entraram 200 e o resultado fala de 140. Procure onde o artigo conta o que houve com os outros 60."
+  },
+  "PERGUNTA": {
+   "grafia": "Pergunta",
+   "pistas": [
+    "É o primeiro passo da PBE, montado com a estratégia PICO."
+   ],
+   "nota": "\"Vitamina C faz bem?\" é vaga. \"Encurta o resfriado em adultos, comparada com nada?\" já dá para testar."
+  },
+  "PESO": {
+   "grafia": "Peso",
+   "pistas": [
+    "É o quanto cada estudo conta no resultado da metanálise.",
+    "É o que um estudo grande tem a mais que um pequeno na metanálise."
+   ],
+   "nota": "Estudo com mil pessoas puxa o resultado mais que um com trinta. Por isso o quadradinho dele é maior no gráfico."
+  },
+  "PESQUISA": {
+   "grafia": "Pesquisa",
+   "pistas": [
+    "É a investigação feita com método científico para descobrir algo novo."
+   ],
+   "nota": "Ler três sites que concordam com você é outra coisa. Aqui se procura também o que pode provar que você errou."
+  },
+  "PICO": {
+   "grafia": "Pico",
+   "pistas": [
+    "É a sigla que monta a pergunta clínica em quatro partes.",
+    "É a sigla de paciente, intervenção, comparação e desfecho."
+   ],
+   "nota": "São elas: paciente, intervenção, comparação e desfecho. Com as quatro, \"chá faz bem?\" vira algo que dá para buscar."
+  },
+  "PILAR": {
+   "grafia": "Pilar",
+   "pistas": [
+    "É cada um dos três apoios da PBE, como a evidência científica.",
+    "Completa: os valores do paciente são um... da PBE."
+   ],
+   "nota": "Os outros dois são a vivência do profissional e o que o paciente valoriza. Tire um e a mesa cai."
+  },
+  "PILOTO": {
+   "grafia": "Piloto",
+   "pistas": [
+    "É o estudo pequeno, de treino, feito antes do grande.",
+    "Completa: antes do estudo grande, testa-se o plano em um estudo..."
+   ],
+   "nota": "É provar o molho antes da festa. Descobre-se que o questionário é longo demais, e não se o remédio funciona."
+  },
+  "PIRAMIDE": {
+   "grafia": "Pirâmide",
+   "pistas": [
+    "É o desenho que mostra os tipos de estudo em níveis."
+   ],
+   "nota": "Serve de atalho, como estrelas de hotel. Antes de reservar, você ainda lê os comentários."
+  },
+  "PLAGIO": {
+   "grafia": "Plágio",
+   "pistas": [
+    "É publicar como seu o texto de outro pesquisador.",
+    "É a cópia sem crédito, que pode levar à retratação do artigo."
+   ],
+   "nota": "Copiar um parágrafo e só trocar as palavras também conta. Na dúvida, diga de onde veio."
+  },
+  "PLANO": {
+   "grafia": "Plano",
+   "pistas": [
+    "Completa: decidir as contas antes de ver os dados é seguir um... de análise.",
+    "É o que o pesquisador registra antes da coleta de dados."
+   ],
+   "nota": "É cantar a caçapa antes da tacada. Quem só anuncia depois que a bola caiu sempre parece craque."
+  },
+  "PLAUSIVEL": {
+   "grafia": "Plausível",
+   "pistas": [
+    "É a hipótese que faz sentido com o que já se sabe do corpo."
+   ],
+   "nota": "\"Lavar as mãos evita diarreia\" combina com o que se sabe de micróbios. Combinar anima, mas ainda falta testar."
+  },
+  "PONTO": {
+   "grafia": "Ponto",
+   "pistas": [
+    "Completa: o... de corte separa o exame normal do alterado.",
+    "Completa: o valor em que o teste passa de negativo a positivo é o... de corte."
+   ],
+   "nota": "Mude o lugar dele e mudam os doentes. Com glicose de jejum, 126 já aponta diabetes, e 125 ainda não."
+  },
+  "POPULACAO": {
+   "grafia": "População",
+   "pistas": [
+    "É o conjunto de todas as pessoas sobre as quais o estudo quer concluir algo."
+   ],
+   "nota": "Pode ser \"todas as crianças com asma do Brasil\". Como não dá para chamar todas, estuda-se uma parte."
+  },
+  "PORCENTAGEM": {
+   "grafia": "Porcentagem",
+   "pistas": [
+    "É a forma de dizer que 12 de 40 participantes são 30 em cada cem."
+   ],
+   "nota": "Subir de 10% para 20% é dobrar, ou ganhar 10 pontos. As duas formas estão certas, e a primeira faz mais barulho."
+  },
+  "POSITIVO": {
+   "grafia": "Positivo",
+   "pistas": [
+    "É o resultado do teste que aponta a doença."
+   ],
+   "nota": "Quando a doença é rara, muita gente que recebe esse resultado não a tem. Por isso se repete ou se faz outro exame."
+  },
+  "PRATICA": {
+   "grafia": "Prática",
+   "pistas": [
+    "Completa: PBE é a sigla de... baseada em evidências."
+   ],
+   "nota": "A lavagem das mãos mostrou resultado em 1847 e levou décadas para virar rotina. Saber e fazer andam em passos diferentes."
+  },
+  "PRAZO": {
+   "grafia": "Prazo",
+   "pistas": [
+    "Completa: seguir os participantes por dez anos mostra o efeito a longo...",
+    "Completa: estudo de quatro semanas só mostra o efeito a curto..."
+   ],
+   "nota": "Dieta que funciona em 6 semanas pode não resistir a um ano. Pergunte até quando o estudo acompanhou as pessoas."
+  },
+  "PRECISAO": {
+   "grafia": "Precisão",
+   "pistas": [
+    "É o que se ganha ao aumentar o número de participantes."
+   ],
+   "nota": "Dardos todos juntinhos são isso, mesmo longe do centro. Chamar mais gente junta os dardos, sem corrigir a mira."
+  },
+  "PREDATORIA": {
+   "grafia": "Predatória",
+   "pistas": [
+    "É a revista que publica qualquer artigo de quem paga."
+   ],
+   "nota": "Já aceitaram texto sem sentido, feito de propósito para testar. Prometer resposta em dois dias é sinal ruim."
+  },
+  "PREDITIVO": {
+   "grafia": "Preditivo",
+   "pistas": [
+    "Completa: a chance de estar doente quando o teste dá positivo é o valor... positivo."
+   ],
+   "nota": "Ele muda com o lugar. O mesmo teste erra mais onde a doença é rara do que no hospital especializado."
+  },
+  "PREFERENCIA": {
+   "grafia": "Preferência",
+   "pistas": [
+    "É o que o paciente diz querer, e a PBE leva em conta."
+   ],
+   "nota": "Entre um comprimido por dia e uma injeção por mês, com o mesmo efeito, quem escolhe é quem vai tomar."
+  },
+  "PREPRINT": {
+   "grafia": "Preprint",
+   "pistas": [
+    "É o artigo colocado na internet antes da avaliação por outros cientistas."
+   ],
+   "nota": "Na covid, muitos saíram assim e alguns mudaram bastante depois. É como massa ainda no forno: cheira bem, falta terminar."
+  },
+  "PREVENCAO": {
+   "grafia": "Prevenção",
+   "pistas": [
+    "É o tipo de pergunta clínica sobre como evitar que a doença apareça."
+   ],
+   "nota": "O resultado dela é algo que deixou de acontecer. Por isso é difícil de ver, e só aparece comparando muita gente."
+  },
+  "PRISMA": {
+   "grafia": "PRISMA",
+   "pistas": [
+    "É a norma que diz o que uma revisão sistemática deve relatar.",
+    "É a norma de relato da revisão sistemática que tem nome de sólido geométrico."
+   ],
+   "nota": "Ela pede uma figura que mostra quantos estudos foram achados, lidos e deixados de fora, com o motivo."
+  },
+  "PRONTUARIO": {
+   "grafia": "Prontuário",
+   "pistas": [
+    "É o registro do atendimento que serve de fonte para estudos sobre o passado."
+   ],
+   "nota": "Se ninguém escreveu que ele fuma, não quer dizer que não fuma. Talvez só não tenham perguntado."
+  },
+  "PROPORCAO": {
+   "grafia": "Proporção",
+   "pistas": [
+    "É a parte dividida pelo todo, como participantes doentes entre todos."
+   ],
+   "nota": "Vinte doentes em cem pessoas dão 0,2. Duzentos em mil também. O tamanho muda, e a conta é igual."
+  },
+  "PROSPECTIVO": {
+   "grafia": "Prospectivo",
+   "pistas": [
+    "É o estudo que acompanha as pessoas daqui para a frente."
+   ],
+   "nota": "É filmar em vez de pedir que contem o filme depois. Ninguém precisa lembrar o que comeu em 2010."
+  },
+  "PROSPERO": {
+   "grafia": "PROSPERO",
+   "pistas": [
+    "É o site em que se registram revisões sistemáticas antes de começar."
+   ],
+   "nota": "A equipe avisa ali o que vai medir. Se o artigo final mudou de assunto, dá para descobrir."
+  },
+  "PUBLICACAO": {
+   "grafia": "Publicação",
+   "pistas": [
+    "Completa: estudo sem efeito fica na gaveta, e nasce o viés de..."
+   ],
+   "nota": "Estudo que deu certo chega lá com mais facilidade. Os que deram errado ficam na gaveta, e a gente só vê metade da história."
+  },
+  "PUBMED": {
+   "grafia": "PubMed",
+   "pistas": [
+    "É o site gratuito em que se procuram artigos de saúde.",
+    "É a porta gratuita para milhões de resumos de artigos em saúde."
+   ],
+   "nota": "É mantido pela biblioteca nacional de medicina dos Estados Unidos. Estar nele não é selo de que o estudo é bom."
+  },
+  "QUADRADO": {
+   "grafia": "Quadrado",
+   "pistas": [
+    "É a figura que representa cada estudo no gráfico de floresta."
+   ],
+   "nota": "Quanto maior, mais aquele estudo pesou na conta. Em geral, é porque tinha mais gente."
+  },
+  "QUALIDADE": {
+   "grafia": "Qualidade",
+   "pistas": [
+    "É o que se avalia em cada estudo antes de confiar nele."
+   ],
+   "nota": "Dez testemunhas que não viram o acidente não valem uma que viu. Com estudos é parecido."
+  },
+  "QUALITATIVA": {
+   "grafia": "Qualitativa",
+   "pistas": [
+    "É a pesquisa que busca entender experiências, em vez de contar casos."
+   ],
+   "nota": "Ela pergunta \"como é viver com isso?\". Vinte conversas boas podem explicar por que ninguém segue a dieta."
+  },
+  "QUASE": {
+   "grafia": "Quase",
+   "pistas": [
+    "Completa: o experimento feito sem sorteio é um estudo...-experimental.",
+    "Completa: sem sorteio, o estudo de intervenção é chamado de...-experimento."
+   ],
+   "nota": "Compara a escola que adotou a merenda nova com a vizinha. As duas já podiam ser diferentes antes."
+  },
+  "RACIOCINIO": {
+   "grafia": "Raciocínio",
+   "pistas": [
+    "Completa: juntar o que o paciente conta, exames e probabilidades é o... clínico."
+   ],
+   "nota": "\"Febre, tosse, chiado: pode ser pneumonia, vou pedir um raio X.\" Dizer os passos em voz alta mostra onde está a falha."
+  },
+  "RANDOMIZAR": {
+   "grafia": "Randomizar",
+   "pistas": [
+    "É sortear quem vai para cada grupo, em termo técnico."
+   ],
+   "nota": "Embaralhar espalha tudo pelos dois lados: idade, cigarro e até aquilo que ninguém lembrou de perguntar."
+  },
+  "RAPIDA": {
+   "grafia": "Rápida",
+   "pistas": [
+    "Completa: a revisão que corta etapas para responder logo é a revisão...",
+    "É a revisão feita em semanas, com menos etapas que a sistemática."
+   ],
+   "nota": "Na covid, decisões não podiam esperar um ano. Ela ganha tempo e aceita o risco de perder algum estudo."
+  },
+  "RARO": {
+   "grafia": "Raro",
+   "pistas": [
+    "É o efeito adverso que só aparece quando milhares de pessoas usam o remédio.",
+    "É o tipo de evento que um estudo pequeno costuma deixar passar."
+   ],
+   "nota": "Um teste com 100 voluntários pode terminar sem ver nenhum caso. Isso não quer dizer que o problema não exista."
+  },
+  "RASTREIO": {
+   "grafia": "Rastreio",
+   "pistas": [
+    "É o teste feito em quem não sente nada, para achar a doença cedo."
+   ],
+   "nota": "Achar cedo nem sempre ajuda. Às vezes descobre algo que nunca faria mal e leva a um tratamento à toa."
+  },
+  "RAZAO": {
+   "grafia": "Razão",
+   "pistas": [
+    "É o resultado de dividir um risco pelo outro.",
+    "Completa: a divisão do risco de um grupo pelo do outro é a... de riscos."
+   ],
+   "nota": "Dez em cem contra cinco em cem dá 2: o dobro. Quando a conta dá 1, ninguém levou vantagem."
+  },
+  "RECRUTAR": {
+   "grafia": "Recrutar",
+   "pistas": [
+    "É chamar pessoas para participar do estudo."
+   ],
+   "nota": "Cartaz em academia traz um tipo de gente, e em posto de saúde, outro. O lugar já muda o resultado."
+  },
+  "REDE": {
+   "grafia": "Rede",
+   "pistas": [
+    "Completa: comparar vários tratamentos de uma vez é fazer uma metanálise em...",
+    "Completa: a metanálise em... compara tratamentos que nunca foram testados juntos."
+   ],
+   "nota": "Se A ganhou de B e B ganhou de C, dá para estimar A contra C. É como tabela de campeonato, com os mesmos riscos."
+  },
+  "REDUCAO": {
+   "grafia": "Redução",
+   "pistas": [
+    "Completa: cair de 8 para 5 casos em cada cem pessoas é uma... do risco."
+   ],
+   "nota": "\"Caiu 37%\" e \"3 casos a menos\" descrevem a mesma queda. Propaganda costuma escolher a primeira."
+  },
+  "REFERENCIA": {
+   "grafia": "Referência",
+   "pistas": [
+    "É cada trabalho listado no fim do artigo."
+   ],
+   "nota": "Às vezes o texto diz \"está provado\" e o trabalho apontado fala de ratos. Clique e confira."
+  },
+  "REFUTAR": {
+   "grafia": "Refutar",
+   "pistas": [
+    "É mostrar, com dados, que a hipótese estava errada."
+   ],
+   "nota": "\"Todo cisne é branco\" caiu com um único cisne negro. Uma ideia que nenhum fato derruba não serve para testar."
+  },
+  "REGISTRO": {
+   "grafia": "Registro",
+   "pistas": [
+    "É a inscrição pública do estudo, feita antes de começar."
+   ],
+   "nota": "No Brasil existe o ReBEC. Dá para ver o que a equipe prometeu medir e conferir se mudou de assunto depois."
+  },
+  "REJEITAR": {
+   "grafia": "Rejeitar",
+   "pistas": [
+    "É o que se faz com a hipótese nula quando o p fica abaixo de 0,05."
+   ],
+   "nota": "Quer dizer que os dados combinam mal com \"não há diferença\". Falta ver se a diferença é grande o bastante."
+  },
+  "RELATIVO": {
+   "grafia": "Relativo",
+   "pistas": [
+    "Completa: ir de 4% para 2% é cair pela metade, em risco..."
+   ],
+   "nota": "Esse jeito compara um grupo com o outro e esconde o ponto de partida. De 4 para 2 em um milhão também é metade."
+  },
+  "RELATO": {
+   "grafia": "Relato",
+   "pistas": [
+    "Completa: o artigo que descreve um único paciente é um... de caso.",
+    "Completa: esconder do artigo o que deu errado é viés de... seletivo."
+   ],
+   "nota": "Serve de alerta para algo novo ou estranho. Um paciente só não diz com que frequência aquilo acontece."
+  },
+  "RELEVANCIA": {
+   "grafia": "Relevância",
+   "pistas": [
+    "É o que falta a um resultado significativo, mas pequeno demais para o paciente notar."
+   ],
+   "nota": "Baixar a pressão em 1 ponto pode aparecer na conta. O paciente não sente nada e o coração quase não nota."
+  },
+  "REMISSAO": {
+   "grafia": "Remissão",
+   "pistas": [
+    "É o desfecho em que os sinais da doença somem, mas ela pode voltar."
+   ],
+   "nota": "Cada estudo define de um jeito: um mês sem sintoma ou um ano? Confira antes de comparar dois tratamentos."
+  },
+  "REPETIR": {
+   "grafia": "Repetir",
+   "pistas": [
+    "É o que outra equipe deve conseguir fazer com o método descrito no artigo."
+   ],
+   "nota": "Se faltou dizer a dose ou o tempo, não dá. É a receita que manda \"asse até ficar bom\"."
+  },
+  "REPLICACAO": {
+   "grafia": "Replicação",
+   "pistas": [
+    "É refazer o estudo para ver se o resultado aparece de novo."
+   ],
+   "nota": "É outra pessoa fazer o bolo com a receita. Se ninguém mais consegue, talvez o primeiro tenha sido sorte."
+  },
+  "REPRODUCAO": {
+   "grafia": "Reprodução",
+   "pistas": [
+    "É refazer as contas com os mesmos dados e chegar ao mesmo resultado."
+   ],
+   "nota": "É dar a mesma nota fiscal a outro contador. Se a soma muda, alguém errou, e isso só aparece com a planilha aberta."
+  },
+  "RESPOSTA": {
+   "grafia": "Resposta",
+   "pistas": [
+    "Completa: se o risco sobe com a quantidade, há uma relação dose-..."
+   ],
+   "nota": "Se o risco sobe degrau por degrau junto com a quantidade, a suspeita contra o cigarro fica maior."
+  },
+  "RESULTADO": {
+   "grafia": "Resultado",
+   "pistas": [
+    "É o placar do estudo: 12 de 40 melhoraram."
+   ],
+   "nota": "O placar foi 1 a 0. \"Vitória heroica\" é comentário. No artigo, separe os números do que se diz deles."
+  },
+  "RESUMO": {
+   "grafia": "Resumo",
+   "pistas": [
+    "É a parte curta do início do artigo, muitas vezes a única lida.",
+    "É a parte do artigo que o PubMed mostra de graça."
+   ],
+   "nota": "É o trailer do filme: mostra as melhores cenas. Os efeitos ruins podem ter ficado só na versão completa."
+  },
+  "RETRATACAO": {
+   "grafia": "Retratação",
+   "pistas": [
+    "É a retirada oficial de um artigo já publicado."
+   ],
+   "nota": "Pode vir de fraude ou de engano honesto. O texto continua lá, com um aviso, e há quem o cite sem perceber."
+  },
+  "REVERSA": {
+   "grafia": "Reversa",
+   "pistas": [
+    "Completa: quando a doença é que leva ao hábito, há causalidade..."
+   ],
+   "nota": "Quem toma adoçante pesa mais. Pode ser que a pessoa já pesasse mais e por isso trocou o açúcar."
+  },
+  "REVISAO": {
+   "grafia": "Revisão",
+   "pistas": [
+    "É o estudo que reúne o que outros já publicaram."
+   ],
+   "nota": "Quem escolhe só aqueles de que gosta faz propaganda. A sistemática conta onde procurou e por que deixou alguns de fora."
+  },
+  "REVISOR": {
+   "grafia": "Revisor",
+   "pistas": [
+    "É o especialista que avalia o artigo antes da publicação."
+   ],
+   "nota": "Costuma ser um colega ocupado, que lê de graça e sem assinar. Ajuda bastante, mas não refaz as contas."
+  },
+  "REVISTA": {
+   "grafia": "Revista",
+   "pistas": [
+    "É onde os artigos científicos são publicados."
+   ],
+   "nota": "Algumas publicam qualquer coisa de quem paga. Convite cheio de elogios por e-mail costuma ser sinal disso."
+  },
+  "RIGOR": {
+   "grafia": "Rigor",
+   "pistas": [
+    "É o cuidado com o método que dá confiança em um estudo.",
+    "É a qualidade de um estudo feito sem atalhos no método."
+   ],
+   "nota": "Está nos detalhes: medir na mesma hora, conferir duas vezes, contar também quem desistiu."
+  },
+  "RISCO": {
+   "grafia": "Risco",
+   "pistas": [
+    "É a probabilidade de um evento ruim, comparada entre os grupos do estudo.",
+    "Completa: 5 infartos em cada cem pacientes é um... de 5%."
+   ],
+   "nota": "\"Dobrou!\" De quanto para quanto? De 1 para 2 em cada mil é bem diferente de 20 para 40."
+  },
+  "ROBUSTO": {
+   "grafia": "Robusto",
+   "pistas": [
+    "É o resultado do estudo que continua igual quando se muda a forma de analisar."
+   ],
+   "nota": "Tire o maior estudo da conta. Se a resposta vira do avesso, ela dependia dele."
+  },
+  "ROTEIRO": {
+   "grafia": "Roteiro",
+   "pistas": [
+    "É a lista de perguntas que o entrevistador segue na pesquisa qualitativa."
+   ],
+   "nota": "\"O senhor bebe?\" e \"o senhor não bebe, né?\" puxam respostas diferentes. Ler sempre a mesma frase evita isso."
+  },
+  "SACKETT": {
+   "grafia": "Sackett",
+   "pistas": [
+    "É o sobrenome de David, um dos criadores da medicina baseada em evidências."
+   ],
+   "nota": "Já médico conhecido, voltou à residência depois dos 40 anos porque achava que tinha ficado desatualizado."
+  },
+  "SCIELO": {
+   "grafia": "SciELO",
+   "pistas": [
+    "É a biblioteca virtual criada no Brasil, com revistas científicas gratuitas.",
+    "É a biblioteca de revistas científicas gratuitas forte no Brasil."
+   ],
+   "nota": "Tem muito artigo em português e texto completo. Bom lugar para começar quando o inglês atrapalha."
+  },
+  "SEGURANCA": {
+   "grafia": "Segurança",
+   "pistas": [
+    "É o que se avalia ao contar os efeitos indesejados de um tratamento."
+   ],
+   "nota": "Mil pessoas sem problema grave anima. Se o problema atinge uma em dez mil, é provável que ele nem tenha aparecido."
+  },
+  "SELECAO": {
+   "grafia": "Seleção",
+   "pistas": [
+    "Completa: quando os grupos já começam diferentes, há viés de..."
+   ],
+   "nota": "Convide pela internet e virão os que usam internet. Os idosos sem celular ficam fora, e o resultado não conta."
+  },
+  "SELETIVO": {
+   "grafia": "Seletivo",
+   "pistas": [
+    "É o artigo que relata só os desfechos que deram certo."
+   ],
+   "nota": "É a rede social do estudo: só foto de férias. Compare com o que foi prometido antes de começar."
+  },
+  "SENSIVEL": {
+   "grafia": "Sensível",
+   "pistas": [
+    "É o teste que quase não deixa escapar quem está doente."
+   ],
+   "nota": "Pense no detector de fumaça que apita até com torrada. Se esse ficou quieto, é difícil haver incêndio."
+  },
+  "SERIE": {
+   "grafia": "Série",
+   "pistas": [
+    "Completa: vários relatos de pacientes parecidos formam uma... de casos.",
+    "É o conjunto de casos descritos juntos, sem grupo de comparação."
+   ],
+   "nota": "Doze pacientes com a mesma reação já chamam atenção. Falta saber quantos tomaram o remédio e não tiveram nada."
+  },
+  "SIGILO": {
+   "grafia": "Sigilo",
+   "pistas": [
+    "Completa: esconder de todos qual é a próxima vaga do sorteio é o... da alocação.",
+    "É o que a pesquisa promete sobre o nome e os dados do participante."
+   ],
+   "nota": "Quem descobre que a próxima vaga é a do remédio novo pode chamar o paciente preferido. Aí o sorteio perde o valor."
+  },
+  "SIMPLES": {
+   "grafia": "Simples",
+   "pistas": [
+    "Completa: quando só o participante não sabe o tratamento, o estudo é...-cego."
+   ],
+   "nota": "O médico sabe, e a cara dele pode entregar. Por isso o ideal é esconder dos dois lados."
+  },
+  "SINO": {
+   "grafia": "Sino",
+   "pistas": [
+    "Completa: a distribuição normal dos dados tem a forma de um...",
+    "É a forma do gráfico quando a maioria dos dados fica perto da média."
+   ],
+   "nota": "A maioria fica perto do centro, e os extremos são poucos. Nem todo dado de saúde se comporta assim."
+  },
+  "SINTESE": {
+   "grafia": "Síntese",
+   "pistas": [
+    "É a reunião dos resultados de vários estudos em uma resposta só."
+   ],
+   "nota": "É como fazer um suco: se metade das frutas está estragada, misturar tudo não melhora o gosto."
+  },
+  "SISTEMATICA": {
+   "grafia": "Sistemática",
+   "pistas": [
+    "É a revisão que diz onde procurou, como escolheu e como avaliou os estudos."
+   ],
+   "nota": "Outra pessoa, seguindo os mesmos passos, deveria chegar à mesma lista. É isso que a separa de um resumo."
+  },
+  "SOBREVIDA": {
+   "grafia": "Sobrevida",
+   "pistas": [
+    "É o tempo que o paciente vive depois do diagnóstico."
+   ],
+   "nota": "Quem morre aos 70 e descobriu aos 60 \"durou dez\". Se descobrisse aos 68, \"duraria dois\", e a morte viria no mesmo dia."
+  },
+  "SORTEIO": {
+   "grafia": "Sorteio",
+   "pistas": [
+    "É o que define o grupo de cada participante no ensaio clínico randomizado."
+   ],
+   "nota": "Ele espalha por igual quem fuma, quem dorme mal e até o que ninguém lembrou de perguntar."
+  },
+  "SUBJETIVO": {
+   "grafia": "Subjetivo",
+   "pistas": [
+    "É o desfecho que depende do que a pessoa sente, como bem-estar."
+   ],
+   "nota": "Vale muito, porque é a vida dela. Só que a expectativa mexe na nota, e aí esconder o tratamento ajuda."
+  },
+  "SUBSTITUTO": {
+   "grafia": "Substituto",
+   "pistas": [
+    "Completa: medir colesterol no lugar de infarto é usar um desfecho..."
+   ],
+   "nota": "Já houve remédio que melhorou o exame e aumentou as mortes. O número bonito não é o que o paciente quer."
+  },
+  "SUMARIO": {
+   "grafia": "Sumário",
+   "pistas": [
+    "É o texto que traz a evidência resumida para consulta rápida, como no UpToDate."
+   ],
+   "nota": "Poupa tempo no plantão. Confira a data da última atualização e de quais estudos saiu a recomendação."
+  },
+  "SUS": {
+   "grafia": "SUS",
+   "pistas": [
+    "Completa: a Conitec avalia a evidência antes de um remédio entrar no...",
+    "É a sigla do sistema que usa os relatórios de evidência da Conitec."
+   ],
+   "nota": "Antes de oferecer um remédio novo a todos, avalia-se se ele funciona, se é seguro e quanto custa."
+  },
+  "TABELA": {
+   "grafia": "Tabela",
+   "pistas": [
+    "É a parte do artigo que mostra os números em linhas e colunas.",
+    "Completa: os participantes do estudo costumam ser descritos na... um do artigo."
+   ],
+   "nota": "No artigo, a primeira costuma mostrar quem entrou no estudo. Veja se os dois grupos largaram parecidos."
+  },
+  "TAMANHO": {
+   "grafia": "Tamanho",
+   "pistas": [
+    "Completa: calcular quantas pessoas o estudo precisa é calcular o... da amostra."
+   ],
+   "nota": "Para ver um efeito pequeno, é preciso muita gente. É como ouvir um sussurro: só com a sala em silêncio."
+  },
+  "TAXA": {
+   "grafia": "Taxa",
+   "pistas": [
+    "É a medida de casos novos que leva em conta o tempo de cada participante no estudo.",
+    "Completa: no estudo, casos novos por mil pessoas a cada ano são uma..."
+   ],
+   "nota": "Dez casos em um ano e dez casos em dez anos contam histórias bem diferentes. O relógio entra na conta."
+  },
+  "TCLE": {
+   "grafia": "TCLE",
+   "pistas": [
+    "É a sigla do termo que o participante lê e assina antes da pesquisa.",
+    "É a sigla do termo de consentimento livre e esclarecido da pesquisa."
+   ],
+   "nota": "Uma via fica com ele. Ali devem estar os riscos, o telefone da equipe e o aviso de que pode sair quando quiser."
+  },
+  "TEMPO": {
+   "grafia": "Tempo",
+   "pistas": [
+    "Completa: a análise de sobrevida dos participantes mede o... até o evento.",
+    "É o que passa entre o começo do estudo e o evento, na análise de sobrevida."
+   ],
+   "nota": "O câncer ligado ao cigarro leva décadas para surgir. Um estudo de seis meses diria que fumar não faz nada."
+  },
+  "TEMPORAL": {
+   "grafia": "Temporal",
+   "pistas": [
+    "Completa: no estudo, ver a causa antes do efeito é mostrar a relação..."
+   ],
+   "nota": "Se a pessoa já tossia antes de começar o remédio, a tosse não veio dele. Pergunte o que apareceu primeiro."
+  },
+  "TERAPIA": {
+   "grafia": "Terapia",
+   "pistas": [
+    "É o tipo de pergunta clínica sobre qual tratamento funciona melhor."
+   ],
+   "nota": "A melhor resposta costuma vir de estudos com sorteio. Vale para remédio, cirurgia, exercício e conversa."
+  },
+  "TERMO": {
+   "grafia": "Termo",
+   "pistas": [
+    "Completa: o participante assina o... de consentimento.",
+    "É cada palavra que se digita na busca do PubMed."
+   ],
+   "nota": "Se a pessoa assina sem entender, a assinatura vale pouco. Peça que ela explique com as próprias palavras."
+  },
+  "TESTAR": {
+   "grafia": "Testar",
+   "pistas": [
+    "É o que a pesquisa faz com uma hipótese.",
+    "É o que o ensaio clínico faz com um tratamento novo."
+   ],
+   "nota": "Provar duas marcas de café de olhos vendados é isso. Quem jura que distingue às vezes se surpreende."
+  },
+  "TESTE": {
+   "grafia": "Teste",
+   "pistas": [
+    "É o que se compara com o padrão-ouro no estudo de diagnóstico.",
+    "É o que o estudo de acurácia avalia: tem sensibilidade e especificidade."
+   ],
+   "nota": "O de farmácia deu negativo, mas você tem febre e a casa toda está com covid. Junte as pistas para só então concluir."
+  },
+  "TEXTO": {
+   "grafia": "Texto",
+   "pistas": [
+    "Completa: para avaliar um estudo, o resumo não basta. É preciso ler o... completo.",
+    "Completa: na revisão sistemática, depois do resumo se lê o... completo."
+   ],
+   "nota": "O artigo inteiro leva meia hora. Se só há dez minutos, use-os na parte que conta como o estudo foi feito."
+  },
+  "TIPO": {
+   "grafia": "Tipo",
+   "pistas": [
+    "Completa: o estudo que não enxerga um efeito que existe comete erro do... dois.",
+    "Completa: coorte é um... de estudo observacional."
+   ],
+   "nota": "Acontece muito em estudo pequeno: o remédio funciona, e a conta não percebe. \"Não achou\" é diferente de \"não existe\"."
+  },
+  "TITULO": {
+   "grafia": "Título",
+   "pistas": [
+    "É a primeira linha do artigo, que às vezes já diz o tipo de estudo.",
+    "É a primeira coisa lida na triagem de uma revisão sistemática."
+   ],
+   "nota": "Prefira os que dizem o que foi feito, como \"ensaio clínico com 300 idosos\". Desconfie dos que já dão a vitória."
+  },
+  "TOPO": {
+   "grafia": "Topo",
+   "pistas": [
+    "Completa: na pirâmide das evidências, a revisão sistemática fica perto do...",
+    "É onde a revisão sistemática aparece na pirâmide das evidências."
+   ],
+   "nota": "No desenho da pirâmide, ali fica a revisão sistemática. Se ela juntou estudos ruins, o lugar não a salva."
+  },
+  "TRADICAO": {
+   "grafia": "Tradição",
+   "pistas": [
+    "É o \"sempre fizemos assim\", que a PBE pede para rever."
+   ],
+   "nota": "Por muito tempo se mandou ficar de cama por dor nas costas. Os estudos mostraram que se mexer ajuda mais."
+  },
+  "TRATAMENTO": {
+   "grafia": "Tratamento",
+   "pistas": [
+    "É o que o ensaio clínico compara com placebo ou com outra opção."
+   ],
+   "nota": "Às vezes o melhor é esperar e acompanhar. Muita dor de garganta passa em uma semana sem antibiótico."
+  },
+  "TRES": {
+   "grafia": "Três",
+   "pistas": [
+    "Completa: o estudo com milhares de pessoas, antes da venda do remédio, é o de fase...",
+    "É o número de apoios da PBE: evidência, profissional e paciente."
+   ],
+   "nota": "Antes vieram as fases com dezenas e centenas de pessoas. Mesmo assim, reação muito rara pode escapar."
+  },
+  "TRIAGEM": {
+   "grafia": "Triagem",
+   "pistas": [
+    "É a leitura de títulos e resumos que separa o que entra na revisão sistemática."
+   ],
+   "nota": "De 3 mil títulos, a equipe separa uns 80 para ler por inteiro. Duas pessoas fazem isso em separado e comparam."
+  },
+  "TRIPE": {
+   "grafia": "Tripé",
+   "pistas": [
+    "É a imagem usada para os três apoios da PBE.",
+    "Completa: evidência, experiência clínica e paciente formam o... da PBE."
+   ],
+   "nota": "Estudos, profissional e paciente. Com uma perna só, vira receita de bolo ou palpite."
+  },
+  "TRIPLO": {
+   "grafia": "Triplo",
+   "pistas": [
+    "Completa: se até quem faz as contas não sabe o grupo, o estudo é...-cego.",
+    "É o cegamento de paciente, equipe e quem analisa os dados: ...-cego."
+   ],
+   "nota": "O estatístico recebe \"grupo A\" e \"grupo B\". Só depois de pronta a conta alguém abre o segredo."
+  },
+  "UTILIDADE": {
+   "grafia": "Utilidade",
+   "pistas": [
+    "Completa: exame que não muda a conduta tem pouca... clínica."
+   ],
+   "nota": "Um achado pode ser verdadeiro e não mudar nada na consulta. Pergunte: amanhã eu faço algo diferente por causa disso?"
+  },
+  "VALIDADE": {
+   "grafia": "Validade",
+   "pistas": [
+    "É o que um estudo bem feito tem: dá para acreditar no resultado dele."
+   ],
+   "nota": "São duas perguntas. O resultado é verdadeiro ali dentro? E serve para quem está fora? Comece pela primeira."
+  },
+  "VALOR": {
+   "grafia": "Valor",
+   "pistas": [
+    "Completa: nos estudos, o... de p menor que 0,05 costuma ser chamado de significativo.",
+    "Completa: a chance de o teste positivo estar certo é o... preditivo positivo."
+   ],
+   "nota": "Um p pequeno sugere que o acaso explica mal os dados. Ele não conta se o efeito é grande ou se vale a pena."
+  },
+  "VALORES": {
+   "grafia": "Valores",
+   "pistas": [
+    "São o que o paciente traz para a decisão na PBE, junto com as preferências."
+   ],
+   "nota": "Um prefere viver mais, mesmo com enjoo. Outro prefere ficar bem em casa. A mesma pesquisa serve aos dois."
+  },
+  "VARIACAO": {
+   "grafia": "Variação",
+   "pistas": [
+    "É o sobe e desce natural de uma medida, mesmo sem tratamento."
+   ],
+   "nota": "Sua pressão às 8h e às 18h não é a mesma, e ninguém tomou remédio. Uma medida só engana."
+  },
+  "VARIAVEL": {
+   "grafia": "Variável",
+   "pistas": [
+    "É tudo que a pesquisa mede e que muda de uma pessoa para outra."
+   ],
+   "nota": "Altura, idade e número de cigarros por dia são exemplos. Na planilha, cada uma ocupa uma coluna."
+  },
+  "VIDA": {
+   "grafia": "Vida",
+   "pistas": [
+    "Completa: sono, disposição e humor do paciente entram na qualidade de..., um desfecho.",
+    "Completa: o desfecho que mede o bem-estar do paciente é a qualidade de..."
+   ],
+   "nota": "Três meses a mais, todos no hospital, ou menos tempo em casa? Viver mais e viver melhor são perguntas separadas."
+  },
+  "VIVA": {
+   "grafia": "Viva",
+   "pistas": [
+    "Completa: a revisão atualizada sempre que sai estudo novo é a revisão...",
+    "É a revisão sistemática que nunca fica pronta, porque recebe cada estudo novo."
+   ],
+   "nota": "Na covid, algumas mudavam todo mês. Ao citar uma dessas, anote a data em que você leu."
+  },
+  "VOLUNTARIO": {
+   "grafia": "Voluntário",
+   "pistas": [
+    "É quem aceita participar da pesquisa por vontade própria."
+   ],
+   "nota": "Quem se oferece costuma ser mais saudável e mais curioso que o vizinho que nem abriu o convite."
+  },
+  "VOLUNTARIOS": {
+   "grafia": "Voluntários",
+   "pistas": [
+    "São as pessoas que se oferecem para participar do estudo."
+   ],
+   "nota": "Um cartaz na academia chama quem já malha. Onde se procura decide quem aparece."
+  },
+  "VULNERAVEL": {
+   "grafia": "Vulnerável",
+   "pistas": [
+    "É o participante que precisa de proteção extra na pesquisa, como o preso."
+   ],
+   "nota": "Quem depende do pesquisador para comer ou sair dali não tem como dizer \"não\" com liberdade."
+  },
+  "ZERO": {
+   "grafia": "Zero",
+   "pistas": [
+    "É a diferença entre os grupos quando o tratamento não faz efeito algum.",
+    "É a diferença que, dentro do intervalo de confiança, indica dúvida sobre o efeito."
+   ],
+   "nota": "Se a faixa do resultado vai de 2 dias a menos até 1 a mais, ela passa pelo empate. A dúvida continua."
+  }
+ },
+ "nao_juntar": [
+  [
+   "MORTE",
+   "OBITO"
+  ],
+  [
+   "CAUSA",
+   "CONFUSAO",
+   "NEXO"
+  ],
+  [
+   "GUIA",
+   "ROTEIRO"
+  ],
+  [
+   "FRAUDE",
+   "PLAGIO"
+  ],
+  [
+   "INTERVENCAO",
+   "TERAPIA",
+   "TRATAMENTO"
+  ],
+  [
+   "CERTEZA",
+   "CONFIANCA",
+   "DUVIDA",
+   "INCERTEZA"
+  ],
+  [
+   "CORRECAO",
+   "ERRATA",
+   "RETRATACAO"
+  ],
+  [
+   "ODDS",
+   "RAZAO",
+   "RISCO",
+   "TAXA"
+  ],
+  [
+   "LIMITACAO",
+   "LIMITES"
+  ],
+  [
+   "ESTUDO",
+   "EXPERIMENTO",
+   "PESQUISA"
+  ],
+  [
+   "IMPORTANCIA",
+   "RELEVANCIA",
+   "UTILIDADE"
+  ],
+  [
+   "ANEDOTA",
+   "CASO",
+   "RELATO",
+   "SERIE"
+  ],
+  [
+   "AUMENTO",
+   "REDUCAO"
+  ],
+  [
+   "ABSOLUTO",
+   "RELATIVO"
+  ],
+  [
+   "ESPECIFICO",
+   "SENSIVEL"
+  ],
+  [
+   "PORCENTAGEM",
+   "PROPORCAO"
+  ],
+  [
+   "FALSO",
+   "NEGATIVO",
+   "POSITIVO"
+  ],
+  [
+   "EDITOR",
+   "PARECER",
+   "PARES",
+   "REVISOR"
+  ],
+  [
+   "AMPLO",
+   "INTERVALO",
+   "MARGEM"
+  ],
+  [
+   "CONCLUSAO",
+   "DISCUSSAO",
+   "INTRODUCAO"
+  ],
+  [
+   "FINANCIADOR",
+   "PATROCINIO"
+  ],
+  [
+   "AFERICAO",
+   "MEDICAO",
+   "MEDIDA",
+   "MEDIR"
+  ],
+  [
+   "BENEFICIO",
+   "DANO",
+   "MALEFICIO"
+  ],
+  [
+   "CHANCE",
+   "ODDS",
+   "RISCO"
+  ],
+  [
+   "TESTAR",
+   "TESTE"
+  ],
+  [
+   "VARIACAO",
+   "VARIAVEL"
+  ],
+  [
+   "VOLUNTARIO",
+   "VOLUNTARIOS"
+  ],
+  [
+   "ACASO",
+   "ALEATORIO",
+   "RANDOMIZAR",
+   "SORTEIO"
+  ],
+  [
+   "PACIENTE",
+   "POPULACAO"
+  ],
+  [
+   "ERRO",
+   "TIPO"
+  ],
+  [
+   "EXAME",
+   "RASTREIO",
+   "TESTE"
+  ],
+  [
+   "ABANDONO",
+   "ATRITO",
+   "DESISTENCIA",
+   "PERDA",
+   "PERDAS"
+  ],
+  [
+   "NNH",
+   "NNT",
+   "NUMERO"
+  ],
+  [
+   "FORTE",
+   "FRACA"
+  ],
+  [
+   "AND",
+   "BOOLEANOS",
+   "NOT"
+  ],
+  [
+   "DECS",
+   "DESCRITOR",
+   "MESH"
+  ],
+  [
+   "FLORESTA",
+   "LINHA",
+   "LOSANGO",
+   "QUADRADO"
+  ],
+  [
+   "NORMAL",
+   "SINO"
+  ],
+  [
+   "MBE",
+   "PBE",
+   "PRATICA"
+  ],
+  [
+   "MBE",
+   "SACKETT"
+  ],
+  [
+   "PILAR",
+   "TRIPE"
+  ],
+  [
+   "CONFIRMAR",
+   "ESPECIFICO",
+   "POSITIVO"
+  ],
+  [
+   "DESCARTAR",
+   "NEGATIVO",
+   "SENSIVEL"
+  ],
+  [
+   "DENOMINADOR",
+   "NUMERADOR"
+  ],
+  [
+   "AVALIADOR",
+   "IMPARCIAL",
+   "OBSERVADOR"
+  ],
+  [
+   "APLICAR",
+   "EXTERNA",
+   "EXTRAPOLAR",
+   "GENERALIZAR"
+  ],
+  [
+   "DISTORCAO",
+   "ENVIESADO"
+  ],
+  [
+   "AMPLO",
+   "IMPRECISO",
+   "INTERVALO"
+  ],
+  [
+   "CAUSA",
+   "CAUSAL",
+   "NEXO",
+   "REVERSA"
+  ],
+  [
+   "COMPOSTO",
+   "DURO",
+   "SUBSTITUTO"
+  ],
+  [
+   "HISTORIA",
+   "NATURAL"
+  ],
+  [
+   "ABERTO",
+   "CEGO",
+   "DUPLO",
+   "MASCARAR",
+   "SIMPLES",
+   "TRIPLO"
+  ],
+  [
+   "COMPARACAO",
+   "COMPARADOR",
+   "COMPARAR",
+   "CONTROLE"
+  ],
+  [
+   "HETEROGENEO",
+   "VARIACAO"
+  ],
+  [
+   "BASE",
+   "EMBASE",
+   "LILACS",
+   "MEDLINE",
+   "PEDRO",
+   "PUBMED",
+   "SCIELO"
+  ],
+  [
+   "CONSORT",
+   "LISTA",
+   "PRISMA"
+  ],
+  [
+   "DOSE",
+   "RESPOSTA"
+  ],
+  [
+   "CORTE",
+   "LIMIAR",
+   "PONTO"
+  ],
+  [
+   "CLINICA",
+   "EXPERIENCIA"
+  ],
+  [
+   "PREFERENCIA",
+   "VALORES"
+  ],
+  [
+   "INFORMADO",
+   "LIVRE",
+   "TCLE",
+   "TERMO"
+  ],
+  [
+   "CEP",
+   "COMITE",
+   "ETICA"
+  ],
+  [
+   "COLETA",
+   "EXTRAIR",
+   "FICHA"
+  ],
+  [
+   "BRACO",
+   "GRUPO"
+  ],
+  [
+   "AMPLITUDE",
+   "DESVIO",
+   "DISPERSAO"
+  ],
+  [
+   "ASSIMETRIA",
+   "FUNIL",
+   "GAVETA",
+   "PUBLICACAO"
+  ],
+  [
+   "ASSOCIACAO",
+   "CORRELACAO",
+   "ESPURIA"
+  ],
+  [
+   "CONITEC",
+   "SUS"
+  ],
+  [
+   "REPETIR",
+   "REPLICACAO",
+   "REPRODUCAO"
+  ],
+  [
+   "ALOCACAO",
+   "ENVELOPE",
+   "OPACO",
+   "SIGILO"
+  ],
+  [
+   "AJUSTE",
+   "CONFUSAO"
+  ],
+  [
+   "CRITERIO",
+   "ELEGIVEL",
+   "EXCLUSAO",
+   "INCLUSAO"
+  ],
+  [
+   "INERTE",
+   "NULA",
+   "NULO",
+   "ZERO"
+  ],
+  [
+   "AUTORIDADE",
+   "CONSENSO",
+   "INTUICAO",
+   "OPINIAO",
+   "PAINEL",
+   "TRADICAO"
+  ],
+  [
+   "CONTINUA",
+   "VARIAVEL"
+  ],
+  [
+   "CURVA",
+   "SOBREVIDA",
+   "TEMPO",
+   "VIDA"
+  ],
+  [
+   "INTENCAO",
+   "TRATAMENTO"
+  ],
+  [
+   "ACHADO",
+   "RESULTADO"
+  ],
+  [
+   "DURACAO",
+   "PRAZO"
+  ],
+  [
+   "DECISAO",
+   "ESCOLHA"
+  ],
+  [
+   "ESCOPO",
+   "INTEGRATIVA",
+   "NARRATIVA",
+   "RAPIDA",
+   "REVISAO",
+   "SISTEMATICA",
+   "VIVA"
+  ],
+  [
+   "BASAL",
+   "RISCO"
+  ],
+  [
+   "ANTES",
+   "QUASE"
+  ],
+  [
+   "GUIA",
+   "PAINEL"
+  ],
+  [
+   "CONFLITO",
+   "DECLARAR",
+   "INTERESSE"
+  ]
+ ],
+ "quadros": [
+  {
+   "linhas": [
+    "PREFERENCIA",
+    "U.X.C......",
+    "B.PERDAS.E.",
+    "MBE..U.U.T.",
+    "E.RESPOSTA.",
+    "D.I..L...P.",
+    ".REPRODUCAO",
+    "..N...O.E.P",
+    "..CONFIANCA",
+    "..I.....S.C",
+    ".VARIACAO.O"
+   ],
+   "dadas": [
+    0,
+    26,
+    35,
+    42,
+    51,
+    71,
+    94,
+    98,
+    118
+   ]
+  },
+  {
+   "linhas": [
+    "DISCUSSAO..",
+    ".M.U.......",
+    ".P.S.B.D.F.",
+    ".O.TRADICAO",
+    "ERRO.S.F.T.",
+    ".T..REDE.O.",
+    ".A..E..RARO",
+    "ENVELOPE..B",
+    ".C..A..N..I",
+    ".I..T..C..T",
+    "PASSO..ALTO"
+   ],
+   "dadas": [
+    4,
+    38,
+    47,
+    62,
+    75,
+    78,
+    114,
+    120
+   ]
+  },
+  {
+   "linhas": [
+    "..INDUSTRIA",
+    "..N.O.....N",
+    "INTUICAO..E",
+    "N.E.S...F.D",
+    "DANO.PICO.O",
+    "E.C.M.M.NOT",
+    "X.A.E.P.T.A",
+    "AMOSTRAGEM.",
+    "D...O.C..A.",
+    "A...D.TRIPE",
+    ".ESCOPO..A."
+   ],
+   "dadas": [
+    4,
+    24,
+    44,
+    52,
+    65,
+    83,
+    108,
+    114
+   ]
+  },
+  {
+   "linhas": [
+    "...A.......",
+    ".COMPARADOR",
+    ".E.P.L.B..A",
+    ".T.LIVRE..C",
+    "SINO.O.R..I",
+    ".C.....TOPO",
+    "COMITE.O..C",
+    "O.E.....M.I",
+    "RESULTADO.N",
+    "T.H...N.D.I",
+    "E..QUADRADO"
+   ],
+   "dadas": [
+    14,
+    40,
+    45,
+    49,
+    65,
+    68,
+    96,
+    110,
+    116
+   ]
+  },
+  {
+   "linhas": [
+    "HELSINQUE..",
+    "I..E....S..",
+    "PEDRO...T..",
+    "O..I.MINIMA",
+    "TCLE....M.L",
+    "E.E...PRAZO",
+    "S.I...E.T.C",
+    "ESTATISTICA",
+    "..U.R.O.V.C",
+    "..R.E..TAXA",
+    ".CAUSAL...O"
+   ],
+   "dadas": [
+    0,
+    25,
+    42,
+    46,
+    65,
+    83,
+    107,
+    114
+   ]
+  },
+  {
+   "linhas": [
+    "BLOCO.P.J..",
+    "I..I..O.U.D",
+    "O.INTERESSE",
+    "L..C..C.T.P",
+    "O..OBJETIVO",
+    "G...I.N.C.I",
+    "I.Q.NNT.A.M",
+    "CAUSA.A...E",
+    "A.A.RIGOR.N",
+    "..S.I.E...T",
+    ".ZERO.MUNDO"
+   ],
+   "dadas": [
+    0,
+    25,
+    52,
+    72,
+    81,
+    96,
+    112,
+    120
+   ]
+  },
+  {
+   "linhas": [
+    ".M..P....P.",
+    ".ESTRATEGIA",
+    ".T..O..T.L.",
+    "DADOS.EIXO.",
+    "....P..C.T.",
+    ".OBSERVADOR",
+    "..A.C.I.U..",
+    "..S.T.D.V.F",
+    "QUALITATIVA",
+    "..L.V...D.S",
+    "...COCHRANE"
+   ],
+   "dadas": [
+    15,
+    34,
+    42,
+    62,
+    94,
+    98,
+    101,
+    118
+   ]
+  },
+  {
+   "linhas": [
+    "..A.....B..",
+    "..U...S.R..",
+    "INTRODUCAO.",
+    "..O...B.C..",
+    ".PRECISAO.S",
+    "...S..T...I",
+    ".L.C.VIVA.M",
+    "TIPO..T.CEP",
+    ".N.L..U.A.L",
+    ".H.H..TESTE",
+    "TAMANHO.O.S"
+   ],
+   "dadas": [
+    24,
+    52,
+    72,
+    80,
+    87,
+    107,
+    111
+   ]
+  },
+  {
+   "linhas": [
+    "APLICAR...S",
+    "S.I.......I",
+    "P.M.P..ODDS",
+    "ANIMAL..U.T",
+    "S.T.R.FORTE",
+    "..E.E...A.M",
+    "DESISTENCIA",
+    "U.....X.A.T",
+    "REVISTA.O.I",
+    "O.....M...C",
+    ".ASSIMETRIA"
+   ],
+   "dadas": [
+    0,
+    32,
+    37,
+    52,
+    68,
+    88,
+    116
+   ]
+  },
+  {
+   "linhas": [
+    "U.A..PERDA.",
+    "T.CASO...S.",
+    "I.U..N.R.S.",
+    "L.RASTREIO.",
+    "I.A..O.J.C.",
+    "DECS..MEDIR",
+    "A.I..M.I.A.",
+    "DIAGNOSTICO",
+    "E....R.A.A.",
+    "..CRITERIO.",
+    ".....E....."
+   ],
+   "dadas": [
+    8,
+    16,
+    42,
+    55,
+    62,
+    79,
+    104
+   ]
+  },
+  {
+   "linhas": [
+    "...I.CEGO..",
+    ".BANCO.A.C.",
+    "...C.M.V.O.",
+    ".V.E.PBE.R.",
+    "PADRAO.T.R.",
+    ".L.T.S.A.E.",
+    ".INERTE..L.",
+    ".D.Z.O.G.A.",
+    "RAZAO.BUSCA",
+    ".D.....I.A.",
+    "DENOMINADOR"
+   ],
+   "dadas": [
+    8,
+    14,
+    40,
+    45,
+    71,
+    91,
+    97,
+    117
+   ]
+  },
+  {
+   "linhas": [
+    "MALEFICIO..",
+    "A..V.N.....",
+    "REMISSAO...",
+    "G..D.T..S.P",
+    "E..E.RAPIDA",
+    "M..N.U..G.R",
+    ".C.C.MEDIDA",
+    ".L.I.E..L.L",
+    "NULA.NEXO.E",
+    ".B...T....L",
+    "HETEROGENEO"
+   ],
+   "dadas": [
+    0,
+    27,
+    51,
+    76,
+    91,
+    96,
+    111
+   ]
+  },
+  {
+   "linhas": [
+    "VULNERAVEL.",
+    "O.....F.F..",
+    "L.INQUERITO",
+    "U.....R.C..",
+    "N...CLINICA",
+    "TEXTO.C.E.C",
+    "A...N.A.NNH",
+    "ROTEIRO.C.A",
+    "I...T...I.D",
+    "O...E..DADO",
+    "SELECAO...."
+   ],
+   "dadas": [
+    3,
+    28,
+    52,
+    55,
+    76,
+    80,
+    109,
+    114
+   ]
+  },
+  {
+   "linhas": [
+    "...P.C.P..B",
+    ".N.R.ERRATA",
+    "NULO.R.E..R",
+    ".M.N.T.D..R",
+    ".ENTREVISTA",
+    ".R.U.Z.T.E.",
+    ".A.AVALIAR.",
+    ".D.R...V.A.",
+    ".OMISSAO.P.",
+    ".R.O.U...I.",
+    "....ESCALA."
+   ],
+   "dadas": [
+    21,
+    23,
+    47,
+    71,
+    75,
+    95,
+    115
+   ]
+  },
+  {
+   "linhas": [
+    ".....EFEITO",
+    "...T.X...E.",
+    "...REPETIR.",
+    ".C.I.E...M.",
+    "COMPARACAO.",
+    ".N.L.I..N.E",
+    ".T.O.MODA.S",
+    ".I...E..L.C",
+    ".N.CONFLITO",
+    ".U...T..S.R",
+    ".AMPLO.REDE"
+   ],
+   "dadas": [
+    6,
+    31,
+    47,
+    74,
+    93,
+    111,
+    120
+   ]
+  },
+  {
+   "linhas": [
+    "POSITIVO...",
+    "E.O..N.....",
+    "SUBJETIVO..",
+    "O.R..E..P.C",
+    ".DESCRITIVO",
+    "E.V..V..N.R",
+    "TRIAGEM.I.R",
+    "A.D..N.BASE",
+    "PRATICA.O.C",
+    "A....A....A",
+    "..INFORMADO"
+   ],
+   "dadas": [
+    1,
+    22,
+    54,
+    66,
+    85,
+    90,
+    115
+   ]
+  },
+  {
+   "linhas": [
+    ".........P.",
+    "...E.P.RARO",
+    "...SERIE.E.",
+    ".E.P.O.G.V.",
+    ".MBE.PAINEL",
+    ".P.C.O.S.N.",
+    "LIMIAR.T.C.",
+    ".R.F.CURVA.",
+    "MINIMA.O.O.",
+    ".C.C.O.....",
+    "TOPO......."
+   ],
+   "dadas": [
+    21,
+    27,
+    47,
+    51,
+    70,
+    86,
+    89,
+    113
+   ]
+  },
+  {
+   "linhas": [
+    "C..R.E..L.C",
+    "INTEGRATIVA",
+    "E..F.R..S.U",
+    "NUMERO..T.S",
+    "C..R..FRACA",
+    "I..E.F...R.",
+    "APENDICE.U.",
+    "...C.L.C.Z.",
+    "..HISTORIA.",
+    "...A.R...D.",
+    "....MODELO."
+   ],
+   "dadas": [
+    16,
+    21,
+    22,
+    36,
+    52,
+    71,
+    95,
+    119
+   ]
+  },
+  {
+   "linhas": [
+    ".M.G......R",
+    "RECRUTAR..E",
+    ".T.A.R.E..L",
+    "LACUNA.VIVA",
+    "..E..T.E..T",
+    "MAPA.ATRITO",
+    ".C.L.M.S...",
+    ".ENVIESADO.",
+    ".S.O.N.....",
+    ".S...T.....",
+    "COAUTOR...."
+   ],
+   "dadas": [
+    12,
+    36,
+    43,
+    49,
+    57,
+    62,
+    80,
+    111
+   ]
+  },
+  {
+   "linhas": [
+    "..QUASE....",
+    "..U.N..A.P.",
+    "FRAUDE.U.O.",
+    "A.L..C.TIPO",
+    "SCIELO.O.U.",
+    "E.D..L.R.L.",
+    ".RANDOMIZAR",
+    "..D..G.D.C.",
+    ".REPLICACAO",
+    ".....C.D.O.",
+    "CONTROLE..."
+   ],
+   "dadas": [
+    3,
+    26,
+    42,
+    44,
+    68,
+    93,
+    117
+   ]
+  },
+  {
+   "linhas": [
+    "....A.F.I..",
+    "..CONFIRMAR",
+    "..O.T.N.P.E",
+    "FONTE.A.R.L",
+    "A.C.SINTESE",
+    "L.L...C.C.V",
+    "A.U.CRITICA",
+    "CASO..A.S.N",
+    "I.A.PEDRO.C",
+    "A.O...O...I",
+    "...FLORESTA"
+   ],
+   "dadas": [
+    15,
+    35,
+    54,
+    74,
+    77,
+    94,
+    120
+   ]
+  },
+  {
+   "linhas": [
+    "..DESCARTAR",
+    "..O.U..I.U.",
+    "PRISMA.G.T.",
+    ".E..A..O.O.",
+    ".V.PREPRINT",
+    ".I..I....O.",
+    ".SINO..P.M.",
+    ".O.O.T.R.I.",
+    ".RETRATACAO",
+    ".....X.Z...",
+    "..ALEATORIO"
+   ],
+   "dadas": [
+    7,
+    24,
+    53,
+    70,
+    78,
+    91,
+    104,
+    117
+   ]
+  },
+  {
+   "linhas": [
+    "...D.....A.",
+    "..COMBINAR.",
+    "...S..N..T.",
+    "NIVEL.FUNIL",
+    ".N....E..G.",
+    ".DISPERSAO.",
+    ".I..I.E.J..",
+    ".R..CONDUTA",
+    "TEMPO.C.S..",
+    ".T.B..I.T..",
+    ".A.EMBASE.."
+   ],
+   "dadas": [
+    14,
+    34,
+    42,
+    61,
+    85,
+    92,
+    113
+   ]
+  },
+  {
+   "linhas": [
+    ".D..D.G...P",
+    "MORTE.E.V.A",
+    ".I..CONSORT",
+    "ASPAS.E.L.R",
+    "...B..R.U.O",
+    "PALAVRA.N.C",
+    "L..N..L.T.I",
+    "A..DUVIDA.N",
+    "NEXO..Z.R.I",
+    "O..NEGATIVO",
+    "...O..R.O.."
+   ],
+   "dadas": [
+    15,
+    30,
+    34,
+    58,
+    83,
+    88,
+    109
+   ]
+  },
+  {
+   "linhas": [
+    "TITULO.....",
+    ".N..I.P.M..",
+    ".T..V.U.A.C",
+    ".E..ROBUSTO",
+    "GRADE.L.C.N",
+    ".V...LILACS",
+    "BANCO.C.R.E",
+    ".L.H..A.A.N",
+    "COMUNICAR.S",
+    "...V..A...O",
+    "LOSANGO...."
+   ],
+   "dadas": [
+    5,
+    41,
+    48,
+    65,
+    67,
+    91,
+    116
+   ]
+  }
+ ]
+}

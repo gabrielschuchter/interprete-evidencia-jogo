@@ -8,6 +8,7 @@
 // O navegador só deixa tocar depois de um gesto da pessoa. O contexto nasce no primeiro toque
 // ou tecla; antes disso, as funções não fazem nada. Sem Web Audio (testes), também não.
 
+import { PIANO } from "./sons-piano";
 import { TECLAS } from "./sons-teclas";
 
 type Ctx = AudioContext;
@@ -18,6 +19,8 @@ let ruido: AudioBuffer | null = null;
 /** Toques gravados, [descida, subida], decodificados quando o áudio liga. */
 let toques: [AudioBuffer, AudioBuffer][] = [];
 let ultimoToque = -1;
+/** Notas de piano da Cruzada, decodificadas quando o áudio liga; `inicio` pula o silêncio que o MP3 põe na frente. */
+let piano: { midi: number; buf: AudioBuffer; inicio: number }[] = [];
 
 const VOLUME = 0.32;
 
@@ -41,6 +44,7 @@ function criar(): Ctx | null {
     const d = ruido.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     void carregarToques(ctx);
+    void carregarPiano(ctx);
   } catch {
     ctx = null;
   }
@@ -82,17 +86,34 @@ export function prepararSom() {
   );
 }
 
+function decodificar(c: Ctx, b64: string) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return c.decodeAudioData(bytes.buffer);
+}
+
 async function carregarToques(c: Ctx) {
-  const decodificar = (b64: string) => {
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return c.decodeAudioData(bytes.buffer);
-  };
   try {
-    toques = await Promise.all(TECLAS.map(async ([b, s]) => [await decodificar(b), await decodificar(s)] as [AudioBuffer, AudioBuffer]));
+    toques = await Promise.all(TECLAS.map(async ([b, s]) => [await decodificar(c, b), await decodificar(c, s)] as [AudioBuffer, AudioBuffer]));
   } catch {
     toques = [];
+  }
+}
+
+async function carregarPiano(c: Ctx) {
+  try {
+    piano = await Promise.all(
+      PIANO.map(async ([midi, b64]) => {
+        const buf = await decodificar(c, b64);
+        const d = buf.getChannelData(0);
+        let i = 0;
+        while (i < d.length && Math.abs(d[i]) < 0.02) i++;
+        return { midi, buf, inicio: i < d.length ? Math.max(0, i / buf.sampleRate - 0.002) : 0 };
+      }),
+    );
+  } catch {
+    piano = []; // fica só a marimba sintetizada
   }
 }
 
@@ -393,4 +414,145 @@ export function abertura() {
   marimba(c, RE, t, 0.16, 1.8);
   marimba(c, ESCALA[4], t + 0.06, 0.1, 1.6);
   nota(c, RE / 2, t, { dur: 1.6, vol: 0.08, ataque: 0.05 });
+}
+
+// ---------- Cruzada ----------
+//
+// O quadro inteiro é uma escala de duas oitavas em ré dórico. Cada palavra certa sobe até o seu
+// degrau; a penúltima para logo abaixo do ré, e só a última chega nele. O timbre é piano gravado
+// com a batida da marimba, e engrossa por terços do quadro.
+
+const DORICO = [0, 2, 3, 5, 7, 9, 10];
+const RE4 = 62;
+const DEGRAUS = 14;
+/** Tempos de `acender` em TelaCruzada.tsx: a nota soa quando a casa está subindo. */
+const ENTRE_LETRAS = 0.05;
+const ENTRE_PALAVRAS = 0.16;
+const ATE_A_COR = 0.09;
+
+/** Nota MIDI de um degrau da escala; negativo desce abaixo do ré central. */
+export const midiDoDegrau = (g: number) => RE4 + 12 * Math.floor(g / 7) + DORICO[((g % 7) + 7) % 7];
+/** Degrau onde para a n-ésima palavra certa: a primeira no 0, a última do quadro no 14 (ré agudo). */
+export const degrauDaPalavra = (n: number, total: number) => (total < 2 ? DEGRAUS : Math.floor(((Math.max(1, Math.min(n, total)) - 1) * DEGRAUS) / (total - 1)));
+
+/** Piano gravado com a batida da marimba por cima. Sem a gravação, só a marimba, mais forte. */
+function tecladoDaCruzada(c: Ctx, midi: number, quando: number, vol = 0.3, dur = 1.2) {
+  const freq = 440 * 2 ** ((midi - 69) / 12);
+  if (!piano.length) return marimba(c, freq, quando, vol, Math.min(dur, 0.8));
+  const a = piano.reduce((x, y) => (Math.abs(y.midi - midi) < Math.abs(x.midi - midi) ? y : x));
+  const src = c.createBufferSource();
+  src.buffer = a.buf;
+  src.playbackRate.value = 2 ** ((midi - a.midi) / 12);
+  const g = c.createGain();
+  g.gain.setValueAtTime(vol * 1.5, quando);
+  g.gain.setTargetAtTime(0, quando + dur * 0.6, dur * 0.15);
+  src.connect(g).connect(mestre!);
+  src.start(quando, a.inicio);
+  src.stop(quando + dur * 1.6);
+  marimba(c, freq, quando, vol * 0.4, Math.min(dur, 0.35));
+}
+
+/** Letra na casa: a tecla de sempre. A que enche a palavra desce mais fundo, com o baque da mesa. */
+export function czLetra(posicao: number, encheu: boolean) {
+  tecla(posicao);
+  const c = pronto();
+  if (!c || !encheu) return;
+  const t = c.currentTime;
+  toqueDeTecla(c, t + 0.012, { taxa: 0.7, vol: 0.8, corte: 2600, subida: false });
+  nota(c, 165, t + 0.004, { dur: 0.11, vol: 0.2, ataque: 0.003 });
+}
+
+/** Tecla sem efeito (casa travada, nada a apagar): toque curto e abafado. */
+export function czSemEfeito() {
+  const c = pronto();
+  if (c) toqueDeTecla(c, c.currentTime, { taxa: 0.68, vol: 1.3, corte: 1800, subida: false });
+}
+
+/** Cursor andou: só a subida de uma tecla, mais leve que escrever. */
+export function czAndar() {
+  const c = pronto();
+  if (!c || !toques.length) return;
+  amostra(c, toques[Math.floor(Math.random() * toques.length)][1], c.currentTime, { taxa: 1.1, vol: 0.4 });
+}
+
+/** A mesma casa trocou de sentido: dois estalos, para o agudo na horizontal e para o grave na vertical. */
+export function czVirar(sentido: "h" | "v") {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime;
+  const h = sentido === "h";
+  toqueDeTecla(c, t, { taxa: h ? 0.9 : 1.15, vol: 0.5, subida: false });
+  toqueDeTecla(c, t + 0.065, { taxa: h ? 1.15 : 0.9, vol: 0.55, subida: false });
+}
+
+/**
+ * Palavras certas (de `antes` para `agora`, com o número de letras de cada uma): uma nota por letra,
+ * junto com a casa que acende, subindo até o degrau da palavra.
+ */
+export function czCertas(antes: number, agora: number, total: number, tamanhos: number[]) {
+  const c = pronto();
+  if (!c) return;
+  const t0 = c.currentTime + ATE_A_COR;
+  const parte = agora / total;
+  tamanhos.forEach((letras, ordem) => {
+    const alvo = degrauDaPalavra(antes + ordem + 1, total);
+    const inicio = t0 + ordem * ENTRE_PALAVRAS;
+    for (let x = 0; x < letras - 1; x++) {
+      const g = Math.max(-7, alvo - (letras - 1 - x));
+      tecladoDaCruzada(c, midiDoDegrau(g), inicio + x * ENTRE_LETRAS, 0.09 + 0.07 * (x / letras), 0.3);
+    }
+    if (ordem < tamanhos.length - 1) return;
+    // A última letra da última palavra é a chegada: nota firme, com a terça e a quinta por baixo.
+    const fim = inicio + (letras - 1) * ENTRE_LETRAS;
+    tecladoDaCruzada(c, midiDoDegrau(alvo), fim, 0.3, 1.2);
+    tecladoDaCruzada(c, midiDoDegrau(alvo - 2), fim + 0.008, 0.13, 1);
+    if (parte > 1 / 3) tecladoDaCruzada(c, midiDoDegrau(alvo - 4), fim + 0.016, 0.13, 1);
+    if (parte > 2 / 3) tecladoDaCruzada(c, midiDoDegrau(alvo - 7), fim + 0.024, 0.15, 1.2);
+  });
+}
+
+/** Marco no caminho (metade do quadro, sequência de dias): quinta e oitava, curtas e quentes. */
+export function czMarco() {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime;
+  [0, 4, 7].forEach((g, i) => tecladoDaCruzada(c, midiDoDegrau(g), t + i * 0.09, 0.2, 1));
+}
+
+/** Conferir sem erro: duas notas calmas, sem a subida de quem acertou uma palavra. */
+export function czTudoCerto() {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime;
+  tecladoDaCruzada(c, midiDoDegrau(4), t, 0.24, 0.7);
+  tecladoDaCruzada(c, midiDoDegrau(4), t + 0.13, 0.2, 0.9);
+}
+
+/** Letra revelada: papel e uma nota baixa. Ajuda, não conquista. */
+export function czRevelada() {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime;
+  papel(c, t, { dur: 0.2, vol: 0.13, de: 900, ate: 3200 });
+  tecladoDaCruzada(c, midiDoDegrau(0), t + 0.14, 0.15, 0.6);
+}
+
+/** Quadro cheio com letra errada: a escala quase chega e volta um passo. Falta pouco, não é bronca. */
+export function czQuase() {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime;
+  [4, 6, 5].forEach((g, i) => tecladoDaCruzada(c, midiDoDegrau(g), t + i * 0.13, i === 2 ? 0.22 : 0.16, i === 2 ? 1 : 0.35));
+}
+
+/** Quadro completo: a escala do dia inteira, uma nota por palavra, e o acorde de ré que ela esperava. */
+export function czCompleto(total: number) {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime + ATE_A_COR;
+  // Sobe em menos de um segundo, para o acorde soar antes de a janela do resultado abrir (1,5 s).
+  const passo = Math.min(0.075, 0.9 / Math.max(1, total));
+  for (let n = 1; n < total; n++) tecladoDaCruzada(c, midiDoDegrau(degrauDaPalavra(n, total)), t + (n - 1) * passo, 0.13 + 0.09 * (n / total), 0.4);
+  const fim = t + (total - 1) * passo + 0.05;
+  [-7, -3, 0, 4, 7, 9, 14].forEach((g, i) => tecladoDaCruzada(c, midiDoDegrau(g), fim + i * 0.022, g === 14 ? 0.3 : 0.17, 2));
 }

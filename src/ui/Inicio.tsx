@@ -1,24 +1,28 @@
 // Tela inicial dos jogos (direção "Crivo", escolhida pelo Gabriel em 17/12/2026): o Crivo grande,
-// o título e a lista de jogos. Hoje a lista tem só o Evidência; um jogo novo entra em
-// JOGOS_DA_PAGINA (textos.ts). Ao escolher, o resto da tela some e o Crivo voa até o lugar dele
+// o título e a lista de jogos: Evidência e Cruzada. Um jogo novo entra em JOGOS_DA_PAGINA
+// (textos.ts) e ganha um desenho em ENFEITE. Ao escolher, o resto da tela some e o Crivo voa até o lugar dele
 // ao lado da dica, já na tela do jogo, que fica montada por baixo desta.
 // Tocar no Crivo toca um gesto; enquanto o gesto dura, outro toque não faz nada.
 import { useEffect, useRef, useState } from "react";
 import { GESTOS, proximaOrdem, tocarGesto, type Gesto } from "./crivoAnimado";
 import { Brasao, Crivo, IconeAvancar, Wordmark } from "./icones";
 import * as som from "./som";
-import { FRASE_INICIO, JOGOS_DA_PAGINA, TITULO_INICIO } from "./textos";
+import { FRASE_INICIO, JOGOS_DA_PAGINA, type JogoDaPagina, TITULO_INICIO } from "./textos";
 
-// Trilha de seis tentativas que enfeita a linha do Evidência (v verde, a amarelo, r vermelho).
-const TRILHA = ["raaaarr", "avrrvrr", "vvavvra", "vvvvvvv"];
-const COR: Record<string, string> = { v: "verde", a: "amarelo", r: "vermelho" };
+// Desenho que enfeita a linha de cada jogo. Evidência: tentativas (v verde, a amarelo, r vermelho).
+// Cruzada: um pedaço de quadro (b casa branca, v casa certa, ponto fundo).
+const ENFEITE: Record<JogoDaPagina, string[]> = {
+  evidencia: ["raaaarr", "avrrvrr", "vvavvra", "vvvvvvv"],
+  cruzada: ["..b....", "vvvvvv.", "..b..b.", "..bbbbb"],
+};
+const COR: Record<string, string> = { v: "verde", a: "amarelo", r: "vermelho", b: "branca", ".": "fundo" };
 
 export const DURACAO_SAIDA = 1050;
 
-function Trilha() {
+function Trilha({ jogo }: { jogo: JogoDaPagina }) {
   return (
-    <span className="inicio-trilha" aria-hidden="true">
-      {TRILHA.map((linha, i) => (
+    <span className={`inicio-trilha trilha-${jogo}`} aria-hidden="true">
+      {ENFEITE[jogo].map((linha, i) => (
         <span key={i}>
           {[...linha].map((c, k) => (
             <i key={k} className={COR[c]} />
@@ -75,9 +79,12 @@ export function Inicio({
   aoEscolher,
   aoEntrar,
   entrando = false,
+  recados = {},
 }: {
+  /** Frase no lugar da descrição de um jogo: o ponto em que a partida de hoje está. */
+  recados?: Partial<Record<JogoDaPagina, string>>;
   /** Chamado no toque do jogo, antes do voo (o jogo por baixo já está montado). */
-  aoEscolher: () => void;
+  aoEscolher: (jogo: JogoDaPagina) => void;
   /** Chamado quando o Crivo pousa e a tela inicial pode sair. */
   aoEntrar: () => void;
   /** Volta do jogo: a tela entra com a lista subindo. */
@@ -121,14 +128,14 @@ export function Inicio({
     });
   };
 
-  const escolher = () => {
+  const escolher = (qual: JogoDaPagina) => {
     if (saindo) return;
     const svg = svgDoCrivo();
     svg?.getAnimations?.({ subtree: true }).forEach((a) => a.cancel());
     setSaindo(true);
     som.trocar();
-    aoEscolher();
-    const destino = document.querySelector<SVGSVGElement>(".tela-jogo .pilha-dicas svg.crivo");
+    aoEscolher(qual);
+    const destino = document.querySelector<SVGSVGElement>(".tela-jogo .pilha-dicas svg.crivo, .tela-cruzada .cz-crivo svg.crivo");
     // A tela some aos poucos enquanto o Crivo voa; ele pousa já sobre o jogo.
     const voo = svg ? voar(svg, destino) : Promise.resolve();
     const tempo = new Promise((r) => setTimeout(r, DURACAO_SAIDA));
@@ -170,12 +177,12 @@ export function Inicio({
                 className="inicio-jogo"
                 ref={j === jogo ? primeiro : undefined}
                 aria-label={`Jogar ${j.nome}`}
-                onClick={escolher}
+                onClick={() => escolher(j.id)}
               >
-                <Trilha />
+                <Trilha jogo={j.id} />
                 <span className="inicio-jogo-texto">
                   <span className="inicio-jogo-nome">{j.nome}</span>
-                  <span className="inicio-jogo-descricao">{j.descricao}</span>
+                  <span className="inicio-jogo-descricao">{recados[j.id] ?? j.descricao}</span>
                 </span>
                 <IconeAvancar />
               </button>

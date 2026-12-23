@@ -11,7 +11,18 @@ import * as som from "./som";
 import { Brasao, IconeFechar } from "./icones";
 import { NOME_COMPLETO, NOME_COR, nomeDoMes } from "./textos";
 
-export type QualFolha = "ajuda" | "numeros" | "jogos" | "anteriores" | "importar" | null;
+export type QualFolha =
+  | "ajuda"
+  | "numeros"
+  | "jogos"
+  | "anteriores"
+  | "importar"
+  | "cruzada-ajuda"
+  | "cruzada-pistas"
+  | "cruzada-fim"
+  | "cruzada-dias"
+  | "cruzada-progresso"
+  | null;
 
 const DUR_FOLHA = 260; // saída: caixa some e o desfoque do fundo se desfaz
 

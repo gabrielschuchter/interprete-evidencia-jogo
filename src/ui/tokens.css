@@ -127,6 +127,16 @@
   --jogo-crivo-olho: #ece4de;
   --jogo-crivo-pupila: var(--classic-crimson);
 
+  /* Cruzada: casas do quadro, da vazia à certa (a certa usa o verde das casas do Evidência) */
+  --cruzada-vazia: var(--paper-light);
+  --cruzada-fio: var(--violet-60);
+  --cruzada-dada: var(--violet-15);
+  --cruzada-linha: #f0cfd5;
+  --cruzada-linha-dada: #e3b9c1;
+  --cruzada-certa: var(--jogo-certa);
+  --cruzada-certa-fio: var(--jogo-certa-base);
+  --cruzada-linha-certa: #25683f;
+
   /* Pilha das dicas */
   --jogo-carta-fundo: var(--paper-light);
   --jogo-carta-fio: var(--violet-15);
@@ -193,6 +203,9 @@
   --jogo-deslocada: #7fb2e5;
   --jogo-deslocada-borda: #2f6db5;
   --jogo-deslocada-letra: var(--crimson-violet);
+  --cruzada-certa: var(--jogo-certa);
+  --cruzada-certa-fio: var(--jogo-certa-base);
+  --cruzada-linha-certa: #963b00;
 }
 
 /* Modo compacto: o JS marca <html data-modo="compacto"> quando a altura útil fica abaixo de 620px */

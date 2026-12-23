@@ -1,10 +1,14 @@
 // Raiz da tela (plano visual, seção 2). O endereço vazio abre a tela inicial dos jogos (Inicio.tsx);
 // dela, o Evidência entra no primeiro jogo ainda não terminado hoje, na ordem Evidência, Nutrição,
-// Medicina, Psicologia. "#pbe", "#nutricao"... abrem um jogo direto, sem a tela inicial.
+// Medicina, Psicologia, e a Cruzada abre o quadro do dia. "#pbe", "#nutricao"... e "#cruzada" abrem
+// um jogo direto, sem a tela inicial.
 // O brasão no topo do jogo volta para a tela inicial. As folhas entram no histórico, então o voltar
 // do Android fecha a folha em vez de sair da página.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { CadernoCruzada, recadoDoInicio } from "../app/cruzada";
 import type { Sessao } from "../app/sessao";
+import type { ApiCruzada } from "../motor/cruzada";
 import { dataSP } from "../motor/dia";
 import { JOGOS, type JogoId } from "../motor/tipos";
 import { Abertura, chaveAbertura } from "./Abertura";
@@ -13,12 +17,16 @@ import { DiasAnteriores } from "./Anteriores";
 import { Inicio } from "./Inicio";
 import { JogosDoDia } from "./JogosDoDia";
 import { useModoDaTela } from "./layout";
+import { TelaCruzada } from "./TelaCruzada";
 import { TelaJogo } from "./TelaJogo";
-import { ORDEM } from "./textos";
+import { type JogoDaPagina, ORDEM } from "./textos";
 
-function rotaDoEndereco(): JogoId | null {
+/** O que o endereço abre: uma edição do Evidência ou a Cruzada. */
+type Rota = JogoId | "cruzada";
+
+function rotaDoEndereco(): Rota | null {
   const h = (typeof location !== "undefined" ? location.hash : "").replace(/^#\/?/, "");
-  return (JOGOS as readonly string[]).includes(h) ? (h as JogoId) : null;
+  return h === "cruzada" || (JOGOS as readonly string[]).includes(h) ? (h as Rota) : null;
 }
 
 function primeiroAberto(sessao: Sessao): JogoId {
@@ -51,15 +59,21 @@ function jaViuAberturaHoje(agora: Date): boolean {
 
 export function App({
   sessao,
+  cruzada,
   agora = () => new Date(),
   abertura = true,
 }: {
   sessao: Sessao;
+  /** Serviço da Cruzada. */
+  cruzada: ApiCruzada;
   agora?: () => Date;
   abertura?: boolean;
 }) {
   useModoDaTela();
-  const [rota, setRota] = useState<JogoId>(() => rotaDoEndereco() ?? primeiroAberto(sessao));
+  const [rota, setRota] = useState<Rota>(() => rotaDoEndereco() ?? primeiroAberto(sessao));
+  // Edição do Evidência: as janelas dele (estatísticas, dias anteriores) precisam de uma.
+  const jogo: JogoId = rota === "cruzada" ? "pbe" : rota;
+  const [caderno] = useState(() => new CadernoCruzada());
   // Dia do acervo aberto (AAAA-MM-DD), ou null para o dia de hoje.
   const [dia, setDia] = useState<string | null>(null);
   const rotaRef = useRef(rota);
@@ -74,7 +88,7 @@ export function App({
   // volta, null com o jogo à vista. A tela do jogo fica montada por baixo o tempo todo.
   const [inicio, setInicio] = useState<"visivel" | "voltando" | null>(() => (rotaDoEndereco() ? null : "visivel"));
   // Jogo escolhido na folha enquanto o voltar ainda fecha a folha: aplicado no popstate.
-  const pendente = useRef<{ jogo: JogoId; dia: string | null } | null>(null);
+  const pendente = useRef<{ jogo: Rota; dia: string | null } | null>(null);
 
   // Endereço trocado à mão ou pelo voltar.
   useEffect(() => {
@@ -138,7 +152,7 @@ export function App({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [historico]);
 
-  function trocarEndereco(j: JogoId) {
+  function trocarEndereco(j: Rota) {
     rotaRef.current = j; // antes do replaceState, que pode avisar hashchange na hora
     if (!historico) return;
     try {
@@ -150,29 +164,32 @@ export function App({
 
   // Primeira visita: Como jogar abre sozinho uma vez (E26), depois da abertura e da tela inicial.
   useEffect(() => {
-    if (mostrarAbertura || inicio) return;
+    if (mostrarAbertura || inicio || rota === "cruzada") return; // a Cruzada tem a sua
     const pref = sessao.preferencias();
     if (!pref.viuComoJogar) {
       sessao.gravarPreferencias({ viuComoJogar: true });
-      if (sessao.resumoDeHoje(rota).status === "novo") abrirFolha("ajuda");
+      if (sessao.resumoDeHoje(jogo).status === "novo") abrirFolha("ajuda");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mostrarAbertura, inicio]);
+  }, [mostrarAbertura, inicio, rota]);
 
   // Com a tela inicial à vista, o jogo por baixo não recebe foco nem toque.
   useEffect(() => {
-    const tela = document.querySelector(".tela-jogo");
+    const tela = document.querySelector(".tela-jogo, .tela-cruzada");
     if (!tela) return;
     if (inicio) tela.setAttribute("inert", "");
     else tela.removeAttribute("inert");
   });
 
   // Entrar pela tela inicial: o jogo ganha uma entrada no histórico, e o voltar traz a tela inicial.
-  const aoEscolherNoInicio = () => {
-    const j = primeiroAberto(sessao);
+  const aoEscolherNoInicio = (qual: JogoDaPagina) => {
+    const j: Rota = qual === "cruzada" ? "cruzada" : primeiroAberto(sessao);
     if (j !== rotaRef.current) {
-      setRota(j);
-      setDia(null);
+      // Já desenha a tela do jogo: o Crivo voa para o lugar dele nela.
+      flushSync(() => {
+        setRota(j);
+        setDia(null);
+      });
     }
     rotaRef.current = j;
     if (!historico) return;
@@ -205,14 +222,14 @@ export function App({
     document.documentElement.classList.toggle("alto-contraste", altoContraste);
   }, [altoContraste]);
 
-  const irPara = useCallback((j: JogoId) => {
+  const irPara = useCallback((j: Rota) => {
     trocarEndereco(j);
     setRota(j);
     setDia(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [historico]);
 
-  const escolher = (j: JogoId, data: string | null = null) => {
+  const escolher = (j: Rota, data: string | null = null) => {
     // Com a folha no histórico, o voltar a fecha e o popstate troca o jogo depois, já na entrada
     // certa; trocar antes faria o voltar trazer o endereço do jogo anterior de volta.
     if (naFolhaDoHistorico()) {
@@ -242,35 +259,52 @@ export function App({
 
   return (
     <>
-      <TelaJogo
-        key={`${rota}-${dia ?? "hoje"}-${versaoConta}`}
-        sessao={sessao}
-        jogo={rota}
-        dia={dia}
-        versao={versaoConta}
-        abrirFolha={abrirFolha}
-        irPara={irPara}
-        aoEntrar={entrar}
-        agora={agora}
-        aoTerminar={() => setTique((t) => t + 1)}
-        aoInicio={voltarAoInicio}
-      />
+      {rota === "cruzada" ? (
+        <TelaCruzada
+          key={dia ?? "hoje"}
+          api={cruzada}
+          caderno={caderno}
+          agora={agora}
+          dia={dia}
+          escolherDia={(d) => escolher("cruzada", d)}
+          folha={folha}
+          abrirFolha={abrirFolha}
+          fechar={fechar}
+          aoInicio={voltarAoInicio}
+          coberta={Boolean(inicio) || mostrarAbertura}
+        />
+      ) : (
+        <TelaJogo
+          key={`${rota}-${dia ?? "hoje"}-${versaoConta}`}
+          sessao={sessao}
+          jogo={rota}
+          dia={dia}
+          versao={versaoConta}
+          abrirFolha={abrirFolha}
+          irPara={irPara}
+          aoEntrar={entrar}
+          agora={agora}
+          aoTerminar={() => setTique((t) => t + 1)}
+          aoInicio={voltarAoInicio}
+        />
+      )}
       {inicio && (
         <Inicio
           key={inicio}
           entrando={inicio === "voltando"}
+          recados={{ cruzada: recadoDoInicio(caderno, dataSP(agora())) ?? undefined }}
           aoEscolher={aoEscolherNoInicio}
           aoEntrar={() => setInicio(null)}
         />
       )}
       {folha === "ajuda" && <ComoJogar fechar={fechar} altoContraste={altoContraste} />}
-      {folha === "numeros" && <Estatisticas fechar={fechar} sessao={sessao} jogo={rota} agora={agora} />}
+      {folha === "numeros" && <Estatisticas fechar={fechar} sessao={sessao} jogo={jogo} agora={agora} />}
       {folha === "jogos" && (
         <JogosDoDia
           fechar={fechar}
           sessao={sessao}
           agora={agora}
-          atual={rota}
+          atual={jogo}
           escolher={escolher}
           altoContraste={altoContraste}
           mudarContraste={(v) => {
@@ -282,7 +316,7 @@ export function App({
         />
       )}
       {folha === "anteriores" && (
-        <DiasAnteriores fechar={fechar} sessao={sessao} atual={rota} diaAtual={dia} escolher={(j, d) => escolher(j, d)} />
+        <DiasAnteriores fechar={fechar} sessao={sessao} atual={jogo} diaAtual={dia} escolher={(j, d) => escolher(j, d)} />
       )}
       {folha === "importar" && (
         <Importar

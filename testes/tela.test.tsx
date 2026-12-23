@@ -12,6 +12,7 @@ vi.setConfig({ testTimeout: 60_000 });
 import { Sessao } from "../src/app/sessao";
 import bancoJson from "../src/conteudo/banco.json";
 import { ServidorLocal, desafioDoDia } from "../src/motor/servidor";
+import { apiCruzadaLocal } from "./cruzada-local";
 import { letrasJogaveis, segmentarResposta } from "../src/motor/termo";
 import type { Banco, JogoId } from "../src/motor/tipos";
 import { ArmazenamentoMemoria } from "../src/persistencia/armazenamento";
@@ -41,7 +42,7 @@ async function montar(hash = "") {
   document.body.appendChild(caixa);
   raiz = createRoot(caixa);
   await act(async () => {
-    raiz.render(<App sessao={sessao} agora={() => AGORA} abertura={false} />);
+    raiz.render(<App sessao={sessao} cruzada={apiCruzadaLocal(() => AGORA)} agora={() => AGORA} abertura={false} />);
     await espera(20);
   });
 }
@@ -376,7 +377,7 @@ describe("tela de jogo", () => {
     document.body.appendChild(caixa);
     raiz = createRoot(caixa);
     await act(async () => {
-      raiz.render(<App sessao={sessao} agora={() => AGORA} />);
+      raiz.render(<App sessao={sessao} cruzada={apiCruzadaLocal(() => AGORA)} agora={() => AGORA} />);
       await espera(20);
     });
     expect(document.querySelector(".abertura")?.getAttribute("aria-label")).toBe("Carregando o jogo");
@@ -390,7 +391,7 @@ describe("tela de jogo", () => {
     document.body.appendChild(caixa);
     raiz = createRoot(caixa);
     await act(async () => {
-      raiz.render(<App sessao={sessao} agora={() => AGORA} />);
+      raiz.render(<App sessao={sessao} cruzada={apiCruzadaLocal(() => AGORA)} agora={() => AGORA} />);
       await espera(20);
     });
     expect(document.querySelector(".abertura")).toBeNull();

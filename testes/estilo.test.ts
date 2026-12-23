@@ -8,6 +8,7 @@ import { Brasao, GlifoCrivo } from "../src/ui/icones";
 
 const UI = join(__dirname, "../src/ui");
 const css = readFileSync(join(UI, "estilos.css"), "utf8");
+const cssCruzada = readFileSync(join(UI, "cruzada.css"), "utf8");
 const tokens = readFileSync(join(UI, "tokens.css"), "utf8");
 const tsx = readdirSync(UI)
   .filter((f) => f.endsWith(".tsx") || f.endsWith(".ts"))
@@ -90,5 +91,14 @@ describe("critérios de estilo (plano visual 09)", () => {
     const seletores = blocos.map((m) => m[1].trim());
     expect(seletores).toEqual([".edicao", ".carta-dica.atual .carta-n", ".casa.cursor::before", ".ponto-final"]);
     expect(tokens).toMatch(/--jogo-abertura-brasa:\s*var\(--classic-crimson\)/);
+  });
+
+  it("a Cruzada segue as mesmas regras: cor só por token, sem sombra, gradiente, desfoque, canto grande ou degrau", () => {
+    const c = semComentarios(cssCruzada);
+    expect(c).not.toMatch(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/);
+    expect(c).not.toMatch(/box-shadow|gradient\(|backdrop-filter|steps\(|prefers-reduced-motion|--jogo-fonte-casa|Cinzel/);
+    for (const [, v] of c.matchAll(/border-radius\s*:\s*([^;]+);/g)) expect(["2px", "var(--radius-sm)", "var(--radius-md)"]).toContain(v.trim());
+    const marcas = [...c.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter((m) => m[2].includes("--classic-crimson")).map((m) => m[1].trim());
+    expect(marcas).toEqual([".cz-casa.aqui"]);
   });
 });

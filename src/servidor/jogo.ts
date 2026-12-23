@@ -6,6 +6,7 @@ import { criarVerificador, type DadosDicionario } from "../motor/dicionario";
 import type { ValidadorPalavras } from "../motor/servidor";
 import type { Banco } from "../motor/tipos";
 import { vocabularioDoJogo } from "../motor/vocabulario";
+import { ServidorCruzada } from "./cruzada";
 import dicionarioJson from "./dicionario.json";
 import { criarTratador, type Tratador } from "./http";
 
@@ -41,5 +42,8 @@ export const validadorDoJogo: ValidadorPalavras = (w) => {
 
 /** `validador` só muda em teste que joga com palpites inventados (testes/palpite-falso.ts). */
 export function tratadorDoJogo(relogio?: () => Date, validador: ValidadorPalavras = validadorDoJogo): Tratador {
-  return criarTratador({ banco: BANCO_DO_JOGO, lancamento: LANCAMENTO, estreia: ESTREIA, relogio, validador });
+  return criarTratador(
+    { banco: BANCO_DO_JOGO, lancamento: LANCAMENTO, estreia: ESTREIA, relogio, validador },
+    new ServidorCruzada(undefined, undefined, relogio),
+  );
 }
