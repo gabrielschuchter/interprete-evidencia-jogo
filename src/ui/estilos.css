@@ -2935,15 +2935,9 @@ button.casa.escolhivel {
   --casa: 30px;
 }
 
-/* Linha da Cruzada na tela inicial: um pedaço de quadro, com fundo vinho entre as casas */
-.trilha-cruzada {
-  padding: 2px;
-  margin: -2px;
-  border-radius: 2px;
-  background-color: var(--crimson-violet);
-}
+/* Linha da Cruzada na tela inicial: um pedaço de quadro, palavras certas e casas por escrever */
 .inicio-trilha i.branca {
-  background-color: var(--paper-light);
+  background-color: var(--violet-40);
 }
 .inicio-trilha i.fundo {
   background-color: transparent;
