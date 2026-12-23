@@ -1,5 +1,5 @@
 // Cruzada no servidor: quadro do dia, dias anteriores e conferência. As respostas ficam aqui; a
-// página recebe o desenho e as pistas, e a explicação só chega com o quadro inteiro certo.
+// página recebe o desenho e as pistas, e a explicação de cada palavra só chega quando ela está certa.
 import cruzadaJson from "../conteudo/cruzada.json";
 import {
   CASAS,
@@ -91,7 +91,7 @@ export class ServidorCruzada {
     const q = this.quadro(data);
     const cheia = (i: number) => q.solucao[i] !== ".";
     const certas = q.palavras.flatMap((p, k) => (p.casas.every((i) => letras[i] === q.solucao[i]) ? [k] : []));
-    const r: RespostaCruzada = { certas };
+    const r: RespostaCruzada = { certas, explicadas: Object.fromEntries(certas.map((k) => [k, q.palavras[k].nota])) };
     const erradas: number[] = [];
     let vazias = 0;
     for (let i = 0; i < CASAS; i++) {
