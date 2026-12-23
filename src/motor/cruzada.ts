@@ -33,6 +33,8 @@ export interface NotaCruzada {
 export interface RespostaCruzada {
   /** Índices das palavras completas e certas. */
   certas: number[];
+  /** Grafia e explicação de cada palavra certa, pelo índice dela. */
+  explicadas: Record<number, NotaCruzada>;
   /** Casas com letra errada. Só vem quando a pessoa pede para conferir. */
   erradas?: number[];
   /** Quantas letras estão erradas, quando o quadro está cheio. Não diz quais. */

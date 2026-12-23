@@ -39,8 +39,6 @@ import { EDICAO, NOME_CRUZADA, SEM_CONEXAO, rotuloDaData } from "./textos";
 
 const FILEIRAS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 const AVISO = 2600;
-/** Tempo para ver a palavra acender antes de o cursor seguir para a próxima. */
-const SEGUIR = 900;
 const nomeDirecao = { h: "horizontal", v: "vertical" } as const;
 const vazio = Array.from({ length: CASAS }, (_, i) => i);
 
@@ -66,6 +64,7 @@ export function TelaCruzada(p: {
   const [c, setC] = useState<Cursor>({ palavra: 0, casa: 0 });
   const [aviso, setAviso] = useState("");
   const [notas, setNotas] = useState<NotaCruzada[] | null>(null);
+  const [explicadas, setExplicadas] = useState<Record<number, NotaCruzada>>({});
   const [nova, setNova] = useState(-1);
   const [treme, setTreme] = useState(0);
   const [festa, setFesta] = useState(false);
@@ -83,8 +82,6 @@ export function TelaCruzada(p: {
   const ocupado = useRef(false);
   const relogioAviso = useRef(0);
   const relogioFim = useRef(0);
-  const relogioSeguir = useRef(0);
-  const seguindo = useRef(false);
   /** Palavras completas que o servidor não confirmou, com as letras que tinham. */
   const negadas = useRef(new Set<string>());
 
@@ -106,8 +103,6 @@ export function TelaCruzada(p: {
   );
 
   const mover = useCallback((n: Cursor) => {
-    window.clearTimeout(relogioSeguir.current);
-    seguindo.current = false;
     vivo.current.c = n;
     setC(n);
   }, []);
@@ -126,10 +121,11 @@ export function TelaCruzada(p: {
         setQ(novo);
         setM(partida);
         setNotas(null);
+        setExplicadas({});
         setFesta(false);
         mover(irParaPalavra(novo, partida, palavraSugerida(novo, partida)));
         setGuia(caderno.viuComoJogar || partida.fim ? null : partida.certas.length ? "andar" : "escrever");
-        void verificar(true);
+        void verificar(true, partida.certas.length > 0);
       },
       () => {
         if (ativo) setFalhou(true);
@@ -139,7 +135,6 @@ export function TelaCruzada(p: {
       ativo = false;
       window.clearTimeout(relogioFim.current);
       window.clearTimeout(relogioAviso.current);
-      window.clearTimeout(relogioSeguir.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.dia, tentativa]);
@@ -197,17 +192,6 @@ export function TelaCruzada(p: {
       { duration: 360, easing: "ease-out" },
     );
 
-  const seguir = (feita: number) => {
-    window.clearTimeout(relogioSeguir.current);
-    seguindo.current = true;
-    // Se faltam letras prontas no fim da palavra, espera quem ainda vai digitá-las.
-    const espera = SEGUIR + (vivo.current.c.saltadas?.length ? 700 : 0);
-    relogioSeguir.current = window.setTimeout(() => {
-      const { q, m } = vivo.current;
-      if (q && m) mover(irParaPalavra(q, m, palavraSugerida(q, m, feita)));
-    }, espera);
-  };
-
   /** Palavra completa com letra errada: só ela balança, e o aviso diz o que houve. */
   const estranhar = (k: number) => {
     som.czQuase();
@@ -226,12 +210,15 @@ export function TelaCruzada(p: {
     avisar(t);
   };
 
-  /** Pergunta ao servidor só quando alguma palavra ficou cheia e ele ainda não a viu. */
-  const verificar = async (calado = false) => {
+  /**
+   * Pergunta ao servidor só quando alguma palavra ficou cheia e ele ainda não a viu, ou ao reabrir
+   * uma partida, para trazer de volta as explicações das palavras já certas.
+   */
+  const verificar = async (calado = false, reabriu = false) => {
     const { q, m, c, notas } = vivo.current;
     if (!q || !m) return;
     const porVer = palavrasPorConferir(q, m).filter((t) => !perguntadas.current.has(t));
-    if (!porVer.length && !(m.fim && !notas)) {
+    if (!porVer.length && !reabriu && !(m.fim && !notas)) {
       // Refez a mesma palavra errada: o servidor já respondeu essa.
       if (!calado && negadas.current.has(palavraEmTexto(q, m, c.palavra))) estranhar(c.palavra);
       return;
@@ -248,6 +235,7 @@ export function TelaCruzada(p: {
         negou.forEach((t) => negadas.current.add(t));
         setRecusadas(new Set(negadas.current));
       }
+      setExplicadas((antes) => ({ ...antes, ...r.explicadas }));
       if (r.notas && partida.certas.length === total) {
         vivo.current.notas = r.notas;
         setNotas(r.notas);
@@ -265,9 +253,6 @@ export function TelaCruzada(p: {
         const falta = total - partida.certas.length;
         som.czCertas(partida.certas.length - novas.length, partida.certas.length, total, novas.map((k) => q.palavras[k].casas.length));
         acender(novas);
-        // O cursor segue sozinho para uma palavra que cruza com a que acabou de acender.
-        const feita = novas.find((k) => k === vivo.current.c.palavra);
-        if (feita !== undefined) seguir(feita);
         if (guia === "escrever") setGuia("cruzar");
         else if (guia === "cruzar") setGuia("andar");
         else if (guia) encerrarGuia();
@@ -314,6 +299,9 @@ export function TelaCruzada(p: {
   const escrever = (l: string) => {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim) return;
+    // A palavra já acendeu e a explicação dela está na tela: escrever leva à próxima. Só não conta
+    // a letra pronta do fim, que ainda pode ser digitada.
+    if (m.certas.includes(c.palavra) && m.letras[c.saltadas?.[0] ?? -1] !== l) return proxima();
     const r = escreverLetra(q, m, c, l);
     if (!r) return som.czSemEfeito();
     const { casas } = q.palavras[c.palavra];
@@ -321,10 +309,8 @@ export function TelaCruzada(p: {
     if (r.partida !== m) gravar(r.partida);
     setNova(r.casa);
     setAviso("");
-    const ia = seguindo.current;
     mover(r.cursor);
     if (r.partida !== m) void verificar();
-    else if (ia) seguir(c.palavra); // repetiu a letra pronta do fim: segue do mesmo jeito
   };
 
   const apagar = () => {
@@ -351,6 +337,14 @@ export function TelaCruzada(p: {
     if (vivo.current.m?.fim) {
       som.toque();
       abrirFim();
+      return;
+    }
+    const { q, m, c } = vivo.current;
+    // Depois de um acerto, a próxima é uma palavra que cruza com ela e já ganhou letras.
+    if (q && m?.certas.includes(c.palavra)) {
+      som.toque();
+      if (guia === "escrever" || guia === "cruzar") setGuia("andar");
+      irPara(irParaPalavra(q, m, palavraSugerida(q, m, c.palavra)));
     } else pular(1, true);
   };
 
@@ -404,6 +398,7 @@ export function TelaCruzada(p: {
     gravar(nova);
     vivo.current.notas = null;
     setNotas(null);
+    setExplicadas({});
     setFesta(false);
     mover(irParaPalavra(q, nova, palavraSugerida(q, nova)));
   };
@@ -480,11 +475,12 @@ export function TelaCruzada(p: {
   // ---------- Desenho ----------
 
   const atual = q?.palavras[c.palavra];
-  const nota = m?.fim && notas ? notas[c.palavra] : null;
+  // Palavra certa: a explicação entra no lugar da pista, na hora em que a pessoa acabou de acertar.
+  const nota = m?.certas.includes(c.palavra) ? (explicadas[c.palavra] ?? null) : null;
   const total = q?.palavras.length ?? 0;
   const certas = m?.certas.length ?? 0;
   const numeros = new Map(q?.palavras.map((x) => [x.casas[0], x.n]));
-  const pronta = Boolean(m && atual && (m.fim || atual.casas.every((i) => m.letras[i])));
+  const pronta = Boolean(m && atual && (m.fim || (atual.casas.every((i) => m.letras[i]) && !recusadas.has(palavraEmTexto(q!, m, c.palavra)))));
   // Casas que ainda podem mudar nas palavras completas com letra errada.
   const emDuvida = new Set(q && m ? q.palavras.flatMap((x, k) => (recusadas.has(palavraEmTexto(q, m, k)) ? x.casas.filter((i) => !casaPresa(q, m, i)) : [])) : []);
   const textoGuia = guia && q && m && !m.fim ? TEXTO_GUIA[guia === "escrever" && comecou(q, m) ? "continuar" : guia] : "";
@@ -575,7 +571,7 @@ export function TelaCruzada(p: {
       </div>
 
       <div className="cz-lado">
-        <div className="cz-pista" data-som="proprio">
+        <div className={nota ? "cz-pista explica" : "cz-pista"} data-som="proprio">
           <button type="button" className="cz-seta" aria-label="Pista anterior" onClick={() => pular(-1, false)}>
             <IconeVoltar />
           </button>
@@ -597,7 +593,7 @@ export function TelaCruzada(p: {
             <IconeAvancar />
           </button>
           <span className="so-leitor" aria-live="polite">
-            {aviso}
+            {aviso && nota ? `${aviso} ${nota.grafia}. ${nota.nota}` : aviso}
           </span>
         </div>
 
@@ -654,7 +650,7 @@ export function TelaCruzada(p: {
       {p.folha === "cruzada-ajuda" && <ComoJogarCruzada fechar={p.fechar} />}
       {p.folha === "cruzada-pistas" && q && m && (
         <Folha titulo="Pistas" fechar={p.fechar} classe="folha-cruzada">
-          <Pistas q={q} m={m} atual={c.palavra} escolher={(k) => irPara(irParaPalavra(q, vivo.current.m ?? m, k))} recomecar={recomecar} />
+          <Pistas q={q} m={m} explicadas={explicadas} atual={c.palavra} escolher={(k) => irPara(irParaPalavra(q, vivo.current.m ?? m, k))} recomecar={recomecar} />
         </Folha>
       )}
       {p.folha === "cruzada-fim" && q && m && notas && (
@@ -697,7 +693,7 @@ function TextoQueCabe({ chave, children }: { chave: string; children: ReactNode 
   );
 }
 
-function Pistas(p: { q: CruzadaPublica; m: PartidaCruzada; atual: number; escolher: (k: number) => void; recomecar: () => void }) {
+function Pistas(p: { q: CruzadaPublica; m: PartidaCruzada; explicadas: Record<number, NotaCruzada>; atual: number; escolher: (k: number) => void; recomecar: () => void }) {
   const sair = useSairDaFolha();
   const [certeza, setCerteza] = useState(false);
   const lista = (d: "h" | "v") => (
@@ -716,7 +712,14 @@ function Pistas(p: { q: CruzadaPublica; m: PartidaCruzada; atual: number; escolh
               }}
             >
               <b>{x.n}</b>
-              <span>{x.pista}</span>
+              <span>
+                {x.pista}
+                {certa && p.explicadas[k] && (
+                  <small>
+                    <strong>{p.explicadas[k].grafia}.</strong> {p.explicadas[k].nota}
+                  </small>
+                )}
+              </span>
               {certa && <IconeAcerto />}
             </button>
           </li>
@@ -845,7 +848,7 @@ function ComoJogarCorpo() {
           Leia a pista e escreva, sem acento nem cedilha.
         </Regra>
         <Regra letras={["G", "A", "T", "O"]} classes={["certa", "certa", "certa", "certa"]}>
-          Palavra certa acende, trava e ajuda as que cruzam.
+          Palavra certa acende, trava e mostra uma explicação curta.
         </Regra>
         <Regra letras={["G", "A", "L", "O"]} classes={["duvida", "duvida", "duvida", "duvida"]}>
           Traço embaixo: completa, mas com letra errada.
@@ -854,7 +857,7 @@ function ComoJogarCorpo() {
           Conferir pinta as letras erradas. Revelar letra preenche uma casa. As duas contam como ajuda.
         </Regra>
       </ul>
-      <p>Toque de novo na mesma casa para trocar entre horizontal e vertical.</p>
+      <p>As letras certas ajudam as palavras que cruzam. Toque de novo na mesma casa para trocar entre horizontal e vertical.</p>
       <button type="button" className="botao botao-principal largo" onClick={sair}>
         Jogar
       </button>

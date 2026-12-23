@@ -90,7 +90,7 @@ describe("quadros", () => {
     }
   });
 
-  it("palavras que se entregam não dividem o quadro, e nenhuma pista cita outra resposta dele", () => {
+  it("palavras que se entregam não dividem o quadro, e nenhuma pista ou explicação cita outra resposta dele", () => {
     const servidor = new ServidorCruzada(banco, "2026-01-01", () => new Date("2026-12-01T12:00:00Z"));
     quadros.forEach((q, n) => {
       const ws = new Set(q.palavras.map((p) => p.w));
@@ -98,6 +98,11 @@ describe("quadros", () => {
       for (const { pista } of servidor.dia(somarDias("2026-01-01", n)).palavras) {
         const citadas = semAcento(pista).split(/[^A-Z]+/).filter((t) => t.length > 3 && ws.has(t));
         expect(citadas.length, `quadro ${n + 1}: ${pista}`).toBe(0);
+      }
+      // A explicação aparece no meio da partida, com o resto do quadro ainda aberto.
+      for (const [k, w] of [...ws].entries()) {
+        const citadas = semAcento(banco.palavras[w].nota).split(/[^A-Z]+/).filter((t) => t.length > 3 && t !== w && ws.has(t));
+        expect(citadas.length, `quadro ${n + 1}, explicação da palavra ${k + 1}`).toBe(0);
       }
     });
   });
@@ -121,7 +126,7 @@ describe("pistas e explicações", () => {
     for (const { n, t, pista } of textos) {
       expect(/^["0-9A-ZÀ-Ý].*[.?]$/.test(t), `entrada ${n}`).toBe(true);
       expect(/[—–·]/.test(t), `entrada ${n}`).toBe(false);
-      if (pista) expect(t.length, `entrada ${n}`).toBeLessThanOrEqual(90);
+      expect(t.length, `entrada ${n}`).toBeLessThanOrEqual(pista ? 90 : 150); // cabem na faixa da pista
     }
   });
 
@@ -176,15 +181,16 @@ describe("servidor", () => {
   it("diz só o que a pessoa já tem direito de saber", () => {
     const s = solucao(HOJE);
     const vazio = ".".repeat(CASAS);
-    expect(servidor.ver(HOJE, vazio)).toEqual({ certas: [] });
+    expect(servidor.ver(HOJE, vazio)).toEqual({ certas: [], explicadas: {} });
     // Uma palavra certa.
     const p = quadros[2].palavras[0];
     const uma = [...vazio].map((c, i) => (p.casas.includes(i) ? s[i] : c)).join("");
-    expect(servidor.ver(HOJE, uma)).toEqual({ certas: [0] });
+    const { grafia, nota } = banco.palavras[p.w];
+    expect(servidor.ver(HOJE, uma)).toEqual({ certas: [0], explicadas: { 0: { grafia, nota } } });
     // Uma letra trocada: sem pedir, a resposta não diz onde está o erro.
     const i = p.casas[0];
     const errada = uma.slice(0, i) + (s[i] === "A" ? "B" : "A") + uma.slice(i + 1);
-    expect(servidor.ver(HOJE, errada)).toEqual({ certas: [] });
+    expect(servidor.ver(HOJE, errada)).toEqual({ certas: [], explicadas: {} });
     expect(servidor.ver(HOJE, errada, { conferir: true }).erradas).toEqual([i]);
     expect(servidor.ver(HOJE, vazio, { revelar: i }).letra).toBe(s[i]);
     expect(servidor.ver(HOJE, vazio, { revelar: s.indexOf(".") }).letra).toBeUndefined();

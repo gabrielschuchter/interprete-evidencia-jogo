@@ -192,7 +192,7 @@ export type PassoGuia = "escrever" | "cruzar" | "andar";
 export const TEXTO_GUIA: Record<PassoGuia | "continuar", string> = {
   escrever: "Escreva a resposta da pista. As letras que já estão no quadro são certas.",
   continuar: "Continue até a última casa. Não precisa de acento nem de cedilha.",
-  cruzar: "As letras da palavra certa já ajudam nesta, que cruza com ela.",
+  cruzar: "Palavra certa. Toque em Próxima: as letras dela já ajudam a seguinte.",
   andar: "Toque numa casa para escolhê-la. De novo nela, muda a direção.",
 };
 

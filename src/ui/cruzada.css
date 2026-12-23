@@ -338,6 +338,13 @@
   transform-origin: 50% 100%;
 }
 
+/* A explicação é mais longa que a pista: no celular ela usa também o lugar do Crivo. */
+@media (max-width: 480px), (max-height: 480px) {
+  .explica .cz-crivo {
+    display: none;
+  }
+}
+
 .cz-texto {
   font-size: 17px;
   line-height: 1.28;
@@ -427,6 +434,13 @@
 
 .cz-lista .feita span {
   color: var(--text-secondary);
+}
+
+.cz-lista small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text-primary);
 }
 
 .cz-lista .atual {
@@ -551,6 +565,13 @@
   .cz-ajudas button {
     height: 34px;
   }
+  /* Em tela baixa a explicação ocupa também a linha das ajudas, sem mexer no resto da tela. */
+  .cz-pista.explica {
+    height: 109px;
+  }
+  .explica + .cz-ajudas {
+    display: none;
+  }
   .tela-cruzada .tecla {
     height: min(var(--tecla-alt), 42px);
   }
@@ -568,6 +589,9 @@
   }
   .cz-pista {
     height: 66px;
+  }
+  .cz-pista.explica {
+    height: 103px;
   }
   .cz-ajudas button {
     height: 32px;
@@ -638,6 +662,12 @@
 }
 [data-modo="deitado"] .cz-ajudas button {
   height: 32px;
+}
+[data-modo="deitado"] .cz-pista.explica {
+  height: 107px;
+}
+[data-modo="deitado"] .explica + .cz-ajudas {
+  display: none;
 }
 [data-modo="deitado"] .tela-cruzada .teclado {
   --jogo-fileira-teclado-vao: 4px;
