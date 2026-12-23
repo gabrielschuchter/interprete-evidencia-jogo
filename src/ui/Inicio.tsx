@@ -79,7 +79,10 @@ export function Inicio({
   aoEscolher,
   aoEntrar,
   entrando = false,
+  recados = {},
 }: {
+  /** Frase no lugar da descrição de um jogo: o ponto em que a partida de hoje está. */
+  recados?: Partial<Record<JogoDaPagina, string>>;
   /** Chamado no toque do jogo, antes do voo (o jogo por baixo já está montado). */
   aoEscolher: (jogo: JogoDaPagina) => void;
   /** Chamado quando o Crivo pousa e a tela inicial pode sair. */
@@ -179,7 +182,7 @@ export function Inicio({
                 <Trilha jogo={j.id} />
                 <span className="inicio-jogo-texto">
                   <span className="inicio-jogo-nome">{j.nome}</span>
-                  <span className="inicio-jogo-descricao">{j.descricao}</span>
+                  <span className="inicio-jogo-descricao">{recados[j.id] ?? j.descricao}</span>
                 </span>
                 <IconeAvancar />
               </button>

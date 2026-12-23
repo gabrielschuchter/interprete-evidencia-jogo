@@ -14,6 +14,12 @@ export interface PartidaCruzada {
   fim: boolean;
   /** Terminou no próprio dia: conta para a sequência. */
   noDia: boolean;
+  /** Palavras do quadro. Serve para mostrar o avanço fora dele, na tela inicial. */
+  total?: number;
+  /** Palavras certas em seguida, sem pedir ajuda e sem fechar palavra errada no meio. */
+  embalo?: number;
+  /** Palavras que este quadro pôs no caderno e que ainda não estavam lá. */
+  ganho?: number;
 }
 
 export interface Cursor {
@@ -30,6 +36,8 @@ export const partidaNova = (q: CruzadaPublica): PartidaCruzada => ({
   conferidas: 0,
   fim: false,
   noDia: false,
+  total: q.palavras.length,
+  embalo: 0,
 });
 
 export const casasDoQuadro = (q: CruzadaPublica): number[] => [...new Set(q.palavras.flatMap((p) => p.casas))].sort((a, b) => a - b);
@@ -60,6 +68,28 @@ export function outraPalavra(q: CruzadaPublica, m: PartidaCruzada, c: Cursor, pa
     if (!soAbertas || !m.certas.includes(k)) return irParaPalavra(q, m, k);
   }
   return c;
+}
+
+const vazias = (q: CruzadaPublica, m: PartidaCruzada, k: number) => q.palavras[k].casas.filter((i) => !m.letras[i]).length;
+
+/**
+ * A palavra aberta mais perto de fechar: a que tem maior parte das letras no quadro. É a ordem do
+ * botão Próxima. `pular` são as que a pessoa já deixou para depois; quando só restam elas, a volta recomeça.
+ */
+export function melhorProxima(q: CruzadaPublica, m: PartidaCruzada, atual: number, pular: ReadonlySet<number> = new Set()): number | null {
+  const abertas = q.palavras.map((_, k) => k).filter((k) => k !== atual && !m.certas.includes(k) && vazias(q, m, k) > 0);
+  const novas = abertas.filter((k) => !pular.has(k));
+  const grupo = novas.length ? novas : abertas;
+  if (!grupo.length) return null;
+  const parte = (k: number) => 1 - vazias(q, m, k) / q.palavras[k].casas.length;
+  return grupo.reduce((a, b) => (parte(b) > parte(a) ? b : a));
+}
+
+/** Quanto da palavra em curso já está escrito, de 0 a 1. A barra do alto anda com isso a cada letra. */
+export function parteDaPalavra(q: CruzadaPublica, m: PartidaCruzada, k: number): number {
+  if (m.certas.includes(k)) return 0;
+  const casas = q.palavras[k].casas;
+  return casas.filter((i) => m.letras[i]).length / casas.length;
 }
 
 /** Setas do teclado: na direção da palavra anda uma casa; na outra, primeiro vira a palavra. */
@@ -140,9 +170,31 @@ export function revelarLetra(m: PartidaCruzada, casa: number, letra: string): Pa
 
 // ---------- Guardar no aparelho ----------
 
+/** Como um quadro foi fechado pela primeira vez. Recomeçar o quadro depois não muda isto. */
+export interface Fechada {
+  segundos: number;
+  ajudas: number;
+  palavras: number;
+  noDia: boolean;
+}
+
 export interface GuardaCruzada {
   dias: Record<string, PartidaCruzada>;
   viuComoJogar?: boolean;
+  /** Primeiro fechamento de cada quadro, pela data dele. */
+  fechadas?: Record<string, Fechada>;
+  /** Palavras de todos os quadros fechados: grafia e explicação. Só cresce. */
+  termos?: Record<string, string>;
+}
+
+/** Marcas do caderno de palavras. Depois da última, uma nova a cada cem. */
+export const MARCAS = [15, 30, 50, 75, 100, 150, 200, 250, 300, 350, 400];
+export const proximaMarca = (n: number) => MARCAS.find((x) => x > n) ?? (Math.floor(n / 100) + 1) * 100;
+export const marcaAnterior = (n: number) => (n >= 500 ? Math.floor(n / 100) * 100 : (MARCAS.filter((x) => x <= n).pop() ?? 0));
+
+export interface DiaDaSemana {
+  data: string;
+  estado: "fechado" | "hoje" | "aberto" | "futuro";
 }
 
 export const CHAVE_CRUZADA = "interprete.jogos.cruzada-1";
@@ -188,12 +240,45 @@ export class CadernoCruzada {
   }
 
   guardar(data: string, m: PartidaCruzada) {
-    this.memoria = { ...this.memoria, dias: { ...this.memoria.dias, [data]: m } };
+    const f = this.memoria.fechadas ?? {};
+    const fechadas = m.fim && !f[data] ? { ...f, [data]: { segundos: m.segundos, ajudas: ajudas(m), palavras: m.certas.length, noDia: m.noDia } } : f;
+    this.memoria = { ...this.memoria, dias: { ...this.memoria.dias, [data]: m }, fechadas };
     this.gravar();
   }
 
   resumo(data: string): PartidaCruzada | null {
     return this.memoria.dias[data] ?? null;
+  }
+
+  /** Põe as palavras de um quadro fechado no caderno. Devolve quantas ainda não estavam lá. */
+  anotar(notas: { grafia: string; nota: string }[]): number {
+    if (!notas.length) return 0;
+    const antes = this.memoria.termos ?? {};
+    const novas = notas.filter((n) => !Object.hasOwn(antes, n.grafia)).length;
+    this.memoria = { ...this.memoria, termos: { ...antes, ...Object.fromEntries(notas.map((n) => [n.grafia, n.nota])) } };
+    this.gravar();
+    return novas;
+  }
+
+  /** O caderno em ordem alfabética. */
+  termos(): { grafia: string; nota: string }[] {
+    return Object.entries(this.memoria.termos ?? {})
+      .map(([grafia, nota]) => ({ grafia, nota }))
+      .sort((a, b) => a.grafia.localeCompare(b.grafia, "pt-BR"));
+  }
+
+  fechadas(): Record<string, Fechada> {
+    return this.memoria.fechadas ?? {};
+  }
+
+  /** A semana de `hoje`, de segunda a domingo. Quadro fechado depois do dia também preenche. */
+  semana(hoje: string): DiaDaSemana[] {
+    const [a, mes, d] = hoje.split("-").map(Number);
+    const desdeSegunda = (new Date(Date.UTC(a, mes - 1, d)).getUTCDay() + 6) % 7;
+    return Array.from({ length: 7 }, (_, n) => {
+      const data = somarDias(hoje, n - desdeSegunda);
+      return { data, estado: this.fechadas()[data] ? "fechado" : data === hoje ? "hoje" : data < hoje ? "aberto" : "futuro" };
+    });
   }
 
   get viuComoJogar() {
@@ -213,6 +298,44 @@ export class CadernoCruzada {
     for (; fez(d); d = somarDias(d, -1)) n++;
     return n;
   }
+}
+
+/**
+ * O que este quadro teve de melhor, comparado só com os quadros da própria pessoa. Uma frase, ou
+ * null quando não há marca nova: quem foi mais devagar não precisa ouvir isso.
+ */
+export function marcaDoQuadro(data: string, fechadas: Record<string, Fechada>): string | null {
+  const esta = fechadas[data];
+  if (!esta) return null;
+  const outras = Object.entries(fechadas).flatMap(([d, f]) => (d === data ? [] : [f]));
+  if (esta.ajudas === 0 && !outras.some((f) => f.ajudas === 0)) return "É o primeiro que você fecha assim.";
+  if (!outras.length) return null;
+  if (outras.every((f) => f.segundos > esta.segundos)) return "É o seu quadro mais rápido até aqui.";
+  const media = outras.reduce((s, f) => s + f.segundos, 0) / outras.length;
+  const ganho = Math.floor((media - esta.segundos) / 60);
+  if (outras.length >= 3 && ganho >= 1) return `Você foi ${ganho} ${ganho === 1 ? "minuto" : "minutos"} mais rápido que a sua média.`;
+  const ajudasMedia = outras.reduce((s, f) => s + f.ajudas, 0) / outras.length;
+  if (outras.length >= 3 && esta.ajudas < ajudasMedia) return "Você pediu menos ajuda do que costuma pedir.";
+  return null;
+}
+
+/** O que esperar do quadro seguinte, pelo dia da semana de `hoje`. */
+export function amanha(hoje: string): string {
+  const [a, m, d] = hoje.split("-").map(Number);
+  const dia = new Date(Date.UTC(a, m - 1, d)).getUTCDay();
+  if (dia === 0) return "Amanhã a semana recomeça, com mais letras prontas.";
+  if (dia === 6) return "Amanhã sai o quadro mais difícil da semana.";
+  return "Amanhã o quadro vem com menos letras prontas.";
+}
+
+/** Na tela inicial, em vez da descrição: onde a pessoa parou hoje. Null para quem ainda não começou. */
+export function recadoDoInicio(caderno: CadernoCruzada, hoje: string): string | null {
+  const m = caderno.resumo(hoje);
+  const dias = caderno.sequencia(hoje);
+  if (m?.noDia) return dias > 1 ? `Quadro de hoje fechado. São ${dias} dias seguidos.` : "Quadro de hoje fechado. Amanhã sai outro.";
+  if (m && m.certas.length && m.total) return `Seu quadro de hoje está em ${m.certas.length} de ${m.total} palavras.`;
+  if (dias > 1) return `O quadro de hoje está pronto. Você vem de ${dias} dias seguidos.`;
+  return null;
 }
 
 export const tempoCurto = (s: number) => (s < 60 ? `${s}s` : `${Math.floor(s / 60)}min${String(s % 60).padStart(2, "0")}`);

@@ -41,6 +41,8 @@ export interface RespostaCruzada {
   faltam?: number;
   /** Letra da casa que a pessoa pediu para revelar. */
   letra?: string;
+  /** Explicação das palavras certas, pelo índice. Vai para o caderno a cada acerto, se o servidor mandar. */
+  explicadas?: Record<number, NotaCruzada>;
   /** Grafia e explicação de cada palavra. Só vem com o quadro inteiro certo. */
   notas?: NotaCruzada[];
 }
