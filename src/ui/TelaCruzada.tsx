@@ -153,15 +153,20 @@ export function TelaCruzada(p: {
   const acender = (novas: number[]) => {
     const { q } = vivo.current;
     novas.forEach((k, ordem) =>
-      q?.palavras[k].casas.forEach((i, x) =>
-        quadro.current
-          ?.querySelector(`[data-casa="${i}"]`)
-          ?.animate?.([{}, { backgroundColor: "var(--jogo-certa)", color: "var(--jogo-certa-letra)", transform: "translateY(-14%)", offset: 0.35 }, {}], {
-            duration: 520,
-            delay: ordem * 160 + x * 45,
-            easing: "ease-out",
-          }),
-      ),
+      q?.palavras[k].casas.forEach((i, x) => {
+        const casa = quadro.current?.querySelector(`[data-casa="${i}"]`);
+        // Casa que já era certa (cruzamento) só pula. As outras esperam a vez e viram peça verde.
+        const cor = casa?.classList.contains("certa")
+          ? [{}]
+          : [
+              { backgroundColor: "var(--cruzada-linha)", color: "var(--text-primary)" },
+              { backgroundColor: "var(--cruzada-certa)", color: "var(--jogo-certa-letra)", offset: 0.15 },
+            ];
+        casa?.animate?.(
+          [...cor, { transform: "translateY(-30%) scale(1.08)", offset: 0.4 }, { transform: "translateY(4%) scale(1, 0.95)", offset: 0.75 }, {}],
+          { duration: 440, delay: ordem * 160 + x * 50, easing: "ease-out", fill: "backwards" },
+        );
+      }),
     );
     conta.current?.animate?.([{ transform: "none" }, { transform: "scale(1.25)" }, { transform: "none" }], { duration: 380, easing: "ease-out" });
     pulinho();
@@ -418,7 +423,7 @@ export function TelaCruzada(p: {
             <Wordmark />
           </button>
         </span>
-        <h1 className="cz-titulo">
+        <h1 className={`cz-titulo${p.dia ? " acervo" : ""}`}>
           <span className="titulo-jogo">{NOME_CRUZADA}</span>
           <span className="cz-edicao">{p.dia ? rotuloDaData(p.dia) : EDICAO.pbe}</span>
         </h1>
@@ -450,7 +455,7 @@ export function TelaCruzada(p: {
           <div
             key={treme}
             ref={quadro}
-            className={`cz-quadro${treme ? " treme" : ""}${festa ? " festa" : ""}${q ? "" : " carregando"}`}
+            className={`cz-quadro${treme ? " treme" : q ? " chega" : ""}${festa ? " festa" : ""}${q ? "" : " carregando"}`}
             role="group"
             aria-label="Quadro da palavra cruzada"
             data-som="proprio"
@@ -477,7 +482,7 @@ export function TelaCruzada(p: {
                   type="button"
                   data-casa={i}
                   className={classes.filter(Boolean).join(" ")}
-                  style={{ "--ordem": Math.floor(i / LADO) + (i % LADO) } as React.CSSProperties}
+                  style={{ "--ordem": Math.floor(i / LADO) + (i % LADO), "--lugar": Math.max(0, atual?.casas.indexOf(i) ?? 0) } as React.CSSProperties}
                   tabIndex={i === c.casa ? 0 : -1}
                   aria-label={`Linha ${Math.floor(i / LADO) + 1}, coluna ${(i % LADO) + 1}, ${l || "vazia"}${errada ? ", errada" : certa ? ", certa" : pronto ? ", já preenchida" : ""}`}
                   onClick={() => tocar(i)}
@@ -656,6 +661,24 @@ function Pistas(p: { q: CruzadaPublica; m: PartidaCruzada; atual: number; escolh
   );
 }
 
+/** O desenho do quadro terminado, sem letras: verde o que a pessoa escreveu, amarelo o que revelou. */
+function MiniQuadro({ q, m }: { q: CruzadaPublica; m: PartidaCruzada }) {
+  return (
+    <span className="cz-mini" aria-hidden="true">
+      {casasDoQuadro(q).map((i) => {
+        const [l, k] = [Math.floor(i / LADO), i % LADO];
+        return (
+          <i
+            key={i}
+            className={m.reveladas.includes(i) ? "ajuda" : undefined}
+            style={{ gridArea: `${l + 1} / ${k + 1}`, "--ordem": l + k } as React.CSSProperties}
+          />
+        );
+      })}
+    </span>
+  );
+}
+
 function Fim(p: { q: CruzadaPublica; m: PartidaCruzada; notas: NotaCruzada[]; sequencia: number; hoje: boolean; jogarHoje: () => void }) {
   const [copiado, setCopiado] = useState("");
   const copiar = async () => {
@@ -670,11 +693,14 @@ function Fim(p: { q: CruzadaPublica; m: PartidaCruzada; notas: NotaCruzada[]; se
   };
   return (
     <div className="texto-folha">
-      <p className="abertura-texto">
-        Você fechou a Cruzada nº {p.q.numero} em {tempoCurto(p.m.segundos)}, {textoAjudas(p.m)}.
-        {p.sequencia > 1 && ` São ${p.sequencia} dias seguidos.`}
-        {p.hoje && " O próximo quadro sai à meia-noite."}
-      </p>
+      <div className="cz-feito">
+        <MiniQuadro q={p.q} m={p.m} />
+        <p className="abertura-texto">
+          Você fechou a Cruzada nº {p.q.numero} em {tempoCurto(p.m.segundos)}, {textoAjudas(p.m)}.
+          {p.sequencia > 1 && ` São ${p.sequencia} dias seguidos.`}
+          {p.hoje && " O próximo quadro sai à meia-noite."}
+        </p>
+      </div>
       <button type="button" className="botao botao-principal largo" data-som="proprio" onClick={() => void copiar()}>
         {copiado || "Copiar resultado"}
       </button>
