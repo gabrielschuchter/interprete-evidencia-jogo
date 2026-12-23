@@ -9,6 +9,7 @@ import { App } from "./App";
 import { prepararSom } from "./som";
 import "./tokens.css";
 import "./estilos.css";
+import "./cruzada.css";
 
 const api = new ApiHttp(enderecoDaApi(location.pathname));
 // Quando a agenda muda, as partidas guardadas seriam reavaliadas contra outro termo. A chave nova
@@ -27,4 +28,4 @@ prepararSom();
 void api
   .sincronizar()
   .catch(() => undefined)
-  .then(() => createRoot(document.getElementById("raiz")!).render(<App sessao={sessao} agora={api.agora} />));
+  .then(() => createRoot(document.getElementById("raiz")!).render(<App sessao={sessao} cruzada={api} agora={api.agora} />));

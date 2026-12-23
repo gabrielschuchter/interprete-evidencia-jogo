@@ -1,0 +1,789 @@
+// Cruzada: uma palavra cruzada grande por dia, só de prática baseada em evidências. O quadro em
+// cima, a pista da palavra escolhida com o Crivo e o teclado embaixo. Palavra certa acende, trava
+// e enche a barra. Quem confere é o servidor; a página nunca tem as respostas.
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CadernoCruzada,
+  type Cursor,
+  type PartidaCruzada,
+  andar,
+  apagarLetra,
+  aplicarResposta,
+  casaCerta,
+  casaPresa,
+  casasDoQuadro,
+  comecou,
+  escreverLetra,
+  irParaPalavra,
+  outraPalavra,
+  palavrasPorConferir,
+  partidaNova,
+  revelarLetra,
+  tempoCurto,
+  textoAjudas,
+  textoResultado,
+  tocarCasa,
+} from "../app/cruzada";
+import { REGRAS_PADRAO } from "../motor/config";
+import { type ApiCruzada, CASAS, type CruzadaPublica, LADO, type NotaCruzada, letrasEmTexto } from "../motor/cruzada";
+import { dataSP } from "../motor/dia";
+import { diaCurto, useColunas, vaoDoPrimeiro } from "./Anteriores";
+import { Folha, type QualFolha, useSairDaFolha } from "./Folhas";
+import { Brasao, Crivo, IconeAcerto, IconeApagar, IconeAvancar, IconeCalendario, IconeVoltar, Wordmark } from "./icones";
+import * as som from "./som";
+import { EDICAO, NOME_CRUZADA, SEM_CONEXAO, rotuloDaData } from "./textos";
+
+const FILEIRAS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+const AVISO = 2600;
+const nomeDirecao = { h: "horizontal", v: "vertical" } as const;
+const vazio = Array.from({ length: CASAS }, (_, i) => i);
+
+export function TelaCruzada(p: {
+  api: ApiCruzada;
+  caderno: CadernoCruzada;
+  agora: () => Date;
+  /** Dia do acervo (AAAA-MM-DD), ou null para hoje. */
+  dia: string | null;
+  escolherDia: (data: string | null) => void;
+  folha: QualFolha;
+  abrirFolha: (f: Exclude<QualFolha, null>) => void;
+  fechar: () => void;
+  aoInicio: () => void;
+  /** A tela inicial ou a abertura está por cima: nada de relógio nem de janela. */
+  coberta: boolean;
+}) {
+  const { api, caderno } = p;
+  const [q, setQ] = useState<CruzadaPublica | null>(null);
+  const [falhou, setFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
+  const [m, setM] = useState<PartidaCruzada | null>(null);
+  const [c, setC] = useState<Cursor>({ palavra: 0, casa: 0 });
+  const [aviso, setAviso] = useState("");
+  const [notas, setNotas] = useState<NotaCruzada[] | null>(null);
+  const [nova, setNova] = useState(-1);
+  const [treme, setTreme] = useState(0);
+  const [festa, setFesta] = useState(false);
+  const quadro = useRef<HTMLDivElement>(null);
+  const area = useRef<HTMLDivElement>(null);
+  const conta = useRef<HTMLSpanElement>(null);
+  const crivo = useRef<HTMLSpanElement>(null);
+
+  // Estado mais novo para o que chega depois (rede, relógio, teclado).
+  const vivo = useRef({ q, m, c, notas });
+  vivo.current = { q, m, c, notas };
+  const perguntadas = useRef(new Set<string>());
+  const ocupado = useRef(false);
+  const relogioAviso = useRef(0);
+  const relogioFim = useRef(0);
+
+  const avisar = useCallback((t: string) => {
+    setAviso(t);
+    window.clearTimeout(relogioAviso.current);
+    relogioAviso.current = window.setTimeout(() => setAviso(""), AVISO);
+  }, []);
+
+  const gravar = useCallback(
+    (nova: PartidaCruzada, noAparelho = true) => {
+      const { q } = vivo.current;
+      if (!q) return;
+      vivo.current.m = nova;
+      setM(nova);
+      if (noAparelho) caderno.guardar(q.data, nova);
+    },
+    [caderno],
+  );
+
+  const mover = useCallback((n: Cursor) => {
+    vivo.current.c = n;
+    setC(n);
+  }, []);
+
+  // ---------- Abrir o quadro ----------
+
+  useEffect(() => {
+    let ativo = true;
+    setFalhou(false);
+    (p.dia ? api.cruzadaDia(p.dia) : api.cruzadaHoje()).then(
+      (novo) => {
+        if (!ativo) return;
+        const partida = caderno.ler(novo);
+        const abertas = novo.palavras.findIndex((_, k) => !partida.certas.includes(k));
+        perguntadas.current.clear();
+        vivo.current = { ...vivo.current, q: novo, m: partida, notas: null };
+        setQ(novo);
+        setM(partida);
+        setNotas(null);
+        setFesta(false);
+        mover(irParaPalavra(novo, partida, Math.max(0, abertas)));
+        void verificar();
+      },
+      () => {
+        if (ativo) setFalhou(true);
+      },
+    );
+    return () => {
+      ativo = false;
+      window.clearTimeout(relogioFim.current);
+      window.clearTimeout(relogioAviso.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.dia, tentativa]);
+
+  // Virou o dia com a página aberta: quem ainda não começou recebe o quadro novo.
+  useEffect(() => {
+    const f = () => {
+      const { q, m } = vivo.current;
+      if (document.hidden || p.dia || !q || !m || dataSP(p.agora()) === q.data) return;
+      if (!comecou(q, m) || m.fim) setTentativa((t) => t + 1);
+    };
+    document.addEventListener("visibilitychange", f);
+    return () => document.removeEventListener("visibilitychange", f);
+  }, [p.dia, p.agora]);
+
+  // Primeira visita: Como jogar abre sozinho uma vez.
+  useEffect(() => {
+    if (p.coberta || !q || caderno.viuComoJogar) return;
+    caderno.marcarComoJogar();
+    p.abrirFolha("cruzada-ajuda");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.coberta, q]);
+
+  // ---------- Conferir com o servidor ----------
+
+  const acender = (novas: number[]) => {
+    const { q } = vivo.current;
+    novas.forEach((k, ordem) =>
+      q?.palavras[k].casas.forEach((i, x) =>
+        quadro.current
+          ?.querySelector(`[data-casa="${i}"]`)
+          ?.animate?.([{}, { backgroundColor: "var(--jogo-certa)", color: "var(--jogo-certa-letra)", transform: "translateY(-14%)", offset: 0.35 }, {}], {
+            duration: 520,
+            delay: ordem * 160 + x * 45,
+            easing: "ease-out",
+          }),
+      ),
+    );
+    conta.current?.animate?.([{ transform: "none" }, { transform: "scale(1.25)" }, { transform: "none" }], { duration: 380, easing: "ease-out" });
+    pulinho();
+  };
+
+  const pulinho = () =>
+    crivo.current?.animate?.(
+      [{ transform: "none" }, { transform: "translateY(-7px) scale(0.96, 1.05)", offset: 0.4 }, { transform: "scale(1.05, 0.95)", offset: 0.8 }, { transform: "none" }],
+      { duration: 360, easing: "ease-out" },
+    );
+
+  const recusar = (t: string) => {
+    som.recusa();
+    setTreme((n) => n + 1);
+    avisar(t);
+  };
+
+  /** Pergunta ao servidor só quando alguma palavra ficou cheia e ele ainda não a viu. */
+  const verificar = async () => {
+    const { q, m, notas } = vivo.current;
+    if (!q || !m) return;
+    const porVer = palavrasPorConferir(q, m).filter((t) => !perguntadas.current.has(t));
+    if (!porVer.length && !(m.fim && !notas)) return;
+    porVer.forEach((t) => perguntadas.current.add(t));
+    const enviadas = m.letras;
+    try {
+      const r = await api.cruzadaVer(q.data, letrasEmTexto(enviadas));
+      if (vivo.current.q !== q || !vivo.current.m) return;
+      const { partida, novas } = aplicarResposta(q, vivo.current.m, enviadas, r);
+      const total = q.palavras.length;
+      if (r.notas && partida.certas.length === total) {
+        vivo.current.notas = r.notas;
+        setNotas(r.notas);
+        if (!partida.fim) {
+          gravar({ ...partida, fim: true, noDia: partida.noDia || dataSP(p.agora()) === q.data });
+          setAviso("");
+          setFesta(true);
+          som.vitoria();
+          relogioFim.current = window.setTimeout(() => p.abrirFolha("cruzada-fim"), 1500);
+        }
+        return;
+      }
+      if (novas.length) {
+        gravar(partida);
+        const falta = total - partida.certas.length;
+        som.palavraCerta(partida.certas.length / total);
+        acender(novas);
+        avisar(novas.length > 1 ? `${novas.length} palavras certas. Faltam ${falta}.` : falta === 1 ? "Certa. Só falta 1 palavra." : `Certa. Faltam ${falta} palavras.`);
+      } else if (r.faltam && Object.keys(vivo.current.m.letras).length === casasDoQuadro(q).length) {
+        recusar(r.faltam === 1 ? "Falta corrigir 1 letra." : `Faltam corrigir ${r.faltam} letras.`);
+      }
+    } catch {
+      porVer.forEach((t) => perguntadas.current.delete(t)); // tenta de novo na próxima letra
+      if (vivo.current.q === q) avisar(SEM_CONEXAO);
+    }
+  };
+
+  useEffect(() => {
+    const f = () => void verificar();
+    window.addEventListener("online", f);
+    return () => window.removeEventListener("online", f);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ---------- Ações ----------
+
+  const abrirFim = () => {
+    if (vivo.current.notas) p.abrirFolha("cruzada-fim");
+    else void verificar();
+  };
+
+  const irPara = (n: Cursor) => {
+    if (n.palavra !== vivo.current.c.palavra) pulinho();
+    setAviso("");
+    mover(n);
+  };
+
+  const tocar = (i: number) => {
+    const { q, c } = vivo.current;
+    if (!q) return;
+    som.toque();
+    irPara(tocarCasa(q, c, i));
+  };
+
+  const escrever = (l: string) => {
+    const { q, m, c } = vivo.current;
+    if (!q || !m || m.fim) return;
+    const r = escreverLetra(q, m, c, l);
+    if (!r) return;
+    som.tecla(q.palavras[c.palavra].casas.indexOf(r.casa));
+    if (r.partida !== m) gravar(r.partida);
+    setNova(r.casa);
+    setAviso("");
+    mover(r.cursor);
+    void verificar();
+  };
+
+  const apagar = () => {
+    const { q, m, c } = vivo.current;
+    if (!q || !m || m.fim) return;
+    const r = apagarLetra(q, m, c);
+    if (!r) return;
+    if (r.partida.letras !== m.letras) som.apagar();
+    gravar(r.partida);
+    setAviso("");
+    mover(r.cursor);
+  };
+
+  const pular = (passo: 1 | -1, soAbertas: boolean) => {
+    const { q, m, c } = vivo.current;
+    if (!q || !m) return;
+    som.toque();
+    irPara(outraPalavra(q, m, c, passo, soAbertas && !m.fim));
+  };
+
+  const proxima = () => {
+    if (vivo.current.m?.fim) {
+      som.toque();
+      abrirFim();
+    } else pular(1, true);
+  };
+
+  /** Conferir e Revelar letra: contam como ajuda só depois que o servidor responde. */
+  const pedirAjuda = async (qual: "conferir" | "revelar") => {
+    const { q, m, c } = vivo.current;
+    if (!q || !m || m.fim || ocupado.current) return;
+    if (qual === "conferir" && !comecou(q, m)) return avisar("Escreva alguma letra antes.");
+    if (qual === "revelar" && casaPresa(q, m, c.casa)) return avisar("Escolha uma casa vazia para revelar.");
+    ocupado.current = true;
+    const enviadas = m.letras;
+    try {
+      const r = await api.cruzadaVer(q.data, letrasEmTexto(enviadas), qual === "conferir" ? { conferir: true } : { revelar: c.casa });
+      if (vivo.current.q !== q || !vivo.current.m) return;
+      if (qual === "conferir") {
+        const { partida } = aplicarResposta(q, vivo.current.m, enviadas, { ...r, certas: [] });
+        gravar({ ...partida, conferidas: partida.conferidas + 1 });
+        const n = partida.erradas.length;
+        if (n) recusar(n === 1 ? "1 letra errada." : `${n} letras erradas.`);
+        else {
+          som.dica();
+          avisar("Até aqui, tudo certo.");
+        }
+      } else if (r.letra) {
+        const nova = revelarLetra(vivo.current.m, c.casa, r.letra);
+        som.dica();
+        gravar(nova);
+        setNova(c.casa);
+        const prox = q.palavras[c.palavra].casas.find((i) => !nova.letras[i]);
+        if (prox !== undefined && vivo.current.c.casa === c.casa) mover({ ...c, casa: prox });
+        void verificar();
+      }
+    } catch {
+      avisar(SEM_CONEXAO);
+    } finally {
+      ocupado.current = false;
+    }
+  };
+
+  const recomecar = () => {
+    const { q } = vivo.current;
+    if (!q) return;
+    window.clearTimeout(relogioFim.current);
+    perguntadas.current.clear();
+    // Quem já terminou no dia não perde a sequência por jogar de novo.
+    const nova = { ...partidaNova(q), noDia: vivo.current.m?.noDia ?? false };
+    gravar(nova);
+    vivo.current.notas = null;
+    setNotas(null);
+    setFesta(false);
+    mover(irParaPalavra(q, nova, 0));
+  };
+
+  // ---------- Teclado físico, relógio e medida ----------
+
+  const acoes = useRef({ escrever, apagar, pular, proxima, tocar, irPara });
+  acoes.current = { escrever, apagar, pular, proxima, tocar, irPara };
+  useEffect(() => {
+    if (p.folha || p.coberta) return;
+    const f = (ev: KeyboardEvent) => {
+      const { q, c } = vivo.current;
+      if (!q || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      const a = acoes.current;
+      const foco = document.activeElement;
+      const noJogo = !foco || foco === document.body || Boolean(foco.closest(".cz-quadro, .teclado"));
+      const seta = ({ ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] } as Record<string, [number, number]>)[ev.key];
+      if (seta) a.irPara(andar(q, c, ...seta));
+      else if (ev.key === "Backspace" || ev.key === "Delete") a.apagar();
+      else if (ev.key === "Enter" && noJogo) ev.shiftKey ? a.pular(-1, true) : a.proxima();
+      else if (ev.key === " " && noJogo) a.tocar(c.casa);
+      else if (ev.key.length === 1) {
+        const l = ev.key.normalize("NFD")[0].toUpperCase();
+        if (!/[A-Z]/.test(l)) return;
+        a.escrever(l);
+      } else return;
+      ev.preventDefault();
+    };
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, [p.folha, p.coberta]);
+
+  // O tempo só corre com o jogo à vista e depois da primeira letra.
+  useEffect(() => {
+    if (p.folha || p.coberta) return;
+    const t = window.setInterval(() => {
+      const { q, m } = vivo.current;
+      if (document.hidden || !q || !m || m.fim || !comecou(q, m)) return;
+      gravar({ ...m, segundos: m.segundos + 1 }, m.segundos % 5 === 4);
+    }, 1000);
+    const guardar = () => {
+      const { q, m } = vivo.current;
+      if (q && m && comecou(q, m)) caderno.guardar(q.data, m);
+    };
+    window.addEventListener("pagehide", guardar);
+    return () => {
+      window.clearInterval(t);
+      window.removeEventListener("pagehide", guardar);
+      guardar();
+    };
+  }, [p.folha, p.coberta, gravar, caderno]);
+
+  // A casa é a maior que cabe na área que sobra.
+  useLayoutEffect(() => {
+    const el = area.current;
+    if (!el) return;
+    const medir = () => {
+      const r = el.getBoundingClientRect();
+      const lado = Math.floor((Math.min(r.width, r.height, 540) - LADO - 3) / LADO);
+      el.style.setProperty("--cz", `${Math.max(16, lado)}px`);
+    };
+    medir();
+    if (typeof ResizeObserver !== "function") return;
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // ---------- Desenho ----------
+
+  const atual = q?.palavras[c.palavra];
+  const nota = m?.fim && notas ? notas[c.palavra] : null;
+  const total = q?.palavras.length ?? 0;
+  const certas = m?.certas.length ?? 0;
+  const numeros = new Map(q?.palavras.map((x) => [x.casas[0], x.n]));
+  const pronta = Boolean(m && atual && (m.fim || atual.casas.every((i) => m.letras[i])));
+  const textoPista = nota ? nota.nota : (atual?.pista ?? "");
+  const cabecaPista = aviso || (nota ? nota.grafia : atual ? `${atual.n} ${nomeDirecao[atual.d]}, ${atual.casas.length} letras` : "");
+
+  return (
+    <div className="tela-cruzada">
+      <header className="cabecalho">
+        <span className="marca">
+          <button type="button" className="marca-inicio" aria-label="Voltar para os jogos" onClick={p.aoInicio}>
+            <Brasao tamanho={26} />
+            <Wordmark />
+          </button>
+        </span>
+        <h1 className="cz-titulo">
+          <span className="titulo-jogo">{NOME_CRUZADA}</span>
+          <span className="cz-edicao">{p.dia ? rotuloDaData(p.dia) : EDICAO.pbe}</span>
+        </h1>
+        <div className="controles">
+          <button type="button" className="icone" aria-label="Dias anteriores" onClick={() => p.abrirFolha("cruzada-dias")}>
+            <IconeCalendario />
+          </button>
+        </div>
+      </header>
+
+      <div className="cz-avanco">
+        <span className="cz-barra" role="progressbar" aria-label="Palavras certas" aria-valuemin={0} aria-valuemax={total} aria-valuenow={certas}>
+          {q?.palavras.map((_, k) => <i key={k} className={k < certas ? "cheia" : undefined} />)}
+        </span>
+        <span className="cz-conta" ref={conta}>
+          {q ? `${certas} de ${total}` : ""}
+        </span>
+      </div>
+
+      <div className="cz-area" ref={area}>
+        {falhou && !q ? (
+          <div className="cz-falha">
+            <p>Não deu para carregar o quadro. Confira a conexão.</p>
+            <button type="button" className="botao botao-principal" onClick={() => setTentativa((t) => t + 1)}>
+              Tentar de novo
+            </button>
+          </div>
+        ) : (
+          <div
+            key={treme}
+            ref={quadro}
+            className={`cz-quadro${treme ? " treme" : ""}${festa ? " festa" : ""}${q ? "" : " carregando"}`}
+            role="group"
+            aria-label="Quadro da palavra cruzada"
+            data-som="proprio"
+          >
+            {vazio.map((i) => {
+              if (!q || !m || !q.palavras.some((x) => x.casas.includes(i))) return <span key={i} />;
+              const l = m.letras[i] ?? "";
+              const certa = casaCerta(q, m, i);
+              const errada = m.erradas.includes(i);
+              const pronto = i in q.dadas;
+              const classes = [
+                "cz-casa",
+                atual?.casas.includes(i) && "linha",
+                i === c.casa && !m.fim && "aqui",
+                errada && "errada",
+                certa && "certa",
+                pronto && "dada",
+                m.reveladas.includes(i) && "revelada",
+                i === nova && "nova",
+              ];
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  data-casa={i}
+                  className={classes.filter(Boolean).join(" ")}
+                  style={{ "--ordem": Math.floor(i / LADO) + (i % LADO) } as React.CSSProperties}
+                  tabIndex={i === c.casa ? 0 : -1}
+                  aria-label={`Linha ${Math.floor(i / LADO) + 1}, coluna ${(i % LADO) + 1}, ${l || "vazia"}${errada ? ", errada" : certa ? ", certa" : pronto ? ", já preenchida" : ""}`}
+                  onClick={() => tocar(i)}
+                >
+                  <small>{numeros.get(i) ?? ""}</small>
+                  <span>{l}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div className="cz-lado">
+        <div className="cz-pista" data-som="proprio">
+          <button type="button" className="cz-seta" aria-label="Pista anterior" onClick={() => pular(-1, false)}>
+            <IconeVoltar />
+          </button>
+          <button
+            type="button"
+            className="cz-abre"
+            aria-label={`${cabecaPista}. ${textoPista} Ver todas as pistas.`}
+            onClick={() => p.abrirFolha("cruzada-pistas")}
+          >
+            <span className="cz-crivo" ref={crivo}>
+              <Crivo altura={38} />
+            </span>
+            <TextoQueCabe chave={`${cabecaPista}|${textoPista}`}>
+              <b className={aviso ? "aviso" : undefined}>{cabecaPista}</b>
+              {textoPista}
+            </TextoQueCabe>
+          </button>
+          <button type="button" className="cz-seta" aria-label="Próxima pista" onClick={() => pular(1, false)}>
+            <IconeAvancar />
+          </button>
+          <span className="so-leitor" aria-live="polite">
+            {aviso}
+          </span>
+        </div>
+
+        <div className="cz-ajudas">
+          {!m?.fim && (
+            <>
+              <button type="button" onClick={() => void pedirAjuda("conferir")}>
+                Conferir
+              </button>
+              <button type="button" onClick={() => void pedirAjuda("revelar")}>
+                Revelar letra
+              </button>
+            </>
+          )}
+          <button type="button" onClick={() => p.abrirFolha("cruzada-pistas")}>
+            Pistas
+          </button>
+          <button type="button" onClick={() => p.abrirFolha("cruzada-ajuda")}>
+            Como jogar
+          </button>
+        </div>
+
+        <div className="teclado" role="group" aria-label="Teclado" data-som="proprio">
+          {FILEIRAS.map((f, n) => (
+            <div className="fileira" key={f}>
+              {[...f].map((l) => (
+                <button key={l} type="button" className="tecla" onClick={() => escrever(l)}>
+                  {l}
+                </button>
+              ))}
+              {n === 1 && (
+                <button type="button" className="tecla apagar" aria-label="Apagar" onClick={apagar}>
+                  <IconeApagar />
+                </button>
+              )}
+              {n === 2 && (
+                <button type="button" className={`tecla enviar${pronta ? " pronto" : ""}`} onClick={proxima}>
+                  {m?.fim ? "Resultado" : "Próxima"}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {p.folha === "cruzada-ajuda" && <ComoJogarCruzada fechar={p.fechar} />}
+      {p.folha === "cruzada-pistas" && q && m && (
+        <Folha titulo="Pistas" fechar={p.fechar} classe="folha-cruzada">
+          <Pistas q={q} m={m} atual={c.palavra} escolher={(k) => irPara(irParaPalavra(q, vivo.current.m ?? m, k))} recomecar={recomecar} />
+        </Folha>
+      )}
+      {p.folha === "cruzada-fim" && q && m && notas && (
+        <Folha titulo="Quadro completo." fechar={p.fechar} classe="folha-cruzada" antesDoTitulo={<Brasao tamanho={44} />}>
+          <Fim q={q} m={m} notas={notas} sequencia={m.noDia ? caderno.sequencia(q.data) : 0} hoje={dataSP(p.agora()) === q.data} jogarHoje={() => p.escolherDia(null)} />
+        </Folha>
+      )}
+      {p.folha === "cruzada-dias" && (
+        <Folha titulo="Dias anteriores" fechar={p.fechar} classe="folha-anteriores">
+          <DiasDaCruzada api={api} caderno={caderno} aberto={p.dia} total={total} escolher={p.escolherDia} />
+        </Folha>
+      )}
+    </div>
+  );
+}
+
+/** Texto da pista: diminui de meio em meio pixel até caber inteiro no espaço, sem cortar. */
+function TextoQueCabe({ chave, children }: { chave: string; children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const caixa = el?.parentElement;
+    if (!el || !caixa) return;
+    const ajustar = () => {
+      let f = 17;
+      el.style.fontSize = `${f}px`;
+      while (f > 12.5 && el.offsetHeight > caixa.clientHeight) el.style.fontSize = `${(f -= 0.5)}px`;
+    };
+    ajustar();
+    void document.fonts?.ready.then(ajustar);
+    if (typeof ResizeObserver !== "function") return;
+    const ro = new ResizeObserver(ajustar);
+    ro.observe(caixa);
+    return () => ro.disconnect();
+  }, [chave]);
+  return (
+    <span className="cz-texto" ref={ref} aria-hidden="true">
+      {children}
+    </span>
+  );
+}
+
+function Pistas(p: { q: CruzadaPublica; m: PartidaCruzada; atual: number; escolher: (k: number) => void; recomecar: () => void }) {
+  const sair = useSairDaFolha();
+  const [certeza, setCerteza] = useState(false);
+  const lista = (d: "h" | "v") => (
+    <ul className="cz-lista">
+      {p.q.palavras.map((x, k) => {
+        if (x.d !== d) return null;
+        const certa = p.m.certas.includes(k);
+        return (
+          <li key={k}>
+            <button
+              type="button"
+              className={`${certa ? "feita" : ""}${k === p.atual ? " atual" : ""}`}
+              onClick={() => {
+                p.escolher(k);
+                sair();
+              }}
+            >
+              <b>{x.n}</b>
+              <span>{x.pista}</span>
+              {certa && <IconeAcerto />}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return (
+    <div className="texto-folha">
+      <h3 className="cz-subtitulo">Horizontais</h3>
+      {lista("h")}
+      <h3 className="cz-subtitulo">Verticais</h3>
+      {lista("v")}
+      {comecou(p.q, p.m) && (
+        <button
+          type="button"
+          className="botao botao-fantasma largo"
+          onClick={() => {
+            if (!certeza) return setCerteza(true);
+            p.recomecar();
+            sair();
+          }}
+        >
+          {certeza ? "Apagar tudo e recomeçar" : "Recomeçar este quadro"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Fim(p: { q: CruzadaPublica; m: PartidaCruzada; notas: NotaCruzada[]; sequencia: number; hoje: boolean; jogarHoje: () => void }) {
+  const [copiado, setCopiado] = useState("");
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(textoResultado(p.q.numero, p.m, REGRAS_PADRAO.linkCompartilhar));
+      som.copiado();
+      setCopiado("Copiado");
+    } catch {
+      setCopiado("Não deu para copiar");
+    }
+    window.setTimeout(() => setCopiado(""), 3000);
+  };
+  return (
+    <div className="texto-folha">
+      <p className="abertura-texto">
+        Você fechou a Cruzada nº {p.q.numero} em {tempoCurto(p.m.segundos)}, {textoAjudas(p.m)}.
+        {p.sequencia > 1 && ` São ${p.sequencia} dias seguidos.`}
+        {p.hoje && " O próximo quadro sai à meia-noite."}
+      </p>
+      <button type="button" className="botao botao-principal largo" data-som="proprio" onClick={() => void copiar()}>
+        {copiado || "Copiar resultado"}
+      </button>
+      {!p.hoje && (
+        <button
+          type="button"
+          className="botao botao-fantasma largo"
+          onClick={p.jogarHoje}
+        >
+          Jogar o de hoje
+        </button>
+      )}
+      <dl className="cz-notas">
+        {p.notas.map((n) => (
+          <div key={n.grafia}>
+            <dt>{n.grafia}</dt>
+            <dd>{n.nota}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function ComoJogarCruzada({ fechar }: { fechar: () => void }) {
+  return (
+    <Folha titulo="Como jogar" fechar={fechar} classe="folha-cruzada" antesDoTitulo={<Brasao tamanho={44} />}>
+      <ComoJogarCorpo />
+    </Folha>
+  );
+}
+
+function ComoJogarCorpo() {
+  const sair = useSairDaFolha();
+  return (
+    <div className="texto-folha cz-como">
+      <p className="abertura-texto">Preencha o quadro com as palavras das pistas. Todo dia sai um quadro novo, sempre de prática baseada em evidências.</p>
+      <p>Toque numa casa para escolher a palavra. Toque de novo na mesma casa para trocar entre horizontal e vertical.</p>
+      <p>Algumas letras já vêm no quadro. Quando uma palavra fica certa, ela acende, trava e conta na barra do alto. Se ela está completa e não acendeu, tem letra errada.</p>
+      <p>Escreva sem acento e sem cedilha. A grafia certa aparece no fim, com uma explicação curta de cada palavra.</p>
+      <p>Travou? Conferir pinta as letras erradas, e Revelar letra preenche a casa marcada. As duas contam como ajuda no resultado.</p>
+      <button type="button" className="botao botao-principal largo" onClick={sair}>
+        Jogar
+      </button>
+    </div>
+  );
+}
+
+function DiasDaCruzada(p: { api: ApiCruzada; caderno: CadernoCruzada; aberto: string | null; total: number; escolher: (data: string | null) => void }) {
+  const [dias, setDias] = useState<{ data: string; numero: number }[] | null>(null);
+  const [falhou, setFalhou] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    p.api.cruzadaDias().then(
+      (d) => vivo && setDias(d),
+      () => vivo && setFalhou(true),
+    );
+    return () => {
+      vivo = false;
+    };
+  }, [p.api]);
+  const grade = useRef<HTMLUListElement>(null);
+  const vao = vaoDoPrimeiro(dias?.length ?? 0, useColunas(grade, dias));
+  const estado = (data: string) => {
+    const m = p.caderno.resumo(data);
+    if (!m) return { classe: "novo", texto: "Jogar" };
+    if (m.fim) return { classe: "ganhou", texto: tempoCurto(m.segundos) };
+    return { classe: "jogando", texto: m.certas.length === 1 ? "1 certa" : `${m.certas.length} certas` };
+  };
+  return (
+    <div className="texto-folha anteriores">
+      {falhou && <p className="resumo-acervo">Não deu para carregar os dias anteriores. Confira a conexão e abra de novo.</p>}
+      {dias && (
+        <p className="resumo-acervo">
+          {dias.length ? "Quadros daqui não mudam a sua sequência." : "Ainda não há dias anteriores. O primeiro aparece amanhã."}
+        </p>
+      )}
+      {p.aberto && (
+        <button type="button" className="botao botao-principal largo" onClick={() => p.escolher(null)}>
+          Voltar para o de hoje
+        </button>
+      )}
+      <ul className="grade-dias" ref={grade} aria-label="Dias anteriores da Cruzada">
+        {dias?.map((d, i) => {
+          const x = diaCurto(d.data);
+          const e = estado(d.data);
+          const largo = i === 0 && vao > 1;
+          return (
+            <li key={d.data} className={largo ? "dia-largo" : undefined} style={largo ? { gridColumn: `span ${vao}` } : undefined}>
+              <button
+                type="button"
+                data-som="trocar"
+                className={`cartao-dia dia-${e.classe}${p.aberto === d.data ? " atual" : ""}`}
+                aria-label={`Nº ${d.numero}, ${x.dia} de ${x.mes} ${x.semana}: ${e.texto}`}
+                onClick={() => p.escolher(d.data)}
+              >
+                <span className="dia-numero">nº {d.numero}</span>
+                <span className="dia-data">
+                  <strong>{x.dia}</strong> {x.mes}
+                </span>
+                <span className="dia-semana">{x.semana}</span>
+                <span className="dia-pe">
+                  <span className="dia-estado">{e.texto}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

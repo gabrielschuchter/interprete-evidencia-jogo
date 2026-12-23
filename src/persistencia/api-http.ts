@@ -4,6 +4,7 @@
 // for o fuso ou a hora do aparelho.
 
 import { parametrosDoPedido, type PedidoApi, type RespostaApi } from "../servidor/http";
+import type { ApiCruzada, CruzadaPublica, PedidoCruzada, RespostaCruzada } from "../motor/cruzada";
 import type { ApiJogos, DesafioPublico, JogoId, OpcoesPalpite, RespostaPalpite } from "../motor/tipos";
 
 export type Buscar = (url: string, init: RequestInit) => Promise<Response>;
@@ -19,7 +20,7 @@ export function enderecoDaApi(caminho: string): string {
   return caminho.startsWith("/jogos/partida") ? "/jogos/partida/api" : "/api/jogo";
 }
 
-export class ApiHttp implements ApiJogos {
+export class ApiHttp implements ApiJogos, ApiCruzada {
   /** Hora do servidor menos hora do aparelho, em ms. */
   private desvio = 0;
 
@@ -76,5 +77,21 @@ export class ApiHttp implements ApiJogos {
 
   dia(jogo: JogoId, data: string): Promise<DesafioPublico> {
     return this.pedir({ acao: "dia", jogo, data });
+  }
+
+  cruzadaHoje(): Promise<CruzadaPublica> {
+    return this.pedir({ acao: "cruzada-hoje" });
+  }
+
+  cruzadaDia(data: string): Promise<CruzadaPublica> {
+    return this.pedir({ acao: "cruzada-dia", data });
+  }
+
+  cruzadaDias(): Promise<{ data: string; numero: number }[]> {
+    return this.pedir({ acao: "cruzada-dias" });
+  }
+
+  cruzadaVer(data: string, letras: string, pedido: PedidoCruzada = {}): Promise<RespostaCruzada> {
+    return this.pedir({ acao: "cruzada-ver", data, letras, pedido });
   }
 }

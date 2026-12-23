@@ -127,6 +127,13 @@
   --jogo-crivo-olho: #ece4de;
   --jogo-crivo-pupila: var(--classic-crimson);
 
+  /* Cruzada: casas do quadro, da mais apagada à certa */
+  --cruzada-dada: var(--violet-15);
+  --cruzada-linha: #f0cfd5;
+  --cruzada-linha-dada: #e3b9c1;
+  --cruzada-certa: #cfe0d2;
+  --cruzada-linha-certa: #b3d0ba;
+
   /* Pilha das dicas */
   --jogo-carta-fundo: var(--paper-light);
   --jogo-carta-fio: var(--violet-15);
@@ -193,6 +200,8 @@
   --jogo-deslocada: #7fb2e5;
   --jogo-deslocada-borda: #2f6db5;
   --jogo-deslocada-letra: var(--crimson-violet);
+  --cruzada-certa: #f3d9c4;
+  --cruzada-linha-certa: #e8bd9a;
 }
 
 /* Modo compacto: o JS marca <html data-modo="compacto"> quando a altura útil fica abaixo de 620px */

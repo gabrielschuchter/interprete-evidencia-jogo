@@ -9,7 +9,7 @@ import { JOGOS_INFO, ORDEM } from "./textos";
 
 const MESES = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 
-function diaCurto(data: string) {
+export function diaCurto(data: string) {
   const [a, m, d] = data.split("-").map(Number);
   const semana = new Date(Date.UTC(a, m - 1, d, 12)).toLocaleDateString("pt-BR", { weekday: "short", timeZone: "UTC" });
   return { dia: String(d), mes: MESES[m - 1], semana: semana.replace(".", "") };
@@ -33,7 +33,7 @@ export function vaoDoPrimeiro(dias: number, colunas: number): number {
 }
 
 /** Quantas colunas a grade tem agora (muda com a largura e com o zoom do navegador). */
-function useColunas(ref: RefObject<HTMLElement | null>, depois: unknown): number {
+export function useColunas(ref: RefObject<HTMLElement | null>, depois: unknown): number {
   const [n, setN] = useState(1);
   useLayoutEffect(() => {
     const el = ref.current;

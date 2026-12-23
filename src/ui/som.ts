@@ -332,6 +332,15 @@ export function dica() {
   marimba(c, ESCALA[4], t + 0.16, 0.16, 0.7);
 }
 
+/** Palavra certa na Cruzada: três notas de marimba, que começam mais alto quanto mais o quadro avança (0 a 1). */
+export function palavraCerta(parte = 0) {
+  const c = pronto();
+  if (!c) return;
+  const t = c.currentTime + 0.05;
+  const base = Math.min(4, Math.floor(parte * 5));
+  [0, 2, 4].forEach((p, i) => marimba(c, ESCALA[base + p] * 2, t + i * 0.075, 0.2, 0.75));
+}
+
 /** Acertou: arpejo de marimba subindo e o acorde no fim, com um grave longo por baixo. */
 export function vitoria() {
   const c = pronto();

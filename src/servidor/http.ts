@@ -6,8 +6,10 @@
 // mudam o dia do jogo, e a página nunca recebe o banco: só o desafio do dia, a avaliação de
 // cada palpite e, no fim da partida, a resposta e a explicação.
 
+import { CASAS, TEXTO_DE_LETRAS, type PedidoCruzada } from "../motor/cruzada";
 import { ServidorLocal, type OpcoesServidor } from "../motor/servidor";
 import { JOGOS, type JogoId, type OpcoesPalpite } from "../motor/tipos";
+import type { ServidorCruzada } from "./cruzada";
 
 /**
  * O que a página pode pedir. Tudo vai num GET com os dados no endereço, sem cache: nada aqui muda
@@ -18,13 +20,22 @@ export type PedidoApi =
   | { acao: "hoje"; jogo: JogoId }
   | { acao: "dias"; jogo: JogoId }
   | { acao: "dia"; jogo: JogoId; data: string }
-  | { acao: "palpite"; jogo: JogoId; agendaId: string; palpites: string[]; opcoes?: OpcoesPalpite };
+  | { acao: "palpite"; jogo: JogoId; agendaId: string; palpites: string[]; opcoes?: OpcoesPalpite }
+  | { acao: "cruzada-hoje" }
+  | { acao: "cruzada-dias" }
+  | { acao: "cruzada-dia"; data: string }
+  | { acao: "cruzada-ver"; data: string; letras: string; pedido: PedidoCruzada };
 
 /** Endereço de um pedido: `?acao=palpite&jogo=pbe&agenda=pbe:2026-12-17&p=ABC&p=DEF&reavaliar=1`. */
 export function parametrosDoPedido(p: PedidoApi): URLSearchParams {
   const q = new URLSearchParams({ acao: p.acao });
   if ("jogo" in p) q.set("jogo", p.jogo);
-  if (p.acao === "dia") q.set("data", p.data);
+  if ("data" in p) q.set("data", p.data);
+  if (p.acao === "cruzada-ver") {
+    q.set("l", p.letras);
+    if (p.pedido.conferir) q.set("conferir", "1");
+    if (p.pedido.revelar !== undefined) q.set("revelar", String(p.pedido.revelar));
+  }
   if (p.acao === "palpite") {
     q.set("agenda", p.agendaId);
     for (const x of p.palpites) q.append("p", x);
@@ -52,6 +63,8 @@ const CABECALHOS = {
   "x-robots-tag": "noindex",
 };
 
+const ehData = (x: string | null): x is string => x !== null && /^\d{4}-\d{2}-\d{2}$/.test(x);
+
 function ehJogo(x: unknown): x is JogoId {
   return typeof x === "string" && (JOGOS as readonly string[]).includes(x);
 }
@@ -68,7 +81,7 @@ export function lerPedido(q: URLSearchParams): PedidoApi | null {
       return ehJogo(jogo) ? { acao, jogo } : null;
     case "dia": {
       const data = q.get("data");
-      return ehJogo(jogo) && data && /^\d{4}-\d{2}-\d{2}$/.test(data) ? { acao: "dia", jogo, data } : null;
+      return ehJogo(jogo) && ehData(data) ? { acao: "dia", jogo, data } : null;
     }
     case "palpite": {
       const agendaId = q.get("agenda");
@@ -80,6 +93,26 @@ export function lerPedido(q: URLSearchParams): PedidoApi | null {
       if (q.get("arquivo") === "1") opcoes.arquivo = true;
       return { acao: "palpite", jogo, agendaId, palpites, opcoes };
     }
+    case "cruzada-hoje":
+    case "cruzada-dias":
+      return { acao };
+    case "cruzada-dia": {
+      const data = q.get("data");
+      return ehData(data) ? { acao, data } : null;
+    }
+    case "cruzada-ver": {
+      const data = q.get("data");
+      const letras = q.get("l") ?? "";
+      if (!ehData(data) || !TEXTO_DE_LETRAS.test(letras)) return null;
+      const pedido: PedidoCruzada = {};
+      if (q.get("conferir") === "1") pedido.conferir = true;
+      const revelar = q.get("revelar");
+      if (revelar !== null) {
+        if (!/^\d{1,3}$/.test(revelar) || Number(revelar) >= CASAS) return null;
+        pedido.revelar = Number(revelar);
+      }
+      return { acao, data, letras, pedido };
+    }
     default:
       return null;
   }
@@ -88,7 +121,7 @@ export function lerPedido(q: URLSearchParams): PedidoApi | null {
 export type Tratador = (pedido: Request) => Promise<Response>;
 
 /** Monta o tratador HTTP do jogo. `relogio` só muda nos testes; em produção é a hora do servidor. */
-export function criarTratador(opcoes: OpcoesServidor): Tratador {
+export function criarTratador(opcoes: OpcoesServidor, cruzada: ServidorCruzada): Tratador {
   const relogio = opcoes.relogio ?? (() => new Date());
   const servidor = new ServidorLocal({ ...opcoes, relogio });
 
@@ -119,6 +152,14 @@ export function criarTratador(opcoes: OpcoesServidor): Tratador {
           return responder(200, { resultado: await servidor.diasAnteriores(pedido.jogo) });
         case "dia":
           return responder(200, { resultado: await servidor.dia(pedido.jogo, pedido.data) });
+        case "cruzada-hoje":
+          return responder(200, { resultado: cruzada.hoje() });
+        case "cruzada-dias":
+          return responder(200, { resultado: cruzada.dias() });
+        case "cruzada-dia":
+          return responder(200, { resultado: cruzada.dia(pedido.data) });
+        case "cruzada-ver":
+          return responder(200, { resultado: cruzada.ver(pedido.data, pedido.letras, pedido.pedido) });
         case "palpite": {
           const resultado = await servidor.palpite(pedido.jogo, pedido.agendaId, pedido.palpites, pedido.opcoes);
           // Registro das palavras que o dicionário recusou, para achar palavra real que falte

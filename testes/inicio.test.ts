@@ -24,10 +24,11 @@ describe("gestos do Crivo", () => {
 });
 
 describe("textos da tela inicial", () => {
-  it("o Evidência tem descrição em frase completa, sem travessão", () => {
-    const [ev] = JOGOS_DA_PAGINA;
-    expect(ev.nome).toBe("Evidência");
-    expect(ev.descricao).toMatch(/^[A-Z].*\.$/);
-    expect(ev.descricao).not.toMatch(/[—–·]/);
+  it("os jogos aparecem na ordem certa, com descrição em frase completa e sem travessão", () => {
+    expect(JOGOS_DA_PAGINA.map((j) => j.nome)).toEqual(["Evidência", "Cruzada"]);
+    for (const j of JOGOS_DA_PAGINA) {
+      expect(j.descricao).toMatch(/^[A-Z].*\.$/);
+      expect(j.descricao).not.toMatch(/[—–·]/);
+    }
   });
 });

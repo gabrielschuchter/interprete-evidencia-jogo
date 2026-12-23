@@ -1,0 +1,320 @@
+// Cruzada: regras do conteúdo (quadros e pistas), o que o servidor entrega e a partida no aparelho.
+import { describe, expect, it } from "vitest";
+import {
+  CHAVE_CRUZADA,
+  CadernoCruzada,
+  type PartidaCruzada,
+  andar,
+  apagarLetra,
+  aplicarResposta,
+  casaPresa,
+  escreverLetra,
+  irParaPalavra,
+  outraPalavra,
+  palavrasPorConferir,
+  partidaNova,
+  revelarLetra,
+  textoResultado,
+  tocarCasa,
+} from "../src/app/cruzada";
+import bancoJson from "../src/conteudo/banco.json";
+import cruzadaJson from "../src/conteudo/cruzada.json";
+import { CASAS, LADO, letrasEmTexto, palavrasDoDesenho } from "../src/motor/cruzada";
+import { somarDias } from "../src/motor/dia";
+import type { Banco } from "../src/motor/tipos";
+import { criarTratador } from "../src/servidor/http";
+import { type BancoCruzada, LANCAMENTO_CRUZADA, ServidorCruzada } from "../src/servidor/cruzada";
+// @ts-expect-error script em JavaScript, sem tipos
+import { DESCANSO } from "../scripts/montar-cruzada.mjs";
+
+const banco: BancoCruzada = cruzadaJson;
+const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+const quadros = banco.quadros.map(({ linhas, dadas }) => {
+  const s = linhas.join("");
+  const palavras = palavrasDoDesenho((i) => s[i] !== ".").map((p) => ({ ...p, w: p.casas.map((i) => s[i]).join("") }));
+  return { s, dadas, palavras };
+});
+// Nas mensagens de erro vai só o número do quadro ou da entrada, nunca a resposta.
+const entradas = Object.entries(banco.palavras).map(([w, v], n) => ({ w, n, ...v }));
+const textos = entradas.flatMap(({ n, w, pistas, nota }) => [...pistas.map((t) => ({ n, w, t, pista: true })), { n, w, t: nota, pista: false }]);
+
+describe("quadros", () => {
+  it("há pelo menos três semanas de quadros, todos grandes", () => {
+    expect(quadros.length).toBeGreaterThanOrEqual(21);
+    for (const [n, q] of quadros.entries()) {
+      expect(banco.quadros[n].linhas.length, `quadro ${n + 1}`).toBe(LADO);
+      expect(q.s, `quadro ${n + 1}`).toMatch(new RegExp(`^[A-Z.]{${CASAS}}$`));
+      expect(q.palavras.length, `quadro ${n + 1}`).toBeGreaterThanOrEqual(13);
+    }
+  });
+
+  it("toda palavra tem pista, cruza com pelo menos duas outras e o quadro é uma peça só", () => {
+    for (const [n, q] of quadros.entries()) {
+      const usos = new Map<number, number[]>();
+      q.palavras.forEach((p, k) => {
+        expect(banco.palavras[p.w] !== undefined, `quadro ${n + 1}, palavra ${k + 1}`).toBe(true);
+        for (const i of p.casas) usos.set(i, [...(usos.get(i) ?? []), k]);
+      });
+      expect(usos.size).toBe([...q.s].filter((c) => c !== ".").length);
+      const visto = new Set([0]);
+      const fila = [0];
+      while (fila.length)
+        for (const i of q.palavras[fila.pop()!].casas)
+          for (const k of usos.get(i)!) if (!visto.has(k)) visto.add(k), fila.push(k);
+      expect(visto.size, `quadro ${n + 1}`).toBe(q.palavras.length);
+      for (const [k, p] of q.palavras.entries())
+        expect(p.casas.filter((i) => usos.get(i)!.length > 1).length, `quadro ${n + 1}, palavra ${k + 1}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("toda palavra começa com uma letra pronta, e nenhuma já vem inteira", () => {
+    for (const [n, q] of quadros.entries())
+      for (const [k, p] of q.palavras.entries()) {
+        const prontas = p.casas.filter((i) => q.dadas.includes(i)).length;
+        expect(prontas, `quadro ${n + 1}, palavra ${k + 1}`).toBeGreaterThanOrEqual(1);
+        expect(prontas, `quadro ${n + 1}, palavra ${k + 1}`).toBeLessThan(p.casas.length);
+      }
+  });
+
+  it("palavra só volta depois do descanso, e volta com outra pista", () => {
+    const usos = new Map<string, number[]>();
+    quadros.forEach((q, n) => {
+      expect(new Set(q.palavras.map((p) => p.w)).size, `quadro ${n + 1}`).toBe(q.palavras.length);
+      for (const p of q.palavras) usos.set(p.w, [...(usos.get(p.w) ?? []), n]);
+    });
+    for (const [w, ns] of usos) {
+      const { n } = entradas.find((e) => e.w === w)!;
+      for (let i = 1; i < ns.length; i++) expect(ns[i] - ns[i - 1], `entrada ${n}`).toBeGreaterThanOrEqual(DESCANSO);
+      expect(banco.palavras[w].pistas.length, `entrada ${n}`).toBeGreaterThanOrEqual(ns.length);
+    }
+  });
+
+  it("palavras que se entregam não dividem o quadro, e nenhuma pista cita outra resposta dele", () => {
+    const servidor = new ServidorCruzada(banco, "2026-01-01", () => new Date("2026-12-01T12:00:00Z"));
+    quadros.forEach((q, n) => {
+      const ws = new Set(q.palavras.map((p) => p.w));
+      for (const grupo of banco.nao_juntar) expect(grupo.filter((w) => ws.has(w)).length, `quadro ${n + 1}`).toBeLessThanOrEqual(1);
+      for (const { pista } of servidor.dia(somarDias("2026-01-01", n)).palavras) {
+        const citadas = semAcento(pista).split(/[^A-Z]+/).filter((t) => t.length > 3 && ws.has(t));
+        expect(citadas.length, `quadro ${n + 1}: ${pista}`).toBe(0);
+      }
+    });
+  });
+});
+
+describe("pistas e explicações", () => {
+  it("nenhuma resposta do Evidência entra na Cruzada", () => {
+    const outras = new Set(bancoJson.desafios.map((d) => semAcento(d.termo.exibicao).replace(/[^A-Z]/g, "")));
+    expect(entradas.filter((e) => outras.has(e.w)).map((e) => e.n)).toEqual([]);
+  });
+
+  it("a grafia bate com a resposta, e toda entrada tem pista e explicação", () => {
+    for (const e of entradas) {
+      expect(semAcento(e.grafia).replace(/[^A-Z]/g, "") === e.w, `entrada ${e.n}`).toBe(true);
+      expect(e.pistas.length, `entrada ${e.n}`).toBeGreaterThanOrEqual(1);
+      expect(new Set(e.pistas).size).toBe(e.pistas.length);
+    }
+  });
+
+  it("frase completa, curta na pista, sem travessão nem ponto médio", () => {
+    for (const { n, t, pista } of textos) {
+      expect(/^["0-9A-ZÀ-Ý].*[.?]$/.test(t), `entrada ${n}`).toBe(true);
+      expect(/[—–·]/.test(t), `entrada ${n}`).toBe(false);
+      if (pista) expect(t.length, `entrada ${n}`).toBeLessThanOrEqual(90);
+    }
+  });
+
+  it("'ensaio' nunca sozinho e nada de 'isolado'", () => {
+    for (const { n, t } of textos) {
+      expect(/\bensaios?\b(?! (clínic|control|randomiz))/i.test(t), `entrada ${n}`).toBe(false);
+      expect(/\bisolad[oa]s?\b/i.test(t), `entrada ${n}`).toBe(false);
+    }
+  });
+
+  it("a pista não traz a própria resposta nem a raiz dela", () => {
+    for (const { n, w, t, pista } of textos) {
+      if (!pista) continue;
+      const raiz = w.length > 5 ? w.slice(0, Math.max(5, w.length - 3)) : w;
+      const bate = semAcento(t).split(/[^A-Z]+/).some((x) => (w.length > 5 ? x.startsWith(raiz) : x === w));
+      expect(bate, `entrada ${n}`).toBe(false);
+    }
+  });
+});
+
+const HOJE = "2026-12-25";
+const relogio = () => new Date("2026-12-25T15:00:00Z");
+const servidor = new ServidorCruzada(banco, "2026-12-23", relogio);
+const solucao = (data: string) => quadros[["2026-12-23", "2026-12-24", "2026-12-25"].indexOf(data)].s;
+
+describe("servidor", () => {
+  it("entrega desenho, pistas e letras prontas, sem respostas nem explicações", () => {
+    const q = servidor.hoje();
+    expect(q.data).toBe(HOJE);
+    expect(q.numero).toBe(3);
+    expect(Object.keys(q).sort()).toEqual(["dadas", "data", "numero", "palavras"]);
+    for (const p of q.palavras) expect(Object.keys(p).sort()).toEqual(["casas", "d", "n", "pista"]);
+    expect(Object.keys(q.dadas).length).toBe(quadros[2].dadas.length);
+  });
+
+  it("não abre dia futuro, dia antes do lançamento nem data malformada", () => {
+    for (const d of ["2026-12-26", "2026-12-22", "2026-13-01", "ontem", ""]) expect(() => servidor.dia(d), d).toThrow("desafio_inexistente");
+    expect(servidor.dias()).toEqual([
+      { data: "2026-12-24", numero: 2 },
+      { data: "2026-12-23", numero: 1 },
+    ]);
+  });
+
+  it("o dia vira à meia-noite de São Paulo, e a lista recomeça depois do último quadro", () => {
+    const em = (iso: string) => new ServidorCruzada(banco, "2026-12-23", () => new Date(iso)).hoje();
+    expect(em("2026-12-24T02:59:00Z").numero).toBe(1);
+    expect(em("2026-12-24T03:00:00Z").numero).toBe(2);
+    const volta = new ServidorCruzada(banco, "2026-01-01", () => new Date("2026-12-01T12:00:00Z"));
+    expect(volta.dia(somarDias("2026-01-01", quadros.length)).dadas).toEqual(volta.dia("2026-01-01").dadas);
+  });
+
+  it("diz só o que a pessoa já tem direito de saber", () => {
+    const s = solucao(HOJE);
+    const vazio = ".".repeat(CASAS);
+    expect(servidor.ver(HOJE, vazio)).toEqual({ certas: [] });
+    // Uma palavra certa.
+    const p = quadros[2].palavras[0];
+    const uma = [...vazio].map((c, i) => (p.casas.includes(i) ? s[i] : c)).join("");
+    expect(servidor.ver(HOJE, uma)).toEqual({ certas: [0] });
+    // Uma letra trocada: sem pedir, a resposta não diz onde está o erro.
+    const i = p.casas[0];
+    const errada = uma.slice(0, i) + (s[i] === "A" ? "B" : "A") + uma.slice(i + 1);
+    expect(servidor.ver(HOJE, errada)).toEqual({ certas: [] });
+    expect(servidor.ver(HOJE, errada, { conferir: true }).erradas).toEqual([i]);
+    expect(servidor.ver(HOJE, vazio, { revelar: i }).letra).toBe(s[i]);
+    expect(servidor.ver(HOJE, vazio, { revelar: s.indexOf(".") }).letra).toBeUndefined();
+    // Quadro cheio com um erro: diz quantos, não quais. Certo: vêm as explicações.
+    const cheio = s.slice(0, i) + (s[i] === "A" ? "B" : "A") + s.slice(i + 1);
+    const r = servidor.ver(HOJE, cheio);
+    expect(r.faltam).toBe(1);
+    expect(r.erradas).toBeUndefined();
+    expect(r.notas).toBeUndefined();
+    expect(servidor.ver(HOJE, s).notas?.length).toBe(quadros[2].palavras.length);
+  });
+
+  it("pela rede: erros claros e nada de resposta no corpo", async () => {
+    const tratar = criarTratador({ banco: bancoJson as unknown as Banco, lancamento: "2026-12-16", relogio }, servidor);
+    const pedir = (q: string) => tratar(new Request(`https://x.test/api/jogo?${q}`));
+    const hoje = await pedir("acao=cruzada-hoje");
+    expect(hoje.status).toBe(200);
+    const corpo = await hoje.text();
+    // Uma resposta só pode aparecer como palavra comum dentro de uma pista; nunca como campo.
+    expect(corpo).not.toMatch(/resposta|solucao|grafia|nota"/);
+    expect((await pedir("acao=cruzada-dia&data=2026-12-26")).status).toBe(404);
+    expect((await pedir("acao=cruzada-ver&data=2026-12-25&l=ABC")).status).toBe(400);
+    expect((await pedir(`acao=cruzada-ver&data=2026-12-26&l=${".".repeat(CASAS)}`)).status).toBe(404);
+    const ok = await pedir(`acao=cruzada-ver&data=2026-12-25&l=${solucao(HOJE)}`);
+    expect(((await ok.json()) as { resultado: { notas: unknown[] } }).resultado.notas.length).toBe(quadros[2].palavras.length);
+  });
+});
+
+describe("partida", () => {
+  const q = servidor.hoje();
+  const s = solucao(HOJE);
+  const vazia = (m: PartidaCruzada, k: number) => q.palavras[k].casas.find((i) => !m.letras[i])!;
+  const outra = (i: number) => (s[i] === "A" ? "B" : "A");
+
+  it("escrever avança até a próxima vazia; letra pronta não muda", () => {
+    const m = partidaNova(q);
+    const c = irParaPalavra(q, m, 0);
+    expect(m.letras[c.casa]).toBeUndefined();
+    const r = escreverLetra(q, m, c, "X")!;
+    expect(r.partida.letras[c.casa]).toBe("X");
+    expect(r.cursor.casa).not.toBe(c.casa);
+    const pronta = Number(Object.keys(q.dadas)[0]);
+    const k = q.palavras.findIndex((p) => p.casas.includes(pronta));
+    const r2 = escreverLetra(q, m, { palavra: k, casa: pronta }, outra(pronta));
+    if (r2) expect(r2.partida.letras[pronta]).toBe(q.dadas[pronta]);
+    expect(casaPresa(q, m, pronta)).toBe(true);
+  });
+
+  it("apagar tira uma letra por vez e pula as presas", () => {
+    let m = partidaNova(q);
+    let c = irParaPalavra(q, m, 0);
+    const livres = q.palavras[0].casas.filter((i) => !(i in q.dadas));
+    for (const _ of livres) ({ partida: m, cursor: c } = escreverLetra(q, m, c, "X")!);
+    c = { palavra: 0, casa: q.palavras[0].casas[q.palavras[0].casas.length - 1] };
+    for (let n = livres.length; n > 0; n--) {
+      const r = apagarLetra(q, m, c)!;
+      m = r.partida;
+      c = r.cursor;
+      expect(livres.filter((i) => m.letras[i]).length).toBe(n - 1);
+    }
+    expect(m.letras).toEqual(q.dadas);
+  });
+
+  it("palavra certa trava; resposta atrasada não vale para letra que já mudou", () => {
+    const m = partidaNova(q);
+    for (const i of q.palavras[0].casas) m.letras[i] = s[i];
+    expect(palavrasPorConferir(q, m).length).toBeGreaterThanOrEqual(1);
+    const r = servidor.ver(HOJE, letrasEmTexto(m.letras));
+    const { partida, novas } = aplicarResposta(q, m, m.letras, r);
+    expect(novas).toContain(0);
+    for (const i of q.palavras[0].casas) expect(casaPresa(q, partida, i)).toBe(true);
+    const i = q.palavras[0].casas.find((x) => !(x in q.dadas))!;
+    const mudou = { ...m, letras: { ...m.letras, [i]: outra(i) } };
+    expect(aplicarResposta(q, mudou, m.letras, r).novas).not.toContain(0);
+  });
+
+  it("revelar prende a casa e conta como ajuda", () => {
+    const m = partidaNova(q);
+    const i = vazia(m, 1);
+    const n = revelarLetra(m, i, s[i]);
+    expect(casaPresa(q, n, i)).toBe(true);
+    expect(textoResultado(3, { ...n, segundos: 75, conferidas: 1 }, "https://x.test")).toBe("Cruzada nº 3, 1min15, 2 ajudas\nhttps://x.test");
+    expect(textoResultado(3, { ...m, segundos: 40 }, "")).toBe("Cruzada nº 3, 40s, sem ajuda");
+  });
+
+  it("toque na mesma casa troca a direção; setas andam; a próxima pula as certas", () => {
+    const cruz = q.palavras[0].casas.find((i) => q.palavras.some((p, k) => k && p.casas.includes(i)))!;
+    const a = tocarCasa(q, { palavra: 0, casa: -1 }, cruz);
+    expect(a.palavra).toBe(0);
+    const b = tocarCasa(q, a, cruz);
+    expect(q.palavras[b.palavra].d).toBe("v");
+    expect(tocarCasa(q, b, cruz).palavra).toBe(0);
+    const casas = q.palavras[0].casas;
+    expect(andar(q, { palavra: 0, casa: casas[0] }, 0, 1).casa).toBe(casas[1]);
+    const m = { ...partidaNova(q), certas: [1, 2] };
+    expect(outraPalavra(q, m, { palavra: 0, casa: casas[0] }, 1, true).palavra).toBe(3);
+    expect(outraPalavra(q, m, { palavra: 0, casa: casas[0] }, 1, false).palavra).toBe(1);
+  });
+});
+
+describe("caderno do aparelho", () => {
+  const q = servidor.hoje();
+  const caixa = (v: string | null = null) => {
+    let guardado = v;
+    return { getItem: () => guardado, setItem: (_: string, x: string) => void (guardado = x) };
+  };
+
+  it("guarda e devolve a partida; quadro diferente ou texto estragado começam do zero", () => {
+    const ls = caixa();
+    const m = { ...partidaNova(q), segundos: 9 };
+    new CadernoCruzada(ls).guardar(q.data, m);
+    expect(CHAVE_CRUZADA).toBe("interprete.jogos.cruzada-1");
+    expect(new CadernoCruzada(ls).ler(q).segundos).toBe(9);
+    const outro = { ...servidor.dia("2026-12-24"), data: q.data };
+    expect(new CadernoCruzada(ls).ler(outro)).toEqual(partidaNova(outro));
+    for (const ruim of ["{", "null", "[]", '{"dias":3}', '{"dias":{"2026-12-25":{}}}', '{"dias":{"2026-12-25":{"letras":null}}}'])
+      expect(new CadernoCruzada(caixa(ruim)).ler(q), ruim).toEqual(partidaNova(q));
+  });
+
+  it("sequência conta dias seguidos feitos no próprio dia e aguenta o de hoje em aberto", () => {
+    const c = new CadernoCruzada(caixa());
+    const feita = { ...partidaNova(q), fim: true, noDia: true };
+    c.guardar("2026-12-22", feita);
+    c.guardar("2026-12-23", { ...feita, noDia: false });
+    c.guardar("2026-12-24", feita);
+    expect(c.sequencia(HOJE)).toBe(1);
+    c.guardar(HOJE, feita);
+    expect(c.sequencia(HOJE)).toBe(2);
+  });
+});
+
+it("o lançamento configurado é uma data válida", () => {
+  expect(LANCAMENTO_CRUZADA).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});

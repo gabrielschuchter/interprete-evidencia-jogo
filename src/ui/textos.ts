@@ -29,15 +29,22 @@ export const JOGOS_INFO: Record<JogoId, { nome: string; sobre: string }> = {
   psicologia: { nome: "Psicologia", sobre: "Clínica, comportamento, cognição e psicoterapias." },
 };
 
-/**
- * Jogos da tela inicial, na ordem em que aparecem. Hoje só o Evidência; um jogo novo entra aqui
- * e ganha a sua linha na lista sem mexer no desenho da tela.
- */
-export const JOGOS_DA_PAGINA: { id: string; nome: string; descricao: string }[] = [
+/** Nome da palavra cruzada do dia. */
+export const NOME_CRUZADA = "Cruzada";
+
+export type JogoDaPagina = "evidencia" | "cruzada";
+
+/** Jogos da tela inicial, na ordem em que aparecem. O desenho de cada linha fica em Inicio.tsx. */
+export const JOGOS_DA_PAGINA: { id: JogoDaPagina; nome: string; descricao: string }[] = [
   {
     id: "evidencia",
     nome: NOME_FAMILIA,
     descricao: "Descubra o termo do dia em até seis tentativas. O Crivo dá uma dica no começo e outra a cada palpite errado.",
+  },
+  {
+    id: "cruzada",
+    nome: NOME_CRUZADA,
+    descricao: "Complete a palavra cruzada do dia, sempre de prática baseada em evidências.",
   },
 ];
 
