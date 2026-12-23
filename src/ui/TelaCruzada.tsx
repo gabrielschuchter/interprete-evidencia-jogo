@@ -178,8 +178,8 @@ export function TelaCruzada(p: {
       { duration: 360, easing: "ease-out" },
     );
 
-  const recusar = (t: string) => {
-    som.recusa();
+  const recusar = (t: string, tocar = som.recusa) => {
+    tocar();
     setTreme((n) => n + 1);
     avisar(t);
   };
@@ -204,7 +204,7 @@ export function TelaCruzada(p: {
           gravar({ ...partida, fim: true, noDia: partida.noDia || dataSP(p.agora()) === q.data });
           setAviso("");
           setFesta(true);
-          som.vitoria();
+          som.czCompleto(total);
           relogioFim.current = window.setTimeout(() => p.abrirFolha("cruzada-fim"), 1500);
         }
         return;
@@ -212,11 +212,11 @@ export function TelaCruzada(p: {
       if (novas.length) {
         gravar(partida);
         const falta = total - partida.certas.length;
-        som.palavraCerta(partida.certas.length / total);
+        som.czCertas(partida.certas.length - novas.length, partida.certas.length, total, novas.map((k) => q.palavras[k].casas.length));
         acender(novas);
         avisar(novas.length > 1 ? `${novas.length} palavras certas. Faltam ${falta}.` : falta === 1 ? "Certa. Só falta 1 palavra." : `Certa. Faltam ${falta} palavras.`);
       } else if (r.faltam && Object.keys(vivo.current.m.letras).length === casasDoQuadro(q).length) {
-        recusar(r.faltam === 1 ? "Falta corrigir 1 letra." : `Faltam corrigir ${r.faltam} letras.`);
+        recusar(r.faltam === 1 ? "Falta corrigir 1 letra." : `Faltam corrigir ${r.faltam} letras.`, som.czQuase);
       }
     } catch {
       porVer.forEach((t) => perguntadas.current.delete(t)); // tenta de novo na próxima letra
@@ -247,16 +247,19 @@ export function TelaCruzada(p: {
   const tocar = (i: number) => {
     const { q, c } = vivo.current;
     if (!q) return;
-    som.toque();
-    irPara(tocarCasa(q, c, i));
+    const n = tocarCasa(q, c, i);
+    if (n.casa === c.casa && n.palavra !== c.palavra) som.czVirar(q.palavras[n.palavra].d);
+    else som.toque();
+    irPara(n);
   };
 
   const escrever = (l: string) => {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim) return;
     const r = escreverLetra(q, m, c, l);
-    if (!r) return;
-    som.tecla(q.palavras[c.palavra].casas.indexOf(r.casa));
+    if (!r) return som.czSemEfeito();
+    const { casas } = q.palavras[c.palavra];
+    som.czLetra(casas.indexOf(r.casa), !m.letras[r.casa] && casas.every((i) => r.partida.letras[i]));
     if (r.partida !== m) gravar(r.partida);
     setNova(r.casa);
     setAviso("");
@@ -268,8 +271,9 @@ export function TelaCruzada(p: {
     const { q, m, c } = vivo.current;
     if (!q || !m || m.fim) return;
     const r = apagarLetra(q, m, c);
-    if (!r) return;
-    if (r.partida.letras !== m.letras) som.apagar();
+    if (!r) return som.czSemEfeito();
+    if (m.letras[r.cursor.casa]) som.apagar();
+    else som.czAndar();
     gravar(r.partida);
     setAviso("");
     mover(r.cursor);
@@ -306,12 +310,12 @@ export function TelaCruzada(p: {
         const n = partida.erradas.length;
         if (n) recusar(n === 1 ? "1 letra errada." : `${n} letras erradas.`);
         else {
-          som.dica();
+          som.czTudoCerto();
           avisar("Até aqui, tudo certo.");
         }
       } else if (r.letra) {
         const nova = revelarLetra(vivo.current.m, c.casa, r.letra);
-        som.dica();
+        som.czRevelada();
         gravar(nova);
         setNova(c.casa);
         const prox = q.palavras[c.palavra].casas.find((i) => !nova.letras[i]);
@@ -352,7 +356,12 @@ export function TelaCruzada(p: {
       const foco = document.activeElement;
       const noJogo = !foco || foco === document.body || Boolean(foco.closest(".cz-quadro, .teclado"));
       const seta = ({ ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] } as Record<string, [number, number]>)[ev.key];
-      if (seta) a.irPara(andar(q, c, ...seta));
+      if (seta) {
+        const n = andar(q, c, ...seta);
+        if (n.casa !== c.casa) som.czAndar();
+        else if (n.palavra !== c.palavra) som.czVirar(q.palavras[n.palavra].d);
+        a.irPara(n);
+      }
       else if (ev.key === "Backspace" || ev.key === "Delete") a.apagar();
       else if (ev.key === "Enter" && noJogo) ev.shiftKey ? a.pular(-1, true) : a.proxima();
       else if (ev.key === " " && noJogo) a.tocar(c.casa);
