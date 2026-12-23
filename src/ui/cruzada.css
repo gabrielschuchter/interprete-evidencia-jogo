@@ -590,6 +590,9 @@
   .cz-pista {
     height: 66px;
   }
+  .cz-pista.explica {
+    height: 103px;
+  }
   .cz-ajudas button {
     height: 32px;
   }
