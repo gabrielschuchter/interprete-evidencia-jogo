@@ -47,6 +47,26 @@ const quadros = banco.quadros.map(({ linhas, dadas }) => {
 const entradas = Object.entries(banco.palavras).map(([w, v], n) => ({ w, n, ...v }));
 const textos = entradas.flatMap(({ n, w, pistas, nota }) => [...pistas.map((t) => ({ n, w, t, pista: true })), { n, w, t: nota, pista: false }]);
 
+// A Cruzada é só de PBE: a resposta tem de ser termo de PBE, e a pista parte do uso dela em PBE. Palavra de uso geral
+// não entra nem com uma pista que force a ligação. Estas já estiveram no banco e saíram por isso.
+const FORA_DO_TEMA = new Set(
+  `
+  ACEITAR ACERTO ACERVO ACIDENTE ADULTO AGENDA ALIVIO ALTA ANALOGIA ANEXO ANOS ANOTAR ANUAL ARGUMENTO ARQUIVO ATUAL
+  AUGE BOATO BOLSA BULA CAPSULA CARTAO CARTILHA CEM CHUTE CIRURGIA COMPRIMIDO CONSULTA CONTAR COPIA CRENCA CRIANCA
+  CUIDADO CURA CURIOSO DECADA DEGRAU DIA DIARIO DIETA DIREITO DOBRO DOENCA DOR DOSAGEM EDITAL ELOS ENDEMIA EPIDEMIA
+  EXAGERO EXATO EXCECAO EXEMPLO EXERCICIO FARMACO FATO FIGURA FIM FINAL FOCO FRACAO FRACO GASTO GENERO GESTANTE HOMEM
+  HOSPITAL HUMANO IDADE IDOSO IGUAL IGUALDADE INDICE INICIO INJECAO INTERNACAO ITEM JORNAL JURI LABORATORIO LADO
+  LARGO LEI LEIGO LEITO LEITOR LETRA LIVRO LOGICA LOTE LUPA MAIOR MANCHETE MANUAL MEDICO MEIO MELHORA MENOR MES
+  METADE MILHAO MITO MODO MOEDA MULHER NORMA NOTA NOTICIA OBVIO OCASIAO ORDEM ORIGEM PAIS PALPITE PANDEMIA PAR
+  PERCENTUAL PESAR PILULA PIORA PLACA PLANILHA PRECO PREFACIO PRODUTO PROVA PROVAR QUARTO RECORTE REGRA REMEDIO RESTO
+  RUIDO RUIM SABER SAUDE SEMANA SENHA SENSO SEXO SINAL SINTOMA SITE SOMA SOMAR SORO SORTE SURTO TEMA TENDENCIA TEORIA
+  TERCO TESE TOTAL UNIDADE USO VACINA VERBA VOTO
+`.match(/[A-Z]+/g),
+);
+// Toda pista precisa situar quem joga em pesquisa ou decisão clínica. É o mínimo; a leitura de cada pista continua valendo.
+const DE_PBE =
+  /estud|pesquis|evid[eê]nc|artigo|cient[ií]f|PBE|PICO|GRADE|ensaios? clín|revis|metan|participant|paciente|grupos?\b|riscos?\b|dados\b|amostr|intervalo de|diagnóstic|tratament|rem[eé]dio|desfecho|hip[oó]tese|PubMed|vi[eé]s\b|sorte|recomend|diretriz|placebo|gr[aá]fico|popula|testes?\b|exames?\b|pergunta clínica|causalidade|NNT/i;
+
 describe("quadros", () => {
   it("há pelo menos três semanas de quadros, todos grandes", () => {
     expect(quadros.length).toBeGreaterThanOrEqual(21);
@@ -122,6 +142,12 @@ describe("pistas e explicações", () => {
     expect(entradas.filter((e) => outras.has(e.w)).map((e) => e.n)).toEqual([]);
   });
 
+  it("só palavra de PBE, com pista que parte do uso em PBE", () => {
+    expect(entradas.filter((e) => FORA_DO_TEMA.has(e.w)).map((e) => e.n)).toEqual([]);
+    for (const { n, t, pista } of textos) if (pista) expect(DE_PBE.test(t), `entrada ${n}: ${t}`).toBe(true);
+    expect(DE_PBE.test("É o que se acumula nos dentes de quem não escova.")).toBe(false);
+  });
+
   it("a grafia bate com a resposta, e toda entrada tem pista e explicação", () => {
     for (const e of entradas) {
       expect(semAcento(e.grafia).replace(/[^A-Z]/g, "") === e.w, `entrada ${e.n}`).toBe(true);
@@ -183,7 +209,7 @@ describe("servidor", () => {
     expect(em("2026-12-24T02:59:00Z").numero).toBe(1);
     expect(em("2026-12-24T03:00:00Z").numero).toBe(2);
     const volta = new ServidorCruzada(banco, "2026-01-01", () => new Date("2026-12-01T12:00:00Z"));
-    expect(volta.dia(somarDias("2026-01-01", quadros.length)).dadas).toEqual(volta.dia("2026-01-01").dadas);
+    expect(volta.dia(somarDias("2026-01-01", quadros.length)).palavras).toEqual(volta.dia("2026-01-01").palavras);
   });
 
   it("diz só o que a pessoa já tem direito de saber", () => {

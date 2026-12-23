@@ -1,5 +1,5 @@
 // GERADO por scripts/montar-api.mjs (npm run api). Não editar à mão.
-// fontes: 30c96fa1399f3bb0
+// fontes: cd4ebc518cd1f756
 // src/conteudo/banco.json
 var banco_default = {
   versao: "1.2.2",
@@ -19830,464 +19830,502 @@ function vocabularioDoJogo(banco, glossario) {
 
 // src/conteudo/cruzada.json
 var cruzada_default = {
-  versao: "1.0.0",
+  versao: "1.1.0",
   palavras: {
+    ABANDONO: {
+      grafia: "Abandono",
+      pistas: [
+        "\xC9 a sa\xEDda do participante antes de o estudo terminar."
+      ],
+      nota: "Pergunte por que sa\xEDram. Se foi por enjoo com o rem\xE9dio, contar s\xF3 quem ficou esconde o problema."
+    },
+    ABERTO: {
+      grafia: "Aberto",
+      pistas: [
+        "\xC9 o estudo em que todos sabem quem recebe cada tratamento.",
+        "Completa: sem esconder o tratamento de ningu\xE9m, o estudo cl\xEDnico tem r\xF3tulo..."
+      ],
+      nota: "N\xE3o d\xE1 para esconder de algu\xE9m que ele fez fisioterapia. Nesses casos, ajuda medir algo que n\xE3o dependa de torcida."
+    },
     ABSOLUTO: {
       grafia: "Absoluto",
       pistas: [
-        "Completa: se 4 em cem infartavam e agora s\xE3o 2, o risco caiu 2 pontos em valor..."
+        "Completa: cair de 4 para 2 infartos em cada cem pessoas \xE9 uma redu\xE7\xE3o do risco em valor..."
       ],
       nota: 'De 4 para 2 em cada cem, o rem\xE9dio poupou 2 pessoas. "Caiu pela metade" descreve a mesma conta e parece bem mais.'
     },
     ACASO: {
       grafia: "Acaso",
       pistas: [
-        "\xC9 o que decide quem vai para cada grupo quando se joga uma moeda.",
-        "\xC9 o que comanda um sorteio honesto, sem ningu\xE9m escolher."
+        "\xC9 o que pode explicar uma diferen\xE7a entre os grupos mesmo sem efeito do rem\xE9dio.",
+        "\xC9 a sorte ou o azar que, num estudo, pode criar diferen\xE7a entre grupos iguais."
       ],
       nota: "Jogue uma moeda dez vezes e podem sair 7 caras sem truque nenhum. Em pesquisa pequena, diferen\xE7as assim tamb\xE9m surgem sem motivo."
     },
-    ACEITAR: {
-      grafia: "Aceitar",
+    ACESSO: {
+      grafia: "Acesso",
       pistas: [
-        "\xC9 dizer sim ao convite para participar da pesquisa."
+        "Completa: artigo que qualquer pessoa l\xEA de gra\xE7a est\xE1 em... aberto.",
+        "Completa: a revista cient\xEDfica que n\xE3o cobra do leitor \xE9 de... aberto."
       ],
-      nota: "S\xF3 vale se a pessoa entendeu os riscos. E ela pode desistir na semana seguinte sem perder o atendimento."
+      nota: "Muitos estudos ficam atr\xE1s de uma cobran\xE7a de dezenas de d\xF3lares. No PubMed, h\xE1 um filtro para os gratuitos."
     },
-    ACERTO: {
-      grafia: "Acerto",
+    ACHADO: {
+      grafia: "Achado",
       pistas: [
-        "\xC9 quando o teste d\xE1 positivo em quem tem dengue e negativo em quem n\xE3o tem."
+        "\xC9 aquilo que o estudo encontrou, antes de qualquer interpreta\xE7\xE3o.",
+        "\xC9 cada resultado que o artigo relata, esperado ou n\xE3o."
       ],
-      nota: "Se um teste faz isso em 90 de cada 100 pessoas, ainda erra em 10. Nenhum exame escapa de errar \xE0s vezes."
+      nota: '"Dormiram 20 minutos a mais" \xE9 o fato medido. "Revolucionou o sono" j\xE1 \xE9 opini\xE3o de quem escreveu.'
     },
-    ACERVO: {
-      grafia: "Acervo",
+    ACURACIA: {
+      grafia: "Acur\xE1cia",
       pistas: [
-        "\xC9 tudo o que uma biblioteca guarda: livros, teses e revistas."
+        "\xC9 o quanto um teste acerta, tanto em doentes quanto em saud\xE1veis."
       ],
-      nota: "Boa parte j\xE1 se l\xEA pela internet. A SciELO, por exemplo, abre de gra\xE7a milhares de artigos brasileiros."
+      nota: 'Se s\xF3 1 em cem tem a doen\xE7a, um teste que diz "n\xE3o" para todos acerta 99%. E n\xE3o acha ningu\xE9m.'
     },
-    ACIDENTE: {
-      grafia: "Acidente",
+    ADVERSO: {
+      grafia: "Adverso",
       pistas: [
-        "\xC9 a queda da escada ou a batida de carro que ningu\xE9m planejou."
+        "Completa: um problema de sa\xFAde durante o uso do rem\xE9dio \xE9 um evento..."
       ],
-      nota: "Se um volunt\xE1rio cai da escada, o estudo anota. Um tombo pode ser azar, e muitos podem ser tontura causada pelo rem\xE9dio."
-    },
-    ADULTO: {
-      grafia: "Adulto",
-      pistas: [
-        "\xC9 quem j\xE1 fez 18 anos."
-      ],
-      nota: "Uma dose testada s\xF3 nessa faixa de idade n\xE3o serve direto para uma crian\xE7a de 5 anos, que tem outro peso e outro organismo."
+      nota: "Pode ter vindo do rem\xE9dio ou n\xE3o. Por isso se compara quantos tiveram o mesmo no grupo sem ele."
     },
     AFERICAO: {
       grafia: "Aferi\xE7\xE3o",
       pistas: [
-        "\xC9 o que a enfermeira faz com a sua press\xE3o antes da consulta."
+        "\xC9 o ato de medir a press\xE3o dos participantes, sempre do mesmo jeito."
       ],
       nota: "Medir algu\xE9m que acabou de subir a escada mostra um n\xFAmero maior que o de costume. Por isso todos descansam alguns minutos antes."
     },
-    AGENDA: {
-      grafia: "Agenda",
+    AJUSTE: {
+      grafia: "Ajuste",
       pistas: [
-        "\xC9 onde a secret\xE1ria marca a sua consulta de retorno."
+        "\xC9 a conta que desconta idade e cigarro na hora de comparar os grupos.",
+        "Completa: na an\xE1lise dos dados, descontar o peso da idade \xE9 fazer um... estat\xEDstico."
       ],
-      nota: "Em pesquisa, um lembrete na v\xE9spera ajuda. Quem esquece o retorno some dos resultados."
+      nota: "\xC9 como dar vantagem ao corredor mais velho para a corrida ficar justa. S\xF3 funciona com o que foi medido."
     },
     ALEATORIO: {
       grafia: "Aleat\xF3rio",
       pistas: [
-        "\xC9 como sai o n\xFAmero de um dado: ningu\xE9m escolhe nem prev\xEA."
+        "\xC9 como deve ser a divis\xE3o das pessoas entre os grupos: por sorteio, sem ningu\xE9m escolher."
       ],
       nota: '"Um para c\xE1, outro para l\xE1" parece sorteio, mas d\xE1 para prever o pr\xF3ximo. No dado, ningu\xE9m consegue.'
     },
-    ALIVIO: {
-      grafia: "Al\xEDvio",
+    ALOCACAO: {
+      grafia: "Aloca\xE7\xE3o",
       pistas: [
-        "\xC9 o que se espera sentir meia hora depois de tomar o rem\xE9dio para dor de cabe\xE7a."
+        "\xC9 a distribui\xE7\xE3o dos participantes entre os grupos do estudo."
       ],
-      nota: "Parte dele vem tamb\xE9m com comprimido sem rem\xE9dio dentro. Para saber o que \xE9 do rem\xE9dio, compara-se com esse comprimido."
-    },
-    ALTA: {
-      grafia: "Alta",
-      pistas: [
-        "\xC9 o que o m\xE9dico assina para o paciente internado ir para casa."
-      ],
-      nota: "Sair em 3 dias em vez de 5 \xE9 f\xE1cil de contar e importa para a fam\xEDlia. Por isso muitos estudos em hospital medem isso."
+      nota: "Se o m\xE9dico j\xE1 sabe para onde vai o pr\xF3ximo, pode mandar o mais forte para o rem\xE9dio novo."
     },
     ALTO: {
       grafia: "Alto",
       pistas: [
-        "\xC9 como fica o risco de infarto de quem fuma, comparado ao de quem n\xE3o fuma."
+        "\xC9 o n\xEDvel m\xE1ximo de certeza da evid\xEAncia no sistema GRADE.",
+        "\xC9 como fica o risco de vi\xE9s quando o sorteio do estudo \xE9 malfeito."
       ],
-      nota: "A palavra sozinha engana. Pergunte em quantos de cada cem: 2 e 30 podem receber o mesmo nome."
+      nota: "Quer dizer que um estudo novo dificilmente vai mudar a resposta. Ainda assim, pode acontecer."
     },
     ALVO: {
       grafia: "Alvo",
       pistas: [
-        "Completa: a popula\xE7\xE3o sobre a qual o estudo quer falar \xE9 a popula\xE7\xE3o..."
+        "Completa: a popula\xE7\xE3o sobre a qual o estudo quer falar \xE9 a popula\xE7\xE3o...",
+        "Completa: a doen\xE7a que o teste diagn\xF3stico procura \xE9 a condi\xE7\xE3o..."
       ],
       nota: "Se a ideia \xE9 falar de todos os idosos do Brasil, ouvir s\xF3 os de uma academia deixa muita gente de fora."
     },
     AMOSTRAGEM: {
       grafia: "Amostragem",
       pistas: [
-        "\xC9 a t\xE9cnica de escolher quem ser\xE1 ouvido numa pesquisa, para representar todos."
+        "\xC9 a t\xE9cnica de escolher quem entra na pesquisa para representar todos os outros."
       ],
       nota: "\xC9 como provar a sopa: uma colher basta se ela estiver bem mexida. Ouvir s\xF3 quem est\xE1 na fila do hospital \xE9 n\xE3o mexer a sopa."
+    },
+    AMPLITUDE: {
+      grafia: "Amplitude",
+      pistas: [
+        "\xC9 a dist\xE2ncia entre o menor e o maior valor dos dados do estudo."
+      ],
+      nota: "Idades de 20 a 90 d\xE3o 70. Basta uma pessoa muito velha para esse n\xFAmero crescer, mesmo com todos os outros jovens."
     },
     AMPLO: {
       grafia: "Amplo",
       pistas: [
-        "\xC9 como fica o intervalo de confian\xE7a quando o estudo tem pouca gente."
+        "\xC9 como fica o intervalo de confian\xE7a quando o estudo tem pouca gente.",
+        "\xC9 o contr\xE1rio de um intervalo de confian\xE7a estreito."
       ],
       nota: '"O rem\xE9dio evita entre 1 e 40 mortes" \xE9 uma faixa enorme. Com mais gente estudada, ela encolhe.'
     },
     ANALISE: {
       grafia: "An\xE1lise",
       pistas: [
-        "\xC9 o que se faz com os n\xFAmeros depois que a coleta termina."
+        "\xC9 o que se faz com os dados da pesquisa depois que a coleta termina."
       ],
       nota: "Combinar as contas antes evita a tenta\xE7\xE3o de testar vinte jeitos e mostrar s\xF3 o que deu bonito."
     },
-    ANALOGIA: {
-      grafia: "Analogia",
+    AND: {
+      grafia: "AND",
       pistas: [
-        "\xC9 dizer que o cora\xE7\xE3o \xE9 como uma bomba de \xE1gua, para explicar melhor."
+        "\xC9 o operador que pede ao PubMed artigos com os dois termos juntos.",
+        "\xC9 a palavrinha em ingl\xEAs que estreita a busca no PubMed, ligando dois termos."
       ],
-      nota: "Comparar com algo conhecido ajuda a entender. S\xF3 n\xE3o prova nada: cora\xE7\xE3o e bomba tamb\xE9m t\xEAm muitas diferen\xE7as."
+      nota: 'Com "asma" e "crian\xE7a" ligados por ele, v\xEAm s\xF3 textos que falam das duas coisas. Cada termo a mais encolhe a lista.'
     },
     ANEDOTA: {
       grafia: "Anedota",
       pistas: [
-        '\xC9 o "meu tio tomou e melhorou".'
+        '\xC9 o "meu tio tomou e melhorou" usado como se fosse evid\xEAncia.'
       ],
       nota: "O tio pode ter melhorado mesmo. Falta saber se melhoraria sem tomar, e quantos tomaram e n\xE3o contaram."
-    },
-    ANEXO: {
-      grafia: "Anexo",
-      pistas: [
-        "\xC9 o arquivo que vai junto com o e-mail."
-      ],
-      nota: "Artigos tamb\xE9m t\xEAm material extra, em arquivo separado. \xC0s vezes \xE9 s\xF3 ali que se descobre como o estudo foi feito."
     },
     ANIMAL: {
       grafia: "Animal",
       pistas: [
-        "Pode ser um rato, e o que funciona nele nem sempre funciona em gente."
+        "Completa: pesquisa feita em ratos, antes de testar em gente, \xE9 estudo em modelo...",
+        "Completa: resultado que ainda n\xE3o foi testado em gente pode vir de estudo..."
       ],
       nota: 'Se a manchete diz "cientistas curam diabetes", veja em quem foi. Muitas vezes a resposta \xE9: em camundongos.'
-    },
-    ANOS: {
-      grafia: "Anos",
-      pistas: [
-        "\xC9 a unidade que vem depois do n\xFAmero quando algu\xE9m diz a idade."
-      ],
-      nota: "Um rem\xE9dio testado em gente de 30 pode agir diferente em quem tem 80, toma outros cinco e tem o rim mais lento."
-    },
-    ANOTAR: {
-      grafia: "Anotar",
-      pistas: [
-        "\xC9 p\xF4r no papel na hora, para n\xE3o depender da mem\xF3ria."
-      ],
-      nota: "Tente lembrar o almo\xE7o de ter\xE7a passada. Quem registra na hora erra menos do que quem responde de cabe\xE7a."
     },
     ANTES: {
       grafia: "Antes",
       pistas: [
-        "Completa: o an\xFAncio de dieta mostra duas fotos, a do... e a do depois."
+        "Completa: medir as mesmas pessoas no come\xE7o e no fim \xE9 um estudo do tipo... e depois.",
+        "\xC9 quando o estudo deve ser registrado: ... de incluir o primeiro participante."
       ],
-      nota: "Duas fotos n\xE3o dizem o que ocorreria sem a dieta. Muita coisa muda sozinha em tr\xEAs meses, e s\xF3 outro grupo mostra isso."
-    },
-    ANUAL: {
-      grafia: "Anual",
-      pistas: [
-        "\xC9 a vacina da gripe, que se toma de doze em doze meses."
-      ],
-      nota: "O v\xEDrus da gripe muda sempre, e a vacina muda atr\xE1s dele. A do ano passado pode proteger menos agora."
+      nota: "Falta saber o que ocorreria sem o tratamento. Muita coisa muda sozinha em tr\xEAs meses, e s\xF3 outro grupo mostra isso."
     },
     APENDICE: {
       grafia: "Ap\xEAndice",
       pistas: [
-        "\xC9 a parte que fica depois do fim do livro, com material extra do autor."
+        "\xC9 a parte no fim do artigo com tabelas e detalhes que n\xE3o couberam no texto."
       ],
-      nota: "Num trabalho, \xE9 onde vai o question\xE1rio completo. D\xE1 para ver a pergunta exata que as pessoas responderam."
+      nota: "\xC9 onde costuma ir o question\xE1rio completo. D\xE1 para ver a pergunta exata que as pessoas responderam."
     },
-    ARGUMENTO: {
-      grafia: "Argumento",
+    APLICAR: {
+      grafia: "Aplicar",
       pistas: [
-        "\xC9 a raz\xE3o que algu\xE9m apresenta para defender uma ideia."
+        "\xC9 o passo da PBE em que a evid\xEAncia chega ao paciente."
       ],
-      nota: '"Funciona porque o doutor falou" se apoia no cargo. "Funciona porque 30 de 100 melhoraram" se apoia em algo que d\xE1 para checar.'
-    },
-    ARQUIVO: {
-      grafia: "Arquivo",
-      pistas: [
-        "\xC9 o arm\xE1rio ou a pasta onde ficam guardados os documentos da pesquisa."
-      ],
-      nota: "Se algu\xE9m duvidar de um n\xFAmero daqui a 5 anos, \xE9 ali que se confere. Sem papel guardado, sobra s\xF3 a palavra do autor."
+      nota: "O estudo foi com gente de 50 anos, e o seu paciente tem 85 e toma seis rem\xE9dios. D\xE1 para usar igual?"
     },
     ARTIGO: {
       grafia: "Artigo",
       pistas: [
-        "\xC9 o texto em que os cientistas contam o que fizeram e o que acharam."
+        "\xC9 o texto em que os pesquisadores contam o que fizeram e o que acharam.",
+        "\xC9 o que se l\xEA por inteiro para fazer a avalia\xE7\xE3o cr\xEDtica de um estudo."
       ],
       nota: "Comece pela parte que conta como foi feito. A conclus\xE3o \xE9 a parte mais f\xE1cil de enfeitar."
     },
     ASPAS: {
       grafia: "Aspas",
       pistas: [
-        "S\xE3o os sinais que voc\xEA p\xF5e na busca para achar a frase exata."
+        "S\xE3o os sinais que, na busca do PubMed, trazem a express\xE3o exata.",
+        'S\xE3o os sinais que mant\xEAm "dor lombar" como uma express\xE3o s\xF3 na busca do PubMed.'
       ],
       nota: 'Com elas, "dor nas costas" vem junta. Sem elas, pode aparecer texto que fala de dor num canto e de costas no outro.'
+    },
+    ASSIMETRIA: {
+      grafia: "Assimetria",
+      pistas: [
+        "\xC9 o que se v\xEA no gr\xE1fico de funil quando faltam estudos de um lado."
+      ],
+      nota: "O desenho deveria parecer uma pir\xE2mide de pontos. Se um canto est\xE1 vazio, talvez haja estudo que ningu\xE9m publicou."
     },
     ASSOCIACAO: {
       grafia: "Associa\xE7\xE3o",
       pistas: [
-        "\xC9 o que h\xE1 entre sorvete e afogamento: os dois sobem juntos no ver\xE3o."
+        "\xC9 o que o estudo acha quando duas coisas andam juntas, sem provar que uma causa a outra."
       ],
       nota: "O sorvete n\xE3o afoga ningu\xE9m. \xC9 o calor que aumenta os dois. Coisas que andam juntas podem ter um motivo em comum."
     },
-    ATUAL: {
-      grafia: "Atual",
+    ATRITO: {
+      grafia: "Atrito",
       pistas: [
-        "\xC9 a diretriz de hoje, comparada com a de vinte anos atr\xE1s."
+        "Completa: quando muitos saem de um grupo e poucos do outro, h\xE1 vi\xE9s de...",
+        "\xC9 o nome do vi\xE9s causado pela sa\xEDda de participantes durante o estudo."
       ],
-      nota: "Durante d\xE9cadas os pais ouviram que beb\xEA dormia melhor de bru\xE7os. Pesquisas mostraram o perigo, e hoje a regra \xE9 de barriga para cima."
+      nota: "Come\xE7aram iguais, mas terminaram diferentes. Quem ficou at\xE9 o fim j\xE1 n\xE3o representa quem entrou."
     },
-    AUGE: {
-      grafia: "Auge",
+    ATUALIZAR: {
+      grafia: "Atualizar",
       pistas: [
-        "\xC9 o pior dia da gripe, quando a febre est\xE1 no m\xE1ximo."
+        "\xC9 o que se faz com a revis\xE3o sistem\xE1tica quando saem estudos novos."
       ],
-      nota: "Quem toma algo no pior dia melhora depois, tomando ou n\xE3o. A febre j\xE1 ia baixar, e o ch\xE1 leva a fama."
+      nota: "Uma de 2005 pode ter perdido vinte estudos. Olhe a data da \xFAltima busca, que vem na parte de m\xE9todos."
     },
     AUMENTO: {
       grafia: "Aumento",
       pistas: [
-        "\xC9 passar de 5 para 8 casos."
+        "Completa: passar de 5 para 8 casos em cada cem pessoas \xE9 um... do risco."
       ],
       nota: 'D\xE1 para dizer "60% a mais" ou "3 casos a mais". \xC9 a mesma mudan\xE7a, e s\xF3 a primeira assusta.'
     },
     AUTONOMIA: {
       grafia: "Autonomia",
       pistas: [
-        "\xC9 o paciente bem informado poder dizer sim ou n\xE3o \xE0 cirurgia."
+        "\xC9 o princ\xEDpio que garante ao paciente informado dizer sim ou n\xE3o ao tratamento."
       ],
       nota: "S\xF3 existe escolha se a pessoa sabe o que ganha, o que arrisca e quais s\xE3o as outras op\xE7\xF5es."
     },
     AUTOR: {
       grafia: "Autor",
       pistas: [
-        "\xC9 quem assina o artigo."
+        "\xC9 quem assina o artigo cient\xEDfico.",
+        "\xC9 quem responde pelo que est\xE1 escrito no artigo e declara seus conflitos."
       ],
       nota: "Procure no fim do texto a declara\xE7\xE3o de interesses. Ali ele conta se recebeu dinheiro de quem fabrica o produto."
+    },
+    AUTORIDADE: {
+      grafia: "Autoridade",
+      pistas: [
+        'Completa: "\xE9 verdade porque o professor disse", sem estudo, \xE9 argumento de...'
+      ],
+      nota: "O professor pode at\xE9 estar certo. Pe\xE7a o estudo, com educa\xE7\xE3o: se ele existe, n\xE3o custa mostrar."
+    },
+    AVALIADOR: {
+      grafia: "Avaliador",
+      pistas: [
+        "\xC9 quem mede o desfecho e, de prefer\xEAncia, n\xE3o sabe quem tomou o qu\xEA."
+      ],
+      nota: "Sabendo, ele pode ver melhora onde queria ver. Nem precisa ser m\xE1-f\xE9."
+    },
+    AVALIAR: {
+      grafia: "Avaliar",
+      pistas: [
+        "\xC9 o passo da PBE que vem depois de achar o artigo: julgar se ele \xE9 confi\xE1vel."
+      ],
+      nota: "Comece simples: houve compara\xE7\xE3o? Quem mediu sabia quem tomou o qu\xEA? Quantos sumiram no caminho?"
     },
     BANCO: {
       grafia: "Banco",
       pistas: [
-        "Completa: as respostas de todos os participantes ficam guardadas em um... de dados."
+        "Completa: as respostas de todos os participantes ficam guardadas em um... de dados.",
+        "Completa: o conjunto organizado das informa\xE7\xF5es do estudo \xE9 o... de dados."
       ],
       nota: "Pense numa planilha com uma linha por pessoa. O nome fica fora dela, trocado por um c\xF3digo."
     },
     BARRA: {
       grafia: "Barra",
       pistas: [
-        "\xC9 cada ret\xE2ngulo de um gr\xE1fico que compara quantidades pela altura."
+        "Completa: no gr\xE1fico, o tra\xE7o que mostra a incerteza de cada valor \xE9 a... de erro.",
+        "\xC9 cada coluna do gr\xE1fico que compara os grupos do estudo."
       ],
-      nota: "Se o desenho come\xE7a em 90 e n\xE3o em zero, 92 parece o dobro de 91. Leia os n\xFAmeros antes de olhar as alturas."
+      nota: "Tra\xE7o comprido quer dizer valor pouco certo. Olhe para ele antes de comparar as alturas."
+    },
+    BASAL: {
+      grafia: "Basal",
+      pistas: [
+        "Completa: a probabilidade de adoecer antes de qualquer tratamento \xE9 o risco...",
+        "Completa: a medida feita no participante antes do tratamento \xE9 o valor..."
+      ],
+      nota: "Cortar pela metade um risco de 20 em cem poupa 10 pessoas. Cortar um de 2 em cem poupa uma."
     },
     BASE: {
       grafia: "Base",
       pistas: [
-        "Completa: PubMed e LILACS s\xE3o exemplos de... de dados."
+        "Completa: PubMed e LILACS s\xE3o exemplos de... de dados.",
+        "Completa: Embase e SciELO s\xE3o exemplos de... de dados de artigos."
       ],
       nota: "Cada uma guarda revistas diferentes. Quem procura s\xF3 no PubMed pode perder estudos feitos na Am\xE9rica Latina."
     },
     BENEFICIO: {
       grafia: "Benef\xEDcio",
       pistas: [
-        "\xC9 o ganho que o tratamento traz para o paciente."
+        "\xC9 o ganho que o tratamento traz, comparado com n\xE3o tratar."
       ],
       nota: "Dormir melhor \xE9 um. A pergunta seguinte \xE9 quanto: uma hora a mais por noite ou cinco minutos?"
     },
     BIBLIOTECA: {
       grafia: "Biblioteca",
       pistas: [
-        "\xC9 o lugar onde se pegam livros emprestados."
+        "Completa: as revis\xF5es sistem\xE1ticas da Cochrane ficam reunidas na... Cochrane."
       ],
       nota: "A Cochrane chama assim o site onde publica suas revis\xF5es. Em vez de estantes, ele guarda resumos de muitos estudos."
+    },
+    BINARIO: {
+      grafia: "Bin\xE1rio",
+      pistas: [
+        "\xC9 o desfecho que s\xF3 tem duas op\xE7\xF5es, como infartou ou n\xE3o infartou."
+      ],
+      nota: '\xC9 f\xE1cil de contar e de transformar em risco. O pre\xE7o \xE9 perder o meio do caminho, como "melhorou um pouco".'
     },
     BIOLOGICA: {
       grafia: "Biol\xF3gica",
       pistas: [
-        "Completa: quando o corpo explica como aquilo funciona, h\xE1 plausibilidade..."
+        "Completa: se o corpo explica o resultado do estudo, h\xE1 plausibilidade..."
       ],
       nota: '"Vitamina ajuda a imunidade, ent\xE3o evita gripe" faz sentido no papel. Falta ver se quem toma fica menos gripado.'
     },
     BLOCO: {
       grafia: "Bloco",
       pistas: [
-        "Completa: sortear de quatro em quatro, para os grupos empatarem, \xE9 sortear em..."
+        "Completa: sortear de quatro em quatro, para os grupos empatarem, \xE9 sortear em...",
+        "\xC9 cada conjunto de vagas que mant\xE9m os grupos do estudo com tamanho igual no sorteio."
       ],
       nota: "A cada 4 pessoas, 2 v\xE3o para cada lado, em ordem sorteada. Assim nenhum grupo termina com gente demais."
     },
-    BOATO: {
-      grafia: "Boato",
+    BOOLEANOS: {
+      grafia: "Booleanos",
       pistas: [
-        "\xC9 a not\xEDcia que corre no grupo da fam\xEDlia e ningu\xE9m sabe de onde veio."
+        "Completa: AND, OR e NOT, na busca do PubMed, s\xE3o operadores..."
       ],
-      nota: 'Se a mensagem diz "um estudo provou" e n\xE3o diz qual, pare ali. Sem a origem, n\xE3o d\xE1 para conferir.'
+      nota: "O nome vem do matem\xE1tico George Boole. Com tr\xEAs palavrinhas, dez mil resultados viram oitenta."
     },
-    BOLSA: {
-      grafia: "Bolsa",
+    BRACO: {
+      grafia: "Bra\xE7o",
       pistas: [
-        "\xC9 o dinheiro que o estudante recebe todo m\xEAs para fazer pesquisa."
+        "\xC9 outro nome para cada grupo de um ensaio cl\xEDnico.",
+        "Completa: no ensaio cl\xEDnico, quem recebe placebo est\xE1 no... controle."
       ],
-      nota: "No Brasil, quem mais paga s\xE3o CAPES e CNPq. \xC9 esse dinheiro que mant\xE9m muito aluno de mestrado no laborat\xF3rio."
-    },
-    BULA: {
-      grafia: "Bula",
-      pistas: [
-        "\xC9 o papel dobrado dentro da caixa do rem\xE9dio."
-      ],
-      nota: 'A lista de rea\xE7\xF5es assusta, mas cada uma vem com a frequ\xEAncia. "Rara" \xE9 diferente de "comum", e isso est\xE1 escrito ali.'
+      nota: "Um estudo com tr\xEAs deles pode comparar rem\xE9dio, exerc\xEDcio e nada, tudo ao mesmo tempo."
     },
     BUSCA: {
       grafia: "Busca",
       pistas: [
-        "\xC9 o que voc\xEA faz no PubMed ou no Google para achar um artigo."
+        "\xC9 o que se faz no PubMed para achar os estudos sobre uma pergunta.",
+        "\xC9 a etapa da revis\xE3o sistem\xE1tica feita em v\xE1rias bases de dados."
       ],
       nota: 'Quem digita s\xF3 "infarto" perde os textos que dizem "ataque card\xEDaco". Vale tentar os dois nomes.'
-    },
-    CAPSULA: {
-      grafia: "C\xE1psula",
-      pistas: [
-        "\xC9 o rem\xE9dio que vem em p\xF3 dentro de um tubinho que se engole."
-      ],
-      nota: "D\xE1 para p\xF4r rem\xE9dio em uma e farinha em outra, iguais por fora. Assim ningu\xE9m descobre o que tomou."
-    },
-    CARTAO: {
-      grafia: "Cart\xE3o",
-      pistas: [
-        "\xC9 onde o posto anota as vacinas que voc\xEA j\xE1 tomou."
-      ],
-      nota: 'Perguntar "voc\xEA tomou a segunda dose?" depende da lembran\xE7a. Olhar o registro no papel erra bem menos.'
-    },
-    CARTILHA: {
-      grafia: "Cartilha",
-      pistas: [
-        "\xC9 o livrinho do posto que ensina, com desenhos, a cuidar do diabetes."
-      ],
-      nota: "Quem escreve costuma achar tudo claro. O melhor teste \xE9 entregar a um paciente e pedir que explique com as palavras dele."
     },
     CASO: {
       grafia: "Caso",
       pistas: [
-        "\xC9 a hist\xF3ria de um \xFAnico paciente, contada em um relato."
+        "\xC9 a hist\xF3ria de um \xFAnico paciente, contada em um artigo.",
+        "Completa: no estudo que come\xE7a pelos doentes, cada doente \xE9 um... e cada sadio, controle."
       ],
       nota: "Um m\xE9dico viu uma rea\xE7\xE3o estranha e publicou. Isso acende o alerta para os colegas, mas n\xE3o diz com que frequ\xEAncia acontece."
     },
     CAUSA: {
       grafia: "Causa",
       pistas: [
-        "\xC9 o que provoca a doen\xE7a, e n\xE3o apenas aparece junto com ela."
+        "\xC9 o que o estudo quer achar: o que provoca a doen\xE7a, e n\xE3o s\xF3 aparece junto dela.",
+        "\xC9 o que uma simples associa\xE7\xE3o no estudo n\xE3o consegue provar."
       ],
       nota: "O galo canta e o sol nasce, todo dia. Os dois v\xEAm sempre juntos, e nem por isso o galo faz amanhecer."
+    },
+    CAUSAL: {
+      grafia: "Causal",
+      pistas: [
+        "Completa: o estudo que mostra que o cigarro provoca c\xE2ncer aponta uma rela\xE7\xE3o...",
+        "Completa: associa\xE7\xE3o que se deve mesmo ao fator estudado \xE9 uma associa\xE7\xE3o..."
+      ],
+      nota: "Aparecer junto \xE9 o come\xE7o da conversa. Falta ver o que veio antes e se outra coisa explica os dois."
     },
     CEGO: {
       grafia: "Cego",
       pistas: [
-        "Descreve o estudo em que a pessoa n\xE3o sabe qual tratamento recebeu."
+        "Descreve o estudo em que a pessoa n\xE3o sabe qual tratamento recebeu.",
+        "\xC9 como fica o avaliador do estudo quando n\xE3o sabe o grupo de cada paciente."
       ],
       nota: "Se voc\xEA sabe que tomou o rem\xE9dio novo, j\xE1 espera melhorar. Sem saber, sua resposta fica mais honesta."
-    },
-    CEM: {
-      grafia: "Cem",
-      pistas: [
-        "\xC9 o total de pessoas que est\xE1 por tr\xE1s de toda porcentagem."
-      ],
-      nota: 'Troque 20% por "20 pessoas numa sala com 100". Fica mais f\xE1cil imaginar, e mais dif\xEDcil se enganar.'
     },
     CENSO: {
       grafia: "Censo",
       pistas: [
-        "\xC9 quando o IBGE bate de porta em porta para contar todos os moradores."
+        "\xC9 a pesquisa que ouve a popula\xE7\xE3o inteira, sem usar amostra.",
+        "\xC9 o levantamento feito com toda a popula\xE7\xE3o, como o do IBGE."
       ],
       nota: "Contar todo mundo custa caro e demora. Por isso a maioria das pesquisas ouve uma parte e calcula o resto."
+    },
+    CEP: {
+      grafia: "CEP",
+      pistas: [
+        "\xC9 a sigla do comit\xEA que aprova pesquisas com pessoas no Brasil.",
+        "\xC9 a sigla de quem analisa o projeto de pesquisa antes do primeiro participante."
+      ],
+      nota: "Quer dizer comit\xEA de \xE9tica em pesquisa. O artigo costuma trazer o n\xFAmero da aprova\xE7\xE3o na parte de m\xE9todos."
     },
     CERTEZA: {
       grafia: "Certeza",
       pistas: [
-        '\xC9 o que ningu\xE9m tem ao dizer "deve chover amanh\xE3".'
+        "Completa: alta, moderada, baixa ou muito baixa \xE9 a... da evid\xEAncia no GRADE."
       ],
-      nota: "Na medicina \xE9 parecido com a previs\xE3o do tempo: fala-se em grau de confian\xE7a, e ele muda quando chegam estudos novos."
+      nota: "Muito baixa quer dizer que ainda n\xE3o d\xE1 para saber. O tratamento pode funcionar ou n\xE3o."
     },
     CETICO: {
       grafia: "C\xE9tico",
       pistas: [
-        '\xC9 quem ouve "isso cura tudo" e pergunta: "cad\xEA o estudo?".'
+        '\xC9 quem ouve "isso cura tudo" e pergunta: "cad\xEA o estudo?".',
+        "\xC9 quem pede a evid\xEAncia antes de acreditar na promessa."
       ],
       nota: "Ele aceita mudar de ideia quando v\xEA bons dados. Quem nega tudo, mesmo com dados, faz outra coisa."
     },
     CHANCE: {
       grafia: "Chance",
       pistas: [
-        '\xC9 o que voc\xEA quer saber ao perguntar: "\xE9 poss\xEDvel isso acontecer comigo?".'
+        '\xC9 o que a palavra "odds" quer dizer em portugu\xEAs, nos artigos.',
+        'Completa: nos artigos, "odds ratio" costuma ser traduzido como raz\xE3o de...'
       ],
       nota: '"Pequena" quer dizer uma coisa para cada pessoa. "3 em cada 100" quer dizer o mesmo para todas.'
     },
-    CHUTE: {
-      grafia: "Chute",
+    CHUVA: {
+      grafia: "Chuva",
       pistas: [
-        "\xC9 marcar a letra C sem ter lido a quest\xE3o."
+        "Completa: a revis\xE3o que re\xFAne outras revis\xF5es \xE9 a revis\xE3o guarda-...",
+        "Completa: guarda-... \xE9 o apelido da revis\xE3o feita s\xF3 com outras revis\xF5es."
       ],
-      nota: "Num teste de sim ou n\xE3o, quem responde assim acerta perto de metade. Um exame com 50% de acerto n\xE3o ajuda ningu\xE9m."
+      nota: "Ela cobre v\xE1rias de uma vez, como uma sombrinha grande. Se as de baixo s\xE3o fracas, ela tamb\xE9m fica."
     },
     CIENCIA: {
       grafia: "Ci\xEAncia",
       pistas: [
-        "\xC9 o modo de testar ideias comparando com o que se observa.",
-        "\xC9 o que Galileu, Darwin e Marie Curie fizeram na vida."
+        "\xC9 o modo de testar hip\xF3teses comparando com o que se observa."
       ],
       nota: "Mudar de conselho quando chegam dados melhores faz parte dela. Foi assim com a posi\xE7\xE3o de dormir dos beb\xEAs."
     },
     CIENTISTA: {
       grafia: "Cientista",
       pistas: [
-        "\xC9 a profiss\xE3o de quem passa o dia testando ideias."
+        "\xC9 quem testa hip\xF3teses e publica o resultado para outros conferirem."
       ],
       nota: "Tamb\xE9m se engana e torce pela pr\xF3pria ideia. Por isso outros conferem o trabalho dele, inclusive depois de publicado."
     },
-    CIRURGIA: {
-      grafia: "Cirurgia",
+    CINCO: {
+      grafia: "Cinco",
       pistas: [
-        "\xC9 o tratamento que se faz com anestesia e bisturi."
+        "Completa: a PBE costuma ser ensinada em... passos.",
+        "Completa: nos estudos, o limite mais usado para o valor de p \xE9 de... por cento."
       ],
-      nota: "J\xE1 compararam operar o joelho com fazer s\xF3 o corte na pele. Em alguns problemas, os dois grupos melhoraram parecido."
+      nota: "Perguntar, buscar, julgar, usar e conferir. Na vida real, \xE0s vezes o \xFAltimo faz voltar ao primeiro."
     },
     CITACAO: {
       grafia: "Cita\xE7\xE3o",
       pistas: [
-        "\xC9 mencionar no seu texto o trabalho de outra pessoa."
+        "\xC9 a men\xE7\xE3o, dentro do artigo, ao trabalho de outros autores."
       ],
       nota: "Um artigo pode ser muito mencionado porque \xE9 \xF3timo ou porque todos apontam o erro dele. O n\xFAmero n\xE3o conta qual."
     },
     CLINICA: {
       grafia: "Cl\xEDnica",
       pistas: [
-        "\xC9 onde o paciente faz consulta e volta para casa no mesmo dia."
+        "Completa: a PBE junta evid\xEAncia, valores do paciente e experi\xEAncia..."
       ],
-      nota: "Quem \xE9 atendido ali costuma estar melhor do que quem est\xE1 internado. Um resultado dali pode n\xE3o servir para a UTI."
+      nota: "Ela ajuda a ver se o estudo combina com quem est\xE1 na sua frente. Sozinha, engana: a gente lembra mais dos acertos."
+    },
+    CLUBE: {
+      grafia: "Clube",
+      pistas: [
+        "Completa: o grupo que se re\xFAne para discutir artigos \xE9 o... de revista.",
+        "Completa: a reuni\xE3o para discutir um artigo por vez \xE9 o... do artigo."
+      ],
+      nota: "Um l\xEA e apresenta, os outros cutucam. Em uma hora, d\xE1 para aprender a achar defeitos que passariam batido."
     },
     CLUSTER: {
       grafia: "Cluster",
       pistas: [
-        "\xC9 sortear escolas inteiras em vez de alunos, na palavra em ingl\xEAs."
+        "\xC9 o grupo inteiro, como uma escola, sorteado de uma vez no estudo, na palavra em ingl\xEAs."
       ],
       nota: "Para testar uma merenda nova, sorteia-se a escola toda. N\xE3o d\xE1 para servir um prato a um aluno e outro ao colega do lado."
+    },
+    COAUTOR: {
+      grafia: "Coautor",
+      pistas: [
+        "\xC9 quem assina o artigo junto com outros pesquisadores."
+      ],
+      nota: "Todos respondem pelo que est\xE1 escrito. Nome que entrou s\xF3 por amizade ou por chefia \xE9 problema \xE9tico."
     },
     COCHRANE: {
       grafia: "Cochrane",
@@ -20299,14 +20337,30 @@ var cruzada_default = {
     COERENCIA: {
       grafia: "Coer\xEAncia",
       pistas: [
-        '\xC9 o que falta quando o resumo diz "funcionou" e a tabela mostra empate.'
+        '\xC9 o que falta quando o resumo do artigo diz "funcionou" e a tabela mostra empate.'
       ],
       nota: "Compare o resumo com os n\xFAmeros do artigo. Se contam hist\xF3rias diferentes, fique com os n\xFAmeros."
+    },
+    COLETA: {
+      grafia: "Coleta",
+      pistas: [
+        "\xC9 a fase do estudo em que se re\xFAnem as informa\xE7\xF5es dos participantes.",
+        "\xC9 a etapa da pesquisa que vem depois do plano e antes da an\xE1lise."
+      ],
+      nota: "Se cada entrevistador pergunta de um jeito, as respostas mudam. Por isso a equipe treina antes."
+    },
+    COMBINAR: {
+      grafia: "Combinar",
+      pistas: [
+        "\xC9 o que a metan\xE1lise faz com os resultados de v\xE1rios estudos."
+      ],
+      nota: "S\xF3 vale se eles perguntam a mesma coisa. Misturar crian\xE7a com idoso d\xE1 um n\xFAmero que n\xE3o serve a ningu\xE9m."
     },
     COMITE: {
       grafia: "Comit\xEA",
       pistas: [
-        "\xC9 o grupo que l\xEA o projeto e diz se a pesquisa respeita os participantes."
+        "Completa: projeto de pesquisa com pessoas passa antes pelo... de \xE9tica.",
+        "\xC9 o grupo que avalia se a pesquisa respeita os participantes."
       ],
       nota: "No Brasil, pesquisa com pessoas passa por ele antes de come\xE7ar. Ele pode exigir mudan\xE7as ou barrar o projeto."
     },
@@ -20317,19 +20371,33 @@ var cruzada_default = {
       ],
       nota: '"O ch\xE1 funciona?" Em rela\xE7\xE3o a qu\xEA: \xE1gua morna, rem\xE9dio ou nada? Sem dizer isso, a pergunta fica pela metade.'
     },
+    COMPARADOR: {
+      grafia: "Comparador",
+      pistas: [
+        "\xC9 o tratamento com que o novo \xE9 medido: placebo ou o que j\xE1 se usa."
+      ],
+      nota: "Ganhar de nada \xE9 f\xE1cil. Pergunte se o rem\xE9dio novo ganhou do melhor que j\xE1 existia."
+    },
     COMPARAR: {
       grafia: "Comparar",
       pistas: [
-        "\xC9 p\xF4r dois grupos lado a lado para ver quem melhorou mais."
+        "\xC9 o que o estudo faz com dois grupos para ver qual melhorou mais."
       ],
       nota: '"70% melhoraram com o xarope" impressiona. Se 70% tamb\xE9m melhoraram sem ele, o xarope n\xE3o fez diferen\xE7a.'
     },
-    COMPRIMIDO: {
-      grafia: "Comprimido",
+    COMPOSTO: {
+      grafia: "Composto",
       pistas: [
-        "\xC9 o rem\xE9dio s\xF3lido, muitas vezes branco e redondo, que se engole."
+        "Completa: juntar infarto, derrame e interna\xE7\xE3o em uma conta s\xF3 \xE9 usar desfecho..."
       ],
-      nota: "Cor, tamanho e pre\xE7o mudam o que a pessoa espera dele. Por isso, na pesquisa, os dois lados recebem um com a mesma cara."
+      nota: "Veja qual deles mudou. \xC0s vezes caiu s\xF3 a interna\xE7\xE3o, e a propaganda fala como se fosse o infarto."
+    },
+    COMUNICAR: {
+      grafia: "Comunicar",
+      pistas: [
+        "\xC9 contar ao paciente o risco em n\xFAmeros que ele entenda."
+      ],
+      nota: '"2 em cada cem" costuma funcionar melhor que "raro". Pe\xE7a que a pessoa repita com as palavras dela.'
     },
     CONCLUSAO: {
       grafia: "Conclus\xE3o",
@@ -20341,7 +20409,7 @@ var cruzada_default = {
     CONDUTA: {
       grafia: "Conduta",
       pistas: [
-        "\xC9 o que o profissional resolve fazer: operar, medicar ou esperar."
+        "\xC9 o que o profissional resolve fazer depois de pesar a evid\xEAncia e ouvir o paciente."
       ],
       nota: "Antes de pedir um exame, pergunte: se der positivo, fa\xE7o algo diferente? Se a resposta \xE9 n\xE3o, talvez ele seja dispens\xE1vel."
     },
@@ -20352,40 +20420,61 @@ var cruzada_default = {
       ],
       nota: '"Perdeu 3 quilos, entre 1 e 5": o 3 \xE9 a melhor estimativa, e a faixa mostra o quanto ela pode variar.'
     },
+    CONFIRMAR: {
+      grafia: "Confirmar",
+      pistas: [
+        "\xC9 o que um teste muito espec\xEDfico ajuda a fazer quando d\xE1 positivo."
+      ],
+      nota: "Se ele quase nunca apita \xE0 toa, um apito merece cr\xE9dito. J\xE1 o sil\xEAncio dele diz pouco."
+    },
     CONFLITO: {
       grafia: "Conflito",
       pistas: [
-        "Completa: ... de interesse, quando o autor pode lucrar com o resultado."
+        "Completa: autor de estudo pago pelo fabricante pode ter... de interesse."
       ],
       nota: "Um estudo sobre caf\xE9 pago por quem vende caf\xE9 pode estar certo. Mas voc\xEA merece saber disso antes de ler."
     },
     CONFUSAO: {
       grafia: "Confus\xE3o",
       pistas: [
-        "\xC9 quando a culpa cai no caf\xE9, mas quem toma caf\xE9 tamb\xE9m fuma mais."
+        "Completa: no estudo, quem toma caf\xE9 fuma mais, e o cigarro vira fator de..."
       ],
       nota: "Um terceiro fator se mistura e engana. A\xED o culpado pode ser o cigarro, que ningu\xE9m tinha separado do caf\xE9."
+    },
+    CONITEC: {
+      grafia: "Conitec",
+      pistas: [
+        "\xC9 a comiss\xE3o que avalia a evid\xEAncia dos tratamentos para o SUS."
+      ],
+      nota: "Ela olha se funciona, se \xE9 seguro e quanto custa. Os relat\xF3rios s\xE3o p\xFAblicos e abrem para consulta."
     },
     CONSENSO: {
       grafia: "Consenso",
       pistas: [
-        "\xC9 quando os especialistas da sala chegam a um acordo."
+        "\xC9 o acordo a que os especialistas chegam quando faltam bons estudos."
       ],
       nota: "Vinte pessoas concordarem n\xE3o basta. Pergunte se elas leram os estudos ou s\xF3 trocaram experi\xEAncias."
     },
-    CONSULTA: {
-      grafia: "Consulta",
+    CONSORT: {
+      grafia: "CONSORT",
       pistas: [
-        "\xC9 o encontro de hora marcada entre paciente e profissional."
+        "\xC9 a norma que diz o que um ensaio cl\xEDnico randomizado deve relatar."
       ],
-      nota: "\xC9 ali que um resultado m\xE9dio, tirado de mil pessoas, precisa caber em uma s\xF3, com a rotina e o medo dela."
+      nota: "Ela pede um desenho com quantos entraram, sa\xEDram e foram analisados. Procure essa figura no artigo."
     },
-    CONTAR: {
-      grafia: "Contar",
+    CONTEXTO: {
+      grafia: "Contexto",
       pistas: [
-        "\xC9 somar um por um os doentes da lista at\xE9 saber quantos s\xE3o."
+        "\xC9 o lugar e a situa\xE7\xE3o em que a evid\xEAncia ser\xE1 usada."
       ],
-      nota: "Parece f\xE1cil, at\xE9 perguntar: gripe \xE9 s\xF3 com teste ou nariz escorrendo j\xE1 vale? A defini\xE7\xE3o muda o n\xFAmero."
+      nota: "Um programa que deu certo em hospital rico pode travar no posto sem internet. Pergunte o que muda aqui."
+    },
+    CONTINUA: {
+      grafia: "Cont\xEDnua",
+      pistas: [
+        "Completa: nos dados, a press\xE3o, que pode ser 121 ou 121,5, \xE9 uma vari\xE1vel..."
+      ],
+      nota: 'D\xE1 para tirar m\xE9dia. Se algu\xE9m a corta em "alta" e "normal", joga fora boa parte da informa\xE7\xE3o.'
     },
     CONTROLE: {
       grafia: "Controle",
@@ -20394,48 +20483,34 @@ var cruzada_default = {
       ],
       nota: "Se um resfriado passa em 7 dias com o xarope e em 7 dias sem ele, foi esse grupo que revelou."
     },
-    COPIA: {
-      grafia: "C\xF3pia",
-      pistas: [
-        "\xC9 o que o plagiador faz com o texto dos outros."
-      ],
-      nota: "Trocar duas palavras n\xE3o resolve. O caminho \xE9 escrever do seu jeito e dizer de quem \xE9 a ideia."
-    },
     CORRECAO: {
       grafia: "Corre\xE7\xE3o",
       pistas: [
-        "\xC9 o que a revista publica quando descobre um n\xFAmero errado no artigo."
+        "\xC9 o que a revista cient\xEDfica publica quando descobre um n\xFAmero errado no artigo."
       ],
       nota: "Trocar 1,5 por 15 muda uma dose inteira. Quem avisa o engano em p\xFAblico ajuda o leitor a n\xE3o repeti-lo."
     },
     CORRELACAO: {
       grafia: "Correla\xE7\xE3o",
       pistas: [
-        "\xC9 quando duas medidas variam juntas, para o mesmo lado ou para lados opostos.",
-        "\xC9 o que o coeficiente de Pearson mede entre duas vari\xE1veis."
+        "\xC9 quando duas medidas do estudo variam juntas, para o mesmo lado ou para lados opostos."
       ],
       nota: "Crian\xE7a com p\xE9 maior l\xEA melhor. O p\xE9 n\xE3o ensina: as duas coisas crescem com a idade."
     },
     CORTE: {
       grafia: "Corte",
       pistas: [
-        "Completa: o valor que separa exame normal de alterado \xE9 o ponto de..."
+        "Completa: no exame, o valor que separa normal de alterado \xE9 o ponto de...",
+        "Completa: mudar o ponto de... de um exame muda quem \xE9 chamado de doente."
       ],
       nota: "Com glicose de jejum, 126 j\xE1 aponta diabetes e 125 ainda n\xE3o. O corpo quase n\xE3o muda, mas o r\xF3tulo muda."
     },
-    CRENCA: {
-      grafia: "Cren\xE7a",
+    CRITERIO: {
+      grafia: "Crit\xE9rio",
       pistas: [
-        "\xC9 achar que manga com leite faz mal, sem nunca ter testado."
+        "Completa: ter mais de 18 anos pode ser... de inclus\xE3o no estudo."
       ],
-      nota: "Ela pesa na decis\xE3o do paciente. Rir dela fecha a conversa, e perguntar de onde veio abre."
-    },
-    CRIANCA: {
-      grafia: "Crian\xE7a",
-      pistas: [
-        "\xC9 quem s\xF3 entra na pesquisa se os respons\xE1veis autorizarem."
-      ],
-      nota: "Cortar o comprimido do pai ao meio n\xE3o resolve. O corpo dela lida com o rem\xE9dio de outro jeito."
+      nota: "Quanto mais exig\xEAncias, mais parecidos ficam os participantes, e menos parecidos com quem voc\xEA atende."
     },
     CRITICA: {
       grafia: "Cr\xEDtica",
@@ -20444,52 +20519,42 @@ var cruzada_default = {
       ],
       nota: "Tr\xEAs perguntas j\xE1 ajudam: com quem compararam, quantas pessoas eram e quem pagou."
     },
-    CUIDADO: {
-      grafia: "Cuidado",
+    CRUZADO: {
+      grafia: "Cruzado",
       pistas: [
-        "\xC9 a aten\xE7\xE3o que a equipe de sa\xFAde d\xE1 ao paciente."
+        "\xC9 o estudo em que cada pessoa passa pelos dois tratamentos, um depois do outro."
       ],
-      nota: "Se um grupo ganha rem\xE9dio e mais visitas da enfermeira, a melhora pode vir das visitas. O resto precisa ser igual."
-    },
-    CURA: {
-      grafia: "Cura",
-      pistas: [
-        "\xC9 quando a doen\xE7a vai embora de vez."
-      ],
-      nota: "O resfriado some sozinho em cerca de uma semana. Quem tomou ch\xE1 no terceiro dia vai jurar que foi o ch\xE1."
-    },
-    CURIOSO: {
-      grafia: "Curioso",
-      pistas: [
-        '\xC9 quem vive perguntando "por qu\xEA?".'
-      ],
-      nota: '"Por que essa enfermaria tem menos infec\xE7\xE3o que a outra?" Perguntas assim j\xE1 levaram a descobertas como a lavagem das m\xE3os.'
+      nota: "A pessoa vira a pr\xF3pria compara\xE7\xE3o. S\xF3 serve para doen\xE7a est\xE1vel: se ela cura no primeiro m\xEAs, o segundo n\xE3o vale."
     },
     CURVA: {
       grafia: "Curva",
       pistas: [
-        "\xC9 a linha do gr\xE1fico que sobe e desce ao longo do tempo."
+        "Completa: o gr\xE1fico que mostra quantos seguem vivos a cada m\xEAs \xE9 a... de sobrevida.",
+        "Completa: o desenho de Kaplan-Meier, comum em artigos de c\xE2ncer, \xE9 uma..."
       ],
       nota: "Nos estudos de c\xE2ncer, ela vai descendo como escada: cada degrau \xE9 algu\xE9m que morreu ou teve a doen\xE7a de volta."
     },
     CUSTO: {
       grafia: "Custo",
       pistas: [
-        "\xC9 tudo o que se gasta com um tratamento, do \xF4nibus ao rem\xE9dio."
+        "Completa: comparar o gasto e o ganho de dois tratamentos \xE9 an\xE1lise de...-efetividade.",
+        "\xC9 o que o SUS pesa junto com a evid\xEAncia antes de oferecer um tratamento."
       ],
       nota: "O rem\xE9dio gr\xE1tis que exige exame toda semana sai caro para quem falta ao trabalho. A conta inclui isso."
     },
     DADO: {
       grafia: "Dado",
       pistas: [
-        '\xC9 cada informa\xE7\xE3o anotada: "Ana, 52 anos" j\xE1 traz uma.'
+        "\xC9 cada informa\xE7\xE3o anotada de um participante do estudo.",
+        "\xC9 a unidade de informa\xE7\xE3o da pesquisa, como o peso de um participante."
       ],
       nota: "Sozinho diz pouco. Junto com o de outras 500 pessoas, come\xE7a a responder perguntas."
     },
     DADOS: {
       grafia: "Dados",
       pistas: [
-        "S\xE3o os n\xFAmeros e as respostas coletados em uma pesquisa."
+        "S\xE3o os n\xFAmeros e as respostas coletados em uma pesquisa.",
+        "S\xE3o o que o pesquisador coleta, guarda e analisa."
       ],
       nota: '"Todo mundo aqui melhorou" \xE9 impress\xE3o. "Melhoraram 12 de 40" j\xE1 \xE9 informa\xE7\xE3o que outra pessoa pode conferir.'
     },
@@ -20497,87 +20562,102 @@ var cruzada_default = {
       grafia: "Dano",
       pistas: [
         "\xC9 o preju\xEDzo que um tratamento pode causar ao paciente.",
-        '\xC9 o que o princ\xEDpio "primeiro, n\xE3o prejudicar" quer evitar.'
+        "\xC9 o que se conta ao lado do benef\xEDcio no estudo de um tratamento."
       ],
       nota: "At\xE9 o que parece inofensivo tem o seu. Exame demais acha manchinhas sem import\xE2ncia e leva a bi\xF3psias \xE0 toa."
-    },
-    DECADA: {
-      grafia: "D\xE9cada",
-      pistas: [
-        "\xC9 um per\xEDodo de dez anos."
-      ],
-      nota: "Um livro de dez anos atr\xE1s pode ensinar o que a pesquisa j\xE1 derrubou. Olhe a data antes de decorar."
     },
     DECISAO: {
       grafia: "Decis\xE3o",
       pistas: [
-        "\xC9 o que paciente e profissional tomam juntos.",
-        "\xC9 o momento de escolher entre operar e esperar."
+        "Completa: quando paciente e profissional escolhem juntos, a... \xE9 compartilhada."
       ],
       nota: "Dois pacientes com o mesmo joelho podem escolher diferente: um quer correr, o outro tem medo da anestesia."
     },
-    DEGRAU: {
-      grafia: "Degrau",
+    DECLARAR: {
+      grafia: "Declarar",
       pistas: [
-        "\xC9 onde voc\xEA pisa para subir a escada."
+        "\xC9 o que o autor do artigo deve fazer com seus conflitos de interesse."
       ],
-      nota: "Os tipos de estudo costumam ser desenhados como escada. Mas um estudo malfeito desce, mesmo sendo de um tipo bom."
+      nota: "Ter recebido de uma empresa n\xE3o anula o trabalho. Esconder isso \xE9 que acende a luz vermelha."
+    },
+    DECS: {
+      grafia: "DeCS",
+      pistas: [
+        "\xC9 o vocabul\xE1rio em portugu\xEAs e espanhol usado para buscar artigos de sa\xFAde.",
+        "\xC9 a sigla dos descritores em ci\xEAncias da sa\xFAde, usados na busca de artigos."
+      ],
+      nota: 'Voc\xEA digita "press\xE3o alta" e ele mostra o nome oficial, "hipertens\xE3o". Com o nome certo, a busca perde menos.'
+    },
+    DENOMINADOR: {
+      grafia: "Denominador",
+      pistas: [
+        "\xC9 o n\xFAmero de baixo na conta do risco: o total de pessoas acompanhadas."
+      ],
+      nota: '"Dez casos!" Entre vinte ou entre um milh\xE3o? Sem essa parte, a manchete n\xE3o quer dizer nada.'
+    },
+    DEPOIMENTO: {
+      grafia: "Depoimento",
+      pistas: [
+        "\xC9 a hist\xF3ria de cliente que a propaganda usa no lugar de estudos."
+      ],
+      nota: "Quem n\xE3o melhorou n\xE3o foi convidado a gravar o v\xEDdeo. Voc\xEA v\xEA os aplausos, e n\xE3o a sala inteira."
+    },
+    DESCARTAR: {
+      grafia: "Descartar",
+      pistas: [
+        "\xC9 o que um teste muito sens\xEDvel ajuda a fazer quando d\xE1 negativo."
+      ],
+      nota: "Se ele quase nunca deixa passar um doente e n\xE3o achou nada, d\xE1 para respirar. J\xE1 o alarme dele pede outro exame."
+    },
+    DESCRITIVO: {
+      grafia: "Descritivo",
+      pistas: [
+        "\xC9 o estudo que conta quantos e quem s\xE3o os doentes, sem comparar grupos."
+      ],
+      nota: "Diz que 30 em cem dormem mal. Para saber o motivo, \xE9 preciso outro tipo de estudo."
+    },
+    DESCRITOR: {
+      grafia: "Descritor",
+      pistas: [
+        "\xC9 o termo oficial que organiza a busca por artigos de sa\xFAde."
+      ],
+      nota: "Cada pessoa chama a mesma coisa de um jeito. Ele junta todos os apelidos debaixo de um nome s\xF3."
+    },
+    DESENHO: {
+      grafia: "Desenho",
+      pistas: [
+        "Completa: coorte e caso-controle s\xE3o tipos de... de estudo."
+      ],
+      nota: "\xC9 a planta da casa. Cada pergunta pede uma: para causa rara, uma; para saber se o rem\xE9dio funciona, outra."
     },
     DESISTENCIA: {
       grafia: "Desist\xEAncia",
       pistas: [
-        "\xC9 o que acontece quando algu\xE9m larga o estudo no meio."
+        "\xC9 o que acontece quando um participante larga o estudo no meio."
       ],
       nota: "Se quem passa mal com o rem\xE9dio vai embora, sobram s\xF3 os que se deram bem. O resultado fica bonito demais."
     },
     DESVIO: {
       grafia: "Desvio",
       pistas: [
-        "Completa: a medida de quanto os valores se espalham \xE9 o... padr\xE3o."
+        "Completa: a medida de quanto os dados se espalham em volta da m\xE9dia \xE9 o...-padr\xE3o.",
+        "Completa: artigos costumam mostrar a m\xE9dia e o...-padr\xE3o."
       ],
       nota: "Duas turmas com m\xE9dia 6: numa, todos tiraram 6; na outra, metade tirou 2 e metade tirou 10. Esse n\xFAmero mostra a diferen\xE7a."
-    },
-    DIA: {
-      grafia: "Dia",
-      pistas: [
-        "Completa: rem\xE9dio tomado uma vez ao..."
-      ],
-      nota: "Um comprimido pela manh\xE3 \xE9 f\xE1cil de lembrar. Quatro por turno, nem tanto, e na vida real muita gente pula."
     },
     DIAGNOSTICO: {
       grafia: "Diagn\xF3stico",
       pistas: [
-        "\xC9 dar nome \xE0 doen\xE7a do paciente."
+        "\xC9 o tipo de pergunta cl\xEDnica que quer saber qual doen\xE7a o paciente tem."
       ],
       nota: "Febre e dor no corpo servem para gripe, dengue e covid. Os exames ajudam a separar, e cada um tem sua chance de falhar."
-    },
-    DIARIO: {
-      grafia: "Di\xE1rio",
-      pistas: [
-        "\xC9 o caderno em que o paciente anota os sintomas todas as noites."
-      ],
-      nota: "Quem tem enxaqueca e anota cada crise conta melhor do que quem tenta lembrar do m\xEAs inteiro na consulta."
-    },
-    DIETA: {
-      grafia: "Dieta",
-      pistas: [
-        "\xC9 o que a nutricionista ajusta: arroz, fruta, doce e tudo o mais."
-      ],
-      nota: "Pergunte a algu\xE9m quanto comeu ontem. Quase sempre falta o biscoito da tarde, e por isso \xE9 t\xE3o dif\xEDcil estudar comida."
     },
     DIFERENCA: {
       grafia: "Diferen\xE7a",
       pistas: [
-        "\xC9 o que sobra ao tirar 12 pacientes curados de 20."
+        "\xC9 o que sobra ao subtrair o risco de um grupo do risco do outro."
       ],
       nota: "Ela pode existir e n\xE3o valer a pena: um xarope que encurta a tosse em duas horas, por exemplo."
-    },
-    DIREITO: {
-      grafia: "Direito",
-      pistas: [
-        "\xC9 o que o participante tem de sair do estudo quando quiser."
-      ],
-      nota: 'Basta dizer "n\xE3o quero mais". Ningu\xE9m pode exigir o motivo nem negar atendimento por causa disso.'
     },
     DISCUSSAO: {
       grafia: "Discuss\xE3o",
@@ -20586,192 +20666,290 @@ var cruzada_default = {
       ],
       nota: 'Aqui entra a opini\xE3o. Um mesmo n\xFAmero pode virar "promissor" ou "decepcionante", conforme quem escreve.'
     },
+    DISPERSAO: {
+      grafia: "Dispers\xE3o",
+      pistas: [
+        "\xC9 o quanto os valores dos participantes se espalham em volta da m\xE9dia."
+      ],
+      nota: "Duas cidades t\xEAm m\xE9dia de 25 graus: uma vai de 24 a 26, e a outra, de 5 a 45. Fa\xE7a a mala olhando para isso."
+    },
     DISTORCAO: {
       grafia: "Distor\xE7\xE3o",
       pistas: [
-        "\xC9 o que o espelho torto do parque faz com a sua imagem."
+        "\xC9 o que um vi\xE9s provoca no resultado do estudo."
       ],
-      nota: "Um estudo com defeito faz parecido. A balan\xE7a que marca 2 quilos a mais engorda todo mundo no papel."
+      nota: "A balan\xE7a que marca 2 quilos a mais engorda todo mundo no papel. Pesar mais gente n\xE3o conserta."
     },
-    DOBRO: {
-      grafia: "Dobro",
+    DOI: {
+      grafia: "DOI",
       pistas: [
-        "Completa: ir de 2 para 4 casos em cada mil pessoas \xE9 ter o... do risco."
+        "\xC9 o c\xF3digo fixo que identifica um artigo na internet.",
+        "\xC9 a sigla que vem antes do c\xF3digo 10.1000/182 na refer\xEAncia de um artigo."
       ],
-      nota: "A manchete assusta, mas olhe as pessoas: em mil, s\xE3o s\xF3 dois casos a mais. Os outros 996 seguem sem a doen\xE7a."
+      nota: "\xC9 como o CPF do artigo. A revista pode mudar de site, e ele continua levando ao mesmo texto."
     },
-    DOENCA: {
-      grafia: "Doen\xE7a",
+    DOIS: {
+      grafia: "Dois",
       pistas: [
-        "\xC9 a gripe, o diabetes ou a asma."
+        "Completa: na revis\xE3o sistem\xE1tica, cada estudo \xE9 avaliado por pelo menos... revisores.",
+        "\xC9 o n\xFAmero de revisores que costuma separar os estudos em uma revis\xE3o, cada um por si."
       ],
-      nota: "A gripe passa sozinha, o diabetes n\xE3o. Saber o caminho que cada uma segue ajuda a julgar se o rem\xE9dio fez algo."
-    },
-    DOR: {
-      grafia: "Dor",
-      pistas: [
-        '\xC9 o que se mede perguntando: "de zero a dez, quanto est\xE1 doendo agora?".'
-      ],
-      nota: "Nenhum aparelho mede isso. S\xF3 a pessoa sabe, e o que ela espera do tratamento mexe na resposta."
-    },
-    DOSAGEM: {
-      grafia: "Dosagem",
-      pistas: [
-        "\xC9 o exame que mede quanto de uma subst\xE2ncia h\xE1 no sangue."
-      ],
-      nota: "Medir a vitamina D no sangue \xE9 isso. Muita gente usa a palavra para a quantidade de rem\xE9dio, que tem outro nome."
+      nota: "Cada um l\xEA sem ver a nota do outro, e depois comparam. Um sozinho deixa passar coisa."
     },
     DOSE: {
       grafia: "Dose",
       pistas: [
-        "\xC9 a quantidade de rem\xE9dio tomada de cada vez."
+        "Completa: se o risco sobe a cada cigarro a mais, h\xE1 uma rela\xE7\xE3o...-resposta.",
+        "\xC9 a quantidade de rem\xE9dio que o estudo precisa informar no m\xE9todo."
       ],
-      nota: "Se o estudo usou 500 mg, ele n\xE3o diz o que acontece com 50 nem com 2.000. O resultado vale para o que foi testado."
+      nota: "Um cigarro por dia, dez, vinte: se o risco sobe junto, fica mais dif\xEDcil culpar a coincid\xEAncia."
     },
     DUPLO: {
       grafia: "Duplo",
       pistas: [
-        "Completa: quando paciente e equipe n\xE3o sabem o tratamento, o estudo \xE9...-cego."
+        "Completa: quando paciente e equipe n\xE3o sabem o tratamento, o estudo \xE9...-cego.",
+        "Completa: o estudo em que nem paciente nem avaliador sabem o grupo \xE9 o...-cego."
       ],
       nota: "O paciente n\xE3o sabe, e o m\xE9dico que avalia tamb\xE9m n\xE3o. Assim nenhum dos dois empurra a nota para cima."
+    },
+    DURACAO: {
+      grafia: "Dura\xE7\xE3o",
+      pistas: [
+        "\xC9 quanto tempo o estudo acompanhou os participantes."
+      ],
+      nota: "Oito semanas mostram se a pessoa emagreceu. Se ela engordou tudo de volta em um ano, ningu\xE9m ficou para ver."
+    },
+    DURO: {
+      grafia: "Duro",
+      pistas: [
+        "Completa: morte e infarto s\xE3o exemplos de desfecho...",
+        "Completa: o desfecho que n\xE3o depende de opini\xE3o, como a morte, \xE9 o desfecho..."
+      ],
+      nota: '\xC9 aquele que n\xE3o depende de quem olha. Contar infartos d\xE1 menos briga que contar quem "se sente melhor".'
     },
     DUVIDA: {
       grafia: "D\xFAvida",
       pistas: [
-        "\xC9 o que voc\xEA tem quando n\xE3o sabe se pede ou n\xE3o o exame."
+        "\xC9 o que vira pergunta cl\xEDnica no primeiro passo da PBE.",
+        "\xC9 de onde parte a PBE, antes da busca por estudos."
       ],
       nota: '"Compressa quente ou fria?" Quando a equipe n\xE3o sabe responder, ali pode haver uma boa pesquisa.'
     },
-    EDITAL: {
-      grafia: "Edital",
+    ECOLOGICO: {
+      grafia: "Ecol\xF3gico",
       pistas: [
-        "\xC9 o documento que abre a disputa por verba de pesquisa."
+        "\xC9 o estudo que compara cidades ou pa\xEDses inteiros, e n\xE3o pessoas."
       ],
-      nota: "\xC9 como o de concurso p\xFAblico: diz quem pode concorrer, at\xE9 que dia e com quais regras."
+      nota: "Pa\xEDs que come mais chocolate tem mais pr\xEAmio Nobel. Isso n\xE3o diz se quem ganhou o pr\xEAmio come chocolate."
+    },
+    ECR: {
+      grafia: "ECR",
+      pistas: [
+        "\xC9 a sigla do estudo que sorteia quem recebe cada tratamento.",
+        "\xC9 a sigla do ensaio cl\xEDnico com sorteio dos participantes."
+      ],
+      nota: "Quer dizer ensaio cl\xEDnico randomizado. Como a moeda decide, os grupos come\xE7am parecidos at\xE9 no que ningu\xE9m mediu."
     },
     EDITOR: {
       grafia: "Editor",
       pistas: [
-        "\xC9 quem decide, na revista, se o artigo ser\xE1 publicado."
+        "\xC9 quem decide, na revista cient\xEDfica, se o artigo ser\xE1 publicado.",
+        "\xC9 quem recebe o artigo na revista e escolhe os revisores."
       ],
       nota: "Dois especialistas podem discordar sobre o texto. \xC9 ele quem desempata e responde ao autor."
     },
     EFEITO: {
       grafia: "Efeito",
       pistas: [
-        "\xC9 a mudan\xE7a que o tratamento provoca."
+        "\xC9 a mudan\xE7a que o tratamento provoca a mais que o controle.",
+        "Completa: a for\xE7a da diferen\xE7a entre os grupos do estudo \xE9 o tamanho do..."
       ],
       nota: 'Pergunte o tamanho. "Emagrece" pode ser 10 quilos ou 300 gramas em um ano.'
+    },
+    EFICAZ: {
+      grafia: "Eficaz",
+      pistas: [
+        "\xC9 o tratamento que funciona nas condi\xE7\xF5es ideais do estudo.",
+        "\xC9 como se chama o tratamento que venceu o placebo em um estudo bem controlado."
+      ],
+      nota: "No estudo, algu\xE9m liga para lembrar do comprimido. Em casa, a pessoa esquece. O ganho costuma encolher."
+    },
+    EFICIENCIA: {
+      grafia: "Efici\xEAncia",
+      pistas: [
+        "\xC9 o tratamento alcan\xE7ar o mesmo ganho em sa\xFAde com menos dinheiro."
+      ],
+      nota: "Dois rem\xE9dios baixam a press\xE3o igual, e um custa dez vezes mais. Com a sobra, d\xE1 para tratar outras pessoas."
     },
     EIXO: {
       grafia: "Eixo",
       pistas: [
-        "\xC9 cada uma das duas linhas que formam a base de um gr\xE1fico."
+        "\xC9 a linha do gr\xE1fico que, sem come\xE7ar no zero, faz a diferen\xE7a parecer maior.",
+        "\xC9 cada uma das duas linhas com n\xFAmeros que formam a moldura do gr\xE1fico."
       ],
       nota: "Repare onde a linha em p\xE9 come\xE7a. Se for em 50 e n\xE3o em zero, um degrauzinho vira um abismo."
     },
-    ELOS: {
-      grafia: "Elos",
+    ELEGIVEL: {
+      grafia: "Eleg\xEDvel",
       pistas: [
-        "S\xE3o as argolas de uma corrente."
+        "\xC9 quem preenche os crit\xE9rios para entrar no estudo."
       ],
-      nota: "Fumar irrita a art\xE9ria, a art\xE9ria entope, o cora\xE7\xE3o sofre. Cada passo desses precisou ser estudado."
+      nota: "De 500 convidados, \xE0s vezes s\xF3 80 podem entrar. Vale perguntar o que os outros 420 tinham de diferente."
     },
-    ENDEMIA: {
-      grafia: "Endemia",
+    EMBASE: {
+      grafia: "Embase",
       pistas: [
-        "\xC9 a doen\xE7a que est\xE1 sempre presente em uma regi\xE3o."
+        "\xC9 a base de dados europeia, paga, que completa a busca do PubMed.",
+        '\xC9 a base de dados de artigos forte em rem\xE9dios, com nome parecido com "em base".'
       ],
-      nota: "A mal\xE1ria na Amaz\xF4nia \xE9 um exemplo. Todo ano aparecem casos, e a equipe de sa\xFAde j\xE1 conta com eles."
+      nota: "Ela tem muita coisa sobre rem\xE9dios e revistas que o PubMed n\xE3o cobre. Revis\xE3o boa procura nas duas."
+    },
+    EMPIRICO: {
+      grafia: "Emp\xEDrico",
+      pistas: [
+        "\xC9 o conhecimento que vem dos dados observados, e n\xE3o s\xF3 da teoria."
+      ],
+      nota: '"Deveria funcionar" \xE9 teoria. "Testamos em 200 pessoas e funcionou" j\xE1 \xE9 outra conversa.'
+    },
+    ENTREVISTA: {
+      grafia: "Entrevista",
+      pistas: [
+        "\xC9 a conversa com roteiro usada para colher dados na pesquisa qualitativa."
+      ],
+      nota: 'Ela mostra o porqu\xEA: "parei o rem\xE9dio porque tinha vergonha". Question\xE1rio de marcar X n\xE3o contaria isso.'
     },
     ENVELOPE: {
       grafia: "Envelope",
       pistas: [
-        "\xC9 onde se guarda o papel do sorteio at\xE9 a hora de abrir."
+        "\xC9 onde o sorteio do estudo fica escondido, lacrado, at\xE9 a pessoa ser inclu\xEDda."
       ],
       nota: "Lacrado e numerado, ele impede a espiada. Quem espia pode guardar a melhor vaga para o paciente preferido."
     },
-    EPIDEMIA: {
-      grafia: "Epidemia",
+    ENVIESADO: {
+      grafia: "Enviesado",
       pistas: [
-        "\xC9 quando a dengue passa muito do n\xFAmero esperado para aquele m\xEAs."
+        "\xC9 o resultado que puxa sempre para o mesmo lado por defeito do estudo."
       ],
-      nota: "Para saber que passou, \xE9 preciso conhecer o normal. Mil casos podem ser rotina numa capital e um susto numa vila."
+      nota: "Perguntar sobre exerc\xEDcio na porta da academia d\xE1 um pa\xEDs de atletas. Mais entrevistas ali n\xE3o resolvem."
     },
     ERRATA: {
       grafia: "Errata",
       pistas: [
-        "\xC9 a nota que a revista publica para corrigir um engano no artigo."
+        "\xC9 a nota que a revista publica para corrigir um engano no artigo.",
+        "\xC9 o aviso de corre\xE7\xE3o publicado depois do artigo."
       ],
       nota: "Antes de copiar uma dose de um artigo, veja se existe uma nota dessas. No PubMed, ela aparece ligada ao texto original."
     },
     ERRO: {
       grafia: "Erro",
       pistas: [
-        "\xC9 a balan\xE7a marcar 72 quando voc\xEA pesa 70."
+        "Completa: concluir que o rem\xE9dio funciona, quando n\xE3o funciona, \xE9 o... tipo um.",
+        "Completa: todo estudo com amostra tem uma margem de..."
       ],
-      nota: "Se ora marca 71, ora 69, \xE9 varia\xE7\xE3o normal. Se marca sempre 2 a mais, \xE9 defeito, e pesar mil vezes n\xE3o conserta."
+      nota: "\xC9 o alarme falso da estat\xEDstica. Com cem rem\xE9dios in\xFAteis e limite de 0,05, uns cinco v\xE3o parecer que funcionam."
     },
     ESCALA: {
       grafia: "Escala",
       pistas: [
-        "\xC9 a r\xE9gua que vai de zero a dez e transforma dor em n\xFAmero."
+        "\xC9 o instrumento de zero a dez que transforma a dor do paciente em n\xFAmero.",
+        "\xC9 a r\xE9gua do estudo para medir o que n\xE3o tem aparelho, como a dor."
       ],
       nota: "Se nada mudou de ontem para hoje, a resposta deveria ser parecida. Quando pula sozinha, a r\xE9gua n\xE3o presta."
     },
     ESCOLHA: {
       grafia: "Escolha",
       pistas: [
-        "\xC9 o que o sorteio tira das m\xE3os do pesquisador."
+        "Completa: decidir sabendo os riscos e os benef\xEDcios \xE9 fazer uma... informada."
       ],
-      nota: "Quem pode decidir tende a dar o rem\xE9dio novo aos mais fortes. A\xED o rem\xE9dio parece \xF3timo sem ser."
+      nota: 'Saber que 2 em cem t\xEAm sangramento ajuda mais que ouvir "\xE9 seguro". Com o n\xFAmero na m\xE3o, cada um pesa do seu jeito.'
+    },
+    ESCOPO: {
+      grafia: "Escopo",
+      pistas: [
+        "Completa: a revis\xE3o que mapeia tudo o que j\xE1 se estudou \xE9 a revis\xE3o de...",
+        "\xC9 a revis\xE3o que faz um levantamento amplo do que j\xE1 foi pesquisado."
+      ],
+      nota: 'Ela responde "o que existe sobre isso?". Para saber se o tratamento funciona, a pergunta \xE9 outra.'
     },
     ESCORE: {
       grafia: "Escore",
       pistas: [
-        "\xC9 a soma de pontos de um question\xE1rio, em um n\xFAmero s\xF3."
+        "\xC9 a soma dos pontos do participante em um question\xE1rio validado.",
+        "\xC9 o n\xFAmero final que resume as respostas do participante a um question\xE1rio."
       ],
       nota: "O Apgar do rec\xE9m-nascido vai de 0 a 10 e junta cinco sinais, como choro e cor da pele. Um 7 pode vir de v\xE1rios jeitos."
     },
     ESPECIFICO: {
       grafia: "Espec\xEDfico",
       pistas: [
-        "\xC9 o exame que quase n\xE3o d\xE1 positivo em quem est\xE1 saud\xE1vel."
+        "\xC9 o teste que quase n\xE3o d\xE1 positivo em quem est\xE1 saud\xE1vel."
       ],
       nota: "Pense no alarme que s\xF3 toca com ladr\xE3o, nunca com gato. Se esse tocar, leve a s\xE9rio."
+    },
+    ESPURIA: {
+      grafia: "Esp\xFAria",
+      pistas: [
+        "\xC9 a associa\xE7\xE3o que aparece nos dados sem uma coisa causar a outra."
+      ],
+      nota: "Cidades com mais bombeiros t\xEAm mais inc\xEAndios. Ningu\xE9m pensa em demitir os bombeiros."
+    },
+    ESTATISTICA: {
+      grafia: "Estat\xEDstica",
+      pistas: [
+        "\xC9 a ci\xEAncia que ajuda a separar o efeito do acaso nos dados."
+      ],
+      nota: "Ela n\xE3o conserta estudo malfeito. Conta certa sobre dado torto d\xE1 resposta torta com casas decimais."
+    },
+    ESTIMATIVA: {
+      grafia: "Estimativa",
+      pistas: [
+        "\xC9 o valor que o estudo calcula para o efeito, sempre com incerteza em volta."
+      ],
+      nota: '"Uns 3 quilos" \xE9 o melhor palpite com aquelas pessoas. Com outras cem, daria 2,5 ou 3,4.'
+    },
+    ESTRATEGIA: {
+      grafia: "Estrat\xE9gia",
+      pistas: [
+        "Completa: os termos e operadores digitados no PubMed formam a... de busca."
+      ],
+      nota: "Em revis\xE3o boa, ela vem copiada no fim do artigo. Outra pessoa deve conseguir colar e achar o mesmo."
     },
     ESTUDO: {
       grafia: "Estudo",
       pistas: [
-        "\xC9 a investiga\xE7\xE3o feita para responder a uma pergunta."
+        "\xC9 a investiga\xE7\xE3o cient\xEDfica feita para responder a uma pergunta.",
+        "\xC9 cada pesquisa que entra em uma revis\xE3o sistem\xE1tica."
       ],
       nota: "Um diz que caf\xE9 faz bem, outro que faz mal. Olhe o conjunto deles antes de largar a x\xEDcara."
     },
     ETAPA: {
       grafia: "Etapa",
       pistas: [
-        "\xC9 cada parte de um projeto, da pergunta \xE0 publica\xE7\xE3o."
+        "\xC9 cada uma das cinco partes da PBE, da pergunta \xE0 avalia\xE7\xE3o do resultado.",
+        "\xC9 cada parte do caminho da PBE, como a busca por estudos."
       ],
-      nota: "A ordem conta. Quem v\xEA os n\xFAmeros e s\xF3 depois faz a pergunta \xE9 como quem atira e desenha o alvo em volta do furo."
+      nota: "S\xE3o cinco: perguntar, buscar, julgar, usar e conferir. Quem pula a terceira acredita em qualquer artigo."
     },
     ETICA: {
       grafia: "\xC9tica",
       pistas: [
-        "\xC9 o que falta em pesquisa feita sem as pessoas saberem."
+        "Completa: pesquisa com pessoas precisa ser aprovada por um comit\xEA de...",
+        "\xC9 o que o comit\xEA avalia no projeto de pesquisa com pessoas."
       ],
       nota: "J\xE1 houve estudo que deixou doentes sem tratamento s\xF3 para observar. As regras de hoje nasceram de hist\xF3rias assim."
     },
     ETIOLOGIA: {
       grafia: "Etiologia",
       pistas: [
-        "\xC9 a parte da medicina que estuda de onde vem cada doen\xE7a."
+        "\xC9 o tipo de pergunta cl\xEDnica que investiga de onde vem a doen\xE7a."
       ],
       nota: "\xDAlcera de est\xF4mago j\xE1 foi culpa do estresse. Depois se viu que uma bact\xE9ria, a H. pylori, est\xE1 por tr\xE1s de muitas."
     },
     EVENTO: {
       grafia: "Evento",
       pistas: [
-        "\xC9 o que se conta em uma pesquisa, como um infarto ou uma queda."
+        "\xC9 o que se conta em uma pesquisa, como um infarto ou uma queda.",
+        "Completa: a queda de um participante durante o estudo \xE9 um... adverso."
       ],
       nota: 'Se houve 2 infartos num grupo e 1 no outro, n\xE3o diga "metade". Com t\xE3o poucos, um a mais muda tudo.'
     },
@@ -20782,33 +20960,13 @@ var cruzada_default = {
       ],
       nota: "Ela divide a mesa com a experi\xEAncia do profissional e com o que o paciente quer. Nenhum dos tr\xEAs decide sozinho."
     },
-    EXAGERO: {
-      grafia: "Exagero",
-      pistas: [
-        '\xC9 a manchete dizer "cura" quando houve s\xF3 uma melhora pequena.'
-      ],
-      nota: 'Troque o adjetivo pelo n\xFAmero. "Revolucion\xE1rio" costuma murchar quando vira "um dia a menos de tosse".'
-    },
     EXAME: {
       grafia: "Exame",
       pistas: [
-        "\xC9 a radiografia ou a coleta de sangue que o m\xE9dico pede."
+        "Completa: a sensibilidade e a especificidade s\xE3o medidas de um... diagn\xF3stico.",
+        "\xC9 o que o estudo de acur\xE1cia avalia, comparando com o padr\xE3o-ouro."
       ],
       nota: "Pedir vinte de uma vez, em quem n\xE3o sente nada, costuma achar alguma altera\xE7\xE3o por azar. E l\xE1 vem mais agulha."
-    },
-    EXATO: {
-      grafia: "Exato",
-      pistas: [
-        '\xC9 dizer 1.247 pessoas em vez de "umas mil".'
-      ],
-      nota: "A pesquisa ouve uma parte e calcula o resto. Por isso o resultado vem com uma folga para mais e para menos."
-    },
-    EXCECAO: {
-      grafia: "Exce\xE7\xE3o",
-      pistas: [
-        "\xC9 o av\xF4 que fumou a vida toda e chegou aos 90."
-      ],
-      nota: "Ele existe, e a conta continua: fumantes, em m\xE9dia, morrem antes. Uma hist\xF3ria n\xE3o derruba o que ocorre com milhares."
     },
     EXCLUSAO: {
       grafia: "Exclus\xE3o",
@@ -20817,230 +20975,244 @@ var cruzada_default = {
       ],
       nota: "Se tiram idosos, gr\xE1vidas e quem toma outros rem\xE9dios, sobra um paciente que quase n\xE3o aparece no consult\xF3rio."
     },
-    EXEMPLO: {
-      grafia: "Exemplo",
+    EXPERIENCIA: {
+      grafia: "Experi\xEAncia",
       pistas: [
-        "\xC9 a historinha que o professor conta para explicar a ideia."
+        "\xC9 o que o profissional traz para a PBE, al\xE9m dos estudos."
       ],
-      nota: "Serve para entender, e um s\xF3 n\xE3o prova nada. Sempre d\xE1 para achar um que combine com o que se quer dizer."
-    },
-    EXERCICIO: {
-      grafia: "Exerc\xEDcio",
-      pistas: [
-        "\xC9 a caminhada ou a muscula\xE7\xE3o receitada como tratamento."
-      ],
-      nota: "Quem caminha todo dia costuma fumar menos e dormir melhor. Fica dif\xEDcil saber qual dos h\xE1bitos ajudou."
+      nota: "\xC9 ela que percebe que o paciente n\xE3o vai conseguir tomar quatro comprimidos por dia, mesmo dizendo que sim."
     },
     EXPERIMENTO: {
       grafia: "Experimento",
       pistas: [
-        "\xC9 dar caf\xE9 a um grupo, \xE1gua ao outro e ver quem dorme pior."
+        "\xC9 o estudo em que o pesquisador decide quem recebe o qu\xEA."
       ],
-      nota: "Aqui o pesquisador mexe em algo. Se s\xF3 perguntasse quem j\xE1 toma caf\xE9, estaria apenas olhando."
+      nota: "Perguntar quem j\xE1 toma caf\xE9 \xE9 s\xF3 olhar. Sortear quem vai tomar j\xE1 \xE9 mexer em algo."
+    },
+    EXPOSTO: {
+      grafia: "Exposto",
+      pistas: [
+        "\xC9 quem teve contato com o fator estudado, como o fumante."
+      ],
+      nota: "Defina antes: um cigarro na festa conta? Se cada um entende de um jeito, a compara\xE7\xE3o embola."
     },
     EXTERNA: {
       grafia: "Externa",
       pistas: [
-        "Completa: se o resultado vale tamb\xE9m para outras pessoas, h\xE1 validade..."
+        "Completa: se o resultado do estudo vale para outras pessoas, h\xE1 validade..."
       ],
       nota: "Um treino que funcionou com atletas de 20 anos pode n\xE3o servir para a sua av\xF3. \xC9 essa a pergunta aqui."
+    },
+    EXTRAIR: {
+      grafia: "Extrair",
+      pistas: [
+        "\xC9 copiar os n\xFAmeros de cada estudo para a ficha da revis\xE3o sistem\xE1tica."
+      ],
+      nota: "Parece chato e \xE9 onde mora o erro: trocar 0,5 por 5 muda tudo. Por isso duas pessoas conferem."
+    },
+    EXTRAPOLAR: {
+      grafia: "Extrapolar",
+      pistas: [
+        "\xC9 usar o resultado em pessoas bem diferentes das que foram estudadas."
+      ],
+      nota: "\xC0s vezes \xE9 preciso, como com crian\xE7as. O cuidado \xE9 dizer em voz alta que se est\xE1 supondo."
     },
     FALACIA: {
       grafia: "Fal\xE1cia",
       pistas: [
-        '\xC9 "todo mundo usa, ent\xE3o funciona": parece bom, mas n\xE3o se sustenta.'
+        '\xC9 o argumento que parece bom e engana, como "todo mundo usa, ent\xE3o h\xE1 evid\xEAncia".'
       ],
       nota: 'Outra comum \xE9 "\xE9 natural, ent\xE3o n\xE3o faz mal". Veneno de cobra tamb\xE9m \xE9 natural.'
     },
     FALSO: {
       grafia: "Falso",
       pistas: [
-        "\xC9 o positivo do teste de gravidez em quem n\xE3o est\xE1 gr\xE1vida."
+        "Completa: teste alterado em quem n\xE3o tem a doen\xE7a \xE9 um...-positivo.",
+        "Completa: teste normal em quem tem a doen\xE7a \xE9 um...-negativo."
       ],
       nota: "O susto passa, mas at\xE9 l\xE1 pode haver exame extra e at\xE9 tratamento \xE0 toa. Todo teste produz alguns."
-    },
-    FARMACO: {
-      grafia: "F\xE1rmaco",
-      pistas: [
-        "\xC9 a subst\xE2ncia que faz o efeito dentro do rem\xE9dio."
-      ],
-      nota: "No comprimido de dipirona, ela \xE9 a dipirona. O resto \xE9 ingrediente que d\xE1 forma, cor e gosto."
     },
     FASE: {
       grafia: "Fase",
       pistas: [
-        "Completa: o teste de um rem\xE9dio com milhares de pessoas costuma ser de... tr\xEAs."
+        "Completa: o teste de um rem\xE9dio com milhares de pessoas costuma ser de... tr\xEAs.",
+        "\xC9 cada etapa do teste de um rem\xE9dio novo em pessoas: um, dois, tr\xEAs e quatro."
       ],
       nota: "\xC9 como degrau: primeiro poucas pessoas, para ver se \xE9 seguro. S\xF3 depois v\xEAm as centenas e os milhares."
-    },
-    FATO: {
-      grafia: "Fato",
-      pistas: [
-        '\xC9 "choveu ontem", diferente de "ontem foi um dia feio".'
-      ],
-      nota: '"Caiu de 10 para 8" d\xE1 para conferir. "Caiu bastante" j\xE1 \xE9 a leitura de algu\xE9m.'
     },
     FATOR: {
       grafia: "Fator",
       pistas: [
-        "Completa: fumar \xE9 um... de risco para c\xE2ncer de pulm\xE3o."
+        "Completa: fumar \xE9 um... de risco para c\xE2ncer de pulm\xE3o.",
+        "Completa: o que confunde a compara\xE7\xE3o entre os grupos \xE9 o... de confus\xE3o."
       ],
       nota: "Quem tem um deles corre mais perigo, sem senten\xE7a. H\xE1 fumante sem c\xE2ncer e c\xE2ncer em quem nunca fumou."
     },
     FICHA: {
       grafia: "Ficha",
       pistas: [
-        "\xC9 a folha em que se anotam os dados de cada participante."
+        "Completa: na revis\xE3o sistem\xE1tica, os dados de cada estudo v\xE3o para a... de extra\xE7\xE3o.",
+        "\xC9 o formul\xE1rio em que os revisores anotam os dados de cada estudo."
       ],
       nota: 'Se cada um anota de um jeito, um escreve "alto" e outro "1,80". A folha igual para todos resolve.'
-    },
-    FIGURA: {
-      grafia: "Figura",
-      pistas: [
-        "\xC9 a imagem do artigo que vem com n\xFAmero e legenda."
-      ],
-      nota: "Muita gente s\xF3 olha para ela. Se a legenda n\xE3o diz quantas pessoas eram, procure no texto."
     },
     FILTRO: {
       grafia: "Filtro",
       pistas: [
-        "\xC9 o bot\xE3o do PubMed que mostra s\xF3 artigos dos \xFAltimos cinco anos."
+        "\xC9 o bot\xE3o do PubMed que mostra s\xF3 artigos dos \xFAltimos cinco anos.",
+        "\xC9 o recurso da busca no PubMed que deixa s\xF3 um tipo de estudo."
       ],
       nota: "Apertar logo de cara pode esconder o melhor estudo, que talvez tenha seis anos. Primeiro procure, depois aperte."
-    },
-    FIM: {
-      grafia: "Fim",
-      pistas: [
-        "\xC9 a parte do estudo em que os grupos s\xE3o comparados pela \xFAltima vez."
-      ],
-      nota: "Parar o jogo aos 10 minutos porque seu time est\xE1 ganhando d\xE1 vit\xF3ria enganosa. Pesquisa interrompida cedo tem o mesmo problema."
-    },
-    FINAL: {
-      grafia: "Final",
-      pistas: [
-        "\xC9 a \xFAltima partida do campeonato, a que decide a ta\xE7a."
-      ],
-      nota: "O estudo tamb\xE9m combina antes quando vai olhar o placar. Vale o da data marcada, e n\xE3o o do melhor momento."
     },
     FINANCIADOR: {
       grafia: "Financiador",
       pistas: [
-        "\xC9 quem paga a pesquisa."
+        "\xC9 quem paga a pesquisa e precisa aparecer declarado no artigo."
       ],
       nota: "Pode ser o governo, uma funda\xE7\xE3o ou a f\xE1brica do rem\xE9dio. O artigo deve dizer quem foi e se deu palpite no texto."
     },
-    FOCO: {
-      grafia: "Foco",
+    FLORESTA: {
+      grafia: "Floresta",
       pistas: [
-        '\xC9 o que falta \xE0 pergunta "o que faz bem para a sa\xFAde?".'
+        "Completa: o gr\xE1fico que mostra todos os estudos da metan\xE1lise \xE9 o gr\xE1fico de..."
       ],
-      nota: '"Caminhar 30 minutos por dia baixa a press\xE3o de idosos?" j\xE1 d\xE1 para pesquisar. Tem quem, o qu\xEA e qual resultado.'
+      nota: 'Em ingl\xEAs, "forest plot". Cada linha \xE9 uma \xE1rvore, e a figura no p\xE9 mostra a mata inteira.'
     },
     FONTE: {
       grafia: "Fonte",
       pistas: [
-        "\xC9 de onde veio uma informa\xE7\xE3o."
+        "Completa: o artigo original de um estudo \xE9 uma... prim\xE1ria de informa\xE7\xE3o.",
+        "Completa: a revis\xE3o que resume outros estudos \xE9 uma... secund\xE1ria."
       ],
-      nota: '"90% das pessoas concordam." Quem perguntou, a quem e quando? Sem isso, o n\xFAmero pode ter sido inventado.'
+      nota: "A not\xEDcia conta o que algu\xE9m contou do estudo. Cada vez que passa adiante, some um detalhe. V\xE1 ao original."
     },
     FORTE: {
       grafia: "Forte",
       pistas: [
-        "\xC9 como se chama a liga\xE7\xE3o entre cigarro e c\xE2ncer de pulm\xE3o: fraca ou...?"
+        "\xC9 a recomenda\xE7\xE3o do GRADE que serve para quase todos os pacientes.",
+        "Completa: no GRADE, a recomenda\xE7\xE3o pode ser fraca ou..."
       ],
-      nota: "Fumantes t\xEAm muitas vezes mais c\xE2ncer de pulm\xE3o que os outros. Uma dist\xE2ncia t\xE3o grande \xE9 dif\xEDcil de explicar por acaso."
+      nota: "Quase todo mundo, sabendo dos pr\xF3s e contras, aceitaria. Quando muita gente recusaria, a recomenda\xE7\xE3o \xE9 outra."
     },
-    FRACAO: {
-      grafia: "Fra\xE7\xE3o",
+    FRACA: {
+      grafia: "Fraca",
       pistas: [
-        "\xC9 um n\xFAmero como tr\xEAs quartos."
+        "\xC9 a recomenda\xE7\xE3o do GRADE que depende mais da prefer\xEAncia do paciente.",
+        "Completa: no GRADE, a recomenda\xE7\xE3o pode ser forte ou..."
       ],
-      nota: '"1 em 8" e "1 em 12" confundem: o maior risco \xE9 o primeiro. Passe os dois para "em cada cem" e fica claro.'
+      nota: "Quer dizer que ganhos e perdas est\xE3o pr\xF3ximos. A conversa com o paciente pesa mais que o texto da diretriz."
     },
-    FRACO: {
-      grafia: "Fraco",
+    FRAMINGHAM: {
+      grafia: "Framingham",
       pistas: [
-        "\xC9 como fica o caf\xE9 com \xE1gua demais."
+        "\xC9 a cidade americana do estudo que acompanha o cora\xE7\xE3o dos moradores desde 1948."
       ],
-      nota: "Efeito pequeno \xE9 como caf\xE9 aguado: quase n\xE3o se nota. Para perceb\xEA-lo, a pesquisa precisa de muita gente."
+      nota: 'Foi de l\xE1 que se espalhou a express\xE3o "fator de risco". Os netos dos primeiros participantes tamb\xE9m entraram.'
     },
     FRAUDE: {
       grafia: "Fraude",
       pistas: [
-        "\xC9 inventar n\xFAmeros e publicar como se fossem reais."
+        "\xC9 inventar dados de pesquisa e publicar como se fossem reais.",
+        "\xC9 o motivo de retrata\xE7\xE3o em que o autor inventou os dados."
       ],
       nota: "Um artigo de 1998 ligou vacina a autismo com dados manipulados. A revista o retirou, mas o medo ficou."
     },
     FREQUENCIA: {
       grafia: "Frequ\xEAncia",
       pistas: [
-        "\xC9 quantas vezes algo acontece."
+        "\xC9 quantas vezes um evento aparece entre os participantes do estudo."
       ],
       nota: 'Na bula, rea\xE7\xE3o "comum" atinge entre 1 e 10 de cada 100 pessoas. "Rara" \xE9 menos de 1 em cada 1.000.'
     },
     FUNIL: {
       grafia: "Funil",
       pistas: [
-        "\xC9 o gr\xE1fico usado para suspeitar de estudos que n\xE3o foram publicados."
+        "\xC9 o gr\xE1fico usado para suspeitar de estudos que n\xE3o foram publicados.",
+        "\xC9 o gr\xE1fico que sugere vi\xE9s de publica\xE7\xE3o quando fica torto."
       ],
       nota: "Cada ponto \xE9 um estudo. Se falta uma metade do desenho, talvez os que deram errado tenham ficado na gaveta."
     },
-    GASTO: {
-      grafia: "Gasto",
+    GAVETA: {
+      grafia: "Gaveta",
       pistas: [
-        "\xC9 a despesa que um tratamento caro traz ao hospital."
+        "\xC9 onde ficam os estudos sem efeito que ningu\xE9m publica.",
+        "Completa: o sumi\xE7o de estudos sem efeito \xE9 o problema da..., ou vi\xE9s de publica\xE7\xE3o."
       ],
-      nota: "Um curativo de 50 reais que evita uma semana de interna\xE7\xE3o sai barato. Olhe a conta inteira."
+      nota: "Dez equipes testam, uma acha efeito por sorte e publica. Quem l\xEA acha que deu certo de primeira."
     },
-    GENERO: {
-      grafia: "G\xEAnero",
+    GENERALIZAR: {
+      grafia: "Generalizar",
       pistas: [
-        "\xC9 a identidade como mulher, homem ou outra."
+        "\xC9 levar o resultado da amostra para outras pessoas."
       ],
-      nota: "O corpo e a identidade s\xE3o coisas diferentes. O artigo deve dizer sobre qual das duas perguntou."
+      nota: '"Funciona em jovens saud\xE1veis" n\xE3o vira "funciona". Veja quem ficou de fora antes de esticar a frase.'
     },
-    GESTANTE: {
-      grafia: "Gestante",
+    GRADE: {
+      grafia: "GRADE",
       pistas: [
-        "\xC9 a mulher que espera um beb\xEA."
+        "\xC9 o sistema que classifica a certeza da evid\xEAncia e a for\xE7a da recomenda\xE7\xE3o.",
+        "\xC9 o sistema que d\xE1 nota de alta a muito baixa para a certeza da evid\xEAncia."
       ],
-      nota: 'Como quase nunca entra nos estudos, sua bula vive dizendo "consulte o m\xE9dico". Faltam dados, e isso tamb\xE9m \xE9 um risco.'
+      nota: "Estudo com sorteio come\xE7a no n\xEDvel alto e perde pontos se tiver defeitos. Assim o leitor v\xEA o motivo da nota."
     },
     GRAFICO: {
       grafia: "Gr\xE1fico",
       pistas: [
-        "\xC9 o desenho que mostra n\xFAmeros com linhas ou barras."
+        "\xC9 a figura do artigo que mostra os n\xFAmeros em linhas ou barras."
       ],
       nota: "O mesmo dado pode parecer um morro ou uma plan\xEDcie, conforme se estica o desenho. Leia os n\xFAmeros do lado."
     },
     GRAU: {
       grafia: "Grau",
       pistas: [
-        "Completa: o sistema GRADE informa o... de certeza de cada resultado."
+        "Completa: o sistema GRADE informa o... de certeza de cada resultado.",
+        "Completa: a diretriz costuma mostrar o... de recomenda\xE7\xE3o ao lado do conselho."
       ],
       nota: "S\xE3o quatro: alto, moderado, baixo e muito baixo. No mais baixo, um estudo novo pode virar a resposta."
     },
     GRUPO: {
       grafia: "Grupo",
       pistas: [
-        "\xC9 cada um dos times de pessoas comparados no estudo."
+        "\xC9 cada um dos times de pessoas comparados no estudo.",
+        "\xC9 para onde o sorteio manda cada participante do estudo."
       ],
       nota: "Um toma o rem\xE9dio, o outro n\xE3o. Se come\xE7aram parecidos, a dist\xE2ncia no placar fala do rem\xE9dio."
     },
     GUIA: {
       grafia: "Guia",
       pistas: [
-        "\xC9 um livro ou texto curto que orienta passo a passo.",
-        "\xC9 o texto que orienta o profissional, como o mapa orienta o viajante."
+        "Completa: a diretriz cl\xEDnica tamb\xE9m \xE9 chamada de... de pr\xE1tica cl\xEDnica.",
+        "\xC9 o documento com recomenda\xE7\xF5es para a pr\xE1tica, feito a partir da evid\xEAncia."
       ],
       nota: "Um mapa de 1990 n\xE3o mostra a rua nova. Com recomenda\xE7\xE3o de sa\xFAde \xE9 igual: veja o ano e quem escreveu."
+    },
+    HAWTHORNE: {
+      grafia: "Hawthorne",
+      pistas: [
+        "Completa: o participante que muda por saber que \xE9 observado mostra o efeito..."
+      ],
+      nota: "O nome vem de uma f\xE1brica americana. \xC9 o que acontece quando o dentista pergunta do fio dental: nessa semana voc\xEA usa."
+    },
+    HELSINQUE: {
+      grafia: "Helsinque",
+      pistas: [
+        "Completa: a Declara\xE7\xE3o de... re\xFAne os princ\xEDpios \xE9ticos da pesquisa com pessoas."
+      ],
+      nota: "\xC9 de 1964 e j\xE1 foi revista v\xE1rias vezes. Ela diz que o bem da pessoa vem antes do interesse da ci\xEAncia."
+    },
+    HETEROGENEO: {
+      grafia: "Heterog\xEAneo",
+      pistas: [
+        "\xC9 o conjunto de estudos com resultados muito diferentes entre si."
+      ],
+      nota: "Um diz que ajuda muito, outro diz que atrapalha. Antes de tirar a m\xE9dia, descubra por que discordam."
     },
     HIERARQUIA: {
       grafia: "Hierarquia",
       pistas: [
-        "\xC9 a organiza\xE7\xE3o do quartel, do soldado ao general."
+        "\xC9 a ordem dos tipos de estudo, do mais exposto a vi\xE9s ao menos exposto."
       ],
-      nota: "Os tipos de estudo tamb\xE9m s\xE3o postos em ordem. S\xF3 que patente n\xE3o garante qualidade: h\xE1 revis\xE3o ruim e estudo simples \xF3timo."
+      nota: "Ajuda a saber por onde come\xE7ar. S\xF3 que posi\xE7\xE3o n\xE3o garante qualidade: h\xE1 revis\xE3o ruim e estudo simples \xF3timo."
     },
     HIPOTESE: {
       grafia: "Hip\xF3tese",
@@ -21049,55 +21221,12 @@ var cruzada_default = {
       ],
       nota: '"Acho que alongar reduz a dor nas costas." Escreva antes de medir, para n\xE3o mudar a aposta depois do jogo.'
     },
-    HOMEM: {
-      grafia: "Homem",
+    HISTORIA: {
+      grafia: "Hist\xF3ria",
       pistas: [
-        "Completa: um rem\xE9dio testado s\xF3 em... pode ter outro efeito na mulher."
+        "Completa: o caminho da doen\xE7a sem tratamento \xE9 a... natural dela."
       ],
-      nota: "Por muito tempo ele foi maioria nos estudos do cora\xE7\xE3o. O infarto na mulher acabou menos conhecido."
-    },
-    HOSPITAL: {
-      grafia: "Hospital",
-      pistas: [
-        "\xC9 onde o paciente fica internado."
-      ],
-      nota: "Quem est\xE1 ali \xE9 mais grave que a m\xE9dia. Estudar gripe s\xF3 ali faz a gripe parecer muito mais perigosa."
-    },
-    HUMANO: {
-      grafia: "Humano",
-      pistas: [
-        "\xC9 voc\xEA, comparado ao rato do laborat\xF3rio."
-      ],
-      nota: "Matar c\xE2ncer numa plaquinha de vidro \xE9 f\xE1cil: at\xE9 \xE1gua sanit\xE1ria consegue. Fazer isso dentro de uma pessoa \xE9 outra hist\xF3ria."
-    },
-    IDADE: {
-      grafia: "Idade",
-      pistas: [
-        "\xC9 o que se calcula pela data de nascimento."
-      ],
-      nota: "Se um grupo tem 40 anos em m\xE9dia e o outro tem 70, a diferen\xE7a na sa\xFAde pode vir da\xED, e n\xE3o do rem\xE9dio."
-    },
-    IDOSO: {
-      grafia: "Idoso",
-      pistas: [
-        "\xC9 a pessoa com 60 anos ou mais, pela lei brasileira.",
-        "\xC9 quem tem prioridade na fila por causa da idade avan\xE7ada."
-      ],
-      nota: "\xC9 quem mais usa rem\xE9dio e quem menos entra nos estudos. Muita dose dele \xE9 calculada a partir de gente mais nova."
-    },
-    IGUAL: {
-      grafia: "Igual",
-      pistas: [
-        "\xC9 o que o sinal com dois tra\xE7os paralelos quer dizer."
-      ],
-      nota: "Dois grupos sorteados ficam parecidos, como duas m\xE3os de baralho. Id\xEAnticos, nunca."
-    },
-    IGUALDADE: {
-      grafia: "Igualdade",
-      pistas: [
-        "\xC9 tratar todos do mesmo jeito."
-      ],
-      nota: "Se s\xF3 um grupo recebe liga\xE7\xE3o toda semana, ele ganhou rem\xE9dio e conversa. A\xED n\xE3o se sabe qual dos dois ajudou."
+      nota: "Quem conhece esse caminho n\xE3o d\xE1 ao xarope o m\xE9rito de um resfriado que ia embora de qualquer jeito."
     },
     IMPACTO: {
       grafia: "Impacto",
@@ -21106,12 +21235,26 @@ var cruzada_default = {
       ],
       nota: "\xC9 a fama do restaurante, e n\xE3o a nota do seu prato. Revista famosa tamb\xE9m publica artigo ruim."
     },
+    IMPARCIAL: {
+      grafia: "Imparcial",
+      pistas: [
+        "\xC9 como deve ser quem mede o desfecho: sem torcer por nenhum grupo."
+      ],
+      nota: "Na d\xFAvida, esconda dele quem tomou o qu\xEA. \xC9 mais seguro que confiar na boa vontade."
+    },
     IMPORTANCIA: {
       grafia: "Import\xE2ncia",
       pistas: [
-        '\xC9 o que um n\xFAmero "significativo" pode n\xE3o ter para o paciente.'
+        '\xC9 o que um resultado "significativo" pode n\xE3o ter para o paciente.'
       ],
       nota: "Emagrecer 200 gramas em um ano pode passar no teste estat\xEDstico. A cal\xE7a continua apertada."
+    },
+    IMPRECISO: {
+      grafia: "Impreciso",
+      pistas: [
+        "\xC9 o resultado com intervalo de confian\xE7a muito aberto."
+      ],
+      nota: '"Entre 1 e 40 dias a menos de dor" quase n\xE3o ajuda a decidir. Costuma ser falta de gente no estudo.'
     },
     INCERTEZA: {
       grafia: "Incerteza",
@@ -21127,12 +21270,26 @@ var cruzada_default = {
       ],
       nota: "\xC9 a lista da porta da festa. Leia quem p\xF4de entrar e veja se o seu paciente estaria nela."
     },
-    INDICE: {
-      grafia: "\xCDndice",
+    INDEXADA: {
+      grafia: "Indexada",
       pistas: [
-        "\xC9 o IMC, calculado com peso e altura."
+        "\xC9 a revista que faz parte de bases como o MEDLINE."
       ],
-      nota: "Um halterofilista e um sedent\xE1rio podem ter o mesmo n\xFAmero. Resumir em um s\xF3 valor esconde quem \xE9 m\xFAsculo e quem \xE9 gordura."
+      nota: "Entrar exige passar por uma sele\xE7\xE3o. \xC9 um bom sinal, mas o artigo ainda precisa ser lido com aten\xE7\xE3o."
+    },
+    INDICACAO: {
+      grafia: "Indica\xE7\xE3o",
+      pistas: [
+        "Completa: se o rem\xE9dio vai para os mais graves, parece que ele mata. \xC9 confus\xE3o por..."
+      ],
+      nota: "Quem usa UTI morre mais do que quem n\xE3o usa. O motivo \xE9 a gravidade, que levou a pessoa at\xE9 l\xE1."
+    },
+    INDIRETA: {
+      grafia: "Indireta",
+      pistas: [
+        "\xC9 a evid\xEAncia que vem de pacientes ou desfechos diferentes dos seus."
+      ],
+      nota: "Voc\xEA quer saber de idosos e s\xF3 achou estudo com adultos jovens. Ajuda, com um desconto na confian\xE7a."
     },
     INDUSTRIA: {
       grafia: "Ind\xFAstria",
@@ -21141,31 +21298,60 @@ var cruzada_default = {
       ],
       nota: "Sem ela, muito rem\xE9dio nem seria testado. Com ela, vale ler com um p\xE9 atr\xE1s e procurar quem fez as contas."
     },
-    INICIO: {
-      grafia: "In\xEDcio",
+    INERTE: {
+      grafia: "Inerte",
       pistas: [
-        "\xC9 o apito que abre a partida."
+        "\xC9 como deve ser o comprimido de placebo: sem efeito pr\xF3prio.",
+        "\xC9 o que se espera que o placebo seja: sem a\xE7\xE3o pr\xF3pria sobre a doen\xE7a."
       ],
-      nota: "Olhe como os grupos estavam nessa hora. Se um j\xE1 largou mais saud\xE1vel, a chegada n\xE3o prova nada."
+      nota: "Por fora, ele imita o rem\xE9dio na cor, no gosto e no tamanho. Se der para notar, o segredo acaba."
     },
-    INJECAO: {
-      grafia: "Inje\xE7\xE3o",
+    INFERENCIA: {
+      grafia: "Infer\xEAncia",
       pistas: [
-        "\xC9 o rem\xE9dio aplicado com agulha."
+        "\xC9 concluir algo sobre a popula\xE7\xE3o a partir da amostra."
       ],
-      nota: "Uma picada impressiona mais que um comprimido, at\xE9 quando s\xF3 tem \xE1gua com sal. A expectativa tamb\xE9m faz efeito."
+      nota: "Voc\xEA prova uma colher e fala da panela. D\xE1 certo se a colher foi tirada ao acaso."
+    },
+    INFORMADO: {
+      grafia: "Informado",
+      pistas: [
+        "Completa: aceitar participar da pesquisa depois de entender tudo \xE9 o consentimento..."
+      ],
+      nota: "Teste r\xE1pido: a pessoa sabe dizer que pode cair no grupo do placebo? Se n\xE3o sabe, a conversa n\xE3o acabou."
     },
     INQUERITO: {
       grafia: "Inqu\xE9rito",
       pistas: [
-        '\xC9 a pesquisa que bate \xE0 porta e pergunta: "o senhor fuma?".'
+        "\xC9 o estudo que entrevista parte da popula\xE7\xE3o sobre sa\xFAde e h\xE1bitos."
       ],
       nota: "\xC9 uma foto do momento. Mostra quantos fumam e quantos tossem hoje, mas n\xE3o quem come\xE7ou primeiro."
+    },
+    INSTRUMENTO: {
+      grafia: "Instrumento",
+      pistas: [
+        "\xC9 o question\xE1rio ou aparelho usado para medir o desfecho."
+      ],
+      nota: 'Question\xE1rio feito em ingl\xEAs precisa de teste no Brasil. "Feeling blue" n\xE3o tem nada a ver com azul.'
+    },
+    INTEGRATIVA: {
+      grafia: "Integrativa",
+      pistas: [
+        "Completa: a revis\xE3o que junta estudos de m\xE9todos diferentes \xE9 a revis\xE3o..."
+      ],
+      nota: "\xC9 comum em trabalhos de enfermagem no Brasil. Veja se ela conta onde buscou e como avaliou cada estudo."
+    },
+    INTENCAO: {
+      grafia: "Inten\xE7\xE3o",
+      pistas: [
+        "Completa: contar cada um no grupo em que foi sorteado \xE9 an\xE1lise por... de tratar."
+      ],
+      nota: "Mesmo quem parou o rem\xE9dio conta no grupo dele. Isso mant\xE9m a compara\xE7\xE3o justa que o sorteio criou."
     },
     INTERESSE: {
       grafia: "Interesse",
       pistas: [
-        "Completa: quem recebe dinheiro da empresa tem conflito de..."
+        "Completa: autor que recebe do fabricante do rem\xE9dio tem conflito de..."
       ],
       nota: "\xC9 como o vendedor falando do pr\xF3prio carro. Pode ser verdade, e voc\xEA vai querer uma segunda opini\xE3o."
     },
@@ -21175,14 +21361,6 @@ var cruzada_default = {
         "Completa: um estudo bem feito, com pouco vi\xE9s, tem boa validade..."
       ],
       nota: "Pergunte primeiro: d\xE1 para acreditar no que aconteceu ali dentro? S\xF3 depois pense se vale para o seu paciente."
-    },
-    INTERNACAO: {
-      grafia: "Interna\xE7\xE3o",
-      pistas: [
-        "\xC9 a perman\xEAncia do paciente no hospital.",
-        "\xC9 o que come\xE7a quando o paciente ganha um quarto no hospital."
-      ],
-      nota: "Um rem\xE9dio que baixa o colesterol \xE9 bom sinal. Um que evita uma semana de cama e soro, o paciente percebe."
     },
     INTERVALO: {
       grafia: "Intervalo",
@@ -21205,103 +21383,48 @@ var cruzada_default = {
       ],
       nota: "Procure o objetivo no \xFAltimo par\xE1grafo dela. Se ele n\xE3o aparece ali, desconfie do resto."
     },
-    ITEM: {
-      grafia: "Item",
+    INTUICAO: {
+      grafia: "Intui\xE7\xE3o",
       pistas: [
-        "\xC9 cada linha da sua lista de compras."
+        '\xC9 o "eu sinto que funciona", que a PBE pede para conferir nos estudos.'
       ],
-      nota: "Quem escreve um estudo cl\xEDnico tamb\xE9m tem a sua: a lista CONSORT lembra o que n\xE3o pode faltar no artigo."
-    },
-    JORNAL: {
-      grafia: "Jornal",
-      pistas: [
-        "\xC9 onde a pesquisa vira manchete para o p\xFAblico."
-      ],
-      nota: '"Chocolate emagrece" vende bem. No artigo original pode estar escrito: 15 pessoas, tr\xEAs semanas.'
-    },
-    JURI: {
-      grafia: "J\xFAri",
-      pistas: [
-        "\xC9 o grupo de pessoas que decide se o r\xE9u \xE9 culpado."
-      ],
-      nota: "No tribunal, o r\xE9u \xE9 inocente at\xE9 prova em contr\xE1rio. Na pesquisa, o rem\xE9dio n\xE3o funciona at\xE9 os dados mostrarem que sim."
+      nota: "Ela acerta em casos que a gente viu mil vezes. Em caso raro, costuma lembrar do \xFAltimo paciente."
     },
     JUSTICA: {
       grafia: "Justi\xE7a",
       pistas: [
-        "\xC9 n\xE3o testar s\xF3 nos pobres um rem\xE9dio que s\xF3 os ricos v\xE3o comprar."
+        "\xC9 o princ\xEDpio da \xE9tica em pesquisa que reparte riscos e ganhos entre todos."
       ],
       nota: "Quem corre o risco da pesquisa deveria tamb\xE9m poder ganhar com ela. \xC9 um dos princ\xEDpios do trabalho com pessoas."
     },
-    LABORATORIO: {
-      grafia: "Laborat\xF3rio",
+    LACUNA: {
+      grafia: "Lacuna",
       pistas: [
-        "\xC9 onde o sangue colhido vira resultado.",
-        "\xC9 o lugar de microsc\xF3pios, tubos de vidro e jalecos."
+        "\xC9 a pergunta que os estudos ainda n\xE3o responderam.",
+        "\xC9 o vazio de evid\xEAncia que justifica fazer um estudo novo."
       ],
-      nota: "O mesmo sangue em dois lugares pode dar 98 e 102. Diferen\xE7a pequena costuma ser do aparelho, e n\xE3o do seu corpo."
-    },
-    LADO: {
-      grafia: "Lado",
-      pistas: [
-        "\xC9 o esquerdo ou o direito."
-      ],
-      nota: "Em pesquisa de pele, d\xE1 para passar o creme novo em um bra\xE7o e o antigo no outro. A pessoa \xE9 comparada com ela mesma."
-    },
-    LARGO: {
-      grafia: "Largo",
-      pistas: [
-        "\xC9 o contr\xE1rio de estreito, como em um rio dif\xEDcil de atravessar."
-      ],
-      nota: 'Um intervalo de confian\xE7a assim diz "entre 2 e 50". Falta gente no estudo para apertar essa faixa.'
-    },
-    LEI: {
-      grafia: "Lei",
-      pistas: [
-        "\xC9 o que obriga um pa\xEDs inteiro, diferente de uma recomenda\xE7\xE3o.",
-        "\xC9 a regra votada pelos deputados e senadores."
-      ],
-      nota: "Usar cinto \xE9 obriga\xE7\xE3o. Diretriz de sa\xFAde \xE9 conselho bem fundamentado: d\xE1 para sair dela, explicando o motivo."
-    },
-    LEIGO: {
-      grafia: "Leigo",
-      pistas: [
-        '\xC9 quem n\xE3o \xE9 da \xE1rea e pede: "doutor, fala em portugu\xEAs".'
-      ],
-      nota: "A Cochrane publica resumos escritos para esse leitor. Quem \xE9 da \xE1rea tamb\xE9m aproveita."
-    },
-    LEITO: {
-      grafia: "Leito",
-      pistas: [
-        "\xC9 a cama de hospital contada para saber se h\xE1 vagas."
-      ],
-      nota: '"90% ocupados" quer dizer que, de cada dez camas, s\xF3 uma est\xE1 livre. Foi um n\xFAmero muito visto na covid.'
-    },
-    LEITOR: {
-      grafia: "Leitor",
-      pistas: [
-        "\xC9 voc\xEA, com um artigo aberto na tela."
-      ],
-      nota: 'Quem l\xEA com aten\xE7\xE3o pergunta "quantas pessoas?" e "comparado com o qu\xEA?" antes de compartilhar.'
+      nota: 'Muita diretriz fala de adultos e se cala sobre gestantes. Dizer "ainda n\xE3o se sabe" tamb\xE9m \xE9 informa\xE7\xE3o.'
     },
     LEITURA: {
       grafia: "Leitura",
       pistas: [
-        "\xC9 o que se faz com um artigo antes de cit\xE1-lo."
+        "Completa: procurar acertos e falhas em um artigo \xE9 fazer uma... cr\xEDtica."
       ],
       nota: "Citar s\xF3 pelo t\xEDtulo \xE9 contar um filme pelo cartaz. Abra ao menos a parte que diz como o estudo foi feito."
     },
-    LETRA: {
-      grafia: "Letra",
+    LILACS: {
+      grafia: "LILACS",
       pistas: [
-        '\xC9 o "p" em "valor de p".'
+        "\xC9 a base de dados com artigos de sa\xFAde da Am\xE9rica Latina e do Caribe.",
+        "\xC9 a base de dados latino-americana, mantida pela Bireme, com artigos em portugu\xEAs."
       ],
-      nota: "Ela vem de probabilidade. Um p de 0,03 diz que dados assim seriam raros se o tratamento n\xE3o fizesse nada."
+      nota: "Doen\xE7a de Chagas, dengue, aten\xE7\xE3o b\xE1sica: muito do que se escreve por aqui n\xE3o aparece nas bases de fora."
     },
     LIMIAR: {
       grafia: "Limiar",
       pistas: [
-        "\xC9 a glicose de 126: dali para cima, o exame de jejum conta como alterado."
+        "\xC9 o valor a partir do qual o exame conta como alterado.",
+        "\xC9 a fronteira entre teste positivo e teste negativo."
       ],
       nota: "Baixar essa linha acha mais doentes e tamb\xE9m assusta mais gente saud\xE1vel. Algu\xE9m precisou decidir onde ela fica."
     },
@@ -21315,536 +21438,491 @@ var cruzada_default = {
     LIMITES: {
       grafia: "Limites",
       pistas: [
-        "S\xE3o as fraquezas que os pr\xF3prios autores devem admitir na discuss\xE3o."
+        'Completa: em "de 2 a 8", os n\xFAmeros 2 e 8 s\xE3o os... do intervalo de confian\xE7a.'
       ],
-      nota: "Estudo sem defeito nenhum \xE9 como vendedor que jura que o carro usado \xE9 perfeito. Olhe o motor."
+      nota: "Se um deles \xE9 \xF3timo e o outro \xE9 ruim, o estudo ainda n\xE3o decidiu. Olhe os dois antes de comemorar."
     },
     LINHA: {
       grafia: "Linha",
       pistas: [
-        "\xC9 a parte da tabela que se l\xEA da esquerda para a direita."
+        "Completa: no gr\xE1fico de floresta, cada estudo ocupa uma...",
+        'Completa: no gr\xE1fico de floresta, a... do meio marca "nenhuma diferen\xE7a".'
       ],
-      nota: "Numa tabela de artigo, uma traz a idade, outra o peso. Siga com o dedo e compare as duas colunas de gente."
+      nota: "O quadradinho mostra o resultado, e o tra\xE7o mostra a incerteza. Leia uma por vez e depois veja se combinam."
     },
     LISTA: {
       grafia: "Lista",
       pistas: [
-        "\xC9 o que voc\xEA leva ao mercado para n\xE3o esquecer nada."
+        "Completa: o CONSORT \xE9 a... do que um ensaio cl\xEDnico randomizado deve contar.",
+        "Completa: PRISMA e CONSORT trazem uma... de itens que o artigo deve relatar."
       ],
-      nota: "No fim do artigo h\xE1 uma, com os trabalhos citados. Seguir esses nomes \xE9 um bom jeito de achar outros estudos."
+      nota: "Pede coisas simples: como sortearam, quantos sa\xEDram, quem pagou. Se falta alguma, o leitor fica no escuro."
     },
-    LIVRO: {
-      grafia: "Livro",
+    LIVRE: {
+      grafia: "Livre",
       pistas: [
-        "\xC9 o que tem capa, p\xE1ginas e cap\xEDtulos."
+        "Completa: o termo de consentimento da pesquisa \xE9... e esclarecido.",
+        "\xC9 como deve ser a decis\xE3o de participar da pesquisa, sem press\xE3o."
       ],
-      nota: "Entre escrever e chegar \xE0 estante passam anos. Para saber a dose de hoje, confira a data da edi\xE7\xE3o."
+      nota: "Se o convite vem do pr\xF3prio m\xE9dico, o paciente pode ter medo de recusar. Melhor que outra pessoa convide."
     },
-    LOGICA: {
-      grafia: "L\xF3gica",
+    LOSANGO: {
+      grafia: "Losango",
       pistas: [
-        "\xC9 o racioc\xEDnio em que a conclus\xE3o segue das premissas."
+        "\xC9 a figura que mostra o resultado final no gr\xE1fico de floresta."
       ],
-      nota: '"Todo peixe voa, a sardinha \xE9 peixe, logo a sardinha voa." O racioc\xEDnio est\xE1 certo, e a primeira frase \xE9 que est\xE1 errada.'
-    },
-    LOTE: {
-      grafia: "Lote",
-      pistas: [
-        "\xC9 o n\xFAmero impresso na caixa, comum a todas as que sa\xEDram juntas da f\xE1brica."
-      ],
-      nota: "Se dez pessoas passam mal e todas as caixas t\xEAm o mesmo n\xFAmero, d\xE1 para recolher s\xF3 aquelas."
-    },
-    LUPA: {
-      grafia: "Lupa",
-      pistas: [
-        "\xC9 o que o detetive usa para ver de perto uma pista mi\xFAda."
-      ],
-      nota: "Nos sites de busca, o desenho dela marca o bot\xE3o de procurar. No PubMed, \xE9 ali que a pergunta vira pesquisa."
-    },
-    MAIOR: {
-      grafia: "Maior",
-      pistas: [
-        "\xC9 o que o sinal > quer dizer."
-      ],
-      nota: "Perguntar a 10 mil pessoas na porta da academia n\xE3o mostra como vive o pa\xEDs. Tamanho n\xE3o conserta escolha ruim."
+      nota: "A largura dele \xE9 a incerteza. Se encosta na linha do meio, pode n\xE3o haver diferen\xE7a nenhuma."
     },
     MALEFICIO: {
       grafia: "Malef\xEDcio",
       pistas: [
-        "\xC9 o que o cigarro traz, o contr\xE1rio de benef\xEDcio."
+        "\xC9 o que se pesa contra o benef\xEDcio antes de indicar um tratamento."
       ],
       nota: "An\xFAncio de tratamento fala do ganho em letra grande. O outro lado costuma vir no rodap\xE9."
-    },
-    MANCHETE: {
-      grafia: "Manchete",
-      pistas: [
-        "\xC9 o t\xEDtulo em letras enormes na primeira p\xE1gina."
-      ],
-      nota: 'Troque "pode curar" por "ainda n\xE3o se sabe se cura". Quase sempre a frase continua verdadeira.'
-    },
-    MANUAL: {
-      grafia: "Manual",
-      pistas: [
-        "\xC9 o livreto que vem com a geladeira nova."
-      ],
-      nota: "A Cochrane tem um, gratuito e em ingl\xEAs, que ensina a fazer revis\xF5es de estudos do come\xE7o ao fim."
     },
     MAPA: {
       grafia: "Mapa",
       pistas: [
-        "\xC9 o desenho que mostra onde est\xE3o os casos de uma doen\xE7a."
+        "Completa: o desenho que mostra onde h\xE1 estudos e onde faltam \xE9 o... de evid\xEAncias.",
+        "Completa: o levantamento visual de estudos sobre um tema \xE9 um... de evid\xEAncias."
       ],
-      nota: "Em 1854, John Snow marcou as mortes por c\xF3lera em Londres. Elas se juntavam em volta de uma bomba de \xE1gua."
+      nota: "Ele mostra os vazios. Um tema com cem estudos em adultos e nenhum em crian\xE7as salta aos olhos."
     },
     MARGEM: {
       grafia: "Margem",
       pistas: [
-        "Completa: pesquisa de opini\xE3o vem com uma... de erro."
+        "Completa: dois pontos para mais ou para menos \xE9 a... de erro da pesquisa.",
+        "Completa: na pesquisa com amostra, o resultado vem com uma... de erro."
       ],
       nota: "Um candidato com 40% e outro com 38%, com 2 pontos para mais ou para menos: ningu\xE9m sabe quem est\xE1 na frente."
+    },
+    MASCARAR: {
+      grafia: "Mascarar",
+      pistas: [
+        "\xC9 esconder de quem participa qual tratamento cada um recebeu."
+      ],
+      nota: "Comprimidos iguais por fora j\xE1 resolvem boa parte. Em cirurgia, j\xE1 se chegou a fazer s\xF3 o corte na pele."
+    },
+    MBE: {
+      grafia: "MBE",
+      pistas: [
+        "\xC9 a sigla da medicina baseada em evid\xEAncias.",
+        "\xC9 a sigla que deu origem \xE0 PBE e fala s\xF3 de medicina."
+      ],
+      nota: "Ela ganhou nome nos anos 1990. Depois a ideia se espalhou para enfermagem, nutri\xE7\xE3o, psicologia e fisioterapia."
     },
     MEDIA: {
       grafia: "M\xE9dia",
       pistas: [
-        "\xC9 a soma dos valores dividida pela quantidade deles."
+        "\xC9 a soma dos valores dos participantes dividida pela quantidade deles.",
+        "\xC9 o valor que um \xFAnico participante muito fora do comum consegue puxar."
       ],
       nota: "Nove amigos ganham 2 mil e o d\xE9cimo ganha 100 mil. A conta d\xE1 quase 12 mil, valor que ningu\xE9m ali recebe."
     },
     MEDICAO: {
       grafia: "Medi\xE7\xE3o",
       pistas: [
-        "\xC9 o ato de usar a fita m\xE9trica."
+        "Completa: no estudo, aparelho descalibrado causa erro de..."
       ],
       nota: "Fita que come\xE7a no 2 erra sempre para o mesmo lado. Repetir cem vezes s\xF3 repete o erro."
-    },
-    MEDICO: {
-      grafia: "M\xE9dico",
-      pistas: [
-        "\xC9 quem examina, pede exames e receita rem\xE9dios."
-      ],
-      nota: "O que ele viu em 20 anos conta muito. Ainda assim, ele lembra mais dos que voltaram do que dos que sumiram."
     },
     MEDIDA: {
       grafia: "Medida",
       pistas: [
-        '\xC9 o "38 graus" que voc\xEA l\xEA no term\xF4metro.'
+        "Completa: o risco relativo \xE9 uma... de efeito.",
+        "Completa: a raz\xE3o de riscos \xE9 uma... de associa\xE7\xE3o usada em artigos."
       ],
-      nota: "Se dois aparelhos na mesma testa mostram 36 e 38, o problema \xE9 o aparelho. Bons n\xFAmeros se repetem."
+      nota: "H\xE1 v\xE1rias: diferen\xE7a, raz\xE3o, n\xFAmero necess\xE1rio para tratar. A mesma queda parece grande em uma e pequena em outra."
     },
     MEDIR: {
       grafia: "Medir",
       pistas: [
-        "\xC9 o que se faz com a press\xE3o usando um aparelho no bra\xE7o."
+        "\xC9 o que se faz com o desfecho no come\xE7o e no fim do estudo.",
+        "\xC9 o que o avaliador do estudo faz com a dor, o peso ou a press\xE3o."
       ],
-      nota: "Bra\xE7o apoiado, bexiga vazia, sem conversa. Se cada dia for de um jeito, o n\xFAmero muda sem a press\xE3o mudar."
+      nota: "Se cada dia for de um jeito, o n\xFAmero muda sozinho. Press\xE3o se toma sentado, em sil\xEAncio e com o bra\xE7o apoiado."
     },
-    MEIO: {
-      grafia: "Meio",
+    MEDLINE: {
+      grafia: "MEDLINE",
       pistas: [
-        "\xC9 a metade do caminho, entre o come\xE7o e o final."
+        "\xC9 a base de dados que forma a maior parte do PubMed."
       ],
-      nota: "Espiar o placar no intervalo e parar porque est\xE1 ganhando \xE9 injusto. S\xF3 vale se a regra foi combinada antes."
-    },
-    MELHORA: {
-      grafia: "Melhora",
-      pistas: [
-        "\xC9 passar de dor 8 para dor 3."
-      ],
-      nota: "Pode vir do rem\xE9dio, do tempo ou da expectativa. Quem s\xF3 olha uma pessoa n\xE3o consegue separar os tr\xEAs."
+      nota: "O PubMed \xE9 o site, e ela \xE9 o grosso do estoque. As revistas passam por uma sele\xE7\xE3o para entrar."
     },
     MEMORIA: {
       grafia: "Mem\xF3ria",
       pistas: [
-        "\xC9 o que falha quando se pergunta o que algu\xE9m comeu h\xE1 um ano."
+        "Completa: quem adoeceu lembra mais do que comeu. \xC9 o vi\xE9s de..."
       ],
       nota: "Quem adoeceu fica procurando o motivo e lembra de tudo. Quem est\xE1 bem nem pensa nisso, e a compara\xE7\xE3o entorta."
     },
-    MENOR: {
-      grafia: "Menor",
+    MESH: {
+      grafia: "MeSH",
       pistas: [
-        "\xC9 o que o sinal < quer dizer."
+        "\xC9 o vocabul\xE1rio em ingl\xEAs que organiza os artigos no PubMed.",
+        "\xC9 a lista de termos oficiais em ingl\xEAs usada na busca do PubMed."
       ],
-      nota: "Jogar uma moeda 4 vezes e tirar 4 caras acontece. Em pesquisa pequena, resultado enorme pode ser s\xF3 isso."
-    },
-    MES: {
-      grafia: "M\xEAs",
-      pistas: [
-        "\xC9 o per\xEDodo de cerca de trinta dias entre duas consultas de rotina.",
-        "\xC9 cada uma das doze partes do ano."
-      ],
-      nota: "Um rem\xE9dio de press\xE3o pode ir bem nas primeiras quatro semanas. O paciente vai us\xE1-lo por trinta anos."
+      nota: 'Funciona como etiqueta. Um texto que diz "heart attack" e outro que diz "infarction" ganham a mesma.'
     },
     META: {
       grafia: "Meta",
       pistas: [
-        "\xC9 o term\xF4metro da vaquinha: quanto se quer juntar at\xE9 o fim."
+        "Completa: juntar os n\xFAmeros de v\xE1rios estudos em uma conta s\xF3 \xE9 fazer...-an\xE1lise.",
+        "Completa: a conta que junta v\xE1rios estudos \xE9 a...-an\xE1lise."
       ],
-      nota: "Na pesquisa, \xE9 o n\xFAmero de pessoas a convidar. Parar em 40 quando eram precisas 400 deixa a pergunta sem resposta."
-    },
-    METADE: {
-      grafia: "Metade",
-      pistas: [
-        "\xC9 o mesmo que cinquenta por cento."
-      ],
-      nota: "Cortar assim um risco de 40 em cem poupa 20 pessoas. Cortar assim um de 2 em cem poupa uma."
+      nota: "Dez estudos pequenos, juntos, podem enxergar o que nenhum viu sozinho. Se todos t\xEAm a mesma falha, ela vem junto."
     },
     METODO: {
       grafia: "M\xE9todo",
       pistas: [
-        "\xC9 a receita do estudo: como foi feito, passo a passo."
+        "\xC9 a receita do estudo: quem entrou, o que foi feito e como se mediu.",
+        "\xC9 a parte do artigo que permite a outra equipe repetir o estudo."
       ],
       nota: "Bolo bonito com receita errada \xE9 sorte. Leia essa parte antes da conclus\xE3o, porque \xE9 ela que diz se d\xE1 para confiar."
     },
-    MILHAO: {
-      grafia: "Milh\xE3o",
+    MINIMA: {
+      grafia: "M\xEDnima",
       pistas: [
-        "\xC9 o n\xFAmero um seguido de seis zeros."
+        "Completa: a menor mudan\xE7a que o paciente percebe \xE9 a diferen\xE7a... importante.",
+        "Completa: melhora que o paciente nota passou da diferen\xE7a... importante."
       ],
-      nota: "Um efeito que atinge uma pessoa em cada tantas assim n\xE3o aparece num teste com 30 mil. S\xF3 surge com o uso no mundo todo."
-    },
-    MITO: {
-      grafia: "Mito",
-      pistas: [
-        '\xC9 "usamos s\xF3 10% do c\xE9rebro": muita gente repete, e \xE9 falso.'
-      ],
-      nota: "Os exames de imagem mostram o c\xE9rebro inteiro em uso ao longo do dia. Repeti\xE7\xE3o n\xE3o transforma frase em verdade."
+      nota: "Cair de 7 para 6,8 na escala de dor aparece na conta. Quem sente a dor n\xE3o nota nada."
     },
     MODA: {
       grafia: "Moda",
       pistas: [
-        "\xC9 o valor que mais se repete em um conjunto de n\xFAmeros."
+        "\xC9 o valor que mais se repete entre os dados de um estudo.",
+        "\xC9 a medida que aponta o valor mais comum nos dados."
       ],
       nota: "\xC9 o n\xFAmero do sapato que mais sai na loja. O lojista n\xE3o quer saber a m\xE9dia: ningu\xE9m cal\xE7a 37,4."
     },
     MODELO: {
       grafia: "Modelo",
       pistas: [
-        "\xC9 a conta que o jornal do tempo usa para prever a chuva."
+        "Completa: o rato usado para estudar uma doen\xE7a humana \xE9 um... animal.",
+        "Completa: a f\xF3rmula que prev\xEA o risco de cada paciente \xE9 um... de predi\xE7\xE3o."
       ],
-      nota: "Em sa\xFAde, h\xE1 contas que estimam o risco de infarto. Elas s\xF3 valem depois de acertar em gente que n\xE3o entrou nelas."
-    },
-    MODO: {
-      grafia: "Modo",
-      pistas: [
-        "Completa: ... de preparo \xE9 a parte da receita que ensina a fazer."
-      ],
-      nota: "O artigo tamb\xE9m precisa dessa parte. Se outra equipe n\xE3o consegue repetir o prato, n\xE3o d\xE1 para conferir o gosto."
-    },
-    MOEDA: {
-      grafia: "Moeda",
-      pistas: [
-        "\xC9 o que se joga para o alto no cara ou coroa."
-      ],
-      nota: "Nos estudos, um programa de computador faz esse papel. Ele n\xE3o tem como repetir a jogada at\xE9 sair o que queria."
+      nota: "Muito rem\xE9dio que cura camundongo falha em gente. Serve para escolher o que testar depois."
     },
     MORTE: {
       grafia: "Morte",
       pistas: [
-        "\xC9 o desfecho mais grave que um estudo pode registrar."
+        "\xC9 o desfecho mais grave que um estudo pode registrar.",
+        '\xC9 o evento contado no desfecho "por todas as causas" de um estudo.'
       ],
       nota: "Dor cada um relata de um jeito. Isto n\xE3o: quase ningu\xE9m discorda na hora de anotar."
     },
-    MULHER: {
-      grafia: "Mulher",
+    MUNDO: {
+      grafia: "Mundo",
       pistas: [
-        "\xC9 quem faz mamografia de rotina a partir de certa idade."
+        "Completa: dados da rotina, fora dos ensaios cl\xEDnicos, s\xE3o dados de... real.",
+        "Completa: estudo com pacientes da rotina traz evid\xEAncia de... real."
       ],
-      nota: "Ela ficou fora de muitos estudos antigos. Nos Estados Unidos, um rem\xE9dio para dormir s\xF3 teve a dose dela reduzida ap\xF3s anos de venda."
+      nota: "V\xEAm de prontu\xE1rios e farm\xE1cias. Mostram o paciente que esquece, mistura rem\xE9dios e falta \xE0 consulta."
+    },
+    NARRATIVA: {
+      grafia: "Narrativa",
+      pistas: [
+        "\xC9 a revis\xE3o em que o autor escolhe os estudos sem dizer como procurou."
+      ],
+      nota: "\xC9 boa para conhecer um assunto. Para decidir um tratamento, falta saber o que ele deixou de fora."
+    },
+    NATURAL: {
+      grafia: "Natural",
+      pistas: [
+        "Completa: melhorar sem rem\xE9dio nenhum faz parte da hist\xF3ria... de muitas doen\xE7as."
+      ],
+      nota: "Dor nas costas costuma aliviar em poucas semanas. Quem faz algo no pior dia d\xE1 o cr\xE9dito ao que fez."
     },
     NEGATIVO: {
       grafia: "Negativo",
       pistas: [
-        "\xC9 o teste de covid com um risquinho s\xF3."
+        "\xC9 o resultado do teste que n\xE3o encontrou a doen\xE7a."
       ],
       nota: "Feito no primeiro dia de sintoma, pode n\xE3o achar nada mesmo com o v\xEDrus ali. Repetir depois ajuda."
     },
     NEXO: {
       grafia: "Nexo",
       pistas: [
-        "Completa: afirma\xE7\xE3o sem p\xE9 nem cabe\xE7a \xE9 afirma\xE7\xE3o sem..."
+        "Completa: o estudo que mostra que uma coisa provocou a outra mostra o... causal.",
+        "Completa: provar que o trabalho causou a doen\xE7a do paciente \xE9 provar o... causal."
       ],
       nota: "Duas coisas no mesmo dia n\xE3o bastam para ligar uma \xE0 outra. Falta explicar por onde uma levou \xE0 outra."
     },
     NIVEL: {
       grafia: "N\xEDvel",
       pistas: [
-        "Completa: 95% \xE9 o... de confian\xE7a mais usado nos estudos."
+        "Completa: 95% \xE9 o... de confian\xE7a mais usado nos estudos.",
+        "Completa: revis\xE3o sistem\xE1tica e relato de caso t\xEAm... de evid\xEAncia diferente."
       ],
       nota: "Para ter mais seguran\xE7a de acertar o alvo, usa-se uma rede maior. Por isso 99% d\xE1 uma faixa mais larga que 95%."
     },
-    NORMA: {
-      grafia: "Norma",
+    NNH: {
+      grafia: "NNH",
       pistas: [
-        "\xC9 a regra que a revista exige que o autor siga."
+        "\xC9 a sigla de quantos pacientes tratados bastam para um sofrer um dano.",
+        "\xC9 a sigla parecida com NNT, mas que conta pacientes at\xE9 aparecer um dano."
       ],
-      nota: "ABNT e Vancouver dizem como escrever as refer\xEAncias. Com todas iguais, o leitor acha o trabalho citado sem sofrer."
+      nota: "Aqui, quanto maior, melhor. Coloque ao lado do n\xFAmero de quem se beneficia e veja qual chega primeiro."
     },
-    NOTA: {
-      grafia: "Nota",
+    NNT: {
+      grafia: "NNT",
       pistas: [
-        "\xC9 o n\xFAmero dado pelo paciente \xE0 pr\xF3pria dor.",
-        "Completa: na escala de dor, zero \xE9 a... mais baixa."
+        "\xC9 a sigla de quantos pacientes \xE9 preciso tratar para um se beneficiar.",
+        "\xC9 a sigla que, igual a 10, diz: trate dez pacientes para um se beneficiar."
       ],
-      nota: "O 7 de uma pessoa pode ser o 4 de outra. O que ajuda \xE9 ver quanto cada uma mudou em rela\xE7\xE3o a si mesma."
+      nota: "Se for 50, 49 tomam o rem\xE9dio sem ganhar aquilo. Quanto menor o n\xFAmero, melhor para quem toma."
     },
-    NOTICIA: {
-      grafia: "Not\xEDcia",
+    NORMAL: {
+      grafia: "Normal",
       pistas: [
-        "\xC9 o que passa no telejornal quando sai uma descoberta."
+        "Completa: quando os dados formam uma curva em sino, a distribui\xE7\xE3o \xE9...",
+        "\xC9 a distribui\xE7\xE3o dos dados em que m\xE9dia, mediana e moda s\xE3o iguais."
       ],
-      nota: "Duas perguntas resolvem quase tudo: foi feito em gente? Em quantas pessoas?"
+      nota: "A altura das pessoas \xE9 assim: muita gente no meio e pouca nas pontas. Tempo de interna\xE7\xE3o n\xE3o \xE9."
+    },
+    NOT: {
+      grafia: "NOT",
+      pistas: [
+        "\xC9 o operador que tira um termo da busca no PubMed.",
+        "\xC9 a palavrinha em ingl\xEAs que exclui um assunto da busca no PubMed."
+      ],
+      nota: 'Use pouco. Tirar "adultos" tamb\xE9m elimina o artigo que estudou adultos e crian\xE7as ao mesmo tempo.'
     },
     NULA: {
       grafia: "Nula",
       pistas: [
-        "Completa: a hip\xF3tese que diz n\xE3o haver diferen\xE7a se chama hip\xF3tese..."
+        "Completa: a hip\xF3tese que diz n\xE3o haver diferen\xE7a se chama hip\xF3tese...",
+        "\xC9 a hip\xF3tese que o valor de p coloca \xE0 prova."
       ],
       nota: '\xC9 o "inocente at\xE9 prova em contr\xE1rio" da estat\xEDstica. O teste pergunta se os dados combinam com essa ideia.'
     },
     NULO: {
       grafia: "Nulo",
       pistas: [
-        "\xC9 como fica o efeito quando os dois grupos terminam iguais."
+        "\xC9 como fica o efeito quando os dois grupos terminam iguais.",
+        "\xC9 o resultado do estudo que n\xE3o mostra diferen\xE7a alguma."
       ],
       nota: "Cuidado: com s\xF3 dez pessoas em cada lado, o empate pode ser falta de gente, e n\xE3o falta de efeito."
+    },
+    NUMERADOR: {
+      grafia: "Numerador",
+      pistas: [
+        "\xC9 o n\xFAmero de cima na conta do risco: quantas pessoas adoeceram."
+      ],
+      nota: "Ele depende de quem procura. Com mais exames, aparecem mais casos, mesmo sem mais gente doente."
     },
     NUMERO: {
       grafia: "N\xFAmero",
       pistas: [
-        '\xC9 o que falta em frases como "muita gente melhorou".'
+        "Completa: NNT \xE9 o... necess\xE1rio para tratar, uma medida de efeito.",
+        "Completa: quantos pacientes tratar para um se beneficiar \xE9 o... necess\xE1rio para tratar."
       ],
-      nota: 'Pergunte sempre: quantas, de quantas? "Oito" pode ser de dez ou de mil.'
+      nota: "NNT de 20 quer dizer: vinte pessoas tomam o rem\xE9dio para uma escapar do infarto. As outras tomam sem esse ganho."
     },
     OBITO: {
       grafia: "\xD3bito",
       pistas: [
-        "\xC9 a palavra usada para morte nos registros de sa\xFAde."
+        "\xC9 o desfecho anotado quando um participante morre.",
+        "\xC9 o evento que os estudos contam para calcular a sobrevida."
       ],
       nota: "No Brasil, um atestado assinado registra o motivo. Somando todos, d\xE1 para saber do que mais se morre em cada cidade."
+    },
+    OBJETIVO: {
+      grafia: "Objetivo",
+      pistas: [
+        "\xC9 a frase do artigo que diz o que o estudo quis descobrir."
+      ],
+      nota: "Compare com a conclus\xE3o. Se um fala de dor e a outra comemora o sono, algu\xE9m mudou de assunto."
     },
     OBSERVADOR: {
       grafia: "Observador",
       pistas: [
-        "\xC9 quem olha e anota sem interferir."
+        "\xC9 quem mede o desfecho e pode favorecer um lado se souber quem recebeu o qu\xEA."
       ],
       nota: "O pai acha que o filho \xE9 o melhor do time. Quem avalia o paciente sem saber o que ele tomou escapa dessa torcida."
     },
     OBSERVAR: {
       grafia: "Observar",
       pistas: [
-        "\xC9 ver quem j\xE1 fuma e quem n\xE3o fuma, sem pedir que ningu\xE9m mude."
+        "\xC9 s\xF3 o que o pesquisador faz no estudo de coorte, sem mexer em nada."
       ],
       nota: "\xC0s vezes \xE9 o \xFAnico jeito: n\xE3o se pode mandar algu\xE9m fumar para ver o que d\xE1. O pre\xE7o \xE9 ficar mais dif\xEDcil provar a causa."
-    },
-    OBVIO: {
-      grafia: "\xD3bvio",
-      pistas: [
-        "\xC9 o que parece t\xE3o claro que ningu\xE9m pensa em testar."
-      ],
-      nota: "Parecia claro que repouso na cama curava dor nas costas. Testaram: na dor recente, seguir ativo deu resultado um pouco melhor."
-    },
-    OCASIAO: {
-      grafia: "Ocasi\xE3o",
-      pistas: [
-        "Completa: a... faz o ladr\xE3o."
-      ],
-      nota: "Press\xE3o alta em um dia de susto n\xE3o \xE9 diagn\xF3stico. Mede-se de novo, em dias diferentes, antes de tratar."
     },
     ODDS: {
       grafia: "Odds",
       pistas: [
-        '\xC9 a palavra inglesa para chance que aparece antes de "ratio".'
+        '\xC9 a palavra inglesa que aparece antes de "ratio" nos artigos.',
+        "Completa: a medida comum em estudos de caso-controle \xE9 a... ratio."
       ],
       nota: "Se 20 em cem adoecem, ela \xE9 20 contra 80, ou 0,25. O risco \xE9 20 em cem, ou 0,20. S\xE3o parecidos, sem serem iguais."
     },
     OMISSAO: {
       grafia: "Omiss\xE3o",
       pistas: [
-        "\xC9 deixar de contar um resultado que n\xE3o agradou."
+        "\xC9 deixar fora do artigo o desfecho que n\xE3o agradou."
       ],
       nota: "A equipe mediu dor, sono e humor, e o artigo s\xF3 fala de sono. O que aconteceu com os outros dois?"
     },
     OPACO: {
       grafia: "Opaco",
       pistas: [
-        "\xC9 como deve ser o envelope do sorteio, para ningu\xE9m ver o que tem dentro."
+        "\xC9 como deve ser o envelope do sorteio no estudo, para ningu\xE9m espiar o grupo.",
+        "\xC9 o envelope que n\xE3o deixa ver, contra a luz, o grupo do participante."
       ],
       nota: "Contra a luz, papel fino mostra tudo. Quem v\xEA o pr\xF3ximo grupo pode escolher quem entra nele."
     },
     OPINIAO: {
       grafia: "Opini\xE3o",
       pistas: [
-        "\xC9 o que um especialista acha, sem apresentar dados."
+        "\xC9 o que o especialista d\xE1 quando n\xE3o apresenta estudos."
       ],
       nota: '"Na minha experi\xEAncia" vale quando n\xE3o h\xE1 pesquisa. Quando h\xE1, a conversa come\xE7a por ela.'
-    },
-    ORDEM: {
-      grafia: "Ordem",
-      pistas: [
-        "\xC9 o que voc\xEA muda quando embaralha as cartas."
-      ],
-      nota: "Mandar um para c\xE1 e outro para l\xE1, na sequ\xEAncia de chegada, n\xE3o \xE9 sorteio: qualquer um adivinha o pr\xF3ximo."
-    },
-    ORIGEM: {
-      grafia: "Origem",
-      pistas: [
-        "\xC9 o lugar de onde um surto come\xE7ou."
-      ],
-      nota: "Numa festa em que muitos passaram mal, pergunta-se o que cada um comeu. A maionese costuma ser a primeira suspeita."
     },
     PACIENTE: {
       grafia: "Paciente",
       pistas: [
-        "\xC9 quem recebe o tratamento."
+        "Completa: na sigla PICO, a letra P quer dizer... ou popula\xE7\xE3o."
       ],
       nota: "O m\xE9dico olha o exame, e a pessoa quer voltar a subir a escada. Boa pesquisa mede as duas coisas."
     },
     PADRAO: {
       grafia: "Padr\xE3o",
       pistas: [
-        "\xC9 o que se repete, como o desenho do azulejo."
+        "Completa: o melhor teste que existe, usado para julgar os outros, \xE9 o...-ouro.",
+        "Completa: no estudo, desvio-... mede o quanto os dados se espalham."
       ],
-      nota: "A gente v\xEA rosto at\xE9 em tomada. Em n\xFAmero sorteado tamb\xE9m d\xE1 para enxergar desenho que n\xE3o existe."
+      nota: "\xC0s vezes \xE9 a bi\xF3psia. O teste novo \xE9 barato e r\xE1pido, e a pergunta \xE9 quantas vezes ele concorda com o melhor."
     },
     PAINEL: {
       grafia: "Painel",
       pistas: [
-        "\xC9 o grupo de especialistas reunido para escrever recomenda\xE7\xF5es."
+        "\xC9 o grupo de especialistas reunido para escrever a diretriz.",
+        "Completa: a diretriz \xE9 votada por um... de especialistas."
       ],
       nota: "Eles leem os estudos, votam e devem dizer quem ali recebe dinheiro de empresa. Procure essa parte."
-    },
-    PAIS: {
-      grafia: "Pais",
-      pistas: [
-        "S\xE3o os respons\xE1veis que autorizam uma crian\xE7a a participar da pesquisa."
-      ],
-      nota: 'A crian\xE7a tamb\xE9m \xE9 ouvida, com palavras da idade dela. "Vai ter uma picadinha" faz parte da explica\xE7\xE3o.'
     },
     PALAVRA: {
       grafia: "Palavra",
       pistas: [
-        "\xC9 o que voc\xEA digita no campo de busca do PubMed."
+        "Completa: o termo que resume o assunto do artigo e ajuda na busca \xE9 a...-chave."
       ],
       nota: '"Press\xE3o alta", "hipertens\xE3o" e "hypertension" trazem listas diferentes. Tente as tr\xEAs.'
     },
-    PALPITE: {
-      grafia: "Palpite",
+    PARALELO: {
+      grafia: "Paralelo",
       pistas: [
-        "\xC9 dizer o placar antes do jogo."
+        "Completa: dois grupos acompanhados ao mesmo tempo formam um estudo..."
       ],
-      nota: "Pesquisador tamb\xE9m aposta em um lado. Por isso as regras s\xE3o escritas antes de a bola rolar."
-    },
-    PANDEMIA: {
-      grafia: "Pandemia",
-      pistas: [
-        "\xC9 o que a covid-19 virou em mar\xE7o de 2020, segundo a OMS."
-      ],
-      nota: "A palavra fala de quantos pa\xEDses foram atingidos. Uma doen\xE7a leve tamb\xE9m pode virar uma."
-    },
-    PAR: {
-      grafia: "Par",
-      pistas: [
-        "\xC9 a dupla que se forma com dois sapatos do mesmo modelo."
-      ],
-      nota: "Na pesquisa, junta-se dona Ana, 60 anos e fumante, com dona Rita, 60 e fumante. A idade e o cigarro deixam de atrapalhar."
+      nota: "Cada pessoa fica no seu grupo at\xE9 o fim. \xC9 o formato mais comum entre os estudos com sorteio."
     },
     PARECER: {
       grafia: "Parecer",
       pistas: [
-        "\xC9 o documento em que o revisor d\xE1 sua avalia\xE7\xE3o."
+        "\xC9 o documento em que o revisor avalia o artigo enviado \xE0 revista."
       ],
       nota: 'Costuma ser direto: "faltou explicar como sortearam". O autor responde, corrige e manda de novo.'
     },
     PARES: {
       grafia: "Pares",
       pistas: [
-        "S\xE3o os colegas da \xE1rea que revisam um artigo antes da publica\xE7\xE3o."
+        "Completa: quando colegas da \xE1rea avaliam o artigo, h\xE1 revis\xE3o por...",
+        "S\xE3o os colegas cientistas que avaliam o artigo antes da publica\xE7\xE3o."
       ],
       nota: "Dois ou tr\xEAs deles leem e apontam falhas. Eles n\xE3o repetem o estudo, e muita coisa errada passa."
+    },
+    PASSO: {
+      grafia: "Passo",
+      pistas: [
+        "Completa: formular uma boa pergunta \xE9 o primeiro... da PBE.",
+        "\xC9 cada parte do caminho da PBE: a busca \xE9 o segundo."
+      ],
+      nota: "Quem pula esse e vai direto ao Google acha de tudo, menos o que precisava."
     },
     PATROCINIO: {
       grafia: "Patroc\xEDnio",
       pistas: [
-        "\xC9 o logotipo da empresa na camisa do time."
+        "\xC9 o dinheiro da empresa que banca o estudo e precisa ser declarado."
       ],
-      nota: "Pesquisa tamb\xE9m tem o seu, s\xF3 que sem logotipo. A informa\xE7\xE3o fica escondida no fim do artigo."
+      nota: "A informa\xE7\xE3o costuma ficar no fim do artigo. Veja se quem pagou tamb\xE9m escolheu com o que comparar."
     },
-    PERCENTUAL: {
-      grafia: "Percentual",
+    PBE: {
+      grafia: "PBE",
       pistas: [
-        "\xC9 a quantidade expressa em cada cem."
+        "\xC9 a sigla da pr\xE1tica baseada em evid\xEAncias.",
+        "\xC9 a sigla que une evid\xEAncia, experi\xEAncia cl\xEDnica e valores do paciente."
       ],
-      nota: '"50% melhoraram" pode ser 500 de mil ou 1 de 2. Pe\xE7a sempre o n\xFAmero de pessoas por tr\xE1s.'
+      nota: "Junta tr\xEAs coisas na mesma conversa: os estudos, a viv\xEAncia do profissional e o que o paciente quer."
+    },
+    PEDRO: {
+      grafia: "PEDro",
+      pistas: [
+        "\xC9 a base de dados com estudos de fisioterapia que tem nome de gente.",
+        "\xC9 a base de fisioterapia que d\xE1 nota aos ensaios cl\xEDnicos."
+      ],
+      nota: "Foi criada na Austr\xE1lia e \xE9 gratuita. Cada ensaio cl\xEDnico ganha uma nota de 0 a 10 pelo m\xE9todo."
     },
     PERDA: {
       grafia: "Perda",
       pistas: [
-        "\xC9 o participante que some antes de o estudo acabar."
+        "Completa: participante que some antes do fim \xE9 uma... de seguimento.",
+        "\xC9 a sa\xEDda de um participante, que o artigo deve contar e explicar."
       ],
       nota: "Um que sai faz pouca falta. Trinta de cem, todos do grupo do rem\xE9dio, j\xE1 pedem explica\xE7\xE3o."
     },
     PERDAS: {
       grafia: "Perdas",
       pistas: [
-        "S\xE3o os participantes que n\xE3o chegaram ao fim do estudo."
+        "S\xE3o os participantes que n\xE3o chegaram ao fim do estudo.",
+        "Completa: o estudo com muitas... de seguimento merece desconfian\xE7a."
       ],
       nota: "Entraram 200 e o resultado fala de 140. Procure onde o artigo conta o que houve com os outros 60."
     },
     PERGUNTA: {
       grafia: "Pergunta",
       pistas: [
-        '\xC9 a frase que termina com "?" e d\xE1 in\xEDcio a toda pesquisa.'
+        "\xC9 o primeiro passo da PBE, montado com a estrat\xE9gia PICO."
       ],
       nota: '"Vitamina C faz bem?" \xE9 vaga. "Encurta o resfriado em adultos, comparada com nada?" j\xE1 d\xE1 para testar.'
-    },
-    PESAR: {
-      grafia: "Pesar",
-      pistas: [
-        "\xC9 colocar na balan\xE7a."
-      ],
-      nota: "De um lado, um infarto a menos. Do outro, tosse seca todo dia. Cada paciente p\xF5e o dedo num prato diferente."
     },
     PESO: {
       grafia: "Peso",
       pistas: [
-        "\xC9 o que se mede na balan\xE7a, em quilos."
+        "\xC9 o quanto cada estudo conta no resultado da metan\xE1lise.",
+        "\xC9 o que um estudo grande tem a mais que um pequeno na metan\xE1lise."
       ],
-      nota: "Depois do almo\xE7o e de roupa, d\xE1 mais. Mesma balan\xE7a, mesma hora e pouca roupa: a\xED a mudan\xE7a \xE9 de verdade."
+      nota: "Estudo com mil pessoas puxa o resultado mais que um com trinta. Por isso o quadradinho dele \xE9 maior no gr\xE1fico."
     },
     PESQUISA: {
       grafia: "Pesquisa",
       pistas: [
-        "\xC9 o trabalho de investigar algo com m\xE9todo."
+        "\xC9 a investiga\xE7\xE3o feita com m\xE9todo cient\xEDfico para descobrir algo novo."
       ],
       nota: "Ler tr\xEAs sites que concordam com voc\xEA \xE9 outra coisa. Aqui se procura tamb\xE9m o que pode provar que voc\xEA errou."
     },
     PICO: {
       grafia: "Pico",
       pistas: [
-        "\xC9 o ponto mais alto da curva de uma epidemia."
+        "\xC9 a sigla que monta a pergunta cl\xEDnica em quatro partes.",
+        "\xC9 a sigla de paciente, interven\xE7\xE3o, compara\xE7\xE3o e desfecho."
       ],
-      nota: "Depois dele, os casos novos come\xE7am a cair. S\xF3 d\xE1 para saber que ele chegou alguns dias depois que passou."
+      nota: 'S\xE3o elas: paciente, interven\xE7\xE3o, compara\xE7\xE3o e desfecho. Com as quatro, "ch\xE1 faz bem?" vira algo que d\xE1 para buscar.'
+    },
+    PILAR: {
+      grafia: "Pilar",
+      pistas: [
+        "\xC9 cada um dos tr\xEAs apoios da PBE, como a evid\xEAncia cient\xEDfica.",
+        "Completa: os valores do paciente s\xE3o um... da PBE."
+      ],
+      nota: "Os outros dois s\xE3o a viv\xEAncia do profissional e o que o paciente valoriza. Tire um e a mesa cai."
     },
     PILOTO: {
       grafia: "Piloto",
       pistas: [
-        "\xC9 o estudo pequeno, de treino, feito antes do grande."
+        "\xC9 o estudo pequeno, de treino, feito antes do grande.",
+        "Completa: antes do estudo grande, testa-se o plano em um estudo..."
       ],
       nota: "\xC9 provar o molho antes da festa. Descobre-se que o question\xE1rio \xE9 longo demais, e n\xE3o se o rem\xE9dio funciona."
-    },
-    PILULA: {
-      grafia: "P\xEDlula",
-      pistas: [
-        "\xC9 o rem\xE9dio pequeno que se engole com \xE1gua."
-      ],
-      nota: "Uma azul de verdade contra uma branca de mentira entrega o segredo. As duas precisam ter a mesma cara."
-    },
-    PIORA: {
-      grafia: "Piora",
-      pistas: [
-        "\xC9 passar de dor 3 para dor 8."
-      ],
-      nota: "\xC9 nessa hora que se procura ajuda. Como dali a tend\xEAncia \xE9 baixar, qualquer coisa que se tome parece milagrosa."
     },
     PIRAMIDE: {
       grafia: "Pir\xE2mide",
@@ -21853,81 +21931,70 @@ var cruzada_default = {
       ],
       nota: "Serve de atalho, como estrelas de hotel. Antes de reservar, voc\xEA ainda l\xEA os coment\xE1rios."
     },
-    PLACA: {
-      grafia: "Placa",
-      pistas: [
-        "\xC9 o que se acumula nos dentes de quem n\xE3o escova."
-      ],
-      nota: "O dentista pinta os dentes e conta as partes coloridas. Assim d\xE1 para comparar duas escovas com n\xFAmeros."
-    },
     PLAGIO: {
       grafia: "Pl\xE1gio",
       pistas: [
-        "\xC9 usar o texto de outra pessoa como se fosse seu."
+        "\xC9 publicar como seu o texto de outro pesquisador.",
+        "\xC9 a c\xF3pia sem cr\xE9dito, que pode levar \xE0 retrata\xE7\xE3o do artigo."
       ],
       nota: "Copiar um par\xE1grafo e s\xF3 trocar as palavras tamb\xE9m conta. Na d\xFAvida, diga de onde veio."
-    },
-    PLANILHA: {
-      grafia: "Planilha",
-      pistas: [
-        "\xC9 o arquivo do Excel em que os dados s\xE3o digitados."
-      ],
-      nota: "Um dedo escorrega e a idade vira 350. Duas pessoas digitando separado acham esse tipo de trope\xE7o."
     },
     PLANO: {
       grafia: "Plano",
       pistas: [
-        "\xC9 o que a equipe escreve antes de come\xE7ar, dizendo o que vai fazer."
+        "Completa: decidir as contas antes de ver os dados \xE9 seguir um... de an\xE1lise.",
+        "\xC9 o que o pesquisador registra antes da coleta de dados."
       ],
       nota: "\xC9 cantar a ca\xE7apa antes da tacada. Quem s\xF3 anuncia depois que a bola caiu sempre parece craque."
     },
     PLAUSIVEL: {
       grafia: "Plaus\xEDvel",
       pistas: [
-        "\xC9 a explica\xE7\xE3o que faz sentido com o que j\xE1 se sabe."
+        "\xC9 a hip\xF3tese que faz sentido com o que j\xE1 se sabe do corpo."
       ],
       nota: '"Lavar as m\xE3os evita diarreia" combina com o que se sabe de micr\xF3bios. Combinar anima, mas ainda falta testar.'
     },
     PONTO: {
       grafia: "Ponto",
       pistas: [
-        "\xC9 o sinal que os americanos usam no lugar da nossa v\xEDrgula, em 0.05."
+        "Completa: o... de corte separa o exame normal do alterado.",
+        "Completa: o valor em que o teste passa de negativo a positivo \xE9 o... de corte."
       ],
-      nota: 'O 0.05 dos artigos em ingl\xEAs \xE9 o nosso 0,05. J\xE1 o "1,200" deles \xE9 mil e duzentos.'
+      nota: "Mude o lugar dele e mudam os doentes. Com glicose de jejum, 126 j\xE1 aponta diabetes, e 125 ainda n\xE3o."
     },
     POPULACAO: {
       grafia: "Popula\xE7\xE3o",
       pistas: [
-        "\xC9 o conjunto de todas as pessoas sobre as quais se quer saber algo.",
-        "\xC9 o que o IBGE conta de tempos em tempos."
+        "\xC9 o conjunto de todas as pessoas sobre as quais o estudo quer concluir algo."
       ],
       nota: 'Pode ser "todas as crian\xE7as com asma do Brasil". Como n\xE3o d\xE1 para chamar todas, estuda-se uma parte.'
     },
     PORCENTAGEM: {
       grafia: "Porcentagem",
       pistas: [
-        "\xC9 o que o s\xEDmbolo % indica."
+        "\xC9 a forma de dizer que 12 de 40 participantes s\xE3o 30 em cada cem."
       ],
       nota: "Subir de 10% para 20% \xE9 dobrar, ou ganhar 10 pontos. As duas formas est\xE3o certas, e a primeira faz mais barulho."
     },
     POSITIVO: {
       grafia: "Positivo",
       pistas: [
-        "\xC9 o teste de gravidez com dois risquinhos."
+        "\xC9 o resultado do teste que aponta a doen\xE7a."
       ],
       nota: "Quando a doen\xE7a \xE9 rara, muita gente que recebe esse resultado n\xE3o a tem. Por isso se repete ou se faz outro exame."
     },
     PRATICA: {
       grafia: "Pr\xE1tica",
       pistas: [
-        "\xC9 o que se faz no dia a dia do atendimento."
+        "Completa: PBE \xE9 a sigla de... baseada em evid\xEAncias."
       ],
       nota: "A lavagem das m\xE3os mostrou resultado em 1847 e levou d\xE9cadas para virar rotina. Saber e fazer andam em passos diferentes."
     },
     PRAZO: {
       grafia: "Prazo",
       pistas: [
-        "\xC9 a data em que o trabalho precisa estar entregue."
+        "Completa: seguir os participantes por dez anos mostra o efeito a longo...",
+        "Completa: estudo de quatro semanas s\xF3 mostra o efeito a curto..."
       ],
       nota: "Dieta que funciona em 6 semanas pode n\xE3o resistir a um ano. Pergunte at\xE9 quando o estudo acompanhou as pessoas."
     },
@@ -21938,19 +22005,26 @@ var cruzada_default = {
       ],
       nota: "Dardos todos juntinhos s\xE3o isso, mesmo longe do centro. Chamar mais gente junta os dardos, sem corrigir a mira."
     },
-    PRECO: {
-      grafia: "Pre\xE7o",
+    PREDATORIA: {
+      grafia: "Predat\xF3ria",
       pistas: [
-        "\xC9 o n\xFAmero na etiqueta da prateleira."
+        "\xC9 a revista que publica qualquer artigo de quem paga."
       ],
-      nota: "O gen\xE9rico custa menos e tem a mesma subst\xE2ncia na mesma dose. Pagar mais n\xE3o faz curar melhor."
+      nota: "J\xE1 aceitaram texto sem sentido, feito de prop\xF3sito para testar. Prometer resposta em dois dias \xE9 sinal ruim."
     },
-    PREFACIO: {
-      grafia: "Pref\xE1cio",
+    PREDITIVO: {
+      grafia: "Preditivo",
       pistas: [
-        "\xC9 o texto que apresenta o livro antes do primeiro cap\xEDtulo."
+        "Completa: a chance de estar doente quando o teste d\xE1 positivo \xE9 o valor... positivo."
       ],
-      nota: "Quem escreve costuma ser amigo do autor. Vale como apresenta\xE7\xE3o, e nunca como prova."
+      nota: "Ele muda com o lugar. O mesmo teste erra mais onde a doen\xE7a \xE9 rara do que no hospital especializado."
+    },
+    PREFERENCIA: {
+      grafia: "Prefer\xEAncia",
+      pistas: [
+        "\xC9 o que o paciente diz querer, e a PBE leva em conta."
+      ],
+      nota: "Entre um comprimido por dia e uma inje\xE7\xE3o por m\xEAs, com o mesmo efeito, quem escolhe \xE9 quem vai tomar."
     },
     PREPRINT: {
       grafia: "Preprint",
@@ -21962,28 +22036,29 @@ var cruzada_default = {
     PREVENCAO: {
       grafia: "Preven\xE7\xE3o",
       pistas: [
-        "\xC9 usar capacete antes de cair da moto."
+        "\xC9 o tipo de pergunta cl\xEDnica sobre como evitar que a doen\xE7a apare\xE7a."
       ],
       nota: "O resultado dela \xE9 algo que deixou de acontecer. Por isso \xE9 dif\xEDcil de ver, e s\xF3 aparece comparando muita gente."
     },
-    PRODUTO: {
-      grafia: "Produto",
+    PRISMA: {
+      grafia: "PRISMA",
       pistas: [
-        "\xC9 o que est\xE1 \xE0 venda na prateleira da loja."
+        "\xC9 a norma que diz o que uma revis\xE3o sistem\xE1tica deve relatar.",
+        "\xC9 a norma de relato da revis\xE3o sistem\xE1tica que tem nome de s\xF3lido geom\xE9trico."
       ],
-      nota: '"Testado e aprovado" no r\xF3tulo pede tr\xEAs perguntas: por quem, em quantas pessoas e comparado com o qu\xEA?'
+      nota: "Ela pede uma figura que mostra quantos estudos foram achados, lidos e deixados de fora, com o motivo."
     },
     PRONTUARIO: {
       grafia: "Prontu\xE1rio",
       pistas: [
-        "\xC9 onde a equipe anota tudo sobre o atendimento do paciente."
+        "\xC9 o registro do atendimento que serve de fonte para estudos sobre o passado."
       ],
       nota: "Se ningu\xE9m escreveu que ele fuma, n\xE3o quer dizer que n\xE3o fuma. Talvez s\xF3 n\xE3o tenham perguntado."
     },
     PROPORCAO: {
       grafia: "Propor\xE7\xE3o",
       pistas: [
-        "\xC9 a parte dividida pelo todo."
+        "\xC9 a parte dividida pelo todo, como participantes doentes entre todos."
       ],
       nota: "Vinte doentes em cem pessoas d\xE3o 0,2. Duzentos em mil tamb\xE9m. O tamanho muda, e a conta \xE9 igual."
     },
@@ -21994,33 +22069,34 @@ var cruzada_default = {
       ],
       nota: "\xC9 filmar em vez de pedir que contem o filme depois. Ningu\xE9m precisa lembrar o que comeu em 2010."
     },
-    PROVA: {
-      grafia: "Prova",
+    PROSPERO: {
+      grafia: "PROSPERO",
       pistas: [
-        "\xC9 o que falta a quem afirma sem mostrar estudo nenhum."
+        "\xC9 o site em que se registram revis\xF5es sistem\xE1ticas antes de come\xE7ar."
       ],
-      nota: "Quem diz que h\xE1 um drag\xE3o na garagem \xE9 que precisa mostr\xE1-lo. Voc\xEA n\xE3o tem de demonstrar que ele n\xE3o existe."
-    },
-    PROVAR: {
-      grafia: "Provar",
-      pistas: [
-        "\xC9 mostrar que algo \xE9 verdade, sem deixar d\xFAvida."
-      ],
-      nota: "Na matem\xE1tica d\xE1. Em sa\xFAde, prefere-se dizer que os dados apoiam ou n\xE3o a ideia, com a porta aberta."
+      nota: "A equipe avisa ali o que vai medir. Se o artigo final mudou de assunto, d\xE1 para descobrir."
     },
     PUBLICACAO: {
       grafia: "Publica\xE7\xE3o",
       pistas: [
-        "\xC9 o momento em que o artigo sai na revista."
+        "Completa: estudo sem efeito fica na gaveta, e nasce o vi\xE9s de..."
       ],
       nota: "Estudo que deu certo chega l\xE1 com mais facilidade. Os que deram errado ficam na gaveta, e a gente s\xF3 v\xEA metade da hist\xF3ria."
     },
     PUBMED: {
       grafia: "PubMed",
       pistas: [
-        "\xC9 o site gratuito em que se procuram artigos de sa\xFAde."
+        "\xC9 o site gratuito em que se procuram artigos de sa\xFAde.",
+        "\xC9 a porta gratuita para milh\xF5es de resumos de artigos em sa\xFAde."
       ],
       nota: "\xC9 mantido pela biblioteca nacional de medicina dos Estados Unidos. Estar nele n\xE3o \xE9 selo de que o estudo \xE9 bom."
+    },
+    QUADRADO: {
+      grafia: "Quadrado",
+      pistas: [
+        "\xC9 a figura que representa cada estudo no gr\xE1fico de floresta."
+      ],
+      nota: "Quanto maior, mais aquele estudo pesou na conta. Em geral, \xE9 porque tinha mais gente."
     },
     QUALIDADE: {
       grafia: "Qualidade",
@@ -22029,17 +22105,25 @@ var cruzada_default = {
       ],
       nota: "Dez testemunhas que n\xE3o viram o acidente n\xE3o valem uma que viu. Com estudos \xE9 parecido."
     },
-    QUARTO: {
-      grafia: "Quarto",
+    QUALITATIVA: {
+      grafia: "Qualitativa",
       pistas: [
-        "\xC9 a fatia de uma pizza cortada em 4 partes iguais."
+        "\xC9 a pesquisa que busca entender experi\xEAncias, em vez de contar casos."
       ],
-      nota: '"25%" e "uma em cada 4 pessoas" s\xE3o a mesma coisa. Numa mesa com quatro amigos, a segunda d\xE1 para enxergar.'
+      nota: 'Ela pergunta "como \xE9 viver com isso?". Vinte conversas boas podem explicar por que ningu\xE9m segue a dieta.'
+    },
+    QUASE: {
+      grafia: "Quase",
+      pistas: [
+        "Completa: o experimento feito sem sorteio \xE9 um estudo...-experimental.",
+        "Completa: sem sorteio, o estudo de interven\xE7\xE3o \xE9 chamado de...-experimento."
+      ],
+      nota: "Compara a escola que adotou a merenda nova com a vizinha. As duas j\xE1 podiam ser diferentes antes."
     },
     RACIOCINIO: {
       grafia: "Racioc\xEDnio",
       pistas: [
-        "\xC9 pensar passo a passo at\xE9 chegar a uma resposta."
+        "Completa: juntar o que o paciente conta, exames e probabilidades \xE9 o... cl\xEDnico."
       ],
       nota: '"Febre, tosse, chiado: pode ser pneumonia, vou pedir um raio X." Dizer os passos em voz alta mostra onde est\xE1 a falha.'
     },
@@ -22050,26 +22134,43 @@ var cruzada_default = {
       ],
       nota: "Embaralhar espalha tudo pelos dois lados: idade, cigarro e at\xE9 aquilo que ningu\xE9m lembrou de perguntar."
     },
+    RAPIDA: {
+      grafia: "R\xE1pida",
+      pistas: [
+        "Completa: a revis\xE3o que corta etapas para responder logo \xE9 a revis\xE3o...",
+        "\xC9 a revis\xE3o feita em semanas, com menos etapas que a sistem\xE1tica."
+      ],
+      nota: "Na covid, decis\xF5es n\xE3o podiam esperar um ano. Ela ganha tempo e aceita o risco de perder algum estudo."
+    },
     RARO: {
       grafia: "Raro",
       pistas: [
-        "\xC9 o problema que atinge uma pessoa em cada cinco mil."
+        "\xC9 o efeito adverso que s\xF3 aparece quando milhares de pessoas usam o rem\xE9dio.",
+        "\xC9 o tipo de evento que um estudo pequeno costuma deixar passar."
       ],
       nota: "Um teste com 100 volunt\xE1rios pode terminar sem ver nenhum caso. Isso n\xE3o quer dizer que o problema n\xE3o exista."
+    },
+    RASTREIO: {
+      grafia: "Rastreio",
+      pistas: [
+        "\xC9 o teste feito em quem n\xE3o sente nada, para achar a doen\xE7a cedo."
+      ],
+      nota: "Achar cedo nem sempre ajuda. \xC0s vezes descobre algo que nunca faria mal e leva a um tratamento \xE0 toa."
     },
     RAZAO: {
       grafia: "Raz\xE3o",
       pistas: [
-        "\xC9 o resultado de dividir um risco pelo outro."
+        "\xC9 o resultado de dividir um risco pelo outro.",
+        "Completa: a divis\xE3o do risco de um grupo pelo do outro \xE9 a... de riscos."
       ],
       nota: "Dez em cem contra cinco em cem d\xE1 2: o dobro. Quando a conta d\xE1 1, ningu\xE9m levou vantagem."
     },
-    RECORTE: {
-      grafia: "Recorte",
+    RECRUTAR: {
+      grafia: "Recrutar",
       pistas: [
-        "\xC9 a foto cortada: some quem estava do lado."
+        "\xC9 chamar pessoas para participar do estudo."
       ],
-      nota: "Mostrar s\xF3 os tr\xEAs meses bons de um rem\xE9dio faz isso com os dados. Pe\xE7a o ano inteiro."
+      nota: "Cartaz em academia traz um tipo de gente, e em posto de sa\xFAde, outro. O lugar j\xE1 muda o resultado."
     },
     REDE: {
       grafia: "Rede",
@@ -22082,7 +22183,7 @@ var cruzada_default = {
     REDUCAO: {
       grafia: "Redu\xE7\xE3o",
       pistas: [
-        "\xC9 passar de 8 para 5 casos."
+        "Completa: cair de 8 para 5 casos em cada cem pessoas \xE9 uma... do risco."
       ],
       nota: '"Caiu 37%" e "3 casos a menos" descrevem a mesma queda. Propaganda costuma escolher a primeira.'
     },
@@ -22096,7 +22197,7 @@ var cruzada_default = {
     REFUTAR: {
       grafia: "Refutar",
       pistas: [
-        "\xC9 mostrar que uma ideia est\xE1 errada."
+        "\xC9 mostrar, com dados, que a hip\xF3tese estava errada."
       ],
       nota: '"Todo cisne \xE9 branco" caiu com um \xFAnico cisne negro. Uma ideia que nenhum fato derruba n\xE3o serve para testar.'
     },
@@ -22107,19 +22208,12 @@ var cruzada_default = {
       ],
       nota: "No Brasil existe o ReBEC. D\xE1 para ver o que a equipe prometeu medir e conferir se mudou de assunto depois."
     },
-    REGRA: {
-      grafia: "Regra",
-      pistas: [
-        "\xC9 o que vale para todos os jogadores, do come\xE7o ao fim da partida."
-      ],
-      nota: "Mudar o tamanho do gol no segundo tempo n\xE3o vale. Mudar o que se mede no meio da pesquisa tamb\xE9m n\xE3o."
-    },
     REJEITAR: {
       grafia: "Rejeitar",
       pistas: [
-        '\xC9 a revista responder ao autor: "n\xE3o vamos publicar".'
+        "\xC9 o que se faz com a hip\xF3tese nula quando o p fica abaixo de 0,05."
       ],
-      nota: 'Bons trabalhos tamb\xE9m ouvem esse "n\xE3o", \xE0s vezes por falta de espa\xE7o. Muitos saem depois em outro lugar.'
+      nota: 'Quer dizer que os dados combinam mal com "n\xE3o h\xE1 diferen\xE7a". Falta ver se a diferen\xE7a \xE9 grande o bastante.'
     },
     RELATIVO: {
       grafia: "Relativo",
@@ -22131,23 +22225,31 @@ var cruzada_default = {
     RELATO: {
       grafia: "Relato",
       pistas: [
-        "\xC9 o que o paciente conta sobre o que sentiu."
+        "Completa: o artigo que descreve um \xFAnico paciente \xE9 um... de caso.",
+        "Completa: esconder do artigo o que deu errado \xE9 vi\xE9s de... seletivo."
       ],
-      nota: '"Dormi feito pedra" \xE9 informa\xE7\xE3o valiosa. Quem sabia que tomou o rem\xE9dio novo tende a contar mais bonito.'
+      nota: "Serve de alerta para algo novo ou estranho. Um paciente s\xF3 n\xE3o diz com que frequ\xEAncia aquilo acontece."
     },
     RELEVANCIA: {
       grafia: "Relev\xE2ncia",
       pistas: [
-        "\xC9 o que falta a um efeito real, mas pequeno demais para importar."
+        "\xC9 o que falta a um resultado significativo, mas pequeno demais para o paciente notar."
       ],
       nota: "Baixar a press\xE3o em 1 ponto pode aparecer na conta. O paciente n\xE3o sente nada e o cora\xE7\xE3o quase n\xE3o nota."
     },
-    REMEDIO: {
-      grafia: "Rem\xE9dio",
+    REMISSAO: {
+      grafia: "Remiss\xE3o",
       pistas: [
-        "\xC9 o que se compra na farm\xE1cia para tratar uma doen\xE7a."
+        "\xC9 o desfecho em que os sinais da doen\xE7a somem, mas ela pode voltar."
       ],
-      nota: '"Funciona" comparado com nada \xE9 f\xE1cil. Pergunte se \xE9 melhor que o antigo, que j\xE1 se conhece e custa menos.'
+      nota: "Cada estudo define de um jeito: um m\xEAs sem sintoma ou um ano? Confira antes de comparar dois tratamentos."
+    },
+    REPETIR: {
+      grafia: "Repetir",
+      pistas: [
+        "\xC9 o que outra equipe deve conseguir fazer com o m\xE9todo descrito no artigo."
+      ],
+      nota: 'Se faltou dizer a dose ou o tempo, n\xE3o d\xE1. \xC9 a receita que manda "asse at\xE9 ficar bom".'
     },
     REPLICACAO: {
       grafia: "Replica\xE7\xE3o",
@@ -22166,17 +22268,9 @@ var cruzada_default = {
     RESPOSTA: {
       grafia: "Resposta",
       pistas: [
-        "\xC9 o que se espera depois de uma pergunta."
+        "Completa: se o risco sobe com a quantidade, h\xE1 uma rela\xE7\xE3o dose-..."
       ],
-      nota: '"Ainda n\xE3o sabemos" tamb\xE9m \xE9 uma. Pior \xE9 inventar certeza onde os estudos n\xE3o chegaram.'
-    },
-    RESTO: {
-      grafia: "Resto",
-      pistas: [
-        "\xC9 o que sobra em uma conta de dividir.",
-        "\xC9 a parte que ficou depois de tirar o principal."
-      ],
-      nota: "De 100 convidados, 60 toparam participar. E os outros 40, eram mais doentes, mais ocupados, mais desconfiados?"
+      nota: "Se o risco sobe degrau por degrau junto com a quantidade, a suspeita contra o cigarro fica maior."
     },
     RESULTADO: {
       grafia: "Resultado",
@@ -22188,7 +22282,8 @@ var cruzada_default = {
     RESUMO: {
       grafia: "Resumo",
       pistas: [
-        "\xC9 a parte curta do in\xEDcio do artigo, muitas vezes a \xFAnica lida."
+        "\xC9 a parte curta do in\xEDcio do artigo, muitas vezes a \xFAnica lida.",
+        "\xC9 a parte do artigo que o PubMed mostra de gra\xE7a."
       ],
       nota: "\xC9 o trailer do filme: mostra as melhores cenas. Os efeitos ruins podem ter ficado s\xF3 na vers\xE3o completa."
     },
@@ -22198,6 +22293,13 @@ var cruzada_default = {
         "\xC9 a retirada oficial de um artigo j\xE1 publicado."
       ],
       nota: "Pode vir de fraude ou de engano honesto. O texto continua l\xE1, com um aviso, e h\xE1 quem o cite sem perceber."
+    },
+    REVERSA: {
+      grafia: "Reversa",
+      pistas: [
+        "Completa: quando a doen\xE7a \xE9 que leva ao h\xE1bito, h\xE1 causalidade..."
+      ],
+      nota: "Quem toma ado\xE7ante pesa mais. Pode ser que a pessoa j\xE1 pesasse mais e por isso trocou o a\xE7\xFAcar."
     },
     REVISAO: {
       grafia: "Revis\xE3o",
@@ -22220,48 +22322,50 @@ var cruzada_default = {
       ],
       nota: "Algumas publicam qualquer coisa de quem paga. Convite cheio de elogios por e-mail costuma ser sinal disso."
     },
+    RIGOR: {
+      grafia: "Rigor",
+      pistas: [
+        "\xC9 o cuidado com o m\xE9todo que d\xE1 confian\xE7a em um estudo.",
+        "\xC9 a qualidade de um estudo feito sem atalhos no m\xE9todo."
+      ],
+      nota: "Est\xE1 nos detalhes: medir na mesma hora, conferir duas vezes, contar tamb\xE9m quem desistiu."
+    },
     RISCO: {
       grafia: "Risco",
       pistas: [
-        "\xC9 a probabilidade de algo ruim acontecer."
+        "\xC9 a probabilidade de um evento ruim, comparada entre os grupos do estudo.",
+        "Completa: 5 infartos em cada cem pacientes \xE9 um... de 5%."
       ],
       nota: '"Dobrou!" De quanto para quanto? De 1 para 2 em cada mil \xE9 bem diferente de 20 para 40.'
+    },
+    ROBUSTO: {
+      grafia: "Robusto",
+      pistas: [
+        "\xC9 o resultado do estudo que continua igual quando se muda a forma de analisar."
+      ],
+      nota: "Tire o maior estudo da conta. Se a resposta vira do avesso, ela dependia dele."
     },
     ROTEIRO: {
       grafia: "Roteiro",
       pistas: [
-        "\xC9 a lista de perguntas que o entrevistador segue."
+        "\xC9 a lista de perguntas que o entrevistador segue na pesquisa qualitativa."
       ],
       nota: '"O senhor bebe?" e "o senhor n\xE3o bebe, n\xE9?" puxam respostas diferentes. Ler sempre a mesma frase evita isso.'
     },
-    RUIDO: {
-      grafia: "Ru\xEDdo",
+    SACKETT: {
+      grafia: "Sackett",
       pistas: [
-        "\xC9 a conversa alta no bar, que n\xE3o deixa voc\xEA ouvir o amigo."
+        "\xC9 o sobrenome de David, um dos criadores da medicina baseada em evid\xEAncias."
       ],
-      nota: "Nos dados, \xE9 o sobe e desce sem motivo que esconde o efeito. Juntar mais gente ajuda a ouvir melhor."
+      nota: "J\xE1 m\xE9dico conhecido, voltou \xE0 resid\xEAncia depois dos 40 anos porque achava que tinha ficado desatualizado."
     },
-    RUIM: {
-      grafia: "Ruim",
+    SCIELO: {
+      grafia: "SciELO",
       pistas: [
-        "\xC9 o contr\xE1rio de bom.",
-        "\xC9 o gosto de muito xarope, segundo as crian\xE7as."
+        "\xC9 a biblioteca virtual criada no Brasil, com revistas cient\xEDficas gratuitas.",
+        "\xC9 a biblioteca de revistas cient\xEDficas gratuitas forte no Brasil."
       ],
-      nota: "Descobrir que um rem\xE9dio n\xE3o funciona \xE9 uma not\xEDcia triste e \xFAtil. O estudo que mostrou isso pode ser excelente."
-    },
-    SABER: {
-      grafia: "Saber",
-      pistas: [
-        "\xC9 ter conhecimento de algo."
-      ],
-      nota: "Se a avaliadora descobre quem tomou o rem\xE9dio novo, passa a ver melhora onde talvez n\xE3o haja."
-    },
-    SAUDE: {
-      grafia: "Sa\xFAde",
-      pistas: [
-        "\xC9 mais do que n\xE3o ter doen\xE7a, segundo a defini\xE7\xE3o da OMS."
-      ],
-      nota: "A organiza\xE7\xE3o fala em bem-estar f\xEDsico, mental e social. Dormir bem e ter com quem contar entram nela."
+      nota: "Tem muito artigo em portugu\xEAs e texto completo. Bom lugar para come\xE7ar quando o ingl\xEAs atrapalha."
     },
     SEGURANCA: {
       grafia: "Seguran\xE7a",
@@ -22273,93 +22377,68 @@ var cruzada_default = {
     SELECAO: {
       grafia: "Sele\xE7\xE3o",
       pistas: [
-        "\xC9 a escolha de quem entra na pesquisa."
+        "Completa: quando os grupos j\xE1 come\xE7am diferentes, h\xE1 vi\xE9s de..."
       ],
       nota: "Convide pela internet e vir\xE3o os que usam internet. Os idosos sem celular ficam fora, e o resultado n\xE3o conta."
     },
     SELETIVO: {
       grafia: "Seletivo",
       pistas: [
-        "\xC9 o relato que mostra s\xF3 o que deu certo."
+        "\xC9 o artigo que relata s\xF3 os desfechos que deram certo."
       ],
       nota: "\xC9 a rede social do estudo: s\xF3 foto de f\xE9rias. Compare com o que foi prometido antes de come\xE7ar."
-    },
-    SEMANA: {
-      grafia: "Semana",
-      pistas: [
-        "\xC9 o per\xEDodo de sete dias."
-      ],
-      nota: "Pouco tempo serve para julgar xarope de resfriado. Para diabetes, que dura a vida toda, quase n\xE3o diz nada."
-    },
-    SENHA: {
-      grafia: "Senha",
-      pistas: [
-        "\xC9 o que voc\xEA digita para entrar no e-mail."
-      ],
-      nota: "Numa pesquisa, ela protege o que as pessoas contaram sobre a pr\xF3pria sa\xFAde. Papelzinho no monitor n\xE3o vale."
     },
     SENSIVEL: {
       grafia: "Sens\xEDvel",
       pistas: [
-        "\xC9 o exame que quase n\xE3o deixa escapar quem est\xE1 doente."
+        "\xC9 o teste que quase n\xE3o deixa escapar quem est\xE1 doente."
       ],
       nota: "Pense no detector de fuma\xE7a que apita at\xE9 com torrada. Se esse ficou quieto, \xE9 dif\xEDcil haver inc\xEAndio."
-    },
-    SENSO: {
-      grafia: "Senso",
-      pistas: [
-        "Completa: conclus\xF5es tiradas s\xF3 do dia a dia s\xE3o... comum."
-      ],
-      nota: '"Friagem d\xE1 gripe" parece verdade porque ambos v\xEAm no inverno. Quem causa \xE9 o v\xEDrus, que passa f\xE1cil em sala fechada.'
     },
     SERIE: {
       grafia: "S\xE9rie",
       pistas: [
-        "Completa: v\xE1rios relatos parecidos reunidos formam uma... de casos."
+        "Completa: v\xE1rios relatos de pacientes parecidos formam uma... de casos.",
+        "\xC9 o conjunto de casos descritos juntos, sem grupo de compara\xE7\xE3o."
       ],
       nota: "Doze pacientes com a mesma rea\xE7\xE3o j\xE1 chamam aten\xE7\xE3o. Falta saber quantos tomaram o rem\xE9dio e n\xE3o tiveram nada."
-    },
-    SEXO: {
-      grafia: "Sexo",
-      pistas: [
-        "\xC9 uma caracter\xEDstica dos participantes que costuma vir ao lado da idade."
-      ],
-      nota: "Um mesmo rem\xE9dio pode ficar mais tempo no corpo delas que no deles. Por isso o artigo deve mostrar os dois."
     },
     SIGILO: {
       grafia: "Sigilo",
       pistas: [
-        "\xC9 o que garante que o nome do participante n\xE3o apare\xE7a."
+        "Completa: esconder de todos qual \xE9 a pr\xF3xima vaga do sorteio \xE9 o... da aloca\xE7\xE3o.",
+        "\xC9 o que a pesquisa promete sobre o nome e os dados do participante."
       ],
-      nota: 'O artigo diz "mulher, 50 anos". Se disser tamb\xE9m a cidade pequena e a profiss\xE3o, todo mundo descobre quem \xE9.'
+      nota: "Quem descobre que a pr\xF3xima vaga \xE9 a do rem\xE9dio novo pode chamar o paciente preferido. A\xED o sorteio perde o valor."
     },
-    SINAL: {
-      grafia: "Sinal",
+    SIMPLES: {
+      grafia: "Simples",
       pistas: [
-        "\xC9 a luz do painel do carro que acende."
+        "Completa: quando s\xF3 o participante n\xE3o sabe o tratamento, o estudo \xE9...-cego."
       ],
-      nota: "Tr\xEAs relatos do mesmo problema com um rem\xE9dio acendem essa luz. Ela manda investigar, e pode ser s\xF3 o sensor."
+      nota: "O m\xE9dico sabe, e a cara dele pode entregar. Por isso o ideal \xE9 esconder dos dois lados."
+    },
+    SINO: {
+      grafia: "Sino",
+      pistas: [
+        "Completa: a distribui\xE7\xE3o normal dos dados tem a forma de um...",
+        "\xC9 a forma do gr\xE1fico quando a maioria dos dados fica perto da m\xE9dia."
+      ],
+      nota: "A maioria fica perto do centro, e os extremos s\xE3o poucos. Nem todo dado de sa\xFAde se comporta assim."
     },
     SINTESE: {
       grafia: "S\xEDntese",
       pistas: [
-        "\xC9 juntar v\xE1rios resultados em uma mensagem s\xF3."
+        "\xC9 a reuni\xE3o dos resultados de v\xE1rios estudos em uma resposta s\xF3."
       ],
       nota: "\xC9 como fazer um suco: se metade das frutas est\xE1 estragada, misturar tudo n\xE3o melhora o gosto."
     },
-    SINTOMA: {
-      grafia: "Sintoma",
+    SISTEMATICA: {
+      grafia: "Sistem\xE1tica",
       pistas: [
-        "\xC9 o que o paciente sente, como enjoo ou tontura."
+        "\xC9 a revis\xE3o que diz onde procurou, como escolheu e como avaliou os estudos."
       ],
-      nota: 'Febre o term\xF4metro mostra. Enjoo s\xF3 a pessoa conta, e "quantas vezes ontem?" rende mais que "tem enjoo?".'
-    },
-    SITE: {
-      grafia: "Site",
-      pistas: [
-        "\xC9 o endere\xE7o na internet onde a revista publica seus artigos."
-      ],
-      nota: "Em volta do artigo h\xE1 material que n\xE3o saiu no papel: tabelas extras e, \xE0s vezes, os pr\xF3prios dados."
+      nota: "Outra pessoa, seguindo os mesmos passos, deveria chegar \xE0 mesma lista. \xC9 isso que a separa de um resumo."
     },
     SOBREVIDA: {
       grafia: "Sobrevida",
@@ -22368,281 +22447,254 @@ var cruzada_default = {
       ],
       nota: 'Quem morre aos 70 e descobriu aos 60 "durou dez". Se descobrisse aos 68, "duraria dois", e a morte viria no mesmo dia.'
     },
-    SOMA: {
-      grafia: "Soma",
+    SORTEIO: {
+      grafia: "Sorteio",
       pistas: [
-        "\xC9 o primeiro passo para calcular uma m\xE9dia."
+        "\xC9 o que define o grupo de cada participante no ensaio cl\xEDnico randomizado."
       ],
-      nota: "Idades 20, 30 e 70 d\xE3o 120. Dividindo por tr\xEAs, 40, e ningu\xE9m ali tem 40 anos."
+      nota: "Ele espalha por igual quem fuma, quem dorme mal e at\xE9 o que ningu\xE9m lembrou de perguntar."
     },
-    SOMAR: {
-      grafia: "Somar",
+    SUBJETIVO: {
+      grafia: "Subjetivo",
       pistas: [
-        "\xC9 juntar parcelas para chegar ao total."
+        "\xC9 o desfecho que depende do que a pessoa sente, como bem-estar."
       ],
-      nota: "A metan\xE1lise faz mais que isso: um estudo com 5 mil pessoas pesa mais na conta que um com 50."
+      nota: "Vale muito, porque \xE9 a vida dela. S\xF3 que a expectativa mexe na nota, e a\xED esconder o tratamento ajuda."
     },
-    SORO: {
-      grafia: "Soro",
+    SUBSTITUTO: {
+      grafia: "Substituto",
       pistas: [
-        "\xC9 a mistura de \xE1gua, sal e a\xE7\xFAcar usada contra a desidrata\xE7\xE3o."
+        "Completa: medir colesterol no lugar de infarto \xE9 usar um desfecho..."
       ],
-      nota: "Parece simples demais para salvar vidas. Foi testado contra a c\xF3lera e virou rotina no mundo todo."
-    },
-    SORTE: {
-      grafia: "Sorte",
-      pistas: [
-        "\xC9 o que explica acertar na loteria."
-      ],
-      nota: "Resultado bom tamb\xE9m pode vir dela. Se o estudo \xE9 repetido e d\xE1 certo de novo, essa explica\xE7\xE3o perde for\xE7a."
+      nota: "J\xE1 houve rem\xE9dio que melhorou o exame e aumentou as mortes. O n\xFAmero bonito n\xE3o \xE9 o que o paciente quer."
     },
     SUMARIO: {
       grafia: "Sum\xE1rio",
       pistas: [
-        "\xC9 a parte do livro que lista os cap\xEDtulos e as p\xE1ginas."
+        "\xC9 o texto que traz a evid\xEAncia resumida para consulta r\xE1pida, como no UpToDate."
       ],
-      nota: "Diretriz de 200 p\xE1ginas ningu\xE9m l\xEA de uma vez. Comece por ele e v\xE1 direto \xE0 recomenda\xE7\xE3o que interessa."
-    },
-    SURTO: {
-      grafia: "Surto",
-      pistas: [
-        "\xC9 metade da turma com v\xF4mito depois da mesma festa."
-      ],
-      nota: "O primeiro passo \xE9 perguntar o que cada um comeu. Quem n\xE3o comeu o doce e est\xE1 bem ajuda tanto quanto quem adoeceu."
+      nota: "Poupa tempo no plant\xE3o. Confira a data da \xFAltima atualiza\xE7\xE3o e de quais estudos saiu a recomenda\xE7\xE3o."
     },
     SUS: {
       grafia: "SUS",
       pistas: [
-        "\xC9 o sistema p\xFAblico que atende de gra\xE7a em todo o Brasil."
+        "Completa: a Conitec avalia a evid\xEAncia antes de um rem\xE9dio entrar no...",
+        "\xC9 a sigla do sistema que usa os relat\xF3rios de evid\xEAncia da Conitec."
       ],
       nota: "Antes de oferecer um rem\xE9dio novo a todos, avalia-se se ele funciona, se \xE9 seguro e quanto custa."
     },
     TABELA: {
       grafia: "Tabela",
       pistas: [
-        "\xC9 onde o campeonato mostra times, pontos e saldo de gols."
+        "\xC9 a parte do artigo que mostra os n\xFAmeros em linhas e colunas.",
+        "Completa: os participantes do estudo costumam ser descritos na... um do artigo."
       ],
       nota: "No artigo, a primeira costuma mostrar quem entrou no estudo. Veja se os dois grupos largaram parecidos."
+    },
+    TAMANHO: {
+      grafia: "Tamanho",
+      pistas: [
+        "Completa: calcular quantas pessoas o estudo precisa \xE9 calcular o... da amostra."
+      ],
+      nota: "Para ver um efeito pequeno, \xE9 preciso muita gente. \xC9 como ouvir um sussurro: s\xF3 com a sala em sil\xEAncio."
     },
     TAXA: {
       grafia: "Taxa",
       pistas: [
-        "\xC9 a medida de casos novos que leva em conta o tempo de acompanhamento."
+        "\xC9 a medida de casos novos que leva em conta o tempo de cada participante no estudo.",
+        "Completa: no estudo, casos novos por mil pessoas a cada ano s\xE3o uma..."
       ],
       nota: "Dez casos em um ano e dez casos em dez anos contam hist\xF3rias bem diferentes. O rel\xF3gio entra na conta."
     },
-    TEMA: {
-      grafia: "Tema",
+    TCLE: {
+      grafia: "TCLE",
       pistas: [
-        "\xC9 o assunto de uma pesquisa."
+        "\xC9 a sigla do termo que o participante l\xEA e assina antes da pesquisa.",
+        "\xC9 a sigla do termo de consentimento livre e esclarecido da pesquisa."
       ],
-      nota: '"Sono" \xE9 s\xF3 um assunto. "Celular na cama atrasa o sono de adolescentes?" j\xE1 \xE9 uma pergunta.'
+      nota: "Uma via fica com ele. Ali devem estar os riscos, o telefone da equipe e o aviso de que pode sair quando quiser."
     },
     TEMPO: {
       grafia: "Tempo",
       pistas: [
-        "\xC9 o que o rel\xF3gio e o calend\xE1rio mostram passar."
+        "Completa: a an\xE1lise de sobrevida dos participantes mede o... at\xE9 o evento.",
+        "\xC9 o que passa entre o come\xE7o do estudo e o evento, na an\xE1lise de sobrevida."
       ],
       nota: "O c\xE2ncer ligado ao cigarro leva d\xE9cadas para surgir. Um estudo de seis meses diria que fumar n\xE3o faz nada."
     },
     TEMPORAL: {
       grafia: "Temporal",
       pistas: [
-        "Completa: a causa vir antes do efeito \xE9 a rela\xE7\xE3o..."
+        "Completa: no estudo, ver a causa antes do efeito \xE9 mostrar a rela\xE7\xE3o..."
       ],
       nota: "Se a pessoa j\xE1 tossia antes de come\xE7ar o rem\xE9dio, a tosse n\xE3o veio dele. Pergunte o que apareceu primeiro."
-    },
-    TENDENCIA: {
-      grafia: "Tend\xEAncia",
-      pistas: [
-        "\xC9 a dire\xE7\xE3o geral dos n\xFAmeros ao longo do tempo."
-      ],
-      nota: "Um dia frio em janeiro n\xE3o encerra o ver\xE3o. Dois pontos no gr\xE1fico tamb\xE9m n\xE3o mostram para onde ele vai."
-    },
-    TEORIA: {
-      grafia: "Teoria",
-      pistas: [
-        "Completa: na... \xE9 uma coisa, na pr\xE1tica \xE9 outra."
-      ],
-      nota: '"Esta vitamina protege as c\xE9lulas, logo evita c\xE2ncer." Bonito no papel, e j\xE1 falhou quando testaram em pessoas.'
     },
     TERAPIA: {
       grafia: "Terapia",
       pistas: [
-        "\xC9 a conversa semanal com o psic\xF3logo."
+        "\xC9 o tipo de pergunta cl\xEDnica sobre qual tratamento funciona melhor."
       ],
-      nota: "A palavra tamb\xE9m vale para rem\xE9dio e exerc\xEDcio. E conversa se testa como rem\xE9dio: comparando com outro grupo."
-    },
-    TERCO: {
-      grafia: "Ter\xE7o",
-      pistas: [
-        "\xC9 uma parte de um todo dividido em tr\xEAs."
-      ],
-      nota: '"33%" \xE9 quase a mesma coisa. Se em cada tr\xEAs pacientes um melhora, dois continuam como estavam.'
+      nota: "A melhor resposta costuma vir de estudos com sorteio. Vale para rem\xE9dio, cirurgia, exerc\xEDcio e conversa."
     },
     TERMO: {
       grafia: "Termo",
       pistas: [
-        "Completa: o participante assina o... de consentimento."
+        "Completa: o participante assina o... de consentimento.",
+        "\xC9 cada palavra que se digita na busca do PubMed."
       ],
       nota: "Se a pessoa assina sem entender, a assinatura vale pouco. Pe\xE7a que ela explique com as pr\xF3prias palavras."
-    },
-    TESE: {
-      grafia: "Tese",
-      pistas: [
-        "\xC9 o trabalho que o aluno defende para virar doutor.",
-        "\xC9 o trabalho final do doutorado."
-      ],
-      nota: "Muita pesquisa boa fica s\xF3 na universidade e nunca vira artigo. Vale procurar tamb\xE9m por l\xE1."
     },
     TESTAR: {
       grafia: "Testar",
       pistas: [
-        "\xC9 p\xF4r uma ideia \xE0 prova."
+        "\xC9 o que a pesquisa faz com uma hip\xF3tese.",
+        "\xC9 o que o ensaio cl\xEDnico faz com um tratamento novo."
       ],
       nota: "Provar duas marcas de caf\xE9 de olhos vendados \xE9 isso. Quem jura que distingue \xE0s vezes se surpreende."
     },
     TESTE: {
       grafia: "Teste",
       pistas: [
-        "Pode ser r\xE1pido, de farm\xE1cia, e dar positivo ou negativo."
+        "\xC9 o que se compara com o padr\xE3o-ouro no estudo de diagn\xF3stico.",
+        "\xC9 o que o estudo de acur\xE1cia avalia: tem sensibilidade e especificidade."
       ],
       nota: "O de farm\xE1cia deu negativo, mas voc\xEA tem febre e a casa toda est\xE1 com covid. Junte as pistas para s\xF3 ent\xE3o concluir."
     },
     TEXTO: {
       grafia: "Texto",
       pistas: [
-        "\xC9 o que se escreve numa reda\xE7\xE3o."
+        "Completa: para avaliar um estudo, o resumo n\xE3o basta. \xC9 preciso ler o... completo.",
+        "Completa: na revis\xE3o sistem\xE1tica, depois do resumo se l\xEA o... completo."
       ],
       nota: "O artigo inteiro leva meia hora. Se s\xF3 h\xE1 dez minutos, use-os na parte que conta como o estudo foi feito."
     },
     TIPO: {
       grafia: "Tipo",
       pistas: [
-        "Completa: diabetes... dois.",
-        "Completa: quem tem diabetes desde crian\xE7a costuma ter o... um."
+        "Completa: o estudo que n\xE3o enxerga um efeito que existe comete erro do... dois.",
+        "Completa: coorte \xE9 um... de estudo observacional."
       ],
-      nota: "S\xE3o duas doen\xE7as com o mesmo sobrenome. Um estudo feito com uma pode n\xE3o servir para quem tem a outra."
+      nota: 'Acontece muito em estudo pequeno: o rem\xE9dio funciona, e a conta n\xE3o percebe. "N\xE3o achou" \xE9 diferente de "n\xE3o existe".'
     },
     TITULO: {
       grafia: "T\xEDtulo",
       pistas: [
-        "\xC9 a primeira coisa que se l\xEA em um artigo."
+        "\xC9 a primeira linha do artigo, que \xE0s vezes j\xE1 diz o tipo de estudo.",
+        "\xC9 a primeira coisa lida na triagem de uma revis\xE3o sistem\xE1tica."
       ],
       nota: 'Prefira os que dizem o que foi feito, como "ensaio cl\xEDnico com 300 idosos". Desconfie dos que j\xE1 d\xE3o a vit\xF3ria.'
     },
     TOPO: {
       grafia: "Topo",
       pistas: [
-        "\xC9 o lugar mais alto da montanha."
+        "Completa: na pir\xE2mide das evid\xEAncias, a revis\xE3o sistem\xE1tica fica perto do...",
+        "\xC9 onde a revis\xE3o sistem\xE1tica aparece na pir\xE2mide das evid\xEAncias."
       ],
       nota: "No desenho da pir\xE2mide, ali fica a revis\xE3o sistem\xE1tica. Se ela juntou estudos ruins, o lugar n\xE3o a salva."
     },
-    TOTAL: {
-      grafia: "Total",
+    TRADICAO: {
+      grafia: "Tradi\xE7\xE3o",
       pistas: [
-        "\xC9 o n\xFAmero no fim da conta do restaurante."
+        '\xC9 o "sempre fizemos assim", que a PBE pede para rever.'
       ],
-      nota: "Entraram 300 na pesquisa e a conta final traz 250. A pergunta \xE9 a mesma do restaurante: cad\xEA o resto?"
+      nota: "Por muito tempo se mandou ficar de cama por dor nas costas. Os estudos mostraram que se mexer ajuda mais."
     },
     TRATAMENTO: {
       grafia: "Tratamento",
       pistas: [
-        "\xC9 o que se faz para melhorar a sa\xFAde de quem est\xE1 doente."
+        "\xC9 o que o ensaio cl\xEDnico compara com placebo ou com outra op\xE7\xE3o."
       ],
       nota: "\xC0s vezes o melhor \xE9 esperar e acompanhar. Muita dor de garganta passa em uma semana sem antibi\xF3tico."
     },
     TRES: {
       grafia: "Tr\xEAs",
       pistas: [
-        "\xC9 o n\xFAmero de letras da sigla ECR, de ensaio cl\xEDnico randomizado.",
-        "Completa: a fase que costuma testar um rem\xE9dio em milhares de pessoas \xE9 a..."
+        "Completa: o estudo com milhares de pessoas, antes da venda do rem\xE9dio, \xE9 o de fase...",
+        "\xC9 o n\xFAmero de apoios da PBE: evid\xEAncia, profissional e paciente."
       ],
-      nota: "Na letra R mora o sorteio. Cl\xEDnico quer dizer que foi feito com pessoas, e n\xE3o em tubos de vidro."
+      nota: "Antes vieram as fases com dezenas e centenas de pessoas. Mesmo assim, rea\xE7\xE3o muito rara pode escapar."
     },
     TRIAGEM: {
       grafia: "Triagem",
       pistas: [
-        "\xC9 a primeira separa\xE7\xE3o dos pacientes na chegada ao pronto-socorro."
+        "\xC9 a leitura de t\xEDtulos e resumos que separa o que entra na revis\xE3o sistem\xE1tica."
       ],
-      nota: "Nas revis\xF5es tamb\xE9m h\xE1 uma: de 3 mil t\xEDtulos, a equipe separa os 80 que merecem ser lidos por inteiro."
+      nota: "De 3 mil t\xEDtulos, a equipe separa uns 80 para ler por inteiro. Duas pessoas fazem isso em separado e comparam."
     },
-    UNIDADE: {
-      grafia: "Unidade",
+    TRIPE: {
+      grafia: "Trip\xE9",
       pistas: [
-        "\xC9 o quilo, o metro ou o miligrama."
+        "\xC9 a imagem usada para os tr\xEAs apoios da PBE.",
+        "Completa: evid\xEAncia, experi\xEAncia cl\xEDnica e paciente formam o... da PBE."
       ],
-      nota: '"Tome 5" de qu\xEA? Trocar miligrama por grama multiplica a dose por mil.'
+      nota: "Estudos, profissional e paciente. Com uma perna s\xF3, vira receita de bolo ou palpite."
     },
-    USO: {
-      grafia: "Uso",
+    TRIPLO: {
+      grafia: "Triplo",
       pistas: [
-        "Completa: a bula explica o modo de... do rem\xE9dio."
+        "Completa: se at\xE9 quem faz as contas n\xE3o sabe o grupo, o estudo \xE9...-cego.",
+        "\xC9 o cegamento de paciente, equipe e quem analisa os dados: ...-cego."
       ],
-      nota: "No estudo, algu\xE9m telefona lembrando do hor\xE1rio. Em casa, o comprimido das 14h fica esquecido na bolsa."
+      nota: 'O estat\xEDstico recebe "grupo A" e "grupo B". S\xF3 depois de pronta a conta algu\xE9m abre o segredo.'
     },
     UTILIDADE: {
       grafia: "Utilidade",
       pistas: [
-        "\xC9 o que falta ao presente bonito que nunca sai da gaveta."
+        "Completa: exame que n\xE3o muda a conduta tem pouca... cl\xEDnica."
       ],
       nota: "Um achado pode ser verdadeiro e n\xE3o mudar nada na consulta. Pergunte: amanh\xE3 eu fa\xE7o algo diferente por causa disso?"
-    },
-    VACINA: {
-      grafia: "Vacina",
-      pistas: [
-        "\xC9 a gotinha ou a picada que protege antes de a doen\xE7a chegar."
-      ],
-      nota: "Vai para gente saud\xE1vel, aos milh\xF5es. Por isso os testes de seguran\xE7a s\xE3o feitos com muito mais pessoas."
     },
     VALIDADE: {
       grafia: "Validade",
       pistas: [
-        "\xC9 o que se confere na caixa para saber se o rem\xE9dio venceu."
+        "\xC9 o que um estudo bem feito tem: d\xE1 para acreditar no resultado dele."
       ],
-      nota: "Nos estudos, a mesma palavra pergunta outra coisa: d\xE1 para confiar no resultado, e ele serve para o meu paciente?"
+      nota: "S\xE3o duas perguntas. O resultado \xE9 verdadeiro ali dentro? E serve para quem est\xE1 fora? Comece pela primeira."
     },
     VALOR: {
       grafia: "Valor",
       pistas: [
-        "Completa: o... de p menor que 0,05 \xE9 chamado de significativo."
+        "Completa: nos estudos, o... de p menor que 0,05 costuma ser chamado de significativo.",
+        "Completa: a chance de o teste positivo estar certo \xE9 o... preditivo positivo."
       ],
       nota: "Um p pequeno sugere que o acaso explica mal os dados. Ele n\xE3o conta se o efeito \xE9 grande ou se vale a pena."
     },
     VALORES: {
       grafia: "Valores",
       pistas: [
-        "S\xE3o as coisas que mais importam para o paciente na hora de escolher."
+        "S\xE3o o que o paciente traz para a decis\xE3o na PBE, junto com as prefer\xEAncias."
       ],
       nota: "Um prefere viver mais, mesmo com enjoo. Outro prefere ficar bem em casa. A mesma pesquisa serve aos dois."
     },
     VARIACAO: {
       grafia: "Varia\xE7\xE3o",
       pistas: [
-        "\xC9 o sobe e desce natural de uma medida."
+        "\xC9 o sobe e desce natural de uma medida, mesmo sem tratamento."
       ],
       nota: "Sua press\xE3o \xE0s 8h e \xE0s 18h n\xE3o \xE9 a mesma, e ningu\xE9m tomou rem\xE9dio. Uma medida s\xF3 engana."
     },
     VARIAVEL: {
       grafia: "Vari\xE1vel",
       pistas: [
-        "\xC9 tudo que muda de pessoa para pessoa e pode ser medido."
+        "\xC9 tudo que a pesquisa mede e que muda de uma pessoa para outra."
       ],
       nota: "Altura, idade e n\xFAmero de cigarros por dia s\xE3o exemplos. Na planilha, cada uma ocupa uma coluna."
-    },
-    VERBA: {
-      grafia: "Verba",
-      pistas: [
-        "\xC9 o dinheiro liberado para pagar uma pesquisa."
-      ],
-      nota: "Pode vir do governo, de funda\xE7\xE3o ou de empresa. Saber de onde veio ajuda a ler o resultado com aten\xE7\xE3o."
     },
     VIDA: {
       grafia: "Vida",
       pistas: [
-        "Completa: dor, sono e disposi\xE7\xE3o entram na medida de qualidade de..."
+        "Completa: sono, disposi\xE7\xE3o e humor do paciente entram na qualidade de..., um desfecho.",
+        "Completa: o desfecho que mede o bem-estar do paciente \xE9 a qualidade de..."
       ],
       nota: "Tr\xEAs meses a mais, todos no hospital, ou menos tempo em casa? Viver mais e viver melhor s\xE3o perguntas separadas."
+    },
+    VIVA: {
+      grafia: "Viva",
+      pistas: [
+        "Completa: a revis\xE3o atualizada sempre que sai estudo novo \xE9 a revis\xE3o...",
+        "\xC9 a revis\xE3o sistem\xE1tica que nunca fica pronta, porque recebe cada estudo novo."
+      ],
+      nota: "Na covid, algumas mudavam todo m\xEAs. Ao citar uma dessas, anote a data em que voc\xEA leu."
     },
     VOLUNTARIO: {
       grafia: "Volunt\xE1rio",
@@ -22654,93 +22706,54 @@ var cruzada_default = {
     VOLUNTARIOS: {
       grafia: "Volunt\xE1rios",
       pistas: [
-        "S\xE3o as pessoas que se oferecem para participar."
+        "S\xE3o as pessoas que se oferecem para participar do estudo."
       ],
       nota: "Um cartaz na academia chama quem j\xE1 malha. Onde se procura decide quem aparece."
     },
-    VOTO: {
-      grafia: "Voto",
+    VULNERAVEL: {
+      grafia: "Vulner\xE1vel",
       pistas: [
-        "\xC9 o que se deposita na urna."
+        "\xC9 o participante que precisa de prote\xE7\xE3o extra na pesquisa, como o preso."
       ],
-      nota: "Quando n\xE3o chegam a um acordo, especialistas tamb\xE9m decidem assim. A diretriz deve contar quantos ficaram contra."
+      nota: 'Quem depende do pesquisador para comer ou sair dali n\xE3o tem como dizer "n\xE3o" com liberdade.'
     },
     ZERO: {
       grafia: "Zero",
       pistas: [
-        "\xC9 a diferen\xE7a entre 7 dias de tosse com o xarope e 7 dias sem ele."
+        "\xC9 a diferen\xE7a entre os grupos quando o tratamento n\xE3o faz efeito algum.",
+        "\xC9 a diferen\xE7a que, dentro do intervalo de confian\xE7a, indica d\xFAvida sobre o efeito."
       ],
       nota: "Se a faixa do resultado vai de 2 dias a menos at\xE9 1 a mais, ela passa pelo empate. A d\xFAvida continua."
     }
   },
   nao_juntar: [
     [
-      "ACASO",
-      "SORTE",
-      "CHUTE",
-      "PALPITE"
+      "MORTE",
+      "OBITO"
     ],
     [
-      "OBITO",
-      "MORTE"
-    ],
-    [
-      "CUSTO",
-      "GASTO",
-      "PRECO",
-      "VERBA",
-      "BOLSA"
-    ],
-    [
-      "REMEDIO",
-      "FARMACO",
-      "PILULA",
-      "COMPRIMIDO",
-      "CAPSULA"
-    ],
-    [
+      "CAUSA",
       "CONFUSAO",
-      "NEXO",
-      "CAUSA"
+      "NEXO"
     ],
     [
       "GUIA",
-      "MANUAL",
-      "CARTILHA",
       "ROTEIRO"
     ],
     [
-      "ANEXO",
-      "APENDICE"
+      "FRAUDE",
+      "PLAGIO"
     ],
     [
-      "PLAGIO",
-      "COPIA",
-      "FRAUDE"
-    ],
-    [
-      "CORTE",
-      "LIMIAR"
-    ],
-    [
-      "ACERVO",
-      "BIBLIOTECA"
-    ],
-    [
-      "TRATAMENTO",
+      "INTERVENCAO",
       "TERAPIA",
-      "INTERVENCAO"
+      "TRATAMENTO"
     ],
     [
       "CERTEZA",
       "CONFIANCA",
-      "INCERTEZA",
-      "DUVIDA"
-    ],
-    [
-      "PERDA",
-      "PERDAS",
-      "DESISTENCIA"
+      "DUVIDA",
+      "INCERTEZA"
     ],
     [
       "CORRECAO",
@@ -22748,285 +22761,89 @@ var cruzada_default = {
       "RETRATACAO"
     ],
     [
-      "TAXA",
-      "RISCO",
+      "ODDS",
       "RAZAO",
-      "ODDS"
+      "RISCO",
+      "TAXA"
     ],
     [
-      "LIMITES",
-      "LIMITACAO"
+      "LIMITACAO",
+      "LIMITES"
     ],
     [
-      "NULO",
-      "NULA",
-      "ZERO"
-    ],
-    [
-      "PESQUISA",
       "ESTUDO",
-      "EXPERIMENTO"
+      "EXPERIMENTO",
+      "PESQUISA"
     ],
     [
-      "UTILIDADE",
+      "IMPORTANCIA",
       "RELEVANCIA",
-      "IMPORTANCIA"
+      "UTILIDADE"
     ],
     [
-      "RELATO",
-      "CASO",
       "ANEDOTA",
+      "CASO",
+      "RELATO",
       "SERIE"
     ],
     [
-      "PRECISAO",
-      "EXATO"
-    ],
-    [
-      "REDUCAO",
-      "AUMENTO"
+      "AUMENTO",
+      "REDUCAO"
     ],
     [
       "ABSOLUTO",
       "RELATIVO"
     ],
     [
-      "SENSIVEL",
-      "ESPECIFICO"
-    ],
-    [
-      "SURTO",
-      "EPIDEMIA",
-      "PANDEMIA",
-      "ENDEMIA"
+      "ESPECIFICO",
+      "SENSIVEL"
     ],
     [
       "PORCENTAGEM",
-      "PERCENTUAL",
-      "PROPORCAO",
-      "CEM",
-      "FRACAO"
+      "PROPORCAO"
     ],
     [
-      "BENEFICIO",
-      "DANO"
-    ],
-    [
-      "LEI",
-      "NORMA",
-      "REGRA"
-    ],
-    [
-      "OPINIAO",
-      "CONSENSO"
-    ],
-    [
-      "MITO",
-      "CRENCA",
-      "BOATO"
-    ],
-    [
-      "ACASO",
-      "MOEDA"
-    ],
-    [
-      "EXAME",
-      "TESTE"
-    ],
-    [
-      "POSITIVO",
+      "FALSO",
       "NEGATIVO",
-      "FALSO"
+      "POSITIVO"
     ],
     [
-      "PACIENTE",
-      "MEDICO"
-    ],
-    [
-      "MELHORA",
-      "ALIVIO",
-      "CURA"
-    ],
-    [
-      "JORNAL",
-      "NOTICIA",
-      "MANCHETE"
-    ],
-    [
-      "REVISTA",
-      "SITE"
-    ],
-    [
-      "REVISOR",
       "EDITOR",
+      "PARECER",
       "PARES",
-      "PARECER"
+      "REVISOR"
     ],
     [
-      "DOR",
-      "NOTA",
-      "ESCALA"
-    ],
-    [
-      "INTERVALO",
       "AMPLO",
+      "INTERVALO",
       "MARGEM"
     ],
     [
-      "DISCUSSAO",
       "CONCLUSAO",
+      "DISCUSSAO",
       "INTRODUCAO"
     ],
     [
-      "SAUDE",
-      "SUS"
-    ],
-    [
-      "HOSPITAL",
-      "INTERNACAO",
-      "LEITO",
-      "ALTA"
-    ],
-    [
-      "PERCENTUAL",
-      "TOTAL"
-    ],
-    [
-      "METADE"
-    ],
-    [
-      "FIM"
-    ],
-    [],
-    [
-      "DOSE"
-    ],
-    [
-      "VERBA"
-    ],
-    [
-      "MEDIR",
-      "MEDIDA"
-    ],
-    [
-      "DANO",
-      "BENEFICIO"
-    ],
-    [
-      "RISCO",
-      "ODDS"
-    ],
-    [
-      "REPLICACAO"
-    ],
-    [
-      "ASSOCIACAO"
-    ],
-    [
-      "ACASO",
-      "SORTE"
-    ],
-    [
-      "PICO"
-    ],
-    [
-      "AMPLO"
-    ],
-    [],
-    [],
-    [
-      "MANUAL"
-    ],
-    [
-      "PROVA",
-      "TESTE"
-    ],
-    [
-      "VARIAVEL"
-    ],
-    [
-      "SEXO"
-    ],
-    [
-      "VOLUNTARIO"
-    ],
-    [
-      "LOGICA"
-    ],
-    [],
-    [
-      "MEIO",
-      "METADE"
-    ],
-    [
-      "FINAL",
-      "FIM"
-    ],
-    [
-      "INICIO",
-      "ANTES"
-    ],
-    [
-      "DOSAGEM",
-      "DOSE"
-    ],
-    [
-      "PATROCINIO",
       "FINANCIADOR",
-      "VERBA"
+      "PATROCINIO"
     ],
     [
       "AFERICAO",
       "MEDICAO",
-      "MEDIR",
-      "MEDIDA"
+      "MEDIDA",
+      "MEDIR"
     ],
     [
-      "MALEFICIO",
+      "BENEFICIO",
       "DANO",
-      "BENEFICIO"
+      "MALEFICIO"
     ],
     [
       "CHANCE",
-      "RISCO",
-      "ODDS"
+      "ODDS",
+      "RISCO"
     ],
     [
-      "REPRODUCAO",
-      "REPLICACAO"
-    ],
-    [
-      "CORRELACAO",
-      "ASSOCIACAO"
-    ],
-    [
-      "ALEATORIO",
-      "ACASO",
-      "SORTE"
-    ],
-    [
-      "PICO",
-      "AUGE"
-    ],
-    [
-      "LARGO",
-      "AMPLO"
-    ],
-    [
-      "MAIOR",
-      "MENOR"
-    ],
-    [
-      "REJEITAR",
-      "ACEITAR"
-    ],
-    [
-      "MANUAL",
-      "LIVRO"
-    ],
-    [
-      "PROVAR",
-      "PROVA",
       "TESTAR",
       "TESTE"
     ],
@@ -23035,545 +22852,917 @@ var cruzada_default = {
       "VARIAVEL"
     ],
     [
-      "HOMEM",
-      "MULHER",
-      "SEXO",
-      "GENERO"
-    ],
-    [
       "VOLUNTARIO",
       "VOLUNTARIOS"
     ],
     [
-      "ARGUMENTO",
-      "LOGICA"
+      "ACASO",
+      "ALEATORIO",
+      "RANDOMIZAR",
+      "SORTEIO"
     ],
     [
-      "TIPO",
-      "MODO"
+      "PACIENTE",
+      "POPULACAO"
+    ],
+    [
+      "ERRO",
+      "TIPO"
+    ],
+    [
+      "EXAME",
+      "RASTREIO",
+      "TESTE"
+    ],
+    [
+      "ABANDONO",
+      "ATRITO",
+      "DESISTENCIA",
+      "PERDA",
+      "PERDAS"
+    ],
+    [
+      "NNH",
+      "NNT",
+      "NUMERO"
+    ],
+    [
+      "FORTE",
+      "FRACA"
+    ],
+    [
+      "AND",
+      "BOOLEANOS",
+      "NOT"
+    ],
+    [
+      "DECS",
+      "DESCRITOR",
+      "MESH"
+    ],
+    [
+      "FLORESTA",
+      "LINHA",
+      "LOSANGO",
+      "QUADRADO"
+    ],
+    [
+      "NORMAL",
+      "SINO"
+    ],
+    [
+      "MBE",
+      "PBE",
+      "PRATICA"
+    ],
+    [
+      "MBE",
+      "SACKETT"
+    ],
+    [
+      "PILAR",
+      "TRIPE"
+    ],
+    [
+      "CONFIRMAR",
+      "ESPECIFICO",
+      "POSITIVO"
+    ],
+    [
+      "DESCARTAR",
+      "NEGATIVO",
+      "SENSIVEL"
+    ],
+    [
+      "DENOMINADOR",
+      "NUMERADOR"
+    ],
+    [
+      "AVALIADOR",
+      "IMPARCIAL",
+      "OBSERVADOR"
+    ],
+    [
+      "APLICAR",
+      "EXTERNA",
+      "EXTRAPOLAR",
+      "GENERALIZAR"
+    ],
+    [
+      "DISTORCAO",
+      "ENVIESADO"
+    ],
+    [
+      "AMPLO",
+      "IMPRECISO",
+      "INTERVALO"
+    ],
+    [
+      "CAUSA",
+      "CAUSAL",
+      "NEXO",
+      "REVERSA"
+    ],
+    [
+      "COMPOSTO",
+      "DURO",
+      "SUBSTITUTO"
+    ],
+    [
+      "HISTORIA",
+      "NATURAL"
+    ],
+    [
+      "ABERTO",
+      "CEGO",
+      "DUPLO",
+      "MASCARAR",
+      "SIMPLES",
+      "TRIPLO"
+    ],
+    [
+      "COMPARACAO",
+      "COMPARADOR",
+      "COMPARAR",
+      "CONTROLE"
+    ],
+    [
+      "HETEROGENEO",
+      "VARIACAO"
+    ],
+    [
+      "BASE",
+      "EMBASE",
+      "LILACS",
+      "MEDLINE",
+      "PEDRO",
+      "PUBMED",
+      "SCIELO"
+    ],
+    [
+      "CONSORT",
+      "LISTA",
+      "PRISMA"
+    ],
+    [
+      "DOSE",
+      "RESPOSTA"
+    ],
+    [
+      "CORTE",
+      "LIMIAR",
+      "PONTO"
+    ],
+    [
+      "CLINICA",
+      "EXPERIENCIA"
+    ],
+    [
+      "PREFERENCIA",
+      "VALORES"
+    ],
+    [
+      "INFORMADO",
+      "LIVRE",
+      "TCLE",
+      "TERMO"
+    ],
+    [
+      "CEP",
+      "COMITE",
+      "ETICA"
+    ],
+    [
+      "COLETA",
+      "EXTRAIR",
+      "FICHA"
+    ],
+    [
+      "BRACO",
+      "GRUPO"
+    ],
+    [
+      "AMPLITUDE",
+      "DESVIO",
+      "DISPERSAO"
+    ],
+    [
+      "ASSIMETRIA",
+      "FUNIL",
+      "GAVETA",
+      "PUBLICACAO"
+    ],
+    [
+      "ASSOCIACAO",
+      "CORRELACAO",
+      "ESPURIA"
+    ],
+    [
+      "CONITEC",
+      "SUS"
+    ],
+    [
+      "REPETIR",
+      "REPLICACAO",
+      "REPRODUCAO"
+    ],
+    [
+      "ALOCACAO",
+      "ENVELOPE",
+      "OPACO",
+      "SIGILO"
+    ],
+    [
+      "AJUSTE",
+      "CONFUSAO"
+    ],
+    [
+      "CRITERIO",
+      "ELEGIVEL",
+      "EXCLUSAO",
+      "INCLUSAO"
+    ],
+    [
+      "INERTE",
+      "NULA",
+      "NULO",
+      "ZERO"
+    ],
+    [
+      "AUTORIDADE",
+      "CONSENSO",
+      "INTUICAO",
+      "OPINIAO",
+      "PAINEL",
+      "TRADICAO"
+    ],
+    [
+      "CONTINUA",
+      "VARIAVEL"
+    ],
+    [
+      "CURVA",
+      "SOBREVIDA",
+      "TEMPO",
+      "VIDA"
+    ],
+    [
+      "INTENCAO",
+      "TRATAMENTO"
+    ],
+    [
+      "ACHADO",
+      "RESULTADO"
+    ],
+    [
+      "DURACAO",
+      "PRAZO"
+    ],
+    [
+      "DECISAO",
+      "ESCOLHA"
+    ],
+    [
+      "ESCOPO",
+      "INTEGRATIVA",
+      "NARRATIVA",
+      "RAPIDA",
+      "REVISAO",
+      "SISTEMATICA",
+      "VIVA"
+    ],
+    [
+      "BASAL",
+      "RISCO"
+    ],
+    [
+      "ANTES",
+      "QUASE"
+    ],
+    [
+      "GUIA",
+      "PAINEL"
+    ],
+    [
+      "CONFLITO",
+      "DECLARAR",
+      "INTERESSE"
     ]
   ],
   quadros: [
     {
       linhas: [
-        "..CIENTISTA",
-        "T..N..E.U.C",
-        "RESTO.SERIE",
-        "A..E..T.T.R",
-        "T..REDE.O.V",
-        "A..N.E....O",
-        "META.C...C.",
-        "E..CRIANCA.",
-        "N..A.S.O.U.",
-        "TIPO.ANTES.",
-        "O....O.A.A."
+        "PREFERENCIA",
+        "U.X.C......",
+        "B.PERDAS.E.",
+        "MBE..U.U.T.",
+        "E.RESPOSTA.",
+        "D.I..L...P.",
+        ".REPRODUCAO",
+        "..N...O.E.P",
+        "..CONFIANCA",
+        "..I.....S.C",
+        ".VARIACAO.O"
       ],
       dadas: [
-        8,
-        24,
-        32,
-        50,
-        66,
-        86,
-        102,
-        106,
-        115
-      ]
-    },
-    {
-      linhas: [
-        "....L......",
-        "..PLACA..E.",
-        "..R.B.PIORA",
-        "IDOSO.E..R.",
-        "..V.R.NULO.",
-        "ETAPA.D...M",
-        "S...T.IDADE",
-        "CUSTO.C.C.T",
-        "A...R.EXATO",
-        "L...I...S.D",
-        "A..MODELO.O"
-      ],
-      dadas: [
-        16,
-        31,
-        34,
-        50,
-        57,
-        76,
-        77,
-        96,
-        114
-      ]
-    },
-    {
-      linhas: [
-        "..T......C.",
-        "CORRELACAO.",
-        "O.E..E.O.M.",
-        "MES.CIENCIA",
-        "P......T.T.",
-        "R.COCHRANE.",
-        "I......R...",
-        "M..B..M.M..",
-        "IGUALDADE..",
-        "D..S..P.I..",
-        "OBSERVADOR."
-      ],
-      dadas: [
-        20,
+        0,
+        26,
         35,
-        38,
-        62,
+        42,
+        51,
+        71,
         94,
-        99,
-        102,
-        118
-      ]
-    },
-    {
-      linhas: [
-        ".D...D...M.",
-        "RELEVANCIA.",
-        ".S...N.E.N.",
-        "DIAGNOSTICO",
-        ".S.U...I.H.",
-        ".T.I.F.C.E.",
-        "NEGATIVO.T.",
-        ".N...G..CEM",
-        ".C.U.U..E.O",
-        ".I.SORO.G.D",
-        "FATO.A.SOMA"
-      ],
-      dadas: [
-        12,
-        29,
-        38,
-        69,
-        86,
-        104,
-        109,
-        113,
-        118
-      ]
-    },
-    {
-      linhas: [
-        "..B..PILULA",
-        "PRAZO..I..N",
-        "R.N..SEMANA",
-        "O.C....I..L",
-        "PROSPECTIVO",
-        "O..U...A..G",
-        "RUIM...C..I",
-        "C..A...ALTA",
-        "AFERICAO.E.",
-        "O..I.....M.",
-        "..POPULACAO"
-      ],
-      dadas: [
-        6,
-        13,
-        29,
-        45,
-        66,
-        87,
-        91,
-        119
-      ]
-    },
-    {
-      linhas: [
-        "PERDAS..E.A",
-        ".T.O....X.N",
-        ".I.S..COPIA",
-        "HOMEM.I.E.L",
-        ".L..E.T.R.I",
-        "VOLUNTARIOS",
-        ".G..O.C.M.E",
-        ".I.TRIAGEM.",
-        "FASE..O.N..",
-        "...S....T..",
-        "MALEFICIO.."
-      ],
-      dadas: [
-        3,
-        32,
-        34,
-        59,
-        83,
-        91,
-        118
-      ]
-    },
-    {
-      linhas: [
-        ".ESPECIFICO",
-        ".....H.I...",
-        ".FREQUENCIA",
-        ".A...T.A..N",
-        "FRAUDE.NEXO",
-        ".M..O..C..S",
-        ".A.PRATICA.",
-        ".C.E.L.A...",
-        "SOBREVIDA..",
-        "U..D.O.O...",
-        "SINAL..R..."
-      ],
-      dadas: [
-        5,
-        29,
-        45,
-        54,
-        70,
-        93,
-        99,
-        113
-      ]
-    },
-    {
-      linhas: [
-        "...Z.L...D.",
-        "..BENEFICIO",
-        ".M.R.I...R.",
-        ".AMOSTRAGEM",
-        ".I...O.B.I.",
-        ".O.E...SITE",
-        "PREFACIO.O.",
-        "E..E...L..T",
-        "S..INCLUSAO",
-        "A..T...T..P",
-        "RARO..PONTO"
-      ],
-      dadas: [
-        16,
-        36,
-        64,
-        67,
-        88,
         98,
-        113,
-        117
+        118
       ]
     },
     {
       linhas: [
-        "..M....I..V",
-        ".REFERENCIA",
-        "..D.X..T..L",
-        "..I.E.SENSO",
-        "ORDEM..R..R",
-        "..A.PROVAR.",
-        ".R..L..E.E.",
-        "FALSO..NULA",
-        ".Z.....C.A.",
-        ".A.....ALTO",
-        "CONFLITO.O."
+        "DISCUSSAO..",
+        ".M.U.......",
+        ".P.S.B.D.F.",
+        ".O.TRADICAO",
+        "ERRO.S.F.T.",
+        ".T..REDE.O.",
+        ".A..E..RARO",
+        "ENVELOPE..B",
+        ".C..A..N..I",
+        ".I..T..C..T",
+        "PASSO..ALTO"
       ],
       dadas: [
-        18,
-        43,
-        46,
-        60,
-        81,
-        87,
-        108,
-        111
-      ]
-    },
-    {
-      linhas: [
-        ".....B.P.S.",
-        "..VALIDADE.",
-        ".....B.I.X.",
-        "A.EXCLUSAO.",
-        "C.X..I.....",
-        "I.C.LOGICA.",
-        "D.E..T..R.P",
-        "ESCORE..E.R",
-        "N.A..CHANCE",
-        "TEORIA..C.C",
-        "E.....OPACO"
-      ],
-      dadas: [
-        20,
-        40,
-        60,
-        79,
-        96,
-        99,
+        4,
+        38,
+        47,
+        62,
+        75,
+        78,
+        114,
         120
       ]
     },
     {
       linhas: [
-        "ASPAS...C..",
-        ".A..E.H.O..",
-        "FUNIL.ITEM.",
-        ".D..E.E.R.L",
-        ".E..CERTEZA",
-        "....A.A.N.D",
-        ".F.CORRECAO",
-        ".O.U..Q.I..",
-        "INTRODUCAO.",
-        ".T.V..I....",
-        "TERAPIA...."
+        "..INDUSTRIA",
+        "..N.O.....N",
+        "INTUICAO..E",
+        "N.E.S...F.D",
+        "DANO.PICO.O",
+        "E.C.M.M.NOT",
+        "X.A.E.P.T.A",
+        "AMOSTRAGEM.",
+        "D...O.C..A.",
+        "A...D.TRIPE",
+        ".ESCOPO..A."
       ],
       dadas: [
         4,
-        23,
-        30,
-        54,
-        72,
-        91,
-        111
-      ]
-    },
-    {
-      linhas: [
-        "ERRATA...D.",
-        "V..S..P..U.",
-        "I..SELETIVO",
-        "DADO..R..I.",
-        "E..C..C..D.",
-        "N..I.SENHA.",
-        "CURA..N...M",
-        "I..CONTROLE",
-        "A..A..U.D.D",
-        "..MOEDA.D.I",
-        "......LISTA"
-      ],
-      dadas: [
-        2,
-        28,
-        36,
-        64,
-        66,
-        87,
-        105,
-        118
-      ]
-    },
-    {
-      linhas: [
-        "...CIRURGIA",
-        "F.C.M.....N",
-        "I.O.PALPITE",
-        "CENSO.....D",
-        "H.S.R.AMPLO",
-        "ACEITAR.A.T",
-        "..N.A.T.R.A",
-        "..SENSIVEL.",
-        "..O.C.G.C..",
-        "...HIPOTESE",
-        "....A...R.."
-      ],
-      dadas: [
-        7,
-        32,
-        33,
+        24,
+        44,
         52,
-        57,
+        65,
         83,
-        103
+        108,
+        114
       ]
     },
     {
       linhas: [
-        "..UTILIDADE",
-        ".V.O.....I.",
-        "CORTE...PAR",
-        ".L.A..V.R.E",
-        "QUALIDADE.V",
-        ".N..G.R.V.I",
-        ".T.JURI.E.S",
-        ".A..A.A.N.A",
-        ".REPLICACAO",
-        ".I....A.A..",
-        "ROTEIRO.O.."
+        "...A.......",
+        ".COMPARADOR",
+        ".E.P.L.B..A",
+        ".T.LIVRE..C",
+        "SINO.O.R..I",
+        ".C.....TOPO",
+        "COMITE.O..C",
+        "O.E.....M.I",
+        "RESULTADO.N",
+        "T.H...N.D.I",
+        "E..QUADRADO"
       ],
       dadas: [
-        3,
-        23,
-        31,
-        52,
-        70,
-        98,
+        14,
+        40,
+        45,
+        49,
+        65,
+        68,
+        96,
+        110,
         116
       ]
     },
     {
       linhas: [
-        ".....T.V..C",
-        "...PLANILHA",
-        "...A.X.D..S",
-        ".RETRATACAO",
-        ".U.R....O..",
-        "PICO..SOMAR",
-        ".D.C.L..P.E",
-        ".ORIGEM.A.S",
-        "...N.T.GRAU",
-        "LIMIAR..A.M",
-        "...O.ACERTO"
+        "HELSINQUE..",
+        "I..E....S..",
+        "PEDRO...T..",
+        "O..I.MINIMA",
+        "TCLE....M.L",
+        "E.E...PRAZO",
+        "S.I...E.T.C",
+        "ESTATISTICA",
+        "..U.R.O.V.C",
+        "..R.E..TAXA",
+        ".CAUSAL...O"
       ],
       dadas: [
-        16,
-        21,
-        40,
-        56,
-        63,
-        82,
-        96,
-        102,
-        120
-      ]
-    },
-    {
-      linhas: [
-        ".M...R...C.",
-        "METADE...A.",
-        ".D...SABER.",
-        ".I...P...T.",
-        ".REPRODUCAO",
-        "F.N..S.N.O.",
-        "INDUSTRIA.F",
-        "L.E..A.D..R",
-        "TEMPO.BARRA",
-        "R.I....D..C",
-        "O.ARGUMENTO"
-      ],
-      dadas: [
-        12,
-        31,
-        49,
-        68,
-        88,
-        95,
-        120
-      ]
-    },
-    {
-      linhas: [
-        ".V...P....B",
-        ".A.PRECISAO",
-        ".C.R.S.N..L",
-        ".IDOSO.T..S",
-        ".N.D..REGRA",
-        "MANUAL.R.E.",
-        "...T.O.N.V.",
-        ".PRONTUARIO",
-        "..E..E.C.S.",
-        "..D....A.T.",
-        "..ESTUDO.A."
-      ],
-      dadas: [
-        16,
-        36,
-        54,
-        56,
-        86,
-        93,
-        101,
-        117
-      ]
-    },
-    {
-      linhas: [
-        ".C.D..L...T",
-        "NIVEL.AUTOR",
-        ".E.C..R.E.E",
-        ".N.I..G.MES",
-        "OCASIAO.P..",
-        ".I.A.C..O..",
-        "LABORATORIO",
-        "U.O..S..A.B",
-        "PLAGIO..L.I",
-        "A.T.......T",
-        ".CORRELACAO"
-      ],
-      dadas: [
-        12,
-        19,
-        43,
-        50,
-        69,
-        77,
-        90,
-        93,
-        120
-      ]
-    },
-    {
-      linhas: [
-        "..ENVELOPE.",
-        "..L...E.O.C",
-        "..O..DIARIO",
-        "RESTO.T.C.M",
-        "E.....O.E.P",
-        "G.DIFERENCA",
-        "I....X..T.R",
-        "SEGURANCA.A",
-        "T.U..M..G.C",
-        "R.INCERTEZA",
-        "O.A.....M.O"
-      ],
-      dadas: [
-        6,
-        30,
-        35,
+        0,
+        25,
+        42,
+        46,
         65,
-        77,
-        104,
-        112
-      ]
-    },
-    {
-      linhas: [
-        "....N......",
-        "PERGUNTA...",
-        "O.U.M..U..A",
-        "PAINEL.M..U",
-        "U.M.R..E..T",
-        "L...OPINIAO",
-        "A......T..N",
-        "C...T.DOBRO",
-        "A.ETICA...M",
-        "O...P.N...I",
-        "..BIOLOGICA"
-      ],
-      dadas: [
-        15,
-        35,
-        44,
-        62,
-        87,
-        94,
+        83,
+        107,
         114
       ]
     },
     {
       linhas: [
-        "..A........",
-        "ANUAL......",
-        "..G.E.T....",
-        "..EPIDEMIA.",
-        "...I..S..N.",
-        "A..REMEDIO.",
-        "NOTA.I.E.T.",
-        "I..M.TESTAR",
-        "MEDICO.V.R.",
-        "A..D...I...",
-        "L.GENERO..."
+        "BLOCO.P.J..",
+        "I..I..O.U.D",
+        "O.INTERESSE",
+        "L..C..C.T.P",
+        "O..OBJETIVO",
+        "G...I.N.C.I",
+        "I.Q.NNT.A.M",
+        "CAUSA.A...E",
+        "A.A.RIGOR.N",
+        "..S.I.E...T",
+        ".ZERO.MUNDO"
       ],
       dadas: [
-        13,
+        0,
+        25,
+        52,
+        72,
+        81,
+        96,
+        112,
+        120
+      ]
+    },
+    {
+      linhas: [
+        ".M..P....P.",
+        ".ESTRATEGIA",
+        ".T..O..T.L.",
+        "DADOS.EIXO.",
+        "....P..C.T.",
+        ".OBSERVADOR",
+        "..A.C.I.U..",
+        "..S.T.D.V.F",
+        "QUALITATIVA",
+        "..L.V...D.S",
+        "...COCHRANE"
+      ],
+      dadas: [
+        15,
+        34,
+        42,
+        62,
+        94,
+        98,
+        101,
+        118
+      ]
+    },
+    {
+      linhas: [
+        "..A.....B..",
+        "..U...S.R..",
+        "INTRODUCAO.",
+        "..O...B.C..",
+        ".PRECISAO.S",
+        "...S..T...I",
+        ".L.C.VIVA.M",
+        "TIPO..T.CEP",
+        ".N.L..U.A.L",
+        ".H.H..TESTE",
+        "TAMANHO.O.S"
+      ],
+      dadas: [
+        24,
+        52,
+        72,
+        80,
+        87,
+        107,
+        111
+      ]
+    },
+    {
+      linhas: [
+        "APLICAR...S",
+        "S.I.......I",
+        "P.M.P..ODDS",
+        "ANIMAL..U.T",
+        "S.T.R.FORTE",
+        "..E.E...A.M",
+        "DESISTENCIA",
+        "U.....X.A.T",
+        "REVISTA.O.I",
+        "O.....M...C",
+        ".ASSIMETRIA"
+      ],
+      dadas: [
+        0,
+        32,
         37,
-        61,
-        69,
-        86,
-        93,
-        110,
+        52,
+        68,
+        88,
+        116
+      ]
+    },
+    {
+      linhas: [
+        "U.A..PERDA.",
+        "T.CASO...S.",
+        "I.U..N.R.S.",
+        "L.RASTREIO.",
+        "I.A..O.J.C.",
+        "DECS..MEDIR",
+        "A.I..M.I.A.",
+        "DIAGNOSTICO",
+        "E....R.A.A.",
+        "..CRITERIO.",
+        ".....E....."
+      ],
+      dadas: [
+        8,
+        16,
+        42,
+        55,
+        62,
+        79,
+        104
+      ]
+    },
+    {
+      linhas: [
+        "...I.CEGO..",
+        ".BANCO.A.C.",
+        "...C.M.V.O.",
+        ".V.E.PBE.R.",
+        "PADRAO.T.R.",
+        ".L.T.S.A.E.",
+        ".INERTE..L.",
+        ".D.Z.O.G.A.",
+        "RAZAO.BUSCA",
+        ".D.....I.A.",
+        "DENOMINADOR"
+      ],
+      dadas: [
+        8,
+        14,
+        40,
+        45,
+        71,
+        91,
+        97,
         117
+      ]
+    },
+    {
+      linhas: [
+        "MALEFICIO..",
+        "A..V.N.....",
+        "REMISSAO...",
+        "G..D.T..S.P",
+        "E..E.RAPIDA",
+        "M..N.U..G.R",
+        ".C.C.MEDIDA",
+        ".L.I.E..L.L",
+        "NULA.NEXO.E",
+        ".B...T....L",
+        "HETEROGENEO"
+      ],
+      dadas: [
+        0,
+        27,
+        51,
+        76,
+        91,
+        96,
+        111
+      ]
+    },
+    {
+      linhas: [
+        "VULNERAVEL.",
+        "O.....F.F..",
+        "L.INQUERITO",
+        "U.....R.C..",
+        "N...CLINICA",
+        "TEXTO.C.E.C",
+        "A...N.A.NNH",
+        "ROTEIRO.C.A",
+        "I...T...I.D",
+        "O...E..DADO",
+        "SELECAO...."
+      ],
+      dadas: [
+        3,
+        28,
+        52,
+        55,
+        76,
+        80,
+        109,
+        114
+      ]
+    },
+    {
+      linhas: [
+        "...P.C.P..B",
+        ".N.R.ERRATA",
+        "NULO.R.E..R",
+        ".M.N.T.D..R",
+        ".ENTREVISTA",
+        ".R.U.Z.T.E.",
+        ".A.AVALIAR.",
+        ".D.R...V.A.",
+        ".OMISSAO.P.",
+        ".R.O.U...I.",
+        "....ESCALA."
+      ],
+      dadas: [
+        21,
+        23,
+        47,
+        71,
+        75,
+        95,
+        115
+      ]
+    },
+    {
+      linhas: [
+        ".....EFEITO",
+        "...T.X...E.",
+        "...REPETIR.",
+        ".C.I.E...M.",
+        "COMPARACAO.",
+        ".N.L.I..N.E",
+        ".T.O.MODA.S",
+        ".I...E..L.C",
+        ".N.CONFLITO",
+        ".U...T..S.R",
+        ".AMPLO.REDE"
+      ],
+      dadas: [
+        6,
+        31,
+        47,
+        74,
+        93,
+        111,
+        120
+      ]
+    },
+    {
+      linhas: [
+        "POSITIVO...",
+        "E.O..N.....",
+        "SUBJETIVO..",
+        "O.R..E..P.C",
+        ".DESCRITIVO",
+        "E.V..V..N.R",
+        "TRIAGEM.I.R",
+        "A.D..N.BASE",
+        "PRATICA.O.C",
+        "A....A....A",
+        "..INFORMADO"
+      ],
+      dadas: [
+        1,
+        22,
+        54,
+        66,
+        85,
+        90,
+        115
+      ]
+    },
+    {
+      linhas: [
+        ".........P.",
+        "...E.P.RARO",
+        "...SERIE.E.",
+        ".E.P.O.G.V.",
+        ".MBE.PAINEL",
+        ".P.C.O.S.N.",
+        "LIMIAR.T.C.",
+        ".R.F.CURVA.",
+        "MINIMA.O.O.",
+        ".C.C.O.....",
+        "TOPO......."
+      ],
+      dadas: [
+        21,
+        27,
+        47,
+        51,
+        70,
+        86,
+        89,
+        113
+      ]
+    },
+    {
+      linhas: [
+        "C..R.E..L.C",
+        "INTEGRATIVA",
+        "E..F.R..S.U",
+        "NUMERO..T.S",
+        "C..R..FRACA",
+        "I..E.F...R.",
+        "APENDICE.U.",
+        "...C.L.C.Z.",
+        "..HISTORIA.",
+        "...A.R...D.",
+        "....MODELO."
+      ],
+      dadas: [
+        16,
+        21,
+        22,
+        36,
+        52,
+        71,
+        95,
+        119
+      ]
+    },
+    {
+      linhas: [
+        ".M.G......R",
+        "RECRUTAR..E",
+        ".T.A.R.E..L",
+        "LACUNA.VIVA",
+        "..E..T.E..T",
+        "MAPA.ATRITO",
+        ".C.L.M.S...",
+        ".ENVIESADO.",
+        ".S.O.N.....",
+        ".S...T.....",
+        "COAUTOR...."
+      ],
+      dadas: [
+        12,
+        36,
+        43,
+        49,
+        57,
+        62,
+        80,
+        111
+      ]
+    },
+    {
+      linhas: [
+        "..QUASE....",
+        "..U.N..A.P.",
+        "FRAUDE.U.O.",
+        "A.L..C.TIPO",
+        "SCIELO.O.U.",
+        "E.D..L.R.L.",
+        ".RANDOMIZAR",
+        "..D..G.D.C.",
+        ".REPLICACAO",
+        ".....C.D.O.",
+        "CONTROLE..."
+      ],
+      dadas: [
+        3,
+        26,
+        42,
+        44,
+        68,
+        93,
+        117
+      ]
+    },
+    {
+      linhas: [
+        "....A.F.I..",
+        "..CONFIRMAR",
+        "..O.T.N.P.E",
+        "FONTE.A.R.L",
+        "A.C.SINTESE",
+        "L.L...C.C.V",
+        "A.U.CRITICA",
+        "CASO..A.S.N",
+        "I.A.PEDRO.C",
+        "A.O...O...I",
+        "...FLORESTA"
+      ],
+      dadas: [
+        15,
+        35,
+        54,
+        74,
+        77,
+        94,
+        120
+      ]
+    },
+    {
+      linhas: [
+        "..DESCARTAR",
+        "..O.U..I.U.",
+        "PRISMA.G.T.",
+        ".E..A..O.O.",
+        ".V.PREPRINT",
+        ".I..I....O.",
+        ".SINO..P.M.",
+        ".O.O.T.R.I.",
+        ".RETRATACAO",
+        ".....X.Z...",
+        "..ALEATORIO"
+      ],
+      dadas: [
+        7,
+        24,
+        53,
+        70,
+        78,
+        91,
+        104,
+        117
+      ]
+    },
+    {
+      linhas: [
+        "...D.....A.",
+        "..COMBINAR.",
+        "...S..N..T.",
+        "NIVEL.FUNIL",
+        ".N....E..G.",
+        ".DISPERSAO.",
+        ".I..I.E.J..",
+        ".R..CONDUTA",
+        "TEMPO.C.S..",
+        ".T.B..I.T..",
+        ".A.EMBASE.."
+      ],
+      dadas: [
+        14,
+        34,
+        42,
+        61,
+        85,
+        92,
+        113
+      ]
+    },
+    {
+      linhas: [
+        ".D..D.G...P",
+        "MORTE.E.V.A",
+        ".I..CONSORT",
+        "ASPAS.E.L.R",
+        "...B..R.U.O",
+        "PALAVRA.N.C",
+        "L..N..L.T.I",
+        "A..DUVIDA.N",
+        "NEXO..Z.R.I",
+        "O..NEGATIVO",
+        "...O..R.O.."
+      ],
+      dadas: [
+        15,
+        30,
+        34,
+        58,
+        83,
+        88,
+        109
+      ]
+    },
+    {
+      linhas: [
+        "TITULO.....",
+        ".N..I.P.M..",
+        ".T..V.U.A.C",
+        ".E..ROBUSTO",
+        "GRADE.L.C.N",
+        ".V...LILACS",
+        "BANCO.C.R.E",
+        ".L.H..A.A.N",
+        "COMUNICAR.S",
+        "...V..A...O",
+        "LOSANGO...."
+      ],
+      dadas: [
+        5,
+        41,
+        48,
+        65,
+        67,
+        91,
+        116
       ]
     }
   ]

@@ -20,7 +20,9 @@ Um quadro 11 x 11 por dia. `src/conteudo/cruzada.json` guarda as palavras (grafi
 
 A semana começa leve: o servidor acrescenta letras prontas conforme o dia (`LETRAS_NO_DIA`, 17 na segunda, uma ou duas a menos por dia, só as do quadro no domingo). O aparelho guarda, na mesma chave da partida, o primeiro fechamento de cada quadro (`fechadas`) e o caderno de palavras (`termos`); os dois só crescem, e recomeçar um quadro não mexe neles.
 
-Para acrescentar quadros, inclua palavras novas em `palavras` e rode `npm run cruzada -- 7` (monta mais 7 sem mexer nos que existem) e `npm run api`. O montador só aceita quadro ligado, com cada palavra cruzando pelo menos duas outras, uma letra pronta em cada palavra e 14 quadros de descanso antes de uma palavra voltar, com outra pista. `testes/cruzada.test.ts` confere isso e a redação: nenhuma resposta do Evidência, pista de até 90 caracteres, sem a raiz da resposta.
+Só entra palavra que é termo de PBE, do básico ao intermediário, e a pista parte do uso dela em PBE. Se a ligação precisa ser forçada, a palavra fica fora. Os testes barram as que já saíram e pista sem nada de pesquisa ou clínica, mas quem escreve relê cada uma.
+
+Para acrescentar quadros, inclua palavras novas em `palavras` e rode `npm run cruzada -- 7` (monta mais 7 sem mexer nos que existem) e `npm run api`. O montador só aceita quadro ligado, com cada palavra cruzando pelo menos duas outras, uma letra pronta em cada palavra e 10 quadros de descanso antes de uma palavra voltar, com outra pista. `testes/cruzada.test.ts` confere isso e a redação: nenhuma resposta do Evidência, pista de até 90 caracteres, sem a raiz da resposta.
 
 A página recebe o desenho, as pistas e as letras prontas. Quem confere é o servidor, e as explicações só chegam com o quadro inteiro certo.
 

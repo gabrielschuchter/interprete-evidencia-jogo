@@ -4,14 +4,14 @@
 // Os quadros saem prontos daqui: o servidor só lê. Regras, conferidas também em testes/cruzada.test.ts:
 //   11 x 11 no máximo, tudo ligado, nenhuma sequência de letras fora de uma palavra com pista;
 //   de 13 a 16 palavras, e cada uma cruza pelo menos duas outras;
-//   palavra só volta depois de DESCANSO quadros;
+//   palavra só volta depois de DESCANSO quadros, e com outra pista;
 //   no mesmo quadro, nada de palavras da mesma família, par quase sinônimo, ou pista ou explicação que cite outra
 //   resposta (a explicação aparece no meio da partida, assim que a palavra fica certa).
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const LADO = 11;
-export const DESCANSO = 14;
+export const DESCANSO = 10;
 const MINIMO = 13;
 const MAXIMO = 16;
 const BUSCA_MS = Number(process.env.BUSCA_MS ?? 5000);
@@ -241,8 +241,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (let i = 0; i < quantos; i++) {
     const n = banco.quadros.length;
     const recentes = new Set(banco.quadros.slice(-DESCANSO).flatMap((q) => palavrasDoQuadro(q.linhas)));
-    const usadas = new Set(banco.quadros.flatMap((q) => palavrasDoQuadro(q.linhas)));
-    const livres = Object.keys(banco.palavras).filter((w) => !recentes.has(w));
+    const usos = new Map();
+    for (const w of banco.quadros.flatMap((q) => palavrasDoQuadro(q.linhas))) usos.set(w, (usos.get(w) ?? 0) + 1);
+    const usadas = new Set(usos.keys());
+    // Palavra só volta se ainda tiver pista que não apareceu.
+    const livres = Object.keys(banco.palavras).filter((w) => !recentes.has(w) && banco.palavras[w].pistas.length > (usos.get(w) ?? 0));
     let lista = [];
     for (let t = 0; t < 3 && lista.length < MINIMO; t++) lista = montarQuadro(livres, usadas, inimigas, 1000 + n * 7919 + t, BUSCA_MS);
     if (lista.length < MINIMO) {
